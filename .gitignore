@@ -32,3 +32,6 @@ scripts/
 
 # local agent task records (shared agent guidance stays tracked)
 /.agents/handoffs/
+
+# automated browser evidence
+/test-results/
