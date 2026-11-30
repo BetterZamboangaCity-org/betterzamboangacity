@@ -1,0 +1,403 @@
+{
+  "parentHead": "c8f63c9846248d6b8558316208089f3337472492",
+  "topics": [
+    {
+      "legacyTopic": "Birth Certificate Request & Registration",
+      "disposition": "split",
+      "serviceIds": [
+        "civil-registrar-delayed-birth-registration",
+        "civil-registrar-birth-registration",
+        "civil-registrar-out-of-town-zamboanga-birth-registration",
+        "civil-registrar-out-of-town-birth-forwarding",
+        "civil-registrar-certified-copies-non-availability"
+      ],
+      "reason": "Registration, copies and delayed/out-of-town applications are distinct workflows."
+    },
+    {
+      "legacyTopic": "Marriage License Application & Certification",
+      "disposition": "split",
+      "serviceIds": [
+        "civil-registrar-marriage-license",
+        "civil-registrar-marriage-registration",
+        "civil-registrar-certified-copies-non-availability"
+      ],
+      "reason": "A marriage licence, marriage registration and certified copies are distinct applications."
+    },
+    {
+      "legacyTopic": "Death Certificate Processing",
+      "disposition": "split",
+      "serviceIds": [
+        "exhumation-transfer-cadaver-permit",
+        "death-certificate-hospital",
+        "death-certificate-house",
+        "civil-registrar-delayed-death-registration",
+        "civil-registrar-death-registration"
+      ],
+      "reason": "Civil registration and health-office death/exhumation processing are distinct."
+    },
+    {
+      "legacyTopic": "Legitimation & Legal Instrument Registration",
+      "disposition": "split",
+      "serviceIds": [
+        "civil-registrar-court-order-legal-instrument-registration",
+        "civil-registrar-delayed-court-order-registration",
+        "civil-registrar-annotated-record-copies"
+      ],
+      "reason": "Use the specific legal-instrument and court-order entry; no generic legal result is promised."
+    },
+    {
+      "legacyTopic": "Correction of Clerical Error (R.A. 9048 / 10172)",
+      "disposition": "mapped",
+      "serviceIds": [
+        "civil-registrar-correction-petition"
+      ],
+      "reason": "Follow the source petition conditions and fee components."
+    },
+    {
+      "legacyTopic": "New Business Permit Application (Mayor’s Permit)",
+      "disposition": "mapped",
+      "serviceIds": [
+        "new-business-permit"
+      ],
+      "reason": "New permit process; no unsourced online-application claim."
+    },
+    {
+      "legacyTopic": "Annual Business Permit Renewal",
+      "disposition": "mapped",
+      "serviceIds": [
+        "renew-business-permit"
+      ],
+      "reason": "Renewal remains distinct from a new permit."
+    },
+    {
+      "legacyTopic": "Special Permit for Promos & Events",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "administrator-regulated-activity-permit"
+      ],
+      "reason": "The charter covers listed regulated activities; not every promotional event is established."
+    },
+    {
+      "legacyTopic": "Occupational Permit & Sanitary Clearance",
+      "disposition": "split",
+      "serviceIds": [
+        "occupational-permit",
+        "food-worker-health-certificate",
+        "nonfood-worker-health-certificate",
+        "sanitary-business-permit"
+      ],
+      "reason": "Occupational permission, personal health certificates and a business sanitary permit are distinct."
+    },
+    {
+      "legacyTopic": "Investment Incentives Registration",
+      "disposition": "mapped",
+      "serviceIds": [
+        "investment-incentives"
+      ],
+      "reason": "Apply the source eligibility and investment conditions."
+    },
+    {
+      "legacyTopic": "Senior Citizen ID & Purchase Booklet Issuance",
+      "disposition": "mapped",
+      "serviceIds": [
+        "cswdo-senior-citizen-id"
+      ],
+      "reason": "Keep the source age, documents and stated benefits; no unsupported booklet process added."
+    },
+    {
+      "legacyTopic": "PWD ID Registration & Discount Benefits",
+      "disposition": "mapped",
+      "serviceIds": [
+        "cswdo-pwd-id"
+      ],
+      "reason": "Keep source certification and applicant conditions."
+    },
+    {
+      "legacyTopic": "Crisis Financial Assistance (AICS)",
+      "disposition": "split",
+      "serviceIds": [
+        "cswdo-aics",
+        "mayor-medicine-assistance",
+        "mayor-burial-assistance",
+        "mayor-hospital-billing-assistance",
+        "sanggunian-zcmc-medical-assistance"
+      ],
+      "reason": "General crisis, medicine, hospital-bill and burial assistance have distinct offices/conditions."
+    },
+    {
+      "legacyTopic": "Solo Parent ID & Assistance Card",
+      "disposition": "mapped",
+      "serviceIds": [
+        "cswdo-solo-parent-id"
+      ],
+      "reason": "Use the source applicant and supporting-document conditions."
+    },
+    {
+      "legacyTopic": "Child & Youth Protection Services",
+      "disposition": "unsupported",
+      "serviceIds": [],
+      "reason": "No separately actionable child/youth protection workflow was established in the charter inventory; do not retain the broad promise."
+    },
+    {
+      "legacyTopic": "Free Anti-Rabies & Routine Immunizations",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "veterinary-oplan-alis-rabis",
+        "veterinary-quick-response-rabies",
+        "veterinary-animal-vaccination"
+      ],
+      "reason": "These are animal vaccination workflows; the old topic mixed them with unverified routine human immunization and blanket free-service wording."
+    },
+    {
+      "legacyTopic": "Health Certificate & Sanitary Clearance",
+      "disposition": "split",
+      "serviceIds": [
+        "food-worker-health-certificate",
+        "nonfood-worker-health-certificate",
+        "sanitary-business-permit"
+      ],
+      "reason": "Preserve food/non-food health certificates separately from the business sanitary permit."
+    },
+    {
+      "legacyTopic": "Maternal & Child Health Clinic Consultations",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "outpatient-consultation",
+        "reproductive-health-wellness"
+      ],
+      "reason": "These source entries do not establish every generic maternal/child clinic programme."
+    },
+    {
+      "legacyTopic": "Free Essential Medicine Distribution",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "mayor-medicine-assistance"
+      ],
+      "reason": "Source eligibility and documentary assistance are narrower than an unrestricted free-medicine distribution claim."
+    },
+    {
+      "legacyTopic": "Laboratory & Diagnostic Testing Support",
+      "disposition": "split",
+      "serviceIds": [
+        "laboratory-tests",
+        "chest-xray"
+      ],
+      "reason": "Laboratory and X-ray are distinct source workflows."
+    },
+    {
+      "legacyTopic": "Real Property Tax (RPT) Payment & Declaration",
+      "disposition": "split",
+      "serviceIds": [
+        "treasurer-pay-real-property-tax",
+        "assessor-new-tax-declaration"
+      ],
+      "reason": "Real property tax payment and a tax declaration application are distinct."
+    },
+    {
+      "legacyTopic": "Business Tax & Municipal Fees Settlement",
+      "disposition": "split",
+      "serviceIds": [
+        "treasurer-business-tax-assessment",
+        "treasurer-pay-business-taxes"
+      ],
+      "reason": "Assessment and payment are distinct."
+    },
+    {
+      "legacyTopic": "Local Tax Clearance Issuance",
+      "disposition": "mapped",
+      "serviceIds": [
+        "treasurer-property-tax-clearance"
+      ],
+      "reason": "Use the actual real-property Tax Clearance scope rather than a generic all-tax clearance."
+    },
+    {
+      "legacyTopic": "Community Tax Certificate (Cedula)",
+      "disposition": "mapped",
+      "serviceIds": [
+        "treasurer-community-tax-certificate"
+      ],
+      "reason": "The payment checklist has a distinct Cedula branch."
+    },
+    {
+      "legacyTopic": "Transfer Tax & Property Assessment Clearance",
+      "disposition": "split",
+      "serviceIds": [
+        "treasurer-transfer-tax-computation",
+        "assessor-property-certifications"
+      ],
+      "reason": "Transfer-tax computation and Assessor certifications are distinct; do not imply one generic clearance."
+    },
+    {
+      "legacyTopic": "Crop & Fishery Insurance Registration",
+      "disposition": "unsupported",
+      "serviceIds": [],
+      "reason": "No dedicated crop/fishery insurance application was established; related technical advice is not insurance registration."
+    },
+    {
+      "legacyTopic": "High-Yield Seed & Fertilizer Assistance",
+      "disposition": "unsupported",
+      "serviceIds": [],
+      "reason": "No dedicated high-yield seed/fertilizer assistance transaction was established; do not replace it with an unrelated dispersal programme."
+    },
+    {
+      "legacyTopic": "Farmers & Fisherfolk RSBSA Registration",
+      "disposition": "unsupported",
+      "serviceIds": [],
+      "reason": "No independently actionable RSBSA registration workflow was established in this edition."
+    },
+    {
+      "legacyTopic": "Agricultural Machinery & Equipment Support",
+      "disposition": "unsupported",
+      "serviceIds": [],
+      "reason": "Agricultural engineering inspection does not establish a machinery/equipment assistance entitlement."
+    },
+    {
+      "legacyTopic": "Technical Livelihood Workshops & Training",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "agriculturist-agribusiness-advice",
+        "agriculturist-on-farm-crop-extension",
+        "agriculturist-walk-in-crop-extension"
+      ],
+      "reason": "Agricultural technical extension/advice is supported; no unlisted workshop schedule is promised."
+    },
+    {
+      "legacyTopic": "Building & Structural Construction Permit",
+      "disposition": "mapped",
+      "serviceIds": [
+        "building-permit"
+      ],
+      "reason": "Keep the source incomplete structural qualifier visible; do not invent it."
+    },
+    {
+      "legacyTopic": "Occupancy & Locational Zoning Clearance",
+      "disposition": "split",
+      "serviceIds": [
+        "occupancy-permit",
+        "planning-building-locational-clearance"
+      ],
+      "reason": "Occupancy and locational clearance applications are distinct."
+    },
+    {
+      "legacyTopic": "Road Repair & Streetlight Maintenance Request",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "streetlight-traffic-light-repair"
+      ],
+      "reason": "The cited city-service workflow supports streetlight/traffic-light/facility repair; not a generic road-repair programme."
+    },
+    {
+      "legacyTopic": "Drainage & Flood Infrastructure Complaints",
+      "disposition": "unsupported",
+      "serviceIds": [],
+      "reason": "The inventory does not establish a separate flood-infrastructure complaint application matching the old blanket topic."
+    },
+    {
+      "legacyTopic": "Public Facility Reservation & Usage Permit",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "city-museum-group-tour",
+        "sta-cruz-island-reservation",
+        "city-museum-individual-visit"
+      ],
+      "reason": "Specific island/museum visit workflows are supported; no general reservation permit for all public facilities is established."
+    },
+    {
+      "legacyTopic": "Zamboanga City Tertiary Scholarship Program",
+      "disposition": "unsupported",
+      "serviceIds": [],
+      "reason": "College admission and SPES employment do not establish the old tertiary-scholarship programme."
+    },
+    {
+      "legacyTopic": "Special Educational Financial Assistance",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "cswdo-aics"
+      ],
+      "reason": "Use only the educational-assistance branch actually stated in AICS; no blanket special grant programme."
+    },
+    {
+      "legacyTopic": "Student Public Transport Discount Card",
+      "disposition": "unsupported",
+      "serviceIds": [],
+      "reason": "No student transport discount-card issuance transaction was established."
+    },
+    {
+      "legacyTopic": "Book Allowance & Laptop Grant Program",
+      "disposition": "unsupported",
+      "serviceIds": [],
+      "reason": "No book-allowance/laptop-grant transaction was established."
+    },
+    {
+      "legacyTopic": "24/7 Hotline 911 Emergency Medical & Rescue",
+      "disposition": "split",
+      "serviceIds": [
+        "disaster-emergency-response",
+        "command-center-emergency-911"
+      ],
+      "reason": "911 caller intake and city disaster response are distinct; do not imply a new emergency application endpoint."
+    },
+    {
+      "legacyTopic": "Flood Warning System & Evacuation Alerts",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "disaster-preparedness-training",
+        "disaster-prevention-mitigation-assistance"
+      ],
+      "reason": "Use the actual prevention/preparedness request workflows; no live alert subscription or guaranteed system is added."
+    },
+    {
+      "legacyTopic": "Police Clearance & Barangay Tanod Coordination",
+      "disposition": "unsupported",
+      "serviceIds": [],
+      "reason": "Mayor employment clearance is not a police clearance; no police/tanod application matching the old topic was established."
+    },
+    {
+      "legacyTopic": "Fire Safety & Prevention Inspection Clearance",
+      "disposition": "unsupported",
+      "serviceIds": [],
+      "reason": "A BFP certificate required by another application does not establish a city-provided fire-safety clearance service."
+    },
+    {
+      "legacyTopic": "Municipal Waste Collection Schedule & Guidelines",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "garbage-collection",
+        "street-cleaning"
+      ],
+      "reason": "The charter describes collection/cleaning requests, not a complete fixed barangay collection timetable."
+    },
+    {
+      "legacyTopic": "Tree Cutting & Trimming Permit Request",
+      "disposition": "split",
+      "serviceIds": [
+        "cgso-tree-trimming-cutting",
+        "tree-cutting-no-objection-certificate"
+      ],
+      "reason": "A city tree-maintenance request and a no-objection certificate for another authority are distinct; do not substitute one for a DENR permit."
+    },
+    {
+      "legacyTopic": "Environmental Compliance & Clearance",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "environment-certification-private-lot-fill",
+        "environment-certification-river-sand-gravel",
+        "environment-certification-industrial-quarry",
+        "environment-certification-river-dredging",
+        "solid-waste-management-certificate-business",
+        "solid-waste-management-certification-request"
+      ],
+      "reason": "Use source city certifications with their exact scopes, not a generic national ECC application."
+    },
+    {
+      "legacyTopic": "Coastal Cleanup & Mangrove Reforestation Participation",
+      "disposition": "partially-mapped",
+      "serviceIds": [
+        "tree-planting-participation-certificate",
+        "sta-cruz-island-community-activity",
+        "forest-seedlings-mangrove-propagules"
+      ],
+      "reason": "Use only source-supported seedlings/participation/protected-area activity workflows; no unsourced schedule or programme entitlement."
+    }
+  ]
+}

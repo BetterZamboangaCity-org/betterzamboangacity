@@ -120,7 +120,21 @@ try {
     await history.waitFor();
     await dialogCycle(history, 'Close Window', `bill-${width}`);
     await visit('/services');
-    await dialogCycle(page.getByRole('button', { name: /View Services/ }).first(), 'Close Window', `service-${width}`);
+    await page.locator('main a[href^="/services/"]').first().focus();
+    await page.keyboard.press('Enter');
+    await page.getByRole('heading', { name: 'Requirements', exact: true }).waitFor();
+    assert.equal(await page.getByRole('main').count(), 1);
+    assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Service detail fits the viewport');
+    assert.notEqual(await page.evaluate(() => document.body.style.overflow), 'hidden');
+    const returnLink = page.getByRole('link', { name: '← Back to services', exact: true });
+    await returnLink.focus();
+    assert.equal(await returnLink.evaluate(node => node === document.activeElement), true, 'The directory return link is keyboard reachable');
+    await page.addStyleTag({ content: 'astro-dev-toolbar { display:none !important; }' });
+    await page.screenshot({ path: resolve(evidence, `service-detail-${width}.png`), fullPage: true });
+    await page.keyboard.press('Enter');
+    await page.getByRole('textbox', { name: 'Search city services', exact: true }).waitFor();
+    console.log(`PASS service detail ${width}: keyboard navigation, one main/heading, responsive content, directory return`);
     await visit('/ordinances/regulatory-ordinances');
     await dialogCycle(page.getByRole('button', { name: 'Quick Preview', exact: true }).filter({ visible: true }).first(), 'Close Preview', `ordinance-${width}`);
 
@@ -152,14 +166,15 @@ try {
     console.log(`PASS ${path}: one main`);
   }
   await visit('/zamboanga-city/history');
-  await page.getByRole('link', { name: 'All Services', exact: true }).click();
-  await page.waitForURL('**/services');
+  await page.getByRole('navigation', { name: 'Main Navigation', exact: true }).locator('summary').filter({ hasText: /^Ordinances/ }).click();
+  await page.getByRole('link', { name: 'All Ordinance Records', exact: true }).click();
+  await page.waitForURL('**/ordinances/regulatory-ordinances');
   await page.waitForFunction(() => !document.querySelector('astro-island[client="load"][ssr]'));
   await page.evaluate(() => {
     document.body.style.overflow = 'auto';
     window.accessibilityDialogBody = document.body;
   });
-  await page.getByRole('button', { name: /View Services/ }).first().click();
+  await page.getByRole('button', { name: 'Quick Preview', exact: true }).filter({ visible: true }).first().click();
   await page.getByRole('dialog').waitFor({ state: 'visible' });
   await page.goBack();
   await page.waitForURL('**/zamboanga-city/history');

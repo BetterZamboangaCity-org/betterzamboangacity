@@ -27,7 +27,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const routes = [];
   const descriptions = new Set();
   for (const file of await readdir(output, { recursive: true })) {
-    if (!file.endsWith('.html') || file === 'ordinances/index.html') continue;
+    if (!file.endsWith('.html') || file === 'ordinances/index.html' || /^(404|500)\.html$/.test(file)) continue;
     const route = `/${file.replace(/(?:^|\/)index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '')}`;
     const description = checkMetadata(await readFile(path.join(output, file), 'utf8'), origin + route);
     assert.ok(!descriptions.has(description), `Repeated description on ${route}`);

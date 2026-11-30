@@ -1,0 +1,116 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { charter, services, officeContactFor } from '../../lib/services';
+import { serviceCategories } from '../../data/service-categories';
+import type { ServiceRecord } from '../../types/service';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+
+interface Props { service: ServiceRecord }
+const { service } = Astro.props;
+const category = serviceCategories.find((item) => item.id === service.categoryId);
+const contact = service.contact || officeContactFor(service.office);
+const isEmergencyHotline = service.id === 'command-center-emergency-911';
+const sourceRanges: { start: number; end: number }[] = [];
+for (const page of service.sourcePages) {
+  const last = sourceRanges.at(-1);
+  if (last && page === last.end + 1) last.end = page;
+  else sourceRanges.push({ start: page, end: page });
+}
+---
+
+<Layout title={`${service.title} | Better Zamboanga City`} description={`${service.title}: ${service.summary} Read the 2026 charter requirements, fees, steps and source notes.`} mainClass="grow bg-slate-50 pb-16" showTopBar={false}>
+  <article class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12 space-y-8 text-slate-900 break-words">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+      <a href="/" class="underline hover:text-blue-700">Home</a><span aria-hidden="true">/</span>
+      <a href="/services" data-service-return class="underline hover:text-blue-700">Services</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{service.title}</span>
+    </nav>
+
+    <header class="border border-slate-200 bg-white p-6 sm:p-9 rounded-[4px] border-t-4 border-t-blue-700 space-y-4">
+      <p class="text-sm font-bold text-blue-700">{category?.title || 'City services'}</p>
+      <h1 class="text-3xl sm:text-4xl font-black leading-tight text-slate-900">{service.title}</h1>
+      {isEmergencyHotline && <p class="border-l-4 border-red-600 bg-red-50 p-4 font-bold text-slate-900">For an emergency, <a href="tel:911" class="text-red-700 underline">call 911</a>. The charter’s processing times below are not a waiting period before calling.</p>}
+      <p class="text-lg leading-relaxed text-slate-700">{service.summary}</p>
+      <p class="text-sm text-slate-600"><strong class="text-slate-900">Office:</strong> {service.office}</p>
+      {contact ? <p class="text-sm text-slate-600"><strong class="text-slate-900">{service.contact?.label || '2026 office contact'}:</strong> {contact.text}. <a href={`${charter.url}#page=${contact.page}`} target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">Office contact source</a></p> : <p class="text-sm"><a href={`${charter.url}#page=762`} target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">See the charter’s office contact directory</a></p>}
+      {!isEmergencyHotline && <p class="text-sm text-slate-600">Based on the 2026 Citizen’s Charter. Check the conditions and source notes before using this service. Confirm current arrangements with the office.</p>}
+      <p class="font-bold text-blue-700">Read the official charter, PDF pages {sourceRanges.map((range, index) => <>{index > 0 ? ', ' : ''}<a href={`${charter.url}#page=${range.start}`} class="underline" target="_blank" rel="noopener noreferrer">{range.start === range.end ? range.start : `${range.start}–${range.end}`}</a></>)}</p>
+    </header>
+
+    <nav aria-label="On this page" class="flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-blue-700">
+      {['Eligibility', 'Requirements', 'Service steps', 'Fees', 'Processing time', 'Source notes'].map((label) => <a href={`#${label.toLowerCase().replaceAll(' ', '-')}`} class="underline">{label}</a>)}
+    </nav>
+
+    <section id="eligibility" aria-labelledby="eligibility-title" class="bg-white border border-slate-200 rounded-[4px] p-6 sm:p-8 space-y-4 scroll-mt-32">
+      <h2 id="eligibility-title" class="text-2xl font-black text-slate-900">Who can use this service</h2>
+      {service.eligibility.length ? <ul class="list-disc pl-5 space-y-2 text-slate-700">{service.eligibility.map((item) => <li>{item}</li>)}</ul> : <p>The charter does not state eligibility for this transaction.</p>}
+    </section>
+
+    {service.notes.length > 0 && <section aria-labelledby="conditions-title" class="bg-amber-50 border border-amber-200 rounded-[4px] p-6 sm:p-8 space-y-4">
+      <h2 id="conditions-title" class="text-2xl font-black text-slate-900">Before you use this service</h2>
+      <p class="text-sm text-slate-700">Read these conditions and source limitations with the steps below.</p>
+      <ul class="list-disc pl-5 space-y-3 text-slate-700">{service.notes.map((note) => <li>{note}</li>)}</ul>
+    </section>}
+
+    <section id="requirements" aria-labelledby="requirements-title" class="bg-white border border-slate-200 rounded-[4px] p-6 sm:p-8 space-y-5 scroll-mt-32">
+      <h2 id="requirements-title" class="text-2xl font-black text-slate-900">Requirements</h2>
+      {service.requirements.length ? <ul class="space-y-4">{service.requirements.map((requirement) => <li class="border-l-4 border-blue-200 pl-4 space-y-1">
+        <p class="font-bold text-slate-900">{requirement.item}</p>
+        <p class="text-sm text-slate-700"><strong>Where to secure:</strong> {requirement.where || (/^None[. ]?$/i.test(requirement.item) || requirement.item.startsWith('None stated as required') ? 'Not applicable; no document is required.' : 'Not stated in the charter.')}</p>
+        {requirement.condition && <p class="text-sm text-slate-700"><strong>When required:</strong> {requirement.condition}</p>}
+      </li>)}</ul> : <p>The charter does not list requirements for this transaction.</p>}
+    </section>
+
+    <section id="service-steps" aria-labelledby="steps-title" class="space-y-5 scroll-mt-32">
+      <h2 id="steps-title" class="text-2xl font-black text-slate-900">Service steps</h2>
+      <ol class="space-y-4">{service.steps.map((step, index) => <li class="bg-white border border-slate-200 rounded-[4px] p-6 sm:p-8 space-y-3">
+        <h3 class="text-lg font-bold text-slate-900"><span class="text-blue-700">{index + 1}.</span> {step.action}</h3>
+        {step.agencyAction && <p class="text-slate-700"><strong>Office action:</strong> {step.agencyAction}</p>}
+        {(step.fee || step.time) && <dl class="grid gap-3 sm:grid-cols-2 text-sm">
+          {step.fee && <div><dt class="font-bold text-slate-900">Fee at this step</dt><dd class="text-slate-700 mt-1">{step.fee}</dd></div>}
+          {step.time && <div><dt class="font-bold text-slate-900">Stated time at this step</dt><dd class="text-slate-700 mt-1">{step.time}</dd></div>}
+        </dl>}
+      </li>)}</ol>
+    </section>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      <section id="fees" aria-labelledby="fees-title" class="bg-white border border-slate-200 rounded-[4px] p-6 sm:p-8 space-y-4 scroll-mt-32">
+        <h2 id="fees-title" class="text-2xl font-black text-slate-900">Fees</h2>
+        {service.fees.length ? <ul class="list-disc pl-5 space-y-3 text-slate-700">{service.fees.map((fee) => <li>{fee}</li>)}</ul> : <p>The charter does not state a fee. This does not mean the service is free.</p>}
+      </section>
+      <section id="processing-time" aria-labelledby="time-title" class="bg-white border border-slate-200 rounded-[4px] p-6 sm:p-8 space-y-4 scroll-mt-32">
+        <h2 id="time-title" class="text-2xl font-black text-slate-900">Processing time</h2>
+        {service.processingTime.length ? <ul class="list-disc pl-5 space-y-3 text-slate-700">{service.processingTime.map((time) => <li>{time}</li>)}</ul> : <p>The charter does not state a processing time.</p>}
+        <p class="text-sm text-slate-600">These are times stated in the 2026 charter. Filing periods and other conditions may also apply.</p>
+      </section>
+    </div>
+
+    <section id="source-notes" aria-labelledby="source-title" class="bg-blue-50 border border-blue-200 rounded-[4px] p-6 sm:p-8 space-y-4 scroll-mt-32 text-slate-700">
+      <h2 id="source-title" class="text-2xl font-black text-slate-900">Source notes</h2>
+      <p class="text-sm"><strong>Source entry:</strong> {service.sourceTitle}</p>
+      <p class="text-sm"><strong>Location:</strong> {service.sourceLocator}</p>
+      <p class="text-sm">{charter.title}, PDF pages {sourceRanges.map((range, index) => <>{index > 0 ? ', ' : ''}<a href={`${charter.url}#page=${range.start}`} target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 underline">{range.start === range.end ? range.start : `${range.start}–${range.end}`}</a></>)}. Compared with the source on <time datetime={service.reviewedAt}>{service.reviewedAt}</time>.</p>
+      <p class="text-sm">BetterZamboangaCity is an independent volunteer portal. This page does not submit an application or establish current office acceptance.</p>
+    </section>
+    <a href="/services" data-service-return class="inline-block font-bold text-blue-700 underline">← Back to services</a>
+  </article>
+</Layout>
+
+<script>
+  function updateServiceReturn() {
+    const current = new URLSearchParams(window.location.search);
+    const directory = new URL('/services', window.location.origin);
+    for (const key of ['search', 'category']) {
+      const value = current.get(key);
+      if (value) directory.searchParams.set(key, value);
+    }
+    document.querySelectorAll<HTMLAnchorElement>('[data-service-return]').forEach((link) => {
+      link.href = directory.pathname + directory.search;
+    });
+  }
+  updateServiceReturn();
+  document.addEventListener('astro:after-swap', updateServiceReturn);
+</script>

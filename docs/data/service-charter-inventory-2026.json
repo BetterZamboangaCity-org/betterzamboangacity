@@ -1,0 +1,5216 @@
+{
+  "edition": "2026 first edition",
+  "publisher": "City Government of Zamboanga",
+  "url": "https://zamboangacity.gov.ph/wp-content/uploads/2026/03/LGU-ZAMBOANGA_CITIZENS-CHARTER-1ST-EDITION-2026_compressed.pdf",
+  "sha256": "828d81b5b5bae8ffc8d96ce3edd22185ac47cdf9c420204ac357a46fe82e1adc",
+  "pdfPages": 763,
+  "bodyPageRange": [
+    27,
+    761
+  ],
+  "reviewedAt": "2026-11-30",
+  "publicServiceCount": 239,
+  "scope": "Public applicants who can initiate the workflow, including mixed private/public clients; staff-only official and inter-agency workflows excluded. Source labels alone do not determine eligibility.",
+  "ledger": [
+    {
+      "sourcePages": [
+        27
+      ],
+      "sourceTitle": "Office of the City Accountant — Internal Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office/section divider; no client workflow.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        28,
+        29
+      ],
+      "sourceTitle": "1. Submission and Verifications of City Clearance",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only Local Government officials/employees can submit official clearance.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        30
+      ],
+      "sourceTitle": "2. Approval of GSIS Loan Application",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only Local Government officials/employees who are active GSIS members.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        31,
+        32
+      ],
+      "sourceTitle": "1. Refund of Unclaimed Salary, Allowances, and Honoraria",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligibility restricts applicants to Local Government officials/employees who are active GSIS members despite G2C/G2B/G2G labels.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        33,
+        34
+      ],
+      "sourceTitle": "2. E-NGAS Property Number Validation",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only City Government offices request pre-repair validation.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        35,
+        36
+      ],
+      "sourceTitle": "3. Cancellation of Checks",
+      "disposition": "included",
+      "serviceIds": [
+        "accountant-cancel-check"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        37
+      ],
+      "sourceTitle": "1. Request for GSIS Certification – Premiums",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only City Government officials/employees.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        38
+      ],
+      "sourceTitle": "2. Request for GSIS Monthly Billing",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only City Government offices.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        39
+      ],
+      "sourceTitle": "3. Request for GSIS Certification-Loans",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only City Government officials/employees.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        40
+      ],
+      "sourceTitle": "4. Request for Philhealth Certification",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only City Government officials/employees.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        41
+      ],
+      "sourceTitle": "5. Request for HDMF Certification",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only City Government officials/employees.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        42
+      ],
+      "sourceTitle": "6. Recording of VAT & EWT for Monthly Remittance",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only government offices initiate voucher recording; suppliers are the subject, not eligible clients.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        43
+      ],
+      "sourceTitle": "7. Request for SSS Certificate",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligibility is City Government offices and other NGAs/LGUs.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        44
+      ],
+      "sourceTitle": "8. Distribution of Monthly Tax Due Computation for City Government Offices",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only government offices receive payroll tax computations.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        45,
+        46,
+        47
+      ],
+      "sourceTitle": "1. Audit of Payroll/Voucher for Claims, Supplies and Infrastructure Projects",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligible clients are City Government offices and other NGAs/LGUs. Contractor/supplier payments are subjects of office-initiated audit.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "sourceTitle": "2. Audit of Payroll/Voucher for Claims, Supplies and Infrastructure Projects (Complex)",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligible clients are City Government offices and other NGAs/LGUs; no direct public client is established.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        53,
+        54
+      ],
+      "sourceTitle": "3. Audit of Disbursement Voucher for Withdrawal of Bonds",
+      "disposition": "included",
+      "serviceIds": [
+        "accountant-bond-withdrawal-audit"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        55
+      ],
+      "sourceTitle": "Simple Transactions / Complex Transactions",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Lists examples classified under the preceding government-office audit workflows. It gives no separate public application/checklist, including for donations, AICS, suppliers or honoraria.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        56
+      ],
+      "sourceTitle": "Office of the City Accountant — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office/section divider; no client workflow.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        57,
+        58
+      ],
+      "sourceTitle": "1. Withdrawal of Performance, Bidders Bond, Refund and Unclaimed Allowances and Honoraria",
+      "disposition": "included",
+      "serviceIds": [
+        "accountant-bond-refund-unclaimed-allowances"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        59
+      ],
+      "sourceTitle": "1. Request for BIR Form 2306 & 2307",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligibility is City Government offices and other NGAs/LGUs. Agency action says requested by suppliers, then release says JO employees. These conflict; public supplier initiation is not established, so excluded.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        60,
+        61
+      ],
+      "sourceTitle": "1. Issuance of Certification for No Undeposited Collections",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only Barangay Treasurers of the 98 barangays acting in their official roles.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        62,
+        63,
+        64
+      ],
+      "sourceTitle": "FEEDBACK AND COMPLAINTS MECHANISM",
+      "disposition": "included",
+      "serviceIds": [
+        "accountant-file-complaint"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        65
+      ],
+      "sourceTitle": "Office of the City Administrator — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "sourceTitle": "1. Issuance of Permits for the Conduct of Activities Regulated by the City Ordinance (Motorcade, Parade, Processions, Product Exposure, Hang Streamers, and Similar Materials)",
+      "disposition": "included",
+      "serviceIds": [
+        "administrator-regulated-activity-permit"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "sourceTitle": "Activity branches: motorcade/parade/fun run/procession; streamers; recorida; fireworks",
+      "disposition": "grouped",
+      "serviceIds": [
+        "administrator-regulated-activity-permit"
+      ],
+      "reason": "Distinct conditional checklists share one numbered application, payment and release table; keep one permit application with explicit conditions.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        70,
+        71,
+        72
+      ],
+      "sourceTitle": "2. Release of Impounded Motor Vehicles & Confiscated Gooods",
+      "disposition": "included",
+      "serviceIds": [
+        "administrator-release-impounded-vehicle"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        73,
+        74
+      ],
+      "sourceTitle": "3. Issuance of Burial Contract for the Conduct of Burial Service Regulated by City Ordinance No. 394",
+      "disposition": "included",
+      "serviceIds": [
+        "administrator-mampang-burial-contract"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        75,
+        76
+      ],
+      "sourceTitle": "4. Facilitate Cremation Services Regulated by City Ordinance No. 534",
+      "disposition": "included",
+      "serviceIds": [
+        "administrator-cremation"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction. TOC says Ordinance394;the body says534.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        77,
+        78,
+        79
+      ],
+      "sourceTitle": "5. Release of Apprehended Driver’s Licenses",
+      "disposition": "included",
+      "serviceIds": [
+        "administrator-release-driver-license"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        80,
+        81
+      ],
+      "sourceTitle": "6. Facilitate Transport of Passengers in Vehicles/Buses Utilizing the Integrated Bus Terminal (IBT) in Divisoria",
+      "disposition": "included",
+      "serviceIds": [
+        "ibt-passenger-departure"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        80,
+        81,
+        82,
+        83
+      ],
+      "sourceTitle": "Integrated Bus Terminal departure / parking / arrival",
+      "disposition": "grouped",
+      "serviceIds": [
+        "ibt-passenger-departure",
+        "ibt-parking",
+        "ibt-arrival-security"
+      ],
+      "reason": "Three separately actionable tables have different client steps, fees and totals. Keep distinct IDs; the shared numbered heading does not make them one application.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        82
+      ],
+      "sourceTitle": "6. Facilitate Transport of Passengers in Vehicles/Buses Utilizing the Integrated Bus Terminal (IBT) in Divisoria",
+      "disposition": "included",
+      "serviceIds": [
+        "ibt-parking"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        83
+      ],
+      "sourceTitle": "6. Facilitate Transport of Passengers in Vehicles/Buses Utilizing the Integrated Bus Terminal (IBT) in Divisoria",
+      "disposition": "included",
+      "serviceIds": [
+        "ibt-arrival-security"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        84,
+        85
+      ],
+      "sourceTitle": "7. City Abattoir Hog and Goat Slaughter Services",
+      "disposition": "included",
+      "serviceIds": [
+        "abattoir-hog-goat-slaughter"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "sourceTitle": "Abattoir hog/goat, large-animal and roasting tables",
+      "disposition": "grouped",
+      "serviceIds": [
+        "abattoir-hog-goat-slaughter",
+        "abattoir-large-animal-slaughter",
+        "abattoir-roasting"
+      ],
+      "reason": "Three distinct client tables and equipment/process descriptions establish separate services; duplicate Roasting headings do not establish duplicate identity. Source omissions and mismatched totals are retained.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        85,
+        86
+      ],
+      "sourceTitle": "8. City Abattoir Roasting Services",
+      "disposition": "included",
+      "serviceIds": [
+        "abattoir-large-animal-slaughter"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        87,
+        88
+      ],
+      "sourceTitle": "City Abattoir Roasting Services",
+      "disposition": "included",
+      "serviceIds": [
+        "abattoir-roasting"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        89,
+        90
+      ],
+      "sourceTitle": "9. Issuance of Certification of Stallholders for the Application of Business Permit",
+      "disposition": "included",
+      "serviceIds": [
+        "administrator-sta-cruz-stallholder-certification"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        89,
+        90,
+        94
+      ],
+      "sourceTitle": "Market stallholder certifications",
+      "disposition": "grouped",
+      "serviceIds": [
+        "administrator-sta-cruz-stallholder-certification",
+        "administrator-main-market-stallholder-certification"
+      ],
+      "reason": "Two markets have separate client tables and different release/total times; preserve separate routes despite matching titles.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        91,
+        92,
+        93
+      ],
+      "sourceTitle": "10. Cold Storage Services Facility",
+      "disposition": "included",
+      "serviceIds": [
+        "administrator-cold-storage"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction. Body number10 differs from TOC number7.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        94
+      ],
+      "sourceTitle": "11 . Issuance of Certification of Stallholders for the Application of Business Permit",
+      "disposition": "included",
+      "serviceIds": [
+        "administrator-main-market-stallholder-certification"
+      ],
+      "reason": "Eligible public applicants can initiate the client steps described in this transaction.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        95
+      ],
+      "sourceTitle": "Office of the City Agriculturist — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "sourceTitle": "1. Conduct of Validation and Inspection of Agricultural Engineering Related Project/ Program Site",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-engineering-inspection"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        101
+      ],
+      "sourceTitle": "1. Technical extension services on agribusiness for walk-in clients",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-agribusiness-advice"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        102
+      ],
+      "sourceTitle": "2. Linkages, collaboration, and coordination with government organizations or non-government organizations on agribusiness related activities",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-agribusiness-collaboration"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        103
+      ],
+      "sourceTitle": "1. Technical Extension Services on Crop Production and Crop Protection for On-Farm Clients",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-on-farm-crop-extension"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        104
+      ],
+      "sourceTitle": "2. Technical Extension Services on Crop Production, Crop Protection and Soils and Water Management Services for Walk-In Clients",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-walk-in-crop-extension"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        105
+      ],
+      "sourceTitle": "3. Linkage and collaboration with the Government Organizations (GO’s) and Non-Government Organizations (NGO’s) on Special Projects for Crop Production and Crop Protection and soils & Water Management Services Activities",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-crop-special-projects"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        106,
+        107,
+        108
+      ],
+      "sourceTitle": "1. Issuance of Fishery Permits and Licenses (Fishery Establishment Operators)",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-fishery-establishment-permit"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        109,
+        110,
+        111,
+        112
+      ],
+      "sourceTitle": "2. Issuance of Fishery Permits and Licenses (Muni cipal Fishing Boat Operators)",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-municipal-fishing-boat-permit"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        113,
+        114,
+        115
+      ],
+      "sourceTitle": "3. Issuance of Fishery Permits and Licenses (Fishery Structure)",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-fishery-structure-permit"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        116,
+        117,
+        118,
+        119
+      ],
+      "sourceTitle": "4. Issuance of Auxiliary Invoice to Fishery Products Shippers/Traders",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-fishery-auxiliary-invoice"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        120,
+        121,
+        122,
+        123,
+        124
+      ],
+      "sourceTitle": "5. Issuance of Resolution of No Objection from Pantalan Inter-Agency Committee (PIAC)",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-piac-no-objection"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        125,
+        126
+      ],
+      "sourceTitle": "1. Information Dissemination on Agri-Fishery Production",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-information-drive-assistance"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        125,
+        126
+      ],
+      "sourceTitle": "1. Information Dissemination on Agri-Fishery Production",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-agri-fishery-information"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        125,
+        126
+      ],
+      "sourceTitle": "Information Dissemination on Agri-Fishery Production",
+      "disposition": "grouped",
+      "serviceIds": [
+        "agriculturist-agri-fishery-information",
+        "agriculturist-information-drive-assistance"
+      ],
+      "reason": "Client step1 is a walk-in materials request; step2 is a separately requested coordination/documentation activity with its own actions. Separate IDs preserve the independently actionable paths and shared printed total.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        127,
+        128
+      ],
+      "sourceTitle": "1. Request for Agriculture Statistics and other related Statistical Data",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligibility limits clients to government agencies, LGUs, GOCCs and other government instrumentalities despite the public interest of the data.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        129
+      ],
+      "sourceTitle": "1. TILAPIA DISPERSAL/DISTRIBUTION",
+      "disposition": "included",
+      "serviceIds": [
+        "agriculturist-tilapia-dispersal"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        130
+      ],
+      "sourceTitle": "Office of the City Assessor — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        131,
+        132,
+        133,
+        134
+      ],
+      "sourceTitle": "1. Issuance of New Tax Declaration",
+      "disposition": "included",
+      "serviceIds": [
+        "assessor-new-tax-declaration"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        135,
+        136,
+        137
+      ],
+      "sourceTitle": "2. Certificate of Improvement, Certificate of No Improvement, Certificate of No Property, Certificate of Landholding",
+      "disposition": "included",
+      "serviceIds": [
+        "assessor-property-certifications"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        135,
+        136,
+        137
+      ],
+      "sourceTitle": "Four Assessor property certification outcomes",
+      "disposition": "grouped",
+      "serviceIds": [
+        "assessor-property-certifications"
+      ],
+      "reason": "One application, common checklist and one process cover four certificate outcomes; keep named outcomes searchable with conditional source limits.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        138,
+        139
+      ],
+      "sourceTitle": "3. Issuance of Maps",
+      "disposition": "included",
+      "serviceIds": [
+        "assessor-tax-map"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        140
+      ],
+      "sourceTitle": "Feedback and Complaints",
+      "disposition": "included",
+      "serviceIds": [
+        "assessor-file-complaint"
+      ],
+      "reason": "Eligible non-government applicants can initiate the source client steps; retain any source qualification in the record.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        141
+      ],
+      "sourceTitle": "Office of the City Budget — Budget Preparation Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division/service divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        142,
+        143,
+        144,
+        145
+      ],
+      "sourceTitle": "1. Preparation of Annual/Supplemental Budget",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Government offices, schools, courts and other government instrumentalities submit official budgets.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        146,
+        147
+      ],
+      "sourceTitle": "2. Releasing of Approved Annual/Supplemental Budget",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Same exclusively government applicant classes; releases official budget documents.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        148,
+        149
+      ],
+      "sourceTitle": "3. Recommends Funding for Budgetary Requests",
+      "disposition": "included",
+      "serviceIds": [
+        "budget-funding-recommendation"
+      ],
+      "reason": "The source explicitly lists a public/private applicant class that can prepare and submit the client request, despite any government transaction label.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        150
+      ],
+      "sourceTitle": "Office of the City Budget — Budget Execution Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division/service divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        151,
+        152,
+        153
+      ],
+      "sourceTitle": "1. Preparation of Allotment Release Orders (ARO)",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only City Government offices, public elementary/national high schools and courts request allotment orders.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        154,
+        155,
+        156
+      ],
+      "sourceTitle": "2. Request for Transfer of Funds",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only City Government offices, national high schools and courts.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        157,
+        158
+      ],
+      "sourceTitle": "3. Prepare Communications",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligibility is exclusively City Government offices, national high schools and courts; delivery to an individual does not establish public applicant eligibility.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        159
+      ],
+      "sourceTitle": "Office of the City Budget — Budget Control Division — Internal Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division/service divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        160,
+        161,
+        162
+      ],
+      "sourceTitle": "1. Processing of Obligation Request (ObR)",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only Local Government officials/employees and Local School Board teachers, for salaries and wages.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        163,
+        164,
+        165,
+        166
+      ],
+      "sourceTitle": "2. Processing of Obligation Request (ObR) for other Personnel Service transaction",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only Local Government officials/employees and Local School Board teachers, for personnel benefits.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        167,
+        168,
+        169
+      ],
+      "sourceTitle": "3. Processing of Obligation Request (ObR) for Travel",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only Local Government officials/employees and Local School Board teachers, for official travel.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        170,
+        171,
+        172
+      ],
+      "sourceTitle": "4. Processing of Obligation Request (ObR) for other Transactions",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only Local Government officials/employees and Local School Board teachers; supplier receipts are supporting documents, not public eligibility.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        173
+      ],
+      "sourceTitle": "Office of the City Budget — Budget Control Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division/service divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        174,
+        175,
+        176
+      ],
+      "sourceTitle": "1. Processing of Obligation Request (ObR) of Travel for External Clients",
+      "disposition": "included",
+      "serviceIds": [
+        "budget-external-travel-claim"
+      ],
+      "reason": "The source explicitly lists a public/private applicant class that can prepare and submit the client request, despite any government transaction label.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        177,
+        178,
+        179,
+        180
+      ],
+      "sourceTitle": "Processing of Obligation Request (ObR) for External Clients",
+      "disposition": "included",
+      "serviceIds": [
+        "budget-external-honoraria-assistance-claim"
+      ],
+      "reason": "The source explicitly lists a public/private applicant class that can prepare and submit the client request, despite any government transaction label.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        180,
+        181,
+        182,
+        183
+      ],
+      "sourceTitle": "2. Processing of Obligation Request (ObR) for Land",
+      "disposition": "included",
+      "serviceIds": [
+        "budget-land-acquisition-payment"
+      ],
+      "reason": "The source explicitly lists a public/private applicant class that can prepare and submit the client request, despite any government transaction label.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        183,
+        184,
+        185
+      ],
+      "sourceTitle": "4. Processing of Obligation Request (ObR) for Equipment",
+      "disposition": "included",
+      "serviceIds": [
+        "budget-equipment-supplier-payment"
+      ],
+      "reason": "The source explicitly lists a public/private applicant class that can prepare and submit the client request, despite any government transaction label.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        186,
+        187,
+        188,
+        189
+      ],
+      "sourceTitle": "5. Processing of Obligation Request (ObR) for Infrastructure Projects",
+      "disposition": "included",
+      "serviceIds": [
+        "budget-infrastructure-contractor-payment"
+      ],
+      "reason": "The source explicitly lists a public/private applicant class that can prepare and submit the client request, despite any government transaction label.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        190
+      ],
+      "sourceTitle": "Office of the City Budget — Budget Review and Accountability Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division/service divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        191,
+        192,
+        193
+      ],
+      "sourceTitle": "1. Barangay Annual Budget for Review",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "All Barangay officials, acting in their official capacity.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        194,
+        195,
+        196
+      ],
+      "sourceTitle": "2. Approving the Barangay Annual Budget",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "All Barangay officials, official budget approval.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        197,
+        198
+      ],
+      "sourceTitle": "3. Barangay Supplemental Budget for Review",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "All Barangay officials, official budget review.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        199,
+        200
+      ],
+      "sourceTitle": "4. Approving the Barangay Supplemental Budget",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "All Barangay officials, official budget approval.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        201,
+        202
+      ],
+      "sourceTitle": "5. Sangguniang Kabataan (SK) Annual Budget for Review",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only SK officials, official budget review.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        203,
+        204
+      ],
+      "sourceTitle": "6. Approving the SK Annual Budget",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only SK officials, official budget approval.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        205,
+        206,
+        207
+      ],
+      "sourceTitle": "7. Sangguniang Kabataan (SK) Supplemental Budget for Review",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only SK officials; continuation on p.207 precedes the next heading. Source total3 days,1 hour conflicts with5-day preliminary review plus other stages but is not a public workflow.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        207,
+        208
+      ],
+      "sourceTitle": "8. Approving the SK Supplemental Budget",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only SK officials; heading starts after the preceding total on p.207. Checklist says Annual Budget although title/process say Supplemental Budget. TOC candidate extraction omitted transaction7 at205;the full body independently establishes both7 and8.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        209
+      ],
+      "sourceTitle": "FEEDBACK AND COMPLAINT MECHANISM",
+      "disposition": "included",
+      "serviceIds": [
+        "budget-file-complaint"
+      ],
+      "reason": "The source explicitly lists a public/private applicant class that can prepare and submit the client request, despite any government transaction label.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        210
+      ],
+      "sourceTitle": "Office of the City Civil Registrar — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider;no service table on this page. Page259 is the range boundary before the next curator’s transaction pages.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        211,
+        212
+      ],
+      "sourceTitle": "1. REGISTRATION OF BIRTH CERTIFICATES",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-birth-registration"
+      ],
+      "reason": "General public can submit birth documents and claim the registered certificate; p.212 overlaps the separate marriage heading.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        212,
+        213,
+        214,
+        215
+      ],
+      "sourceTitle": "2. APPLICATION FOR MARRIAGES/ISSUANCE OF MARRIAGE LICENSE/EXEMPTS FROM LICENSE (AFFIDAVIT OF COHABITATION (ART. 34)",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-marriage-license"
+      ],
+      "reason": "The source permits the general public to submit this distinct civil registry application and receive the stated outcome.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        212,
+        213,
+        214,
+        215
+      ],
+      "sourceTitle": "Marriage license / affidavit of cohabitation application",
+      "disposition": "grouped",
+      "serviceIds": [
+        "civil-registrar-marriage-license"
+      ],
+      "reason": "The source uses one numbered application, shared intake/payment/signature steps and branch-specific outcomes; do not split age/document conditions into duplicate applications.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        216,
+        217
+      ],
+      "sourceTitle": "3. REGISTRATION OF MARRIAGE CERTIFICATES",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-marriage-registration"
+      ],
+      "reason": "The source permits the general public to submit this distinct civil registry application and receive the stated outcome.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        218,
+        219
+      ],
+      "sourceTitle": "4. REGISTRATION OF DEATH CERTIFICATES",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-death-registration"
+      ],
+      "reason": "The source permits the general public to submit this distinct civil registry application and receive the stated outcome.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        220
+      ],
+      "sourceTitle": "5. REGISTRATION OF FOUNDLING",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-foundling-registration"
+      ],
+      "reason": "The source permits the general public to submit this distinct civil registry application and receive the stated outcome.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        221,
+        222,
+        223,
+        224
+      ],
+      "sourceTitle": "6. REGISTRATION OF COURT ORDERS/DECREES & LEGAL INSTRUMENTS",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-court-order-legal-instrument-registration"
+      ],
+      "reason": "The source permits the general public to submit this distinct civil registry application and receive the stated outcome.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        225,
+        226,
+        227
+      ],
+      "sourceTitle": "7. ISSUANCE OF COURT ORDER/ LEGAL INSTRUMENTS AND AMENDED/ANNOTATED CIVIL REGISTRY DOCUMENTS – REGISTERED IN CCRO, ZAMBOANGA CITY",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-annotated-record-copies"
+      ],
+      "reason": "The source permits the general public to submit this distinct civil registry application and receive the stated outcome.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234
+      ],
+      "sourceTitle": "8. ACTS ON PETITION FOR CORRECTION OF CLERICAL ERROR AND CHANGE OF FIRST NAME UNDER THE PROVISIONS OF REPUBLIC ACT. NO. 9048 & 10172",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-correction-petition"
+      ],
+      "reason": "General public can initiate the distinct application and follow the client steps; branches and timing limits are retained.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234
+      ],
+      "sourceTitle": "RA9048 / RA10172 / migrant petition branches",
+      "disposition": "grouped",
+      "serviceIds": [
+        "civil-registrar-correction-petition"
+      ],
+      "reason": "Alternative petition checklists feed one numbered transaction and common process; conditional fees and substantially different approval waits remain labeled.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        235,
+        236
+      ],
+      "sourceTitle": "9. ISSUANCE OF CERTIFIED COPIES OF CIVIL REGISTRY DOCUMENTS AND CERTIFICATION OF NON-AVAILABILITY OF RECORD",
+      "disposition": "grouped",
+      "serviceIds": [
+        "civil-registrar-certified-copies-non-availability"
+      ],
+      "reason": "Certified copies and non-availability are outcomes of one numbered request with one checklist and process.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249
+      ],
+      "sourceTitle": "10. DELAYED REGISTRATION OF CIVIL REGISTRY DOCUMENTS — branches a–e",
+      "disposition": "grouped",
+      "serviceIds": [
+        "civil-registrar-delayed-birth-registration",
+        "civil-registrar-delayed-marriage-registration",
+        "civil-registrar-delayed-death-registration",
+        "civil-registrar-delayed-court-order-registration",
+        "civil-registrar-delayed-foundling-registration"
+      ],
+      "reason": "Each delayed record type has an independent checklist and process table;separate IDs preserve fees,postings and release branches. PDF p.249 is shared with out-of-town transaction11.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        237,
+        238,
+        239,
+        240
+      ],
+      "sourceTitle": "10.a. Delayed Registration of Birth Certificate",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-delayed-birth-registration"
+      ],
+      "reason": "General public can initiate the distinct application and follow the client steps; branches and timing limits are retained.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        241,
+        242
+      ],
+      "sourceTitle": "10.b. Delayed Registration of Marriage Certificate",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-delayed-marriage-registration"
+      ],
+      "reason": "General public can initiate the distinct application and follow the client steps; branches and timing limits are retained.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        243,
+        244
+      ],
+      "sourceTitle": "10.c. Delayed Registration of Death",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-delayed-death-registration"
+      ],
+      "reason": "General public can initiate the distinct application and follow the client steps; branches and timing limits are retained.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        245,
+        246,
+        247
+      ],
+      "sourceTitle": "10.d. Delayed Registration of Court Order/Decrees, Legal Instruments",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-delayed-court-order-registration"
+      ],
+      "reason": "General public can initiate the distinct application and follow the client steps; branches and timing limits are retained.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        248,
+        249
+      ],
+      "sourceTitle": "10.e. Delayed Registration of Foundling",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-delayed-foundling-registration"
+      ],
+      "reason": "General public can initiate the distinct application and follow the client steps; branches and timing limits are retained.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        249,
+        250,
+        251,
+        252,
+        253
+      ],
+      "sourceTitle": "11. OUT-OF-TOWN REPORTING OF BIRTH — outgoing and incoming tables",
+      "disposition": "grouped",
+      "serviceIds": [
+        "civil-registrar-out-of-town-birth-forwarding",
+        "civil-registrar-out-of-town-zamboanga-birth-registration"
+      ],
+      "reason": "Opposite reporting directions have separate checklists,fees and tables;keep distinct service IDs despite the shared title.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        249,
+        250,
+        251
+      ],
+      "sourceTitle": "11. OUT-OF-TOWN REPORTING OF BIRTH",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-out-of-town-birth-forwarding"
+      ],
+      "reason": "Public applicant can initiate this distinct source checklist and process;no government-only eligibility restriction applies.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        252,
+        253
+      ],
+      "sourceTitle": "11. OUT-OF-TOWN REPORTING OF BIRTH",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-out-of-town-zamboanga-birth-registration"
+      ],
+      "reason": "Public applicant can initiate this distinct source checklist and process;no government-only eligibility restriction applies.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        254,
+        255
+      ],
+      "sourceTitle": "12. ENDORSEMENT OF CIVIL REGISTRY DOCUMENTS TO PHILIPPINE STATISTICS AUTHORITY (PSA) MANILA",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-psa-manila-endorsement"
+      ],
+      "reason": "Public applicant can initiate this distinct source checklist and process;no government-only eligibility restriction applies.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        256,
+        257
+      ],
+      "sourceTitle": "13. ENDORSEMENT OF CIVIL REGISTRY DOCUMENTS TO PHILIPPINE STATISTICS AUTHORITY (PSA) ZAMBOANGA CITY",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-psa-zamboanga-endorsement"
+      ],
+      "reason": "Public applicant can initiate this distinct source checklist and process;no government-only eligibility restriction applies.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        258
+      ],
+      "sourceTitle": "FEEDBACK AND COMPLAINTS",
+      "disposition": "included",
+      "serviceIds": [
+        "civil-registrar-file-complaint"
+      ],
+      "reason": "Public applicant can initiate this distinct source checklist and process;no government-only eligibility restriction applies.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        259
+      ],
+      "sourceTitle": "Office of the City Disaster Risk Reduction and Management — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider;no service table on this page. Page259 is the range boundary before the next curator’s transaction pages.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        260,
+        261
+      ],
+      "sourceTitle": "Availment of Disaster Prevention and Mitigation Services",
+      "disposition": "included",
+      "serviceIds": [
+        "disaster-prevention-mitigation-assistance"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        262,
+        263
+      ],
+      "sourceTitle": "Availment of Disaster Preparedness Services",
+      "disposition": "included",
+      "serviceIds": [
+        "disaster-preparedness-training"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        264
+      ],
+      "sourceTitle": "Availment of DIsaster Response Service",
+      "disposition": "included",
+      "serviceIds": [
+        "disaster-emergency-response"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        265
+      ],
+      "sourceTitle": "CDRRMO Feedback and Complaint Mechanism",
+      "disposition": "included",
+      "serviceIds": [
+        "cdrrmo-file-complaint"
+      ],
+      "reason": "The public can submit a complaint through the stated office intake, investigation and reply workflow. The office-specific applicant and actions establish inclusion; a transaction number or table heading is not required.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        266
+      ],
+      "sourceTitle": "Office of the City Engineer — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        267,
+        268,
+        269,
+        270,
+        271,
+        274,
+        275
+      ],
+      "sourceTitle": "Issuance of Building Permit",
+      "disposition": "included",
+      "serviceIds": [
+        "building-permit"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        272,
+        273,
+        274,
+        275
+      ],
+      "sourceTitle": "Issuance of Occupancy Permit",
+      "disposition": "included",
+      "serviceIds": [
+        "occupancy-permit"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        274,
+        275
+      ],
+      "sourceTitle": "Schedule of Fees and Other Charges",
+      "disposition": "grouped",
+      "serviceIds": [
+        "building-permit",
+        "occupancy-permit"
+      ],
+      "reason": "Shared fee schedule linked to the separate building and occupancy applications; not a third application.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        276
+      ],
+      "sourceTitle": "OCENR — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        277
+      ],
+      "sourceTitle": "Receiving of Incoming Documents",
+      "disposition": "included",
+      "serviceIds": [
+        "ocenr-submit-correspondence"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        278
+      ],
+      "sourceTitle": "Releasing of Outgoing Documents",
+      "disposition": "included",
+      "serviceIds": [
+        "ocenr-receive-acted-correspondence"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        279
+      ],
+      "sourceTitle": "Certification of PhilHealth",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only regular/casual OCENR personnel may apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        280,
+        281
+      ],
+      "sourceTitle": "Application for Leave",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only OCENR personnel/CHRMO; employee leave approval.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        282,
+        283
+      ],
+      "sourceTitle": "Payment of Salary/Wages",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only OCENR personnel; payroll for official employment.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        284
+      ],
+      "sourceTitle": "Request for Pay Slip",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only OCENR personnel; internal payroll copy.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        285
+      ],
+      "sourceTitle": "Processing of Payment for Utility Bills",
+      "disposition": "included",
+      "serviceIds": [
+        "ocenr-utility-bill-payment"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        286
+      ],
+      "sourceTitle": "Processing of Purchase Request",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only Equipment Maintenance/Public Services divisions; internal procurement request.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        287
+      ],
+      "sourceTitle": "Receiving of Stocks from City General Services Office",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only CGSO; official stock transfer.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        288
+      ],
+      "sourceTitle": "Processing of Request for Supplies",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only OCENR divisions/personnel; internal supplies.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        289
+      ],
+      "sourceTitle": "OCENR Public Services Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        290,
+        291
+      ],
+      "sourceTitle": "Request for Garbage Collection",
+      "disposition": "included",
+      "serviceIds": [
+        "garbage-collection"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        292,
+        293
+      ],
+      "sourceTitle": "Request for Street Cleaning",
+      "disposition": "included",
+      "serviceIds": [
+        "street-cleaning"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        294,
+        295
+      ],
+      "sourceTitle": "Request for Garbage Truck Repairs and Maintenance",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only barangays with city-owned garbage trucks; official vehicle servicing, not private truck owners.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        296
+      ],
+      "sourceTitle": "Selling of Compost Material/Soil",
+      "disposition": "included",
+      "serviceIds": [
+        "buy-compost-soil"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        297
+      ],
+      "sourceTitle": "OCENR Environment and Natural Resources Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        298,
+        299
+      ],
+      "sourceTitle": "ISSUANCE OF ENVIRONMENT CERTIFICATION FOR COMMERCIAL EXTRACTION PERMIT TO EXTRACT SAND AND GRAVEL ALONG THE RIVER",
+      "disposition": "included",
+      "serviceIds": [
+        "environment-certification-river-sand-gravel"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        300,
+        301
+      ],
+      "sourceTitle": "ISSUANCE OF ENVIRONMENT CERTIFICATION FOR COMMERCIAL EXTRACTION PERMIT TO EXTRACT FILLING MATERIALS WITHIN PRIVATE LOT",
+      "disposition": "included",
+      "serviceIds": [
+        "environment-certification-private-lot-fill"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        302,
+        303
+      ],
+      "sourceTitle": "ISSUANCE OF ENVIRONMENT CERTIFICATION FOR SPECIAL EXTRACTION PERMIT TO CLEAR/DREDGE/DESILTATE THE RIVER WATERWAYS",
+      "disposition": "included",
+      "serviceIds": [
+        "environment-certification-river-dredging"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        304,
+        305,
+        306
+      ],
+      "sourceTitle": "ISSUANCE OF ENVIRONMENT CERTIFICATIONS TO EXTRACT SAND, GRAVEL ALONG THE RIVER AND OTHER QUARRY RESOURCES FOR INDUSTRIAL PERMIT",
+      "disposition": "included",
+      "serviceIds": [
+        "environment-certification-industrial-quarry"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        307,
+        308
+      ],
+      "sourceTitle": "ADDRESS ENVIRONMENTAL COMPLAINTS/ISSUES REGARDING EXTRACTION OF AGGREGATE MATERIALS AND ENFORCE LAWS ON SMALL SCALE MINING AND OTHER MINING LAWS DEVOLVED TO THE LOCAL GOVERNMENT OF ZAMBOANGA CITY",
+      "disposition": "included",
+      "serviceIds": [
+        "mining-extraction-environment-complaint"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        309
+      ],
+      "sourceTitle": "OCENR Environmental Management Section — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Section divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        310,
+        311
+      ],
+      "sourceTitle": "Issuance of Solid Waste Management Certificate",
+      "disposition": "included",
+      "serviceIds": [
+        "solid-waste-management-certificate-business"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        312,
+        313
+      ],
+      "sourceTitle": "Issue Certification/Letter of Request-granted to dispose solid waste in Sanitary Landfill Facility (SLF)",
+      "disposition": "included",
+      "serviceIds": [
+        "landfill-disposal-approval"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        314,
+        315
+      ],
+      "sourceTitle": "Issue Solid Waste Management Certification-granted to all establishment in the City of Zamboanga",
+      "disposition": "included",
+      "serviceIds": [
+        "solid-waste-management-certification-request"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        316,
+        317,
+        318
+      ],
+      "sourceTitle": "Technical assistance in the formulation of Barangay-Based ESWM plan/program consistent with the City10-yr SWM plan",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only government agencies/LGUs/GOCCs/instrumentalities; barangay council requests plan formulation and submits plan.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        319,
+        320
+      ],
+      "sourceTitle": "Participate in Public Hearing/dialogue/consultation",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only government agencies/LGUs/GOCCs/instrumentalities submit invitations; public beneficiaries do not create a private applicant path.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        321,
+        322
+      ],
+      "sourceTitle": "Data and Information on City’s Solid Waste Management Program",
+      "disposition": "included",
+      "serviceIds": [
+        "solid-waste-program-data"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        323,
+        324
+      ],
+      "sourceTitle": "Receiving Proposals, offers and intents relative to waste management system/facility",
+      "disposition": "included",
+      "serviceIds": [
+        "waste-management-proposal"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        325,
+        326
+      ],
+      "sourceTitle": "Resource Speaker on Solid Waste Management and Environmental Protection and Management",
+      "disposition": "included",
+      "serviceIds": [
+        "environment-solid-waste-resource-speaker"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        327
+      ],
+      "sourceTitle": "OCENR Forest Management Protected Areas and Wildlife Section — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Section divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        328,
+        329,
+        334,
+        335
+      ],
+      "sourceTitle": "Provide Forest Tree Seedlings and Mangrove Propagules to Stakeholders for the for the tree planting in upland and mangrove areas",
+      "disposition": "included",
+      "serviceIds": [
+        "forest-seedlings-mangrove-propagules"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        330,
+        331
+      ],
+      "sourceTitle": "Issuance of Certificate of No Objection as Requirement to Secure Special Tree Cutting Permit at DENR",
+      "disposition": "included",
+      "serviceIds": [
+        "tree-cutting-no-objection-certificate"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        332,
+        333
+      ],
+      "sourceTitle": "Issuance of Certificate of Participation for Tree/Mangrove Planting activity within public areas",
+      "disposition": "included",
+      "serviceIds": [
+        "tree-planting-participation-certificate"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        334,
+        335
+      ],
+      "sourceTitle": "Provide Forest Tree Seedlings and Mangrove Propagules to stakeholder for the tree planting in upland and mangrove areas.",
+      "disposition": "grouped",
+      "serviceIds": [
+        "forest-seedlings-mangrove-propagules"
+      ],
+      "reason": "Same purpose, applicants, request checklist, pickup/nursery release and 74-minute total as 328–329; first client step is a conflicting tree-cutting copy.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        336,
+        337
+      ],
+      "sourceTitle": "OCENR Feedback and Complaints",
+      "disposition": "included",
+      "serviceIds": [
+        "ocenr-file-complaint"
+      ],
+      "reason": "The public can submit a complaint through the stated office intake, investigation and reply workflow. The office-specific applicant and actions establish inclusion; a transaction number or table heading is not required.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        338
+      ],
+      "sourceTitle": "CGSO Supply Management Services — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        339,
+        340
+      ],
+      "sourceTitle": "Assign Purchase Request Number (Non-Stock Items)",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only local government offices apply; internal purchase requisition, despite External divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        341,
+        342
+      ],
+      "sourceTitle": "Preparation of Purchase Request (Stock Items)",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only local government offices apply; internal purchase requisition, despite External divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        343,
+        344,
+        345,
+        346
+      ],
+      "sourceTitle": "Acceptance of New Procured Supplies",
+      "disposition": "included",
+      "serviceIds": [
+        "cgso-supplier-delivery-acceptance"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        347,
+        348,
+        349
+      ],
+      "sourceTitle": "Centralized Records Management, Proper Custody and Maintenance of Property, Real or Personal owned by the Local Government Unit",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Despite “All”, actual process assigns government property numbers, files PIS/ARE and repair records; official property management only.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        350,
+        351
+      ],
+      "sourceTitle": "Ocular/Field Inspection of New Buildings/Structures for Insurance Application with the GSIS and the Renewal of Insurance Premium of Government Property",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Despite “All”, government building insurance is approved by Mayor and paid from city funds.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        352,
+        353,
+        354
+      ],
+      "sourceTitle": "Conducts Physical Count of Property Plant and Equipment (PPE) and work, Other Animals & Breeding Stocks (WOABS) to different City Government Offices, including National Government Offices and Schools",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Despite “All”, inventory authority and accounting concern government property only.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        355,
+        356,
+        357
+      ],
+      "sourceTitle": "Demolition/Rehabilitation of Government Buildings/Structures",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Despite “All”, city checks ownership, seeks COA disposal and inventories salvaged government materials; no private demolition applicant path.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        358,
+        359,
+        360,
+        361,
+        362,
+        365,
+        366
+      ],
+      "sourceTitle": "Storage & Disposition of Unserviceable Property",
+      "disposition": "included",
+      "serviceIds": [
+        "city-unserviceable-property-auction"
+      ],
+      "reason": "Umbrella eligibility says All. Body explicitly invites public bidders, awards the highest complying bid, requires winning-bid payment and buyer receipt signature, and permits bidder-bond release; public bidding is included while internal property-return/accounting lead-in is explanatory context.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        363,
+        364,
+        365
+      ],
+      "sourceTitle": "Request for Relief of Property Accountability",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Request is by proper accountable officer for lost government property. The separate duplicated auction material after the total on 365 continues on 366 and is grouped with public auction below.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        365,
+        366
+      ],
+      "sourceTitle": "Public bidding / bidder withdrawal continuation after the relief-of-accountability total",
+      "disposition": "grouped",
+      "serviceIds": [
+        "city-unserviceable-property-auction"
+      ],
+      "reason": "Repeated auction steps 7–13 belong to the public bidder branch of 358–362;10-day vs 30-day withdrawal and differing totals retained.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        367,
+        368
+      ],
+      "sourceTitle": "Communication for Action",
+      "disposition": "included",
+      "serviceIds": [
+        "cgso-property-communication"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        369,
+        370,
+        371
+      ],
+      "sourceTitle": "Request for Use of Parks and Recreational Area Facilities",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligibility is exclusively government agencies/LGUs/GOCCs/instrumentalities; request is routed for official permit. Public recreational beneficiaries do not establish private applicant eligibility.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        372,
+        373
+      ],
+      "sourceTitle": "Request for Trimming/Cutting of Trees",
+      "disposition": "included",
+      "serviceIds": [
+        "cgso-tree-trimming-cutting"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        374,
+        375
+      ],
+      "sourceTitle": "Request for Repair of Streetlights, Traffic Lights and Office Facilities of the City",
+      "disposition": "included",
+      "serviceIds": [
+        "streetlight-traffic-light-repair"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        376,
+        377
+      ],
+      "sourceTitle": "Communication for Action — Administrative Support Services",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligibility is all local government offices despite G 2 C/G 2 B labels.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        378,
+        379
+      ],
+      "sourceTitle": "Preparation of Vouchers, Payrolls and Others",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligibility is all local government offices; staff submit internal-control bills and employment records. No direct public supplier path is stated.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        380,
+        381
+      ],
+      "sourceTitle": "Requisition of Equipment, Spare Parts and Others",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only local government offices submit approved procurement plans.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        382,
+        383
+      ],
+      "sourceTitle": "Requisitions of Office Supplies, Gasoline and Diesel Products",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only “This Office”; no client action.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        384,
+        385
+      ],
+      "sourceTitle": "Disposition of Office Supplies/Petroleum, Oil and Lubricant Products",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only “This Office”; internal distribution.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        386
+      ],
+      "sourceTitle": "Request for CCTV Footage Review",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligibility is all local government offices. Generic client complaint/viewing steps do not explicitly establish public applicant eligibility; G 2 C label conflicts with restricted eligibility.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        387
+      ],
+      "sourceTitle": "Request for Photo shoot, Promos and Marketing Demos",
+      "disposition": "included",
+      "serviceIds": [
+        "city-hall-photo-promo-marketing-permission"
+      ],
+      "reason": "The applicant and client steps allow the stated non-government or mixed applicants to request or receive this service.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        388
+      ],
+      "sourceTitle": "Internal Services",
+      "disposition": "included",
+      "serviceIds": [
+        "city-hall-special-security-parking"
+      ],
+      "reason": "Eligibility says All; any requester may make a letter or verbal request for security/VIP parking. Unlike adjacent restricted official workflows, this row does not require a government-office applicant.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        389
+      ],
+      "sourceTitle": "Internal Services — equipment pullout clearance",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only local government offices; head-of-office approval and office-personnel log signature.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        390
+      ],
+      "sourceTitle": "Internal Services — security budget allocation",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only local government offices; budget request for official security services.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        391
+      ],
+      "sourceTitle": "CGSO Feedback and Complaints Mechanism",
+      "disposition": "included",
+      "serviceIds": [
+        "cgso-file-complaint"
+      ],
+      "reason": "The public can submit a complaint through the stated office intake, investigation and reply workflow. The office-specific applicant and actions establish inclusion; a transaction number or table heading is not required.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        392
+      ],
+      "sourceTitle": "Office of the City Health — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        393,
+        394
+      ],
+      "sourceTitle": "Processing of Death Certificate (Hospital Death)",
+      "disposition": "included",
+      "serviceIds": [
+        "death-certificate-hospital"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        395,
+        396
+      ],
+      "sourceTitle": "Processing of Death Certificate (House Death)",
+      "disposition": "included",
+      "serviceIds": [
+        "death-certificate-house"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        397,
+        398
+      ],
+      "sourceTitle": "Exhumation Permit / Transfer Permit outcomes",
+      "disposition": "grouped",
+      "serviceIds": [
+        "exhumation-transfer-cadaver-permit"
+      ],
+      "reason": "One numbered transaction, common checklist and four shared client steps; fee varies by requested outcome.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        397,
+        398
+      ],
+      "sourceTitle": "Death Processing: Exhumation Permit/Transfer Permit",
+      "disposition": "included",
+      "serviceIds": [
+        "exhumation-transfer-cadaver-permit"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        399,
+        400
+      ],
+      "sourceTitle": "Medical Certificate",
+      "disposition": "included",
+      "serviceIds": [
+        "medical-certificate"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        401,
+        402
+      ],
+      "sourceTitle": "Dental Certificate",
+      "disposition": "included",
+      "serviceIds": [
+        "dental-certificate"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        403,
+        404
+      ],
+      "sourceTitle": "Laboratory Services",
+      "disposition": "included",
+      "serviceIds": [
+        "laboratory-tests"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        405,
+        406
+      ],
+      "sourceTitle": "Radiology/X-Ray Services",
+      "disposition": "included",
+      "serviceIds": [
+        "chest-xray"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        407,
+        408
+      ],
+      "sourceTitle": "Outpatient Services",
+      "disposition": "included",
+      "serviceIds": [
+        "outpatient-consultation"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        409,
+        410
+      ],
+      "sourceTitle": "Dental Services",
+      "disposition": "included",
+      "serviceIds": [
+        "dental-treatment"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        411,
+        412
+      ],
+      "sourceTitle": "Health Certificate (Food)",
+      "disposition": "included",
+      "serviceIds": [
+        "food-worker-health-certificate"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        413
+      ],
+      "sourceTitle": "Health Certificate (Non-Food)",
+      "disposition": "included",
+      "serviceIds": [
+        "nonfood-worker-health-certificate"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        414,
+        415
+      ],
+      "sourceTitle": "Sanitary Permit",
+      "disposition": "included",
+      "serviceIds": [
+        "sanitary-business-permit"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        416,
+        417
+      ],
+      "sourceTitle": "Reproductive Health and Wellness Service",
+      "disposition": "included",
+      "serviceIds": [
+        "reproductive-health-wellness"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        418
+      ],
+      "sourceTitle": "Office of the City Human Resource Management — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        419,
+        420
+      ],
+      "sourceTitle": "Receiving of Application Letters",
+      "disposition": "included",
+      "serviceIds": [
+        "city-job-application"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        421,
+        422
+      ],
+      "sourceTitle": "Application for Student Internship Program",
+      "disposition": "included",
+      "serviceIds": [
+        "student-internship-city"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        423,
+        424
+      ],
+      "sourceTitle": "Issuance of Certified/Photocopy of Employee Records",
+      "disposition": "included",
+      "serviceIds": [
+        "employee-record-certified-photocopy"
+      ],
+      "reason": "Current and former city officials/employees, including an authorized representative, can personally request record copies with ID and payment; former applicants are not exclusively current staff in an official role.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        425
+      ],
+      "sourceTitle": "CHRMO — Internal Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider; actual applicants assessed separately.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        426,
+        427
+      ],
+      "sourceTitle": "Issuance of Certification of Leave Credits",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Official transfer of employee leave credits to another government institution; client submits intent through department and office/city clearance. Former wording does not make this a nongovernment applicant path.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        428,
+        429,
+        430
+      ],
+      "sourceTitle": "Issuance of Certificates of Employment and Service Records",
+      "disposition": "included",
+      "serviceIds": [
+        "employment-certificate-service-record"
+      ],
+      "reason": "Current/former officials and employees or authorized representatives request employment/service proof for employment, loan, retirement or death claims; includes former employees acting personally.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        431,
+        432
+      ],
+      "sourceTitle": "Correction of Employee Personal Information",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only city officials/employees; personnel corrections go through their department to CHRMO.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        433,
+        434
+      ],
+      "sourceTitle": "Request for Certificate of Liquidation",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "City employees and secondary-school teachers/RTC/MTC employees request official training/travel liquidation certificates through office documents; exclusively government work.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        435,
+        436
+      ],
+      "sourceTitle": "Authority to Attend Training / Travel",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "City staff, secondary-school teachers and RTC/MTC staff request official training/travel authority with superintendent/judge recommendations; exclusively government work.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        437
+      ],
+      "sourceTitle": "CHRMO Feedback and Complaints",
+      "disposition": "included",
+      "serviceIds": [
+        "chrmo-file-complaint"
+      ],
+      "reason": "The public can submit a complaint through the stated office intake, investigation and reply workflow. The office-specific applicant and actions establish inclusion; a transaction number or table heading is not required.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        438
+      ],
+      "sourceTitle": "Office of the City Mayor — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        439,
+        440,
+        525,
+        526
+      ],
+      "sourceTitle": "Request for City Mayor’s Assistance",
+      "disposition": "included",
+      "serviceIds": [
+        "mayor-assistance-correspondence"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        441
+      ],
+      "sourceTitle": "Submission of the List of Services via Electronic Mail",
+      "disposition": "included",
+      "serviceIds": [
+        "mayor-email-request"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        442
+      ],
+      "sourceTitle": "Office of the City Mayor — Barangay Affairs (Public Affairs and Assistance Division)",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        443,
+        444
+      ],
+      "sourceTitle": "Issuance of Mayor’s Clearance/Certification:",
+      "disposition": "included",
+      "serviceIds": [
+        "mayors-clearance-certification"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        445
+      ],
+      "sourceTitle": "Office of the City Mayor — Business Permits and Licenses Division",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        446,
+        447,
+        448
+      ],
+      "sourceTitle": "Issuance of New Business Permit",
+      "disposition": "included",
+      "serviceIds": [
+        "new-business-permit"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        449,
+        450
+      ],
+      "sourceTitle": "Renewal of Business Permit",
+      "disposition": "included",
+      "serviceIds": [
+        "renew-business-permit"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        451,
+        452
+      ],
+      "sourceTitle": "Issuance of Occupational Permit",
+      "disposition": "included",
+      "serviceIds": [
+        "occupational-permit"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        453
+      ],
+      "sourceTitle": "City Mayor Computer Services Division — Internal Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        454,
+        455
+      ],
+      "sourceTitle": "Request for ICT Services",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only local government units may request internal computer-system/infrastructure work; no private applicant path.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        456,
+        457
+      ],
+      "sourceTitle": "Request for ICT Change",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only local government units may request internal computer-system/infrastructure work; no private applicant path.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        458,
+        459
+      ],
+      "sourceTitle": "Request for System Development",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only local government units may request internal computer-system/infrastructure work; no private applicant path.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        460
+      ],
+      "sourceTitle": "Service Level Agreement (SLA) Table",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Response/resolution schedule for excluded internal ICT services.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        461
+      ],
+      "sourceTitle": "City Mayor Housing and Land Management Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        462,
+        463
+      ],
+      "sourceTitle": "Request for Assemblies, Special Meetings and Other Assistance for Women’s Organization",
+      "disposition": "included",
+      "serviceIds": [
+        "women-organization-assistance"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        464,
+        465
+      ],
+      "sourceTitle": "Zamboanga Roadmap to Recovery & Reconstruction (Z3R) Program",
+      "disposition": "included",
+      "serviceIds": [
+        "z3r-housing-award-assistance"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        466,
+        467
+      ],
+      "sourceTitle": "Light and Water Application under the Zamboanga Roadmap to Recovery & Reconstruction (Z3R) Program",
+      "disposition": "included",
+      "serviceIds": [
+        "z3r-light-water-connection"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        468,
+        469,
+        470,
+        471,
+        472
+      ],
+      "sourceTitle": "Application for Relocation and Resettlement Program",
+      "disposition": "included",
+      "serviceIds": [
+        "relocation-resettlement-housing"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        472
+      ],
+      "sourceTitle": "Factors in Computing Monthly Amortization",
+      "disposition": "reference",
+      "serviceIds": [
+        "relocation-resettlement-housing"
+      ],
+      "reason": "Reference to relocation housing; table has only the 1-year row populated, not a separate application.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        473,
+        474
+      ],
+      "sourceTitle": "Application for Light and Water Connection under Socialized Housing Projects",
+      "disposition": "included",
+      "serviceIds": [
+        "socialized-housing-light-water"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        475,
+        476
+      ],
+      "sourceTitle": "Identification of Informal Settler Families",
+      "disposition": "included",
+      "serviceIds": [
+        "informal-settler-identification"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        477,
+        478,
+        479
+      ],
+      "sourceTitle": "Application for Certificate of Compliance for Administrative Demolition (Pursuant to E.O. no. 708, s. 2008)",
+      "disposition": "included",
+      "serviceIds": [
+        "administrative-demolition-compliance-certificate"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        480,
+        481
+      ],
+      "sourceTitle": "Relocation and Resettlement Land Surveys Services",
+      "disposition": "included",
+      "serviceIds": [
+        "relocation-resettlement-land-survey"
+      ],
+      "reason": "The stated applicant and client steps permit non-government applicants or a mixed group that includes them.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        482,
+        483,
+        484,
+        485,
+        486
+      ],
+      "sourceTitle": "Mobilize/Facilitate Community Mortgage Program (CMP) Projects",
+      "disposition": "included",
+      "serviceIds": [
+        "community-mortgage-program"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        487,
+        488,
+        489,
+        490,
+        491
+      ],
+      "sourceTitle": "Mobilize/Facilitate Local Housing Funded (LHF) Projects",
+      "disposition": "included",
+      "serviceIds": [
+        "local-housing-funded-project"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        492,
+        493,
+        494,
+        495
+      ],
+      "sourceTitle": "Direct Purchased Negotiated (DPN) Projects",
+      "disposition": "included",
+      "serviceIds": [
+        "direct-purchase-negotiated-housing"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        496,
+        497
+      ],
+      "sourceTitle": "Request for Cluster/General Assembly Meeting under Urban Poor Affairs Program (UPAP)",
+      "disposition": "included",
+      "serviceIds": [
+        "urban-poor-assembly-meeting"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        498,
+        499,
+        500
+      ],
+      "sourceTitle": "Organization of Community Structures and Conduct of Election of Officers under Urban Poor Affairs Program",
+      "disposition": "included",
+      "serviceIds": [
+        "urban-poor-community-election"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        501
+      ],
+      "sourceTitle": "City Mayor Internal Audit Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        502
+      ],
+      "sourceTitle": "Validate Air Fare Tickets for Travel Funded by the City Government of Zamboanga",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligible requesters are government agencies/LGUs/GOCCs/instrumentalities; official city-funded travel validation.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        503
+      ],
+      "sourceTitle": "City Mayor Zamboanga City Investment Promotion Services — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        504,
+        505,
+        506
+      ],
+      "sourceTitle": "Application of Investment Incentives",
+      "disposition": "included",
+      "serviceIds": [
+        "investment-incentives"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        507
+      ],
+      "sourceTitle": "City Mayor Museum Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        508,
+        509,
+        510
+      ],
+      "sourceTitle": "City Museum individual/small-party and group educational tours",
+      "disposition": "grouped",
+      "serviceIds": [
+        "city-museum-individual-visit",
+        "city-museum-group-tour"
+      ],
+      "reason": "Split into two services because individual ticket entry and advance group booking have distinct requirements, client steps, time totals and notice windows.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        508,
+        509
+      ],
+      "sourceTitle": "Conduct of Educational Tours in the City Museum Exhibit",
+      "disposition": "included",
+      "serviceIds": [
+        "city-museum-individual-visit"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        508,
+        509,
+        510
+      ],
+      "sourceTitle": "Conduct of Educational Tours in the City Museum Exhibit",
+      "disposition": "included",
+      "serviceIds": [
+        "city-museum-group-tour"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        511,
+        512
+      ],
+      "sourceTitle": "Conduct of Travelling Exhibits (External Programs)",
+      "disposition": "included",
+      "serviceIds": [
+        "museum-travelling-exhibit"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        513
+      ],
+      "sourceTitle": "City Mayor Protected Area Management Office — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        514,
+        515
+      ],
+      "sourceTitle": "Booking an Advanced Reservation to visit the Sta. Cruz Island Beach Area",
+      "disposition": "included",
+      "serviceIds": [
+        "sta-cruz-island-reservation"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        516,
+        517,
+        518,
+        519
+      ],
+      "sourceTitle": "Facilitating Transfer/ Boarding of Guests",
+      "disposition": "included",
+      "serviceIds": [
+        "sta-cruz-island-boarding"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        519
+      ],
+      "sourceTitle": "Sta. Cruz Island Schedule of Fees based on City Ordinance",
+      "disposition": "reference",
+      "serviceIds": [
+        "sta-cruz-island-boarding"
+      ],
+      "reason": "Fee schedule for island boarding/visit; not a separate application.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        520,
+        521
+      ],
+      "sourceTitle": "Conduct of Biodiversity Research/Survey/Assessment",
+      "disposition": "included",
+      "serviceIds": [
+        "sta-cruz-island-biodiversity-research"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        522,
+        523
+      ],
+      "sourceTitle": "Conduct of Community-Related Activities (Humanitarian/Conservation)",
+      "disposition": "included",
+      "serviceIds": [
+        "sta-cruz-island-community-activity"
+      ],
+      "reason": "Named eligible applicants include non-government persons or organizations and the client steps let them apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        524
+      ],
+      "sourceTitle": "City Mayor — Office of the Secretary to the Mayor — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider; duplicate CRU transaction on 525–526 grouped above.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        525,
+        526
+      ],
+      "sourceTitle": "Receiving of Incoming Communications for Local Chief Executive",
+      "disposition": "grouped",
+      "serviceIds": [
+        "mayor-assistance-correspondence"
+      ],
+      "reason": "Same Mayor CRU intake, written-letter/report checklist and 49-minute workflow as 439–440.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        527
+      ],
+      "sourceTitle": "City Mayor — Procurement Acquisition and Awards Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Division divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        528,
+        529
+      ],
+      "sourceTitle": "Sale of Bidding Documents to Accredited Supplier/Bidder",
+      "disposition": "included",
+      "serviceIds": [
+        "buy-bidding-documents"
+      ],
+      "reason": "Licensed private suppliers/contractors/service providers or accredited bidders can submit documents, quotations or bids and receive awards.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        530,
+        531,
+        532,
+        533,
+        534
+      ],
+      "sourceTitle": "Bidding Proper (Goods and Infrastructures)",
+      "disposition": "included",
+      "serviceIds": [
+        "competitive-bidding-goods-infrastructure"
+      ],
+      "reason": "Licensed private suppliers/contractors/service providers or accredited bidders can submit documents, quotations or bids and receive awards.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        535,
+        536,
+        537,
+        538,
+        539,
+        540
+      ],
+      "sourceTitle": "Bidding Proper (Consulting Services)",
+      "disposition": "included",
+      "serviceIds": [
+        "competitive-bidding-consulting"
+      ],
+      "reason": "Licensed private suppliers/contractors/service providers or accredited bidders can submit documents, quotations or bids and receive awards.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        541,
+        542,
+        543,
+        544
+      ],
+      "sourceTitle": "Small Value Procurement (Alternative Method of Procurement)",
+      "disposition": "included",
+      "serviceIds": [
+        "small-value-procurement"
+      ],
+      "reason": "Licensed private suppliers/contractors/service providers or accredited bidders can submit documents, quotations or bids and receive awards.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        545,
+        546
+      ],
+      "sourceTitle": "Direct Contracting (Alternative Method of Procurement)",
+      "disposition": "included",
+      "serviceIds": [
+        "direct-contracting-procurement"
+      ],
+      "reason": "Licensed private suppliers/contractors/service providers or accredited bidders can submit documents, quotations or bids and receive awards.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        547,
+        548
+      ],
+      "sourceTitle": "Shopping (Alternative Method of Procurement)",
+      "disposition": "included",
+      "serviceIds": [
+        "shopping-procurement"
+      ],
+      "reason": "Licensed private suppliers/contractors/service providers or accredited bidders can submit documents, quotations or bids and receive awards.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        549,
+        550
+      ],
+      "sourceTitle": "Emergency Cases (Alternative Method of Procurement)",
+      "disposition": "included",
+      "serviceIds": [
+        "emergency-procurement"
+      ],
+      "reason": "Licensed private suppliers/contractors/service providers or accredited bidders can submit documents, quotations or bids and receive awards.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        551,
+        552,
+        553
+      ],
+      "sourceTitle": "Agency-to-Agency (Alternative Method of Procurement)",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only government agencies may apply. All requirements come from end-user government agency, and service proceeds through agency certifications and an interagency MOA.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        554
+      ],
+      "sourceTitle": "Social Services Unit — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        555
+      ],
+      "sourceTitle": "1. Availing of Medicine Assistance",
+      "disposition": "included",
+      "serviceIds": [
+        "mayor-medicine-assistance"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        556,
+        557
+      ],
+      "sourceTitle": "2. Availing of Medical Assistance (Billing Assistance; Private Hospital and Government Hospital",
+      "disposition": "included",
+      "serviceIds": [
+        "mayor-hospital-billing-assistance"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        558
+      ],
+      "sourceTitle": "3. Burial Assistance",
+      "disposition": "included",
+      "serviceIds": [
+        "mayor-burial-assistance"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        559
+      ],
+      "sourceTitle": "Sports Development Services Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        560,
+        561
+      ],
+      "sourceTitle": "1. Cash Incentives for Medalists",
+      "disposition": "included",
+      "serviceIds": [
+        "sports-medalist-cash-incentives"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        562,
+        563
+      ],
+      "sourceTitle": "2. Sports Participation and Hosting",
+      "disposition": "included",
+      "serviceIds": [
+        "sports-participation-hosting-support"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        564
+      ],
+      "sourceTitle": "Security and Surveillance Coordinating Task Force Command Center — Internal Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider; actual client eligibility decides inclusion.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        565
+      ],
+      "sourceTitle": "1. Tour of Command Center Facilities",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligible clients are Government Security Agencies, LGUs, GOCCs and other Government Instrumentalities. Tour steps are for those agencies.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        566,
+        567
+      ],
+      "sourceTitle": "2. Request for CCTV Footage Review",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligible clients are government agencies; purpose expressly serves police investigators. Public access is not established.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        568,
+        569
+      ],
+      "sourceTitle": "3. Request for CCTV Footage Compilation Copy",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Eligible clients are government agencies. Declaration, approval and release steps do not establish public eligibility.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        570,
+        571
+      ],
+      "sourceTitle": "4. Monitoring Accomplishment Report",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Local Chief Executive is the client; internal reporting and record-keeping.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        572,
+        573
+      ],
+      "sourceTitle": "5. Drone Monitoring Service",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Local Chief Executive is the client; government clearance and drone operations.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        574,
+        575
+      ],
+      "sourceTitle": "6. Drone Footages Review",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Local Chief Executive is the eligible client; no direct public request is established.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        576,
+        577
+      ],
+      "sourceTitle": "7. Drone Footages Compilation Copy",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Local Chief Executive is the eligible client; internal preparation and release.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        578
+      ],
+      "sourceTitle": "8. Emergency and Crisis Information Provider",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Local 911 is the client; CCTV operators report monitored incidents to 911 personnel, rather than take public calls.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        579
+      ],
+      "sourceTitle": "9. Emergency 911 hotline services",
+      "disposition": "included",
+      "serviceIds": [
+        "command-center-emergency-911"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        580
+      ],
+      "sourceTitle": "Command Center feedback and complaints mechanism",
+      "disposition": "included",
+      "serviceIds": [
+        "command-center-file-complaint"
+      ],
+      "reason": "The public can submit a complaint through the stated office intake, investigation and reply workflow. The office-specific applicant and actions establish inclusion; a transaction number or table heading is not required.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        581
+      ],
+      "sourceTitle": "Tricycle Adjudication Board — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        582,
+        583,
+        584,
+        585
+      ],
+      "sourceTitle": "1. Application for Renewal of Tricycle Franchise",
+      "disposition": "included",
+      "serviceIds": [
+        "tricycle-franchise-renewal"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        586,
+        587,
+        588,
+        589
+      ],
+      "sourceTitle": "2. Application for Change Unit",
+      "disposition": "included",
+      "serviceIds": [
+        "tricycle-change-unit"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        590,
+        591
+      ],
+      "sourceTitle": "3. Filing of Complains Against Drivers/Operators",
+      "disposition": "included",
+      "serviceIds": [
+        "tricycle-driver-operator-complaint"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        592
+      ],
+      "sourceTitle": "Tourism Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        593,
+        594
+      ],
+      "sourceTitle": "1. Submission of Business Permit by TOEs",
+      "disposition": "included",
+      "serviceIds": [
+        "tourism-business-permit-endorsement"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        595,
+        596,
+        597
+      ],
+      "sourceTitle": "2. Inquiries and booking to Onĉe Islas",
+      "disposition": "included",
+      "serviceIds": [
+        "tourism-once-islas-booking"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        598,
+        599
+      ],
+      "sourceTitle": "3. Inquiries on local tours/sites and other tourism related concern",
+      "disposition": "included",
+      "serviceIds": [
+        "tourism-local-tour-inquiries"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        600
+      ],
+      "sourceTitle": "Office of the City Planning and Development Coordinator — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        601,
+        602
+      ],
+      "sourceTitle": "1. Issuance of Land Use Certification",
+      "disposition": "included",
+      "serviceIds": [
+        "planning-land-use-certification"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        603,
+        604
+      ],
+      "sourceTitle": "Schedule of Fees (as per approved ZO)",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Zoning fee appendix; repeated in later locational-clearance transactions. A schedule entry alone does not establish a full independent public workflow.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        605,
+        606,
+        607,
+        608
+      ],
+      "sourceTitle": "2. Issuance of Subdivision Approval for Simple Subdivision",
+      "disposition": "included",
+      "serviceIds": [
+        "planning-simple-subdivision-approval"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        609,
+        610,
+        611,
+        617,
+        618,
+        619,
+        620
+      ],
+      "sourceTitle": "3. Issuance of Preliminary Approval for B.P. 220, P.D. 957, Memorial Park/Cemetery Project/Columbarium",
+      "disposition": "included",
+      "serviceIds": [
+        "planning-preliminary-approval-locational-clearance"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        612,
+        613,
+        614,
+        615,
+        616,
+        617,
+        618,
+        619,
+        620
+      ],
+      "sourceTitle": "4. Issuance of Development Permit for Building Permit for Projects under B.P. 220, P.D. 957, Memorial Park/Cemetery Project/Columbarium",
+      "disposition": "included",
+      "serviceIds": [
+        "planning-development-permit"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        617,
+        618,
+        619,
+        620
+      ],
+      "sourceTitle": "HLURB schedules: subdivision/condominium, industrial/commercial, farmlot and memorial projects",
+      "disposition": "reference",
+      "serviceIds": [
+        "planning-preliminary-approval-locational-clearance",
+        "planning-development-permit"
+      ],
+      "reason": "Page617 begins with Development Permit release/total and then the shared fee appendix. Other listed fee types have no separate client workflow in these pages.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        621,
+        622,
+        623,
+        624,
+        625,
+        626
+      ],
+      "sourceTitle": "5. Issuance of Locational Clearance for Business Permit",
+      "disposition": "included",
+      "serviceIds": [
+        "planning-business-locational-clearance"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        627,
+        628,
+        629,
+        630,
+        631,
+        632,
+        633
+      ],
+      "sourceTitle": "6. Locational Clearance Application for Building Permit",
+      "disposition": "included",
+      "serviceIds": [
+        "planning-building-locational-clearance"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        624,
+        625,
+        626,
+        631,
+        632,
+        633
+      ],
+      "sourceTitle": "Repeated Zoning Ordinance fee schedules",
+      "disposition": "reference",
+      "serviceIds": [
+        "planning-business-locational-clearance",
+        "planning-building-locational-clearance"
+      ],
+      "reason": "Fee appendices repeat building, business, certification and other rates. Standalone checklist/steps are not supplied for every fee line.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        634
+      ],
+      "sourceTitle": "Planning feedback and complaints mechanism",
+      "disposition": "included",
+      "serviceIds": [
+        "planning-file-complaint"
+      ],
+      "reason": "The public can submit a complaint through the stated office intake, investigation and reply workflow. The office-specific applicant and actions establish inclusion; a transaction number or table heading is not required.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        635
+      ],
+      "sourceTitle": "Sangguniang Panlungsod — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        636,
+        637
+      ],
+      "sourceTitle": "1. Issuance of Sanggunian documents and certifications",
+      "disposition": "included",
+      "serviceIds": [
+        "sanggunian-documents-certifications"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        638,
+        639
+      ],
+      "sourceTitle": "2. Sangguniang Panlungsod Accreditation and Re-Accreditation",
+      "disposition": "included",
+      "serviceIds": [
+        "sanggunian-cso-accreditation"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        640,
+        641
+      ],
+      "sourceTitle": "3. Medical Assistance to Indigent Patients confined in Zamboanga City Medical Center",
+      "disposition": "included",
+      "serviceIds": [
+        "sanggunian-zcmc-medical-assistance"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        642
+      ],
+      "sourceTitle": "Office of the Secretary to the Sangguniang Panlungsod — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider; library services follow.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        643,
+        644
+      ],
+      "sourceTitle": "1. Reference Assistance, Borrowing and Returning of Reading Materials",
+      "disposition": "included",
+      "serviceIds": [
+        "library-reference-borrow-return"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        645
+      ],
+      "sourceTitle": "2. Learning Commons Services",
+      "disposition": "included",
+      "serviceIds": [
+        "library-learning-commons"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        646,
+        647
+      ],
+      "sourceTitle": "3. Library Card Application",
+      "disposition": "included",
+      "serviceIds": [
+        "library-card"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        648,
+        649,
+        650
+      ],
+      "sourceTitle": "4. Reprographic Services",
+      "disposition": "included",
+      "serviceIds": [
+        "library-photocopy-printing"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        651
+      ],
+      "sourceTitle": "5. Library Tour & Orientation",
+      "disposition": "included",
+      "serviceIds": [
+        "library-tour-orientation"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        652
+      ],
+      "sourceTitle": "6. Tech4Ed Orientation and Digital Literacy Training",
+      "disposition": "included",
+      "serviceIds": [
+        "library-tech4ed-digital-literacy"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        653
+      ],
+      "sourceTitle": "7. Clearance",
+      "disposition": "included",
+      "serviceIds": [
+        "library-clearance"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        654,
+        655,
+        656,
+        657
+      ],
+      "sourceTitle": "8. Online Reference & Information Assistance",
+      "disposition": "included",
+      "serviceIds": [
+        "library-online-reference"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        657,
+        658
+      ],
+      "sourceTitle": "9. Online Storytelling",
+      "disposition": "included",
+      "serviceIds": [
+        "library-online-storytelling"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        659
+      ],
+      "sourceTitle": "CSWDO Special Operations Services Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        660,
+        661,
+        662
+      ],
+      "sourceTitle": "1. Burial Assistance",
+      "disposition": "included",
+      "serviceIds": [
+        "cswdo-burial-assistance"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        663,
+        664,
+        665
+      ],
+      "sourceTitle": "2. Special Program for Employment of Students",
+      "disposition": "included",
+      "serviceIds": [
+        "peso-spes-student-employment"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        666,
+        667
+      ],
+      "sourceTitle": "3. Local Recruitment Activity/Special Recruitment Activity",
+      "disposition": "included",
+      "serviceIds": [
+        "peso-recruitment-activity"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        668,
+        669
+      ],
+      "sourceTitle": "4. Job Posting",
+      "disposition": "included",
+      "serviceIds": [
+        "peso-job-posting"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        670
+      ],
+      "sourceTitle": "5. Employment Registration and Referral Services",
+      "disposition": "included",
+      "serviceIds": [
+        "peso-employment-registration-referral"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        671
+      ],
+      "sourceTitle": "CSWDO Welfare Services Division — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        672,
+        673,
+        674
+      ],
+      "sourceTitle": "1. Assistance to Individuals of Crisis Situation (AICS)",
+      "disposition": "included",
+      "serviceIds": [
+        "cswdo-aics"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        672,
+        673,
+        674
+      ],
+      "sourceTitle": "AICS assistance branches",
+      "disposition": "grouped",
+      "serviceIds": [
+        "cswdo-aics"
+      ],
+      "reason": "Transportation, burial, calamity and other needs use one common field assessment/approval/check-release workflow; visible branch checklists are conditional. Hidden medical checklist is not promoted as visible source.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        675,
+        676
+      ],
+      "sourceTitle": "2. PRE-MARRIAGE ORIENTATION AND COUNSELING",
+      "disposition": "included",
+      "serviceIds": [
+        "cswdo-pre-marriage-orientation-counseling"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        677,
+        678
+      ],
+      "sourceTitle": "3. Issuance of PWD ID for Persons with Disability",
+      "disposition": "included",
+      "serviceIds": [
+        "cswdo-pwd-id"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        679,
+        680
+      ],
+      "sourceTitle": "4. Issuance of Senior Citizens ID",
+      "disposition": "included",
+      "serviceIds": [
+        "cswdo-senior-citizen-id"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        681,
+        682
+      ],
+      "sourceTitle": "5. Issuance of Solo Parent ID",
+      "disposition": "included",
+      "serviceIds": [
+        "cswdo-solo-parent-id"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        683,
+        684
+      ],
+      "sourceTitle": "6. Complaints on Violations of PWD and Senior Citizens Ordinances",
+      "disposition": "included",
+      "serviceIds": [
+        "cswdo-pwd-senior-ordinance-complaints"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        685
+      ],
+      "sourceTitle": "CSWDO feedback and complaints mechanism",
+      "disposition": "included",
+      "serviceIds": [
+        "cswdo-file-complaint"
+      ],
+      "reason": "The public can submit a complaint through the stated office intake, investigation and reply workflow. The office-specific applicant and actions establish inclusion; a transaction number or table heading is not required.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        686
+      ],
+      "sourceTitle": "Treasurer — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        687,
+        688
+      ],
+      "sourceTitle": "1. Assessment of Business Taxes",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-business-tax-assessment"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        689,
+        690
+      ],
+      "sourceTitle": "2. Assessment of Professional Tax Receipt (Ptr)",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-professional-tax"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        691,
+        692,
+        693
+      ],
+      "sourceTitle": "3. Assessment of Hanging of Streamers or Holding of Parade or Motorcade",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-streamer-parade-recorida-fees"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        694
+      ],
+      "sourceTitle": "4. Assessment of Rentals and Other Charges",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-rental-assessment"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        695,
+        696
+      ],
+      "sourceTitle": "5. Assessment of Tricycle Franchise Payment",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-tricycle-franchise-fees"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        697,
+        698,
+        699,
+        700
+      ],
+      "sourceTitle": "6. Issuance of Tax Clearance",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-property-tax-clearance"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        697,
+        699,
+        700
+      ],
+      "sourceTitle": "6. Issuance of Tax Clearance — steps4–6: transfer tax computation",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-transfer-tax-computation"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        697,
+        698,
+        699,
+        700
+      ],
+      "sourceTitle": "Tax Clearance and transfer tax computation boundary",
+      "disposition": "grouped",
+      "serviceIds": [
+        "treasurer-property-tax-clearance",
+        "treasurer-transfer-tax-computation"
+      ],
+      "reason": "One heading contains two independently actionable claim-stub workflows: clearance steps1–3 and transfer-tax/SOA steps4–6. Split routes with shared checklist context and combined total labelled.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        701
+      ],
+      "sourceTitle": "7. Deputization of Barangay Treasurers",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Only barangay treasurers acting in official collection role can apply.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        702,
+        703
+      ],
+      "sourceTitle": "8. Liquidation of Collections of Barangay Treasurers",
+      "disposition": "excluded",
+      "serviceIds": [],
+      "reason": "Official barangay-treasurer cash liquidation and accountable-form replenishment. Ends before Payment heading onp703.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        703,
+        704,
+        705
+      ],
+      "sourceTitle": "9. Payment of Taxes, Rentals and Other Fees — Pay business taxes",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-pay-business-taxes"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        703,
+        704,
+        705
+      ],
+      "sourceTitle": "9. Payment of Taxes, Rentals and Other Fees — Pay private slaughterhouse or amusement taxes",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-pay-slaughter-amusement"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        703,
+        704,
+        705
+      ],
+      "sourceTitle": "9. Payment of Taxes, Rentals and Other Fees — Pay City Abattoir slaughter fees",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-pay-city-abattoir"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        703,
+        704,
+        705
+      ],
+      "sourceTitle": "9. Payment of Taxes, Rentals and Other Fees — Pay real property taxes",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-pay-real-property-tax"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        703,
+        704,
+        705
+      ],
+      "sourceTitle": "9. Payment of Taxes, Rentals and Other Fees — Pay for a Community Tax Certificate (Cedula)",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-community-tax-certificate"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        704,
+        705
+      ],
+      "sourceTitle": "9. Payment of Taxes, Rentals and Other Fees — Pay traffic fees or retrieve a driver’s license",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-pay-traffic-retrieve-license"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        704,
+        705
+      ],
+      "sourceTitle": "9. Payment of Taxes, Rentals and Other Fees — Pay assessed business retirement fees",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-pay-business-retirement"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        704,
+        705
+      ],
+      "sourceTitle": "9. Payment of Taxes, Rentals and Other Fees — Pay market rentals",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-pay-market-rentals"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        703,
+        704,
+        705
+      ],
+      "sourceTitle": "9. Payment of Taxes, Rentals and Other Fees",
+      "disposition": "grouped",
+      "serviceIds": [
+        "treasurer-pay-business-taxes",
+        "treasurer-pay-slaughter-amusement",
+        "treasurer-pay-city-abattoir",
+        "treasurer-pay-real-property-tax",
+        "treasurer-community-tax-certificate",
+        "treasurer-pay-traffic-retrieve-license",
+        "treasurer-pay-business-retirement",
+        "treasurer-pay-market-rentals"
+      ],
+      "reason": "Split independently payable branches by checklist/location. Private slaughter/amusement share monthly-bill main-window path; City Abattoir headcount has separate onsite collector. Market locations share one generic rental payment checklist, so retain one market-payment route with named locations.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        706,
+        707,
+        708
+      ],
+      "sourceTitle": "10. Payment of Salaries and Other Monetary Claims",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-monetary-claims"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        708,
+        709,
+        710
+      ],
+      "sourceTitle": "11. Registration of Instrument of Weights and Measure",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-weights-measures-registration"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        711,
+        712
+      ],
+      "sourceTitle": "12. Retirement of Business",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-business-retirement"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        713
+      ],
+      "sourceTitle": "Treasurer feedback and complaints mechanism",
+      "disposition": "included",
+      "serviceIds": [
+        "treasurer-file-complaint"
+      ],
+      "reason": "The public can submit a complaint through the stated office intake, investigation and reply workflow. The office-specific applicant and actions establish inclusion; a transaction number or table heading is not required.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        714
+      ],
+      "sourceTitle": "City Veterinarian — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        715,
+        716
+      ],
+      "sourceTitle": "1. Conduct of Ante-Mortem Inspection",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-ante-mortem-inspection"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        717,
+        718
+      ],
+      "sourceTitle": "2. POST-MORTEM INSPECTION",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-post-mortem-inspection"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        719
+      ],
+      "sourceTitle": "3. MEAT INSPECTION CERTIFICATE",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-meat-inspection-certificate"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        720,
+        721
+      ],
+      "sourceTitle": "4. POST MEAT ESTABLISHMENT CONTROL",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-post-meat-establishment-inspection"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        722,
+        723,
+        724
+      ],
+      "sourceTitle": "5. VETERINARY COMPLIANCE CERTIFICATE",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-compliance-certificate"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        725,
+        726,
+        727
+      ],
+      "sourceTitle": "6. VETERINARY MEAT VENDORS/ MEAT HANDLERS/ MEAT CUTTERS/ BUTCHERS/ DRESSERS ID AND MEAT DELIVERY VAN OPERATOR",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-meat-handler-id"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        728,
+        729
+      ],
+      "sourceTitle": "7. LIVE ANIMAL TRANSPORT CARRIER OR ANIMAL FEED DELIVERY VAN/VEHICLE OPERATOR",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-animal-feed-vehicle-certificate"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        730,
+        731
+      ],
+      "sourceTitle": "8. ANIMAL DISPERSAL",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-animal-dispersal"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        732,
+        750
+      ],
+      "sourceTitle": "9. SWINE ARTIFICIAL INSEMINATION SERVICES; 2. SWINE ARTIFICIAL INSEMINATION SERVICES",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-swine-artificial-insemination"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        732,
+        750
+      ],
+      "sourceTitle": "Repeated Animal Production Division swine artificial insemination",
+      "disposition": "grouped",
+      "serviceIds": [
+        "veterinary-swine-artificial-insemination"
+      ],
+      "reason": "Same responsible division, identical CTC checklist, address/animal-condition intake, appointment, semen processing and insemination times; duplicate presentation in two charter sections. Retain both citations and precaution difference.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        733,
+        734
+      ],
+      "sourceTitle": "1. MONTHLY SPAY AND NEUTER",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-spay-neuter"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        735,
+        736
+      ],
+      "sourceTitle": "2. CONSULTATION AND TREATMENT",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-consultation-treatment"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        737
+      ],
+      "sourceTitle": "3. MEDICAL RESPONSE TO WILDLIFE STRANDING",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-wildlife-stranding"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        738
+      ],
+      "sourceTitle": "4. OPLAN ALIS-RABIS VACCINATION",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-oplan-alis-rabis"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        739
+      ],
+      "sourceTitle": "5. QUICK RESPONSE RABIES VACCINATION",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-quick-response-rabies"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        740
+      ],
+      "sourceTitle": "6. VACCINATION AGAINST RABIES, NEWCASTLE DISEASE AND CLASSICAL SWINE FEVER (HOG CHOLERA)",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-animal-vaccination"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        741
+      ],
+      "sourceTitle": "7. ANIMAL IMPOUNDING",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-animal-impounding"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        742
+      ],
+      "sourceTitle": "8. TRAINING FOR DOG CATCHERS",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-dog-catcher-training"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        743
+      ],
+      "sourceTitle": "9. PET ADOPTION",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-pet-adoption"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        744,
+        745
+      ],
+      "sourceTitle": "10. CLAIMING OF IMPOUNDED ANIMAS",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-claim-impounded-animal"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        746
+      ],
+      "sourceTitle": "11. ISSUANCE OF VETERINARY HEALTH CERTIFICATE",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-health-certificate"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        747,
+        748,
+        749
+      ],
+      "sourceTitle": "1. LIVELIHOOD ASSISTANCE",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-livelihood-assistance"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        751
+      ],
+      "sourceTitle": "3. FORAGE AND PASTURE DEVELOPMENT",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-forage-pasture"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        752,
+        753
+      ],
+      "sourceTitle": "Veterinarian feedback and complaints mechanism",
+      "disposition": "included",
+      "serviceIds": [
+        "veterinary-file-complaint"
+      ],
+      "reason": "The public can submit a complaint through the stated office intake, investigation and reply workflow. The office-specific applicant and actions establish inclusion; a transaction number or table heading is not required.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        754
+      ],
+      "sourceTitle": "Colegio De La Ciudad De Zamboanga — External Services",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Office divider.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        755,
+        756,
+        757
+      ],
+      "sourceTitle": "1. Entrance Examination for Freshmen, Senior High Grade 11 and Transferees",
+      "disposition": "included",
+      "serviceIds": [
+        "colegio-entrance-examination"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        758
+      ],
+      "sourceTitle": "2. Enrolment of Freshmen, Senior High School, Old Students and Transferees",
+      "disposition": "included",
+      "serviceIds": [
+        "colegio-enrollment"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        759,
+        760
+      ],
+      "sourceTitle": "3. Request of Transcript of Records (TOR), Form137, Certification, Diploma and Honorable Dismissal",
+      "disposition": "included",
+      "serviceIds": [
+        "colegio-student-records"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        761
+      ],
+      "sourceTitle": "FEEDBACK AND COMPLAINTS MECHANISM — How to file a complaint",
+      "disposition": "included",
+      "serviceIds": [
+        "colegio-administrative-complaint"
+      ],
+      "reason": "Public or mixed applicant can initiate the client steps. See service eligibility and notes.",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "sourcePages": [
+        761
+      ],
+      "sourceTitle": "Colegio feedback submission instructions",
+      "disposition": "reference",
+      "serviceIds": [],
+      "reason": "Feedback form/drop-box and Friday review guidance is reference; distinct administrative complaint steps on same sheet are included separately.",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sourceConflicts": [
+    {
+      "id": "building-structural-qualifier",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "building-permit"
+      ],
+      "sourcePages": [
+        268
+      ],
+      "field": "requirements",
+      "detail": "Structural-analysis requirement ends at “for Two (02)” without the completed qualifier.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "occupancy-last-rate",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "occupancy-permit"
+      ],
+      "sourcePages": [
+        275
+      ],
+      "field": "fees",
+      "detail": "Rendered last C/D occupancy rate is 90.00 after the preceding 900.00 bracket; preserve it as printed and confirm before a cost quote.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "source-stage-total-disagreements",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "disaster-prevention-mitigation-assistance",
+        "street-cleaning",
+        "environment-certification-river-dredging",
+        "environment-certification-industrial-quarry",
+        "mining-extraction-environment-complaint",
+        "solid-waste-management-certificate-business",
+        "environment-solid-waste-resource-speaker",
+        "tree-cutting-no-objection-certificate",
+        "tree-planting-participation-certificate",
+        "laboratory-tests",
+        "mayors-clearance-certification",
+        "urban-poor-community-election",
+        "shopping-procurement",
+        "emergency-procurement"
+      ],
+      "sourcePages": [
+        261,
+        293,
+        303,
+        306,
+        308,
+        311,
+        326,
+        331,
+        333,
+        403,
+        444,
+        500,
+        548,
+        550
+      ],
+      "field": "processingTime",
+      "detail": "Source totals differ from or are not explained by their stage rows. Each record retains both; no calculated replacement total is asserted.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "forest-repeat-wrong-step",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "forest-seedlings-mangrove-propagules"
+      ],
+      "sourcePages": [
+        334,
+        335
+      ],
+      "field": "steps",
+      "detail": "Seedling distribution repeats 328–329, but repeated first client action asks for tree-cutting no-objection certification; grouping follows the repeated purpose, requirements, release and time.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "auction-repeat-withdrawal",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "city-unserviceable-property-auction"
+      ],
+      "sourcePages": [
+        358,
+        359,
+        360,
+        361,
+        362,
+        365,
+        366
+      ],
+      "field": "processingTime",
+      "detail": "Public-auction continuation after relief-of-accountability total repeats auction stages with 10-day instead of 30-day withdrawal and a different total.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "food-certificate-total-fee",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "food-worker-health-certificate"
+      ],
+      "sourcePages": [
+        411,
+        412
+      ],
+      "field": "fees",
+      "detail": "Fee stage lists certificate, exam/seminar, X-ray and fecalysis charges; total lists only certificate Php 50.00.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "membership-total-labels",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "outpatient-consultation",
+        "reproductive-health-wellness"
+      ],
+      "sourcePages": [
+        407,
+        408,
+        416,
+        417
+      ],
+      "field": "fees",
+      "detail": "Consultation and card fees are separate, but source member/nonmember totals both include a card-sized amount. Do not replace with one universal fee.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "mayor-clearance-required-receipt",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "mayors-clearance-certification"
+      ],
+      "sourcePages": [
+        443,
+        444
+      ],
+      "field": "fees",
+      "detail": "Process table says None, but checklist requires a clearance receipt and documentary stamp whose amounts are not stated.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "cmp-checklist-issuer-mismatches",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "community-mortgage-program"
+      ],
+      "sourcePages": [
+        482,
+        483
+      ],
+      "field": "requirements",
+      "detail": "Rendered checklist has blank tax-map and CA-registration issuer cells, odd homeowners “resignation” label, and mispaired BIR/engineering/geohazard issuer cells. Pairings are retained with flags, not silently corrected.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "lhf-checklist-issuer-mismatches",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "local-housing-funded-project"
+      ],
+      "sourcePages": [
+        488
+      ],
+      "field": "requirements",
+      "detail": "Rendered LHF checklist has blank accessibility/subdivision issuer cells and mispaired engineer/barangay/HLURB/BIR rows. Retained as printed with warnings.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "consulting-checklist-copy-pattern",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "competitive-bidding-consulting"
+      ],
+      "sourcePages": [
+        535,
+        536,
+        537
+      ],
+      "field": "requirements",
+      "detail": "Consulting checklist repeats TECHNICAL REQUIREMENTS, uses infrastructure form numbers and goods-style items, and pairs ongoing-contract statement with PCAB. All are preserved for office clarification.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "small-value-posting-time-damaged",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "small-value-procurement"
+      ],
+      "sourcePages": [
+        542
+      ],
+      "field": "processingTime",
+      "detail": "Rendered posting/invitation time cell contains only “of posting)” and “10 minutes”; no numeric posting interval is present.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    },
+    {
+      "id": "housing-payment-total-labels",
+      "kind": "source-conflict",
+      "serviceIds": [
+        "relocation-resettlement-housing",
+        "community-mortgage-program",
+        "local-housing-funded-project",
+        "direct-purchase-negotiated-housing"
+      ],
+      "sourcePages": [
+        470,
+        471,
+        485,
+        486,
+        490,
+        491,
+        495
+      ],
+      "field": "fees",
+      "detail": "Source fee totals say None while client must pay equity/amortization/land loan. Records distinguish processing charges from property and loan payments.",
+      "status": "source-limited; clarification required before asserting a corrected value"
+    }
+  ],
+  "coverageLimit": "Review establishes what the cited edition visibly states. Source conflicts remain explicit. It does not establish current agency acceptance or operational/legal/clinical accuracy.",
+  "integrationCorrections": [
+    {
+      "serviceId": "colegio-entrance-examination",
+      "sourcePages": [
+        756
+      ],
+      "field": "waiting step",
+      "correction": "Replaced a malformed single-character transcription with the source waiting-station action; no fee/time is stated in that row."
+    },
+    {
+      "serviceId": "veterinary-pet-adoption",
+      "sourcePages": [
+        743
+      ],
+      "field": "final step",
+      "correction": "Replaced a malformed single-character transcription with bringing the adopted animal home; no agency action/fee/time is stated in that row."
+    },
+    {
+      "serviceId": "office-complaint-workflows",
+      "sourcePages": [
+        265,
+        336,
+        337,
+        391,
+        437,
+        580,
+        634,
+        685,
+        713,
+        752,
+        753
+      ],
+      "field": "public inventory",
+      "correction": "Applied the applicant/client-workflow rule consistently to all nine previously omitted office complaint procedures; source-specific intake, response and escalation periods are retained."
+    }
+  ]
+}

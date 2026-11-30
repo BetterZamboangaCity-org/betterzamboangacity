@@ -15,16 +15,16 @@ try {
   await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
   for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/services', '/ordinances/regulatory-ordinances', '/contact/disaster', '/ordinances/revenue-ordinances', '/zamboanga-city/flood-control']) {
+    for (const path of ['/', '/services', '/services/command-center-emergency-911', '/ordinances/regulatory-ordinances', '/contact/disaster', '/ordinances/revenue-ordinances', '/zamboanga-city/flood-control']) {
       await page.goto(base + path, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
-      if (path === '/services') await page.getByRole('button', { name: /View Services/ }).first().waitFor();
+      if (path === '/services') await page.locator('main a[href^="/services/"]').first().waitFor();
       if (path.includes('ordinances')) await page.getByRole('button', { name: 'Quick Preview', exact: true }).filter({ visible: true }).first().waitFor();
       if (path === '/contact/disaster') await page.locator('.facility-card').first().waitFor();
       if (path === '/zamboanga-city/flood-control') await page.getByRole('button', { name: /Inspect project P00522042MN$/ }).waitFor();
       await page.addStyleTag({ content: 'astro-dev-toolbar { display:none !important; }' });
       const states = path.includes('revenue-ordinances') ? ['filtered']
-        : path === '/services' || path.includes('ordinances') || path.includes('flood-control') ? ['page', 'dialog'] : ['page'];
+        : path === '/services' ? ['page', 'detail'] : path.includes('ordinances') || path.includes('flood-control') ? ['page', 'dialog'] : ['page'];
       for (const state of states) {
         if (state === 'filtered') {
           const subject = page.getByRole('button', { name: /^Business & Trade/ }).filter({ visible: true });
@@ -33,12 +33,14 @@ try {
           await page.getByRole('button', { name: /^Overall/ }).filter({ visible: true }).evaluate(node => node.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
         }
         if (state === 'dialog') {
-          const button = path === '/services'
-            ? page.getByRole('button', { name: /View Services/ }).first()
-            : path.includes('flood-control') ? page.getByRole('button', { name: /Inspect project P00522042MN$/ })
+          const button = path.includes('flood-control') ? page.getByRole('button', { name: /Inspect project P00522042MN$/ })
             : page.getByRole('button', { name: 'Quick Preview', exact: true }).filter({ visible: true }).first();
           await button.click();
           await page.locator('dialog[open]').waitFor();
+        }
+        if (state === 'detail') {
+          await page.locator('main a[href^="/services/"]').first().click();
+          await page.getByRole('heading', { name: 'Requirements', exact: true }).waitFor();
         }
         await page.evaluate(() => document.fonts.ready);
         await page.waitForFunction(() => !document.getAnimations().some(animation =>
