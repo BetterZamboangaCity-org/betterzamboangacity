@@ -122,13 +122,15 @@ export const ServiceSearch: React.FC = () => {
         {/* Dynamic Instant Search Suggestions Overlay */}
         {isFocused && filteredServices.length > 0 && (
           <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-slate-200 shadow-xl z-50 overflow-hidden divide-y divide-slate-100 rounded-[4px]">
-            <div className="px-4 py-2 bg-slate-50 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <div className="px-4 py-2 bg-slate-50 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
               Matching Services ({filteredServices.length})
             </div>
             {filteredServices.map(service => (
               <a
                 key={service.id}
                 href={service.link}
+                // Keep the suggestion mounted until its click completes in WebKit.
+                onMouseDown={(event) => event.preventDefault()}
                 className="block px-4 py-2.5 hover:bg-blue-50 transition-colors text-left"
               >
                 <div className="text-xs font-semibold text-slate-800">{service.title}</div>
@@ -141,7 +143,7 @@ export const ServiceSearch: React.FC = () => {
 
       {/* Popular Searches Section */}
       <div>
-        <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">
+        <div className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2.5">
           Popular Searches
         </div>
         <div className="flex flex-wrap gap-2">

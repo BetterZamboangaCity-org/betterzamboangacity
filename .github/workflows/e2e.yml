@@ -16,12 +16,10 @@ jobs:
   chromium:
     name: Chromium
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
-    env:
-      PUPPETEER_SKIP_DOWNLOAD: 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,8 +30,8 @@ jobs:
           cache: npm
       - name: Clean install
         run: npm ci
-      - name: Install Chromium
-        run: npx playwright install --with-deps --no-shell chromium
+      - name: Install browser engines
+        run: npx playwright install --with-deps --no-shell chromium firefox webkit
       - name: Type and source-data checks
         run: npm run check
       - name: Build and inspect output
@@ -59,6 +57,20 @@ jobs:
           EMERGENCY_TEST_OUTPUT: test-results/emergency
           EMERGENCY_TEST_SKIP_CDN: '1'
         run: npm run test:e2e 2>&1 | tee test-results/e2e.log
+      - name: Firefox and WebKit journeys
+        env:
+          BASE_URL: http://127.0.0.1:4321
+          TEST_BASE_URL: http://127.0.0.1:4321
+        run: |
+          for engine in firefox webkit; do
+            BROWSER_ENGINE="$engine" SCREENSHOT_DIR="test-results/$engine/navigation-services" TEST_EVIDENCE_DIR="test-results/$engine/dialogs" npm run test:browsers 2>&1 | tee "test-results/$engine.log"
+          done
+      - name: Rendered text contrast
+        env:
+          BASE_URL: http://127.0.0.1:4321
+          BROWSER_CHANNEL: chromium
+          TEST_EVIDENCE_DIR: test-results/contrast
+        run: npm run test:contrast 2>&1 | tee test-results/contrast.log
       - name: Collect server logs and stop
         if: ${{ always() && steps.server.outcome == 'success' }}
         run: |
@@ -68,7 +80,7 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: chromium-evidence
+          name: browser-evidence
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7

@@ -41,7 +41,9 @@ const navigation: NavItem[] = [
     name: 'Ordinances',
     href: '/ordinances/regulatory-ordinances',
     dropdown: [
-      { name: 'Regulatory Ordinances', href: '/ordinances/regulatory-ordinances' },
+      { name: 'All Ordinance Records', href: '/ordinances/regulatory-ordinances' },
+      { name: 'Revenue Subjects (Partial)', href: '/ordinances/revenue-ordinances' },
+      { name: 'Appropriation Sources', href: '/ordinances/appropriation-ordinances' },
     ],
   },
   {
@@ -86,7 +88,7 @@ function isItemActive(item: NavItem): boolean {
         aria-label="Better Zamboanga City Homepage">
         <img src="/images/ZC.svg" alt="" class="w-8 h-8 sm:w-13 sm:h-13 shrink-0 object-contain" />
         <div class="min-w-0 leading-tight">
-          <span class="block text-sm sm:text-xl font-black text-slate-900 tracking-tight">Better<span class="text-blue-600">Zamboanga</span><span class="text-amber-500 font-extrabold">City</span></span>
+          <span class="block text-sm sm:text-xl font-black text-slate-900 tracking-tight">Better<span class="text-blue-600">Zamboanga</span><span class="text-amber-700 font-extrabold">City</span></span>
           <span class="text-[11px] text-slate-500 hidden sm:block font-medium">A community-run portal for Zamboangueños</span>
         </div>
       </a>
@@ -272,22 +274,24 @@ function isItemActive(item: NavItem): boolean {
       menuIcon?.classList.add('hidden');
       closeIcon?.classList.remove('hidden');
     }, options);
-    header.addEventListener('keydown', (event) => {
+    document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
-      const disclosure = (event.target as HTMLElement).closest('details');
+      const disclosure = (event.target as HTMLElement).closest<HTMLDetailsElement>('details[data-header-disclosure]');
       if (disclosure?.open) {
         disclosure.open = false;
         disclosure.querySelector('summary')?.focus();
       } else if (button.getAttribute('aria-expanded') === 'true') closeMenu(true);
     }, options);
     header.addEventListener('focusout', (event) => {
-      if (!header.contains(event.relatedTarget as Node)) {
+      // WebKit reports no next focus target on pointer activation of a link.
+      if (event.relatedTarget && !header.contains(event.relatedTarget as Node)) {
         closeMenu();
         header.querySelectorAll('details').forEach((details) => {
         details.open = false;
       });
       }
     }, options);
+    window.addEventListener('blur', () => closeMenu(), options);
     header.addEventListener('click', (event) => {
       if ((event.target as HTMLElement).closest('a')) closeMenu();
     }, options);

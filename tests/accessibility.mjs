@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { chromium } from 'playwright';
+import { launchBrowser } from './browser.mjs';
 
 // Replace only the same-origin JSON response. Components and event paths are real.
 const baseURL = process.env.TEST_BASE_URL || 'http://localhost:4321';
 const evidence = resolve(process.env.TEST_EVIDENCE_DIR || '.agents/handoffs/launch-2026-11-13/accessibility');
 await mkdir(evidence, { recursive: true });
-const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome' });
+const browser = await launchBrowser(process.env.PLAYWRIGHT_CHANNEL || 'chrome');
 const page = await browser.newPage();
 page.setDefaultTimeout(8000);
 page.setDefaultNavigationTimeout(30000);
@@ -60,6 +60,9 @@ async function dialogCycle(trigger, closeName, screenshotName) {
   };
 
   await open();
+  if (screenshotName.startsWith('ordinance')) {
+    assert.equal(await dialog.getByText('Sourced from Ley De Zamboanga (by BetterZamboangaCity Volunteers)', { exact: true }).count(), 1);
+  }
   assert.equal(await page.getByRole('button', { name: 'Close modal', exact: true }).evaluate(element => element === document.activeElement), true, 'Close button receives initial focus');
   // Both keyboard directions must stay among dialog controls.
   for (const key of ['Tab', 'Shift+Tab']) {

@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import l020Data from '../../../content/congressman/congresswoman_L020_bills.json';
 import l095Data from '../../../content/congressman/congressman_L095_bills.json';
+import { isEnactedBill } from '../enactment';
 
 export const LegislativePipelineGraph: React.FC = () => {
   const pipeline = useMemo(() => {
@@ -18,7 +19,7 @@ export const LegislativePipelineGraph: React.FC = () => {
         const status = (b.billStatus || '').toLowerCase();
         const historyText = (b.history?.fullHistoryText || '').toLowerCase();
 
-        const isRA = status.includes('republic act') || historyText.includes('republic act');
+        const isRA = isEnactedBill(b);
         const isFloor =
           isRA ||
           status.includes('approved by the house') ||
@@ -163,7 +164,7 @@ export const LegislativePipelineGraph: React.FC = () => {
                 </div>
                 <div className="w-full h-3.5 bg-slate-100 rounded overflow-hidden flex border border-slate-200">
                   <div
-                    style={{ width: `${Math.max(4, st.d1Pct)}%` }}
+                    style={{ width: `${st.d1Pct}%` }}
                     className="h-full bg-blue-600 rounded transition-all duration-700"
                   />
                 </div>
@@ -177,7 +178,7 @@ export const LegislativePipelineGraph: React.FC = () => {
                 </div>
                 <div className="w-full h-3.5 bg-slate-100 rounded overflow-hidden flex border border-slate-200">
                   <div
-                    style={{ width: `${Math.max(4, st.d2Pct)}%` }}
+                    style={{ width: `${st.d2Pct}%` }}
                     className="h-full bg-amber-500 rounded transition-all duration-700"
                   />
                 </div>

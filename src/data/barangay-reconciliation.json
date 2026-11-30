@@ -1,0 +1,793 @@
+{
+  "verifiedAt": "2026-11-30",
+  "populationYear": 2024,
+  "populationSource": "https://psa.gov.ph/classification/psgc/barangays/0931700000",
+  "districtSource": "https://zamboangacity.gov.ph/by-district/",
+  "license": "PSA: CC BY 4.0 unless otherwise stated. City district facts attributed to the City Government of Zamboanga.",
+  "records": [
+    {
+      "id": "d1-1",
+      "sourceName": "Ayala",
+      "district": 1,
+      "population": "27,119",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700002"
+    },
+    {
+      "id": "d1-2",
+      "sourceName": "Baliwasan",
+      "district": 1,
+      "population": "19,806",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700004"
+    },
+    {
+      "id": "d1-3",
+      "sourceName": "Baluno",
+      "district": 1,
+      "population": "4,060",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700005"
+    },
+    {
+      "id": "d1-4",
+      "sourceName": "Cabatangan",
+      "district": 1,
+      "population": "18,402",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700016"
+    },
+    {
+      "id": "d1-5",
+      "sourceName": "Calarian",
+      "district": 1,
+      "population": "37,263",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700019"
+    },
+    {
+      "id": "d1-6",
+      "sourceName": "Camino Nuevo",
+      "district": 1,
+      "population": "7,544",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700099"
+    },
+    {
+      "id": "d1-7",
+      "sourceName": "Campo Islam",
+      "district": 1,
+      "population": "11,906",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700020"
+    },
+    {
+      "id": "d1-8",
+      "sourceName": "Canelar",
+      "district": 1,
+      "population": "10,467",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700021"
+    },
+    {
+      "id": "d1-9",
+      "sourceName": "Capisan",
+      "district": 1,
+      "population": "1,504",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700098"
+    },
+    {
+      "id": "d1-10",
+      "sourceName": "Cawit",
+      "district": 1,
+      "population": "10,355",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700022"
+    },
+    {
+      "id": "d1-11",
+      "sourceName": "Dulian (Upper Pasonanca)",
+      "district": 1,
+      "population": "1,754",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700028"
+    },
+    {
+      "id": "d1-12",
+      "sourceName": "Kasanyangan",
+      "district": 2,
+      "population": "29,697",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700101"
+    },
+    {
+      "id": "d1-13",
+      "sourceName": "La Paz",
+      "district": 1,
+      "population": "7,864",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700032"
+    },
+    {
+      "id": "d1-14",
+      "sourceName": "Labuan",
+      "district": 1,
+      "population": "15,683",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700033"
+    },
+    {
+      "id": "d1-15",
+      "sourceName": "Limpapa",
+      "district": 1,
+      "population": "7,753",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700041"
+    },
+    {
+      "id": "d1-16",
+      "sourceName": "Maasin",
+      "district": 1,
+      "population": "11,221",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700046"
+    },
+    {
+      "id": "d1-17",
+      "sourceName": "Malagutay",
+      "district": 1,
+      "population": "8,341",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700047"
+    },
+    {
+      "id": "d1-18",
+      "sourceName": "Mariki",
+      "district": 1,
+      "population": "6,780",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700052"
+    },
+    {
+      "id": "d1-19",
+      "sourceName": "Pamucutan",
+      "district": 1,
+      "population": "4,756",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700055"
+    },
+    {
+      "id": "d1-20",
+      "sourceName": "Pasonanca",
+      "district": 1,
+      "population": "30,369",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700059"
+    },
+    {
+      "id": "d1-21",
+      "sourceName": "Patalon",
+      "district": 1,
+      "population": "11,899",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700060"
+    },
+    {
+      "id": "d1-22",
+      "sourceName": "Recodo",
+      "district": 1,
+      "population": "23,812",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700067"
+    },
+    {
+      "id": "d1-23",
+      "sourceName": "Rio Hondo",
+      "district": 1,
+      "population": "8,892",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700068"
+    },
+    {
+      "id": "d1-24",
+      "sourceName": "San Jose Cawa-cawa",
+      "district": 1,
+      "population": "3,497",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700070"
+    },
+    {
+      "id": "d1-25",
+      "sourceName": "San Jose Gusu",
+      "district": 1,
+      "population": "16,379",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700071"
+    },
+    {
+      "id": "d1-26",
+      "sourceName": "San Roque",
+      "district": 1,
+      "population": "29,190",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700072"
+    },
+    {
+      "id": "d1-27",
+      "sourceName": "Santa Barbara",
+      "district": 1,
+      "population": "7,090",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700074"
+    },
+    {
+      "id": "d1-28",
+      "sourceName": "Santa Maria",
+      "district": 1,
+      "population": "25,041",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700076"
+    },
+    {
+      "id": "d1-29",
+      "sourceName": "Santo Niño",
+      "district": 1,
+      "population": "4,133",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700077"
+    },
+    {
+      "id": "d1-30",
+      "sourceName": "Sinubung",
+      "district": 1,
+      "population": "3,965",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700079"
+    },
+    {
+      "id": "d1-31",
+      "sourceName": "Sinunoc",
+      "district": 1,
+      "population": "23,568",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700080"
+    },
+    {
+      "id": "d1-32",
+      "sourceName": "Talisayan",
+      "district": 1,
+      "population": "15,463",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700084"
+    },
+    {
+      "id": "d1-33",
+      "sourceName": "Tulungatung",
+      "district": 1,
+      "population": "13,321",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700093"
+    },
+    {
+      "id": "d1-34",
+      "sourceName": "Tumaga",
+      "district": 1,
+      "population": "33,320",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700094"
+    },
+    {
+      "id": "d1-35",
+      "sourceName": "Barangay Zone I",
+      "district": 1,
+      "population": "4,962",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700061"
+    },
+    {
+      "id": "d1-36",
+      "sourceName": "Barangay Zone II",
+      "district": 1,
+      "population": "1,548",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700062"
+    },
+    {
+      "id": "d1-37",
+      "sourceName": "Barangay Zone III",
+      "district": 1,
+      "population": "1,123",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700063"
+    },
+    {
+      "id": "d1-38",
+      "sourceName": "Barangay Zone IV",
+      "district": 1,
+      "population": "691",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700064"
+    },
+    {
+      "id": "d2-1",
+      "sourceName": "Arena Blanco",
+      "district": 2,
+      "population": "13,848",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700001"
+    },
+    {
+      "id": "d2-2",
+      "sourceName": "Boalan",
+      "district": 2,
+      "population": "11,849",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700010"
+    },
+    {
+      "id": "d2-3",
+      "sourceName": "Bolong",
+      "district": 2,
+      "population": "8,041",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700011"
+    },
+    {
+      "id": "d2-4",
+      "sourceName": "Buenavista",
+      "district": 2,
+      "population": "8,508",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700012"
+    },
+    {
+      "id": "d2-5",
+      "sourceName": "Bunguiao",
+      "district": 2,
+      "population": "8,585",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700013"
+    },
+    {
+      "id": "d2-6",
+      "sourceName": "Busay",
+      "district": 2,
+      "population": "2,172",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700014"
+    },
+    {
+      "id": "d2-7",
+      "sourceName": "Cabaluay",
+      "district": 2,
+      "population": "8,868",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700015"
+    },
+    {
+      "id": "d2-8",
+      "sourceName": "Cacao",
+      "district": 2,
+      "population": "1,555",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700017"
+    },
+    {
+      "id": "d2-9",
+      "sourceName": "Calabasa",
+      "district": 2,
+      "population": "3,251",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700018"
+    },
+    {
+      "id": "d2-10",
+      "sourceName": "Culianan",
+      "district": 2,
+      "population": "11,339",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700023"
+    },
+    {
+      "id": "d2-11",
+      "sourceName": "Curuan",
+      "district": 2,
+      "population": "12,017",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700024"
+    },
+    {
+      "id": "d2-12",
+      "sourceName": "Dita",
+      "district": 2,
+      "population": "2,240",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700025"
+    },
+    {
+      "id": "d2-13",
+      "sourceName": "Divisoria",
+      "district": 2,
+      "population": "13,375",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700026"
+    },
+    {
+      "id": "d2-14",
+      "sourceName": "Dulian (Upper Bunguiao)",
+      "district": 2,
+      "population": "2,664",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700027"
+    },
+    {
+      "id": "d2-15",
+      "sourceName": "Guisao",
+      "district": 2,
+      "population": "2,914",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700030"
+    },
+    {
+      "id": "d2-16",
+      "sourceName": "Guiwan",
+      "district": 2,
+      "population": "13,579",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700031"
+    },
+    {
+      "id": "d2-17",
+      "sourceName": "Lamisahan",
+      "district": 2,
+      "population": "3,111",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700034"
+    },
+    {
+      "id": "d2-18",
+      "sourceName": "Landang Gua",
+      "district": 2,
+      "population": "3,075",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700035"
+    },
+    {
+      "id": "d2-19",
+      "sourceName": "Landang Laum",
+      "district": 2,
+      "population": "3,106",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700036"
+    },
+    {
+      "id": "d2-20",
+      "sourceName": "Lanzones",
+      "district": 2,
+      "population": "3,314",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700037"
+    },
+    {
+      "id": "d2-21",
+      "sourceName": "Lapakan",
+      "district": 2,
+      "population": "1,940",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700038"
+    },
+    {
+      "id": "d2-22",
+      "sourceName": "Latuan",
+      "district": 2,
+      "population": "2,804",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700039"
+    },
+    {
+      "id": "d2-23",
+      "sourceName": "Licomo",
+      "district": 2,
+      "population": "5,956",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700100"
+    },
+    {
+      "id": "d2-24",
+      "sourceName": "Limaong",
+      "district": 2,
+      "population": "4,796",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700040"
+    },
+    {
+      "id": "d2-25",
+      "sourceName": "Lubigan",
+      "district": 2,
+      "population": "3,541",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700042"
+    },
+    {
+      "id": "d2-26",
+      "sourceName": "Lumayang",
+      "district": 2,
+      "population": "1,914",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700043"
+    },
+    {
+      "id": "d2-27",
+      "sourceName": "Lumbangan",
+      "district": 2,
+      "population": "5,377",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700044"
+    },
+    {
+      "id": "d2-28",
+      "sourceName": "Lunzuran",
+      "district": 2,
+      "population": "15,251",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700045"
+    },
+    {
+      "id": "d2-29",
+      "sourceName": "Mampang",
+      "district": 2,
+      "population": "31,302",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700048"
+    },
+    {
+      "id": "d2-30",
+      "sourceName": "Manalipa",
+      "district": 2,
+      "population": "2,882",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700049"
+    },
+    {
+      "id": "d2-31",
+      "sourceName": "Mangusu",
+      "district": 2,
+      "population": "5,615",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700050"
+    },
+    {
+      "id": "d2-32",
+      "sourceName": "Manicahan",
+      "district": 2,
+      "population": "12,647",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700051"
+    },
+    {
+      "id": "d2-33",
+      "sourceName": "Mercedes",
+      "district": 2,
+      "population": "24,302",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700053"
+    },
+    {
+      "id": "d2-34",
+      "sourceName": "Muti",
+      "district": 2,
+      "population": "3,547",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700054"
+    },
+    {
+      "id": "d2-35",
+      "sourceName": "Pangapuyan",
+      "district": 2,
+      "population": "837",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700056"
+    },
+    {
+      "id": "d2-36",
+      "sourceName": "Panubigan",
+      "district": 2,
+      "population": "1,824",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700057"
+    },
+    {
+      "id": "d2-37",
+      "sourceName": "Pasilmanta",
+      "district": 2,
+      "population": "3,314",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700058"
+    },
+    {
+      "id": "d2-38",
+      "sourceName": "Pasobolong",
+      "district": 2,
+      "population": "5,997",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700102"
+    },
+    {
+      "id": "d2-39",
+      "sourceName": "Putik",
+      "district": 2,
+      "population": "22,296",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700065"
+    },
+    {
+      "id": "d2-40",
+      "sourceName": "Quiniput",
+      "district": 2,
+      "population": "3,929",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700066"
+    },
+    {
+      "id": "d2-41",
+      "sourceName": "Salaan",
+      "district": 2,
+      "population": "4,691",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700069"
+    },
+    {
+      "id": "d2-42",
+      "sourceName": "Sangali",
+      "district": 2,
+      "population": "28,440",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700073"
+    },
+    {
+      "id": "d2-43",
+      "sourceName": "Santa Catalina",
+      "district": 2,
+      "population": "16,156",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700075"
+    },
+    {
+      "id": "d2-44",
+      "sourceName": "Sibulao",
+      "district": 2,
+      "population": "4,315",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700078"
+    },
+    {
+      "id": "d2-45",
+      "sourceName": "Tagasilay",
+      "district": 2,
+      "population": "4,159",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700081"
+    },
+    {
+      "id": "d2-46",
+      "sourceName": "Taguiti",
+      "district": 2,
+      "population": "1,546",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700082"
+    },
+    {
+      "id": "d2-47",
+      "sourceName": "Talabaan",
+      "district": 2,
+      "population": "6,050",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700083"
+    },
+    {
+      "id": "d2-48",
+      "sourceName": "Talon-talon",
+      "district": 2,
+      "population": "38,108",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700085"
+    },
+    {
+      "id": "d2-49",
+      "sourceName": "Taluksangay",
+      "district": 2,
+      "population": "9,455",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700086"
+    },
+    {
+      "id": "d2-50",
+      "sourceName": "Tetuan",
+      "district": 2,
+      "population": "29,831",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700087"
+    },
+    {
+      "id": "d2-51",
+      "sourceName": "Tictapul",
+      "district": 2,
+      "population": "3,639",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700088"
+    },
+    {
+      "id": "d2-52",
+      "sourceName": "Tigbalabag",
+      "district": 2,
+      "population": "2,420",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700089"
+    },
+    {
+      "id": "d2-53",
+      "sourceName": "Tigtabon",
+      "district": 2,
+      "population": "6,266",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700090"
+    },
+    {
+      "id": "d2-54",
+      "sourceName": "Tolosa",
+      "district": 2,
+      "population": "3,971",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700091"
+    },
+    {
+      "id": "d2-55",
+      "sourceName": "Tugbungan",
+      "district": 2,
+      "population": "27,301",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700092"
+    },
+    {
+      "id": "d2-56",
+      "sourceName": "Tumalutab",
+      "district": 2,
+      "population": "3,416",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700095"
+    },
+    {
+      "id": "d2-57",
+      "sourceName": "Tumitus",
+      "district": 2,
+      "population": "2,979",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700096"
+    },
+    {
+      "id": "d2-58",
+      "sourceName": "Victoria",
+      "district": 2,
+      "population": "3,933",
+      "category": "Rural",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700103"
+    },
+    {
+      "id": "d2-59",
+      "sourceName": "Vitali",
+      "district": 2,
+      "population": "11,118",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700097"
+    },
+    {
+      "id": "d2-60",
+      "sourceName": "Zambowood",
+      "district": 2,
+      "population": "13,035",
+      "category": "Urban",
+      "psgcUrl": "https://psa.gov.ph/classification/psgc/brgydetail/0931700104"
+    }
+  ]
+}

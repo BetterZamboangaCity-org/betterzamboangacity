@@ -40,8 +40,8 @@ floodControlProjects.forEach(p => {
 });
 
 const totalVariance = totalABC - totalContractCost;
-const totalSavingsPct = totalABC > 0 ? (totalVariance / totalABC) * 100 : 0;
-const overallUtilizationPct = totalABC > 0 ? Math.round((totalContractCost / totalABC) * 100) : 100;
+const budgetDifferencePct = totalABC > 0 ? (totalVariance / totalABC) * 100 : 0;
+const contractBudgetRatioPct = totalABC > 0 ? Math.round((totalContractCost / totalABC) * 100) : 100;
 
 const maxYearlyBudgetAmount = Math.max(
   ...Object.values(budgetVsCostByYear).flatMap(d => [d.abc, d.cost]),
@@ -51,14 +51,10 @@ const maxYearlyBudgetAmount = Math.max(
 // Realistic Y-Axis Ticks for Budget vs Cost Chart
 const budgetYAxisStep = 50_000_000;
 const budgetYAxisMax = Math.ceil(maxYearlyBudgetAmount / budgetYAxisStep) * budgetYAxisStep || 250_000_000;
-const budgetYAxisTicks = [
-  budgetYAxisMax,
-  budgetYAxisMax - budgetYAxisStep,
-  budgetYAxisMax - budgetYAxisStep * 2,
-  budgetYAxisMax - budgetYAxisStep * 3,
-  budgetYAxisMax - budgetYAxisStep * 4,
-  0
-].filter(v => v >= 0);
+const budgetYAxisTicks = Array.from(
+  { length: budgetYAxisMax / budgetYAxisStep + 1 },
+  (_, index) => budgetYAxisMax - index * budgetYAxisStep
+);
 
 // 1. Projects by Year (2018 to 2025)
 const yearsList = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
@@ -105,8 +101,8 @@ floodControlProjects.forEach(p => {
   }
 });
 const totalProjectsCount = floodControlProjects.length;
-const d1Pct = totalProjectsCount > 0 ? Math.round((d1Count / totalProjectsCount) * 100) : 82;
-const d2Pct = 100 - d1Pct;
+const d1Pct = totalProjectsCount > 0 ? Math.round((d1Count / totalProjectsCount) * 100) : 0;
+const d2Pct = totalProjectsCount > 0 ? Math.round((d2Count / totalProjectsCount) * 100) : 0;
 
 // 3. Types of Work Breakdown
 const typeCounts: Record<string, { count: number; cost: number }> = {};
@@ -126,7 +122,7 @@ const typeItems = [
   {
     name: 'Construction of Flood Mitigation Structure',
     label: 'Flood Mitigation Structure',
-    count: typeCounts['Construction of Flood Mitigation Structure']?.count || 20,
+    count: typeCounts['Construction of Flood Mitigation Structure']?.count || 0,
     cost: typeCounts['Construction of Flood Mitigation Structure']?.cost || 0,
     barClass: 'bg-sky-500',
     dotClass: 'bg-sky-500'
@@ -134,7 +130,7 @@ const typeItems = [
   {
     name: 'Construction of Drainage Structure',
     label: 'Drainage Structure',
-    count: typeCounts['Construction of Drainage Structure']?.count || 7,
+    count: typeCounts['Construction of Drainage Structure']?.count || 0,
     cost: typeCounts['Construction of Drainage Structure']?.cost || 0,
     barClass: 'bg-emerald-500',
     dotClass: 'bg-emerald-500'
@@ -142,7 +138,7 @@ const typeItems = [
   {
     name: 'Construction of Shore Protection Structure',
     label: 'Shore Protection Structure',
-    count: typeCounts['Construction of Shore Protection Structure']?.count || 4,
+    count: typeCounts['Construction of Shore Protection Structure']?.count || 0,
     cost: typeCounts['Construction of Shore Protection Structure']?.cost || 0,
     barClass: 'bg-amber-500',
     dotClass: 'bg-amber-500'
@@ -150,7 +146,7 @@ const typeItems = [
   {
     name: 'Construction of Slope Protection Structure',
     label: 'Slope Protection Structure',
-    count: typeCounts['Construction of Slope Protection Structure']?.count || 3,
+    count: typeCounts['Construction of Slope Protection Structure']?.count || 0,
     cost: typeCounts['Construction of Slope Protection Structure']?.cost || 0,
     barClass: 'bg-rose-500',
     dotClass: 'bg-rose-500'
@@ -183,13 +179,13 @@ const maxContractorCount = Math.max(...sortedTopContractors.map(c => c.count), 5
   <!-- Analytics Grid with 1x2 Featured Card + 2x2 Grid -->
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     
-    <!-- 1x2 Full-Width Card: Total Approved Budget vs Total Project Cost -->
+    <!-- 1x2 Full-Width Card: Total Approved Budget vs Total recorded contract cost -->
     <div class="lg:col-span-2 bg-white p-6 rounded-none border border-slate-200 shadow-2xs flex flex-col justify-between">
       <div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-3 border-b border-slate-200 gap-2">
           <div>
-            <h3 class="text-lg font-semibold text-slate-900 tracking-tight">Total Approved Budget vs. Total Project Cost</h3>
-            <p class="text-sm text-slate-500 mt-0.5">Financial comparison of Approved Budget for Contract (ABC) against Actual Contract Cost</p>
+            <h3 class="text-lg font-semibold text-slate-900 tracking-tight">Total Approved Budget vs. Total recorded contract cost</h3>
+            <p class="text-sm text-slate-500 mt-0.5">Financial comparison of Approved Budget for Contract (ABC) against recorded contract cost</p>
           </div>
         </div>
 
@@ -203,42 +199,42 @@ const maxContractorCount = Math.max(...sortedTopContractors.map(c => c.count), 5
               {formatPHP(totalABC)}
             </div>
             <div class="text-xs text-slate-500 font-medium mt-1">
-              Maximum allocated project funding
+              Recorded approved budget for contract
             </div>
           </div>
 
           <div class="p-4 rounded-none bg-sky-50/60 border border-sky-100">
             <div class="flex items-center justify-between">
-              <span class="text-xs uppercase font-semibold text-sky-700 tracking-wider">Total Project Cost</span> 
+              <span class="text-xs uppercase font-semibold text-sky-700 tracking-wider">Total recorded contract cost</span>
             </div>
             <div class="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-2">
               {formatPHP(totalContractCost)}
             </div>
             <div class="text-xs text-slate-500 font-medium mt-1">
-              Actual contracted expenditure
+              Sum of captured contract values
             </div>
           </div>
 
           <div class="p-4 rounded-none bg-emerald-50/60 border border-emerald-100">
             <div class="flex items-center justify-between">
-              <span class="text-xs uppercase font-semibold text-emerald-700 tracking-wider">Net Savings / Difference</span>
+              <span class="text-xs uppercase font-semibold text-emerald-700 tracking-wider">ABC minus contract cost</span>
               <span class="px-1.5 py-0.5 text-xs font-mono font-semibold bg-emerald-100 text-emerald-800 rounded-none">
-                -{totalSavingsPct.toFixed(1)}% Cost
+                {budgetDifferencePct.toFixed(1)}% of ABC
               </span>
             </div>
             <div class="text-xl sm:text-2xl font-bold font-mono text-emerald-700 mt-2">
               {formatPHP(totalVariance)}
             </div>
             <div class="text-xs text-slate-500 font-medium mt-1">
-              Awarded under approved budget ceiling
+              Difference between recorded ABC and contract cost
             </div>
           </div>
         </div>
 
         <!-- Realistic Chart Plotting Area with Left Y-Axis Ticks & Gridlines -->
-        <div class="flex gap-3 pt-4 pb-2">
+        <div id="fc-budget-plot" data-fc-chart-scroll role="region" aria-label="Budget comparison chart" tabindex="0" class="flex gap-3 pt-4 pb-2 overflow-x-auto focus-visible:outline-2 focus-visible:outline-sky-700">
           <!-- Left Y-Axis Scale Ticks -->
-          <div class="flex flex-col justify-between items-end text-xs font-mono text-slate-500 h-60 py-0.5 select-none pr-2 shrink-0 border-r border-slate-200">
+          <div id="fc-budget-y-axis" class="flex flex-col justify-between items-end text-xs font-mono text-slate-500 h-60 py-0.5 select-none pr-2 shrink-0 border-r border-slate-200">
             {budgetYAxisTicks.map(tick => (
               <span class="leading-none">{formatCompactPHP(tick)}</span>
             ))}
@@ -280,7 +276,7 @@ const maxContractorCount = Math.max(...sortedTopContractors.map(c => c.count), 5
                       <div
                         class="w-1/2 max-w-[28px] bg-sky-500 hover:bg-sky-600 transition-colors cursor-pointer rounded-none"
                         style={`height: ${costHeight}%;`}
-                        title={`${yr} Actual Contract Cost: ${formatPHP(data.cost)} (${data.count} projects)`}
+                        title={`${yr} Recorded contract cost: ${formatPHP(data.cost)} (${data.count} projects)`}
                       ></div>
                     </div>
 
@@ -308,8 +304,8 @@ const maxContractorCount = Math.max(...sortedTopContractors.map(c => c.count), 5
           </span>
         </div>
         <div class="flex items-center gap-2 font-mono text-xs sm:text-sm text-slate-700">
-          <span>Overall Budget Utilization:</span>
-          <span class="font-bold text-slate-900">{overallUtilizationPct}%</span>
+          <span>Recorded contract cost / ABC:</span>
+          <span class="font-bold text-slate-900">{contractBudgetRatioPct}%</span>
         </div>
       </div>
     </div>
@@ -328,7 +324,7 @@ const maxContractorCount = Math.max(...sortedTopContractors.map(c => c.count), 5
         </div>
 
         <!-- Realistic Chart Plotting Area with Y-Axis -->
-        <div class="flex gap-3 pt-4 pb-2">
+        <div data-fc-chart-scroll role="region" aria-label="Projects by year chart" tabindex="0" class="flex gap-3 pt-4 pb-2 overflow-x-auto focus-visible:outline-2 focus-visible:outline-sky-700">
           <!-- Left Y-Axis Scale Ticks -->
           <div class="flex flex-col justify-between items-end text-xs font-mono text-slate-500 h-52 py-0.5 select-none pr-2 shrink-0 border-r border-slate-200">
             {countYAxisTicks.map(tick => (
@@ -386,7 +382,7 @@ const maxContractorCount = Math.max(...sortedTopContractors.map(c => c.count), 5
         <div class="flex items-center justify-between mb-6 pb-3 border-b border-slate-100">
           <div>
             <h3 class="text-lg font-semibold text-slate-900 tracking-tight">District Distribution</h3>
-            <p class="text-sm text-slate-500 mt-0.5">District 1 (West Coast) vs District 2 (East Coast)</p>
+            <p class="text-sm text-slate-500 mt-0.5">District 1 vs District 2</p>
           </div>
           <span class="px-3 py-1 text-sm font-medium rounded-none bg-slate-100 text-slate-700 font-mono">
             2 Districts
@@ -417,7 +413,7 @@ const maxContractorCount = Math.max(...sortedTopContractors.map(c => c.count), 5
             <!-- District 1 Card -->
             <div class="p-4 rounded-none bg-sky-50/60 border border-sky-100 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs uppercase font-semibold text-sky-700 tracking-wider">District 1 (West Coast)</span>
+                <span class="text-xs uppercase font-semibold text-sky-700 tracking-wider">District 1</span>
                 <span class="px-2 py-0.5 text-xs font-mono font-semibold bg-sky-100 text-sky-800 rounded-none">
                   {d1Count} Projects
                 </span>
@@ -426,14 +422,14 @@ const maxContractorCount = Math.max(...sortedTopContractors.map(c => c.count), 5
                 {formatPHP(d1Cost)}
               </div>
               <div class="text-xs text-slate-500 font-medium">
-                {d1Pct}% of total allocation
+                {d1Pct}% of captured projects
               </div>
             </div>
 
             <!-- District 2 Card -->
             <div class="p-4 rounded-none bg-rose-50/60 border border-rose-100 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs uppercase font-semibold text-rose-700 tracking-wider">District 2 (East Coast)</span>
+                <span class="text-xs uppercase font-semibold text-rose-700 tracking-wider">District 2</span>
                 <span class="px-2 py-0.5 text-xs font-mono font-semibold bg-rose-100 text-rose-800 rounded-none">
                   {d2Count} Projects
                 </span>
@@ -442,7 +438,7 @@ const maxContractorCount = Math.max(...sortedTopContractors.map(c => c.count), 5
                 {formatPHP(d2Cost)}
               </div>
               <div class="text-xs text-slate-500 font-medium">
-                {d2Pct}% of total allocation
+                {d2Pct}% of captured projects
               </div>
             </div>
           </div>
@@ -598,10 +594,25 @@ const maxContractorCount = Math.max(...sortedTopContractors.map(c => c.count), 5
 
 <script>
   function initChartsScript() {
+    document.querySelectorAll<HTMLElement>('[data-fc-chart-scroll]').forEach(region => {
+      if (region.dataset.panBound) return;
+      region.dataset.panBound = 'true';
+      region.addEventListener('keydown', event => {
+        if (event.target !== region || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || region.scrollWidth <= region.clientWidth) return;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          region.scrollLeft += event.key === 'ArrowRight' ? 80 : -80;
+        } else if (event.key === 'Home' || event.key === 'End') {
+          event.preventDefault();
+          region.scrollLeft = event.key === 'Home' ? 0 : region.scrollWidth;
+        }
+      });
+    });
     const btn = document.getElementById('fc-goto-table-btn');
-    if (btn) {
+    if (btn && !btn.dataset.tableBound) {
+      btn.dataset.tableBound = 'true';
       btn.addEventListener('click', () => {
-        const tableTabBtn = document.getElementById('fc-tab-table');
+        const tableTabBtn = document.getElementById('fc-viewmode-table');
         if (tableTabBtn) tableTabBtn.click();
       });
     }

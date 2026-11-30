@@ -1,7 +1,7 @@
 ---
 import HotlineCard from '../HotlineCard.astro';
 
-// Official Zamboanga City Emergency Hotlines (Deduplicated)
+// Zamboanga City Emergency Contacts (Deduplicated)
 const hotlines = [
   {
     agency: 'NATIONAL EMERGENCY*',
@@ -11,7 +11,7 @@ const hotlines = [
   },
   {
     agency: 'ZCDRRMO / RESCUE',
-    phone: '(062) 995-9601',
+    phone: '(062) 955-9601',
     icon: 'shield',
     color: 'emerald',
   },
@@ -36,20 +36,20 @@ const hotlines = [
 ];
 ---
 
-<section class="py-16 md:py-24 bg-white border-t border-slate-100 font-sans">
+<section id="home-emergency-hotlines" class="py-16 md:py-24 bg-white border-t border-slate-100 font-sans">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px] w-full">
     
     <!-- Section Header -->
     <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-red-50 text-red-700 text-xs font-bold uppercase tracking-wider mb-3 border border-red-200 rounded-[2px]">
-        <span>Official Zamboanga City Emergency Hotlines</span>
+        <span>Zamboanga City Emergency Contacts</span>
       </div>
 
       <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
         Emergency Hotlines
       </h2>
       <p class="text-slate-600 text-sm sm:text-base font-normal leading-relaxed">
-        Save these verified Zamboanga numbers before you need them. Tap any card to call directly.
+        The 2026 city charter lists the rescue line below. Other contacts need current source confirmation. Tap a card to call.
       </p>
     </div>
 
@@ -83,7 +83,10 @@ const hotlines = [
 
 <script>
   function setupPhoneCopying() {
-    document.body.addEventListener('click', async (e) => {
+    const section = document.getElementById('home-emergency-hotlines');
+    if (!section || section.dataset.phoneCopyBound) return;
+    section.dataset.phoneCopyBound = 'true';
+    section.addEventListener('click', async (e) => {
       const target = (e.target as HTMLElement).closest('[data-copy-phone]') as HTMLElement | null;
       if (!target) return;
       
@@ -139,10 +142,7 @@ const hotlines = [
     }, 2500);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupPhoneCopying);
-  } else {
-    setupPhoneCopying();
-  }
+  document.addEventListener('astro:page-load', setupPhoneCopying);
+  if (document.readyState !== 'loading') setupPhoneCopying();
 </script>
 

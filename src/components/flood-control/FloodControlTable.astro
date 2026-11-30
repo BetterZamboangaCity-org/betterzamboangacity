@@ -6,7 +6,7 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
     <div>
       <h2 class="text-base font-semibold text-slate-900 tracking-tight flex items-center gap-2">
-        <svg class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg class="w-4 h-4 text-sky-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
         <span>Infrastructure Projects Directory</span>
@@ -28,31 +28,52 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
     <table class="w-full text-left border-collapse font-sans text-xs sm:text-sm">
       <thead>
         <tr class="bg-slate-50 border-b border-slate-200/80 font-semibold uppercase tracking-wider text-slate-600 text-xs">
-          <th scope="col" class="py-3.5 px-4 w-[32%] cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="description">
-            <div class="flex items-center gap-1">
-              <span>Project Description</span>
-              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
-              </svg>
-            </div>
+          <th scope="col" class="py-3.5 px-4 w-[32%] cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="description" aria-sort="none">
+            <button type="button" aria-label="Sort by Project Description" class="w-full text-inherit [text-align:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-700">
+              <div class="flex items-center gap-1">
+                <span>Project Description</span>
+                <svg class="w-3.5 h-3.5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                </svg>
+              </div>
+
+            </button>
           </th>
-          <th scope="col" class="py-3.5 px-2.5 w-16 cursor-pointer hover:bg-slate-100/80 transition-colors text-center" data-sort="year">
-            Year
+          <th scope="col" class="py-3.5 px-2.5 w-16 cursor-pointer hover:bg-slate-100/80 transition-colors text-center" data-sort="year" aria-sort="none">
+            <button type="button" aria-label="Sort by Year" class="w-full text-inherit [text-align:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-700">
+              Year
+
+            </button>
           </th>
-          <th scope="col" class="py-3.5 px-3 w-28 cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="district">
-            District
+          <th scope="col" class="py-3.5 px-3 w-28 cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="district" aria-sort="none">
+            <button type="button" aria-label="Sort by District" class="w-full text-inherit [text-align:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-700">
+              District
+
+            </button>
           </th>
-          <th scope="col" class="py-3.5 px-3 w-28 cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="barangay">
-            Barangay
+          <th scope="col" class="py-3.5 px-3 w-28 cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="barangay" aria-sort="none">
+            <button type="button" aria-label="Sort by Barangay" class="w-full text-inherit [text-align:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-700">
+              Barangay
+
+            </button>
           </th>
-          <th scope="col" class="py-3.5 px-3.5 w-[20%] whitespace-nowrap cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="type">
-            Type of Work
+          <th scope="col" class="py-3.5 px-3.5 w-[20%] whitespace-nowrap cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="type" aria-sort="none">
+            <button type="button" aria-label="Sort by Type of Work" class="w-full text-inherit [text-align:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-700">
+              Type of Work
+
+            </button>
           </th>
-          <th scope="col" class="py-3.5 px-3.5 w-[20%] whitespace-nowrap cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="contractor">
-            Contractor
+          <th scope="col" class="py-3.5 px-3.5 w-[20%] whitespace-nowrap cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="contractor" aria-sort="none">
+            <button type="button" aria-label="Sort by Contractor" class="w-full text-inherit [text-align:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-700">
+              Contractor
+
+            </button>
           </th>
-          <th scope="col" class="py-3.5 px-3.5 text-right w-36 whitespace-nowrap cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="cost">
-            Contract Cost
+          <th scope="col" class="py-3.5 px-3.5 text-right w-36 whitespace-nowrap cursor-pointer hover:bg-slate-100/80 transition-colors" data-sort="cost" aria-sort="none">
+            <button type="button" aria-label="Sort by Contract Cost" class="w-full text-inherit [text-align:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-700">
+              Contract Cost
+
+            </button>
           </th>
         </tr>
       </thead>
@@ -62,7 +83,7 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
           const formattedCost = formatPHP(p.contractCost);
           const formattedAbc = p.abc ? formatPHP(p.abc) : 'N/A';
           return (
-            <tr 
+            <tr
               class="fc-row hover:bg-sky-50/40 cursor-pointer transition-colors group"
               data-desc={p.description.toLowerCase()}
               data-contractor={(p.contractor || '').toLowerCase()}
@@ -72,15 +93,17 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
               data-type={p.typeOfWork}
               data-cost={p.contractCost.toString()}
               data-title={p.description}
+              data-project-id={p.projectID}
+              data-contract-id={p.contractID}
               data-cost-formatted={formattedCost}
               data-abc-formatted={formattedAbc}
-              data-office={p.implementingOffice || 'Zamboanga City 2nd District Engineering Office'}
+              data-office={p.implementingOffice || 'Office not recorded'}
             >
               <!-- Description -->
               <td class="py-3.5 px-3.5">
-                <div class="font-medium text-slate-900 text-sm leading-snug group-hover:text-sky-700 transition-colors">
+                <button type="button" aria-label={`${p.description}. Inspect project ${p.projectID}`} class="text-left font-medium text-slate-900 text-sm leading-snug group-hover:text-sky-700 transition-colors focus-visible:outline-2 focus-visible:outline-sky-700">
                   {p.description}
-                </div>
+                </button>
               </td>
 
               <!-- Year -->
@@ -155,7 +178,7 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
   </div>
 
   <!-- Empty state message -->
-  <div id="fc-table-empty" class="hidden p-8 text-center text-slate-400 space-y-2">
+  <div id="fc-table-empty" class="hidden p-8 text-center text-slate-600 space-y-2">
     <svg class="w-10 h-10 mx-auto text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
@@ -172,7 +195,10 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
     const nextBtn = document.getElementById('fc-page-next') as HTMLButtonElement | null;
     const pageStatusEl = document.getElementById('fc-page-status');
 
-    if (!tbody) return;
+    if (!tbody || tbody.dataset.tableBound) return;
+    tbody.dataset.tableBound = 'true';
+    const controller = new AbortController();
+    document.addEventListener('astro:before-swap', () => controller.abort(), { once: true });
 
     const rows = Array.from(tbody.querySelectorAll('.fc-row')) as HTMLElement[];
     const totalCount = rows.length;
@@ -194,9 +220,9 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
         const year = row.getAttribute('data-year') || '';
         const type = row.getAttribute('data-type') || '';
 
-        const matchSearch = !currentQuery || 
-          desc.includes(currentQuery) || 
-          contractor.includes(currentQuery) || 
+        const matchSearch = !currentQuery ||
+          desc.includes(currentQuery) ||
+          contractor.includes(currentQuery) ||
           barangay.includes(currentQuery);
 
         const matchDistrict = !currentDistrict || district === currentDistrict;
@@ -267,7 +293,7 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
       currentQuery = d?.query || '';
       currentPage = 1;
       updatePagination();
-    });
+    }, { signal: controller.signal });
 
     window.addEventListener('fc-filter-update', (e: Event) => {
       const customEvent = e as CustomEvent<{ district?: string; year?: string; type?: string }>;
@@ -277,12 +303,15 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
       currentType = d?.type || '';
       currentPage = 1;
       updatePagination();
-    });
+    }, { signal: controller.signal });
 
     // Row Click Inspection Event
     rows.forEach(row => {
       row.addEventListener('click', () => {
+        row.querySelector('button')?.focus();
         const d = {
+          projectID: row.getAttribute('data-project-id') || '',
+          contractID: row.getAttribute('data-contract-id') || '',
           title: row.getAttribute('data-title') || '',
           district: row.getAttribute('data-district') || '',
           year: row.getAttribute('data-year') || '',
@@ -291,7 +320,7 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
           abc: row.getAttribute('data-abc-formatted') || '',
           barangay: row.getAttribute('data-barangay') || '',
           contractor: row.getAttribute('data-contractor') || '',
-          implementingOffice: row.getAttribute('data-office') || 'Zamboanga City 2nd District Engineering Office'
+          implementingOffice: row.getAttribute('data-office') || 'Office not recorded'
         };
 
         window.dispatchEvent(new CustomEvent('fc-open-modal', { detail: d }));
@@ -315,6 +344,7 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
           sortAsc = true;
         }
 
+        thEls.forEach(column => column.setAttribute('aria-sort', column === th ? (sortAsc ? 'ascending' : 'descending') : 'none'));
         rows.sort((a, b) => {
           let valA = '';
           let valB = '';

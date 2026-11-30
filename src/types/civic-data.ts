@@ -31,6 +31,8 @@ export interface Barangay {
   hallAddress?: string;
   phone?: string;
   psgcUrl?: string;
+  sourceName?: string;
+  populationYear?: number;
 }
 
 export interface EmergencyFacility {

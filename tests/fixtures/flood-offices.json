@@ -1,0 +1,246 @@
+{
+  "sourceFiles": [
+    "src/content/Flood-control/flood-control-district 1.csv",
+    "src/content/Flood-control/flood-control-district 2.csv"
+  ],
+  "rows": [
+    {
+      "id": "6f1e5d69-3727-4316-aeeb-dfa6ec1ee070",
+      "projectID": "P00732473MN",
+      "contractID": "23JA0039",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "9ddd8508-9000-4b17-b7c2-f15d945b0734",
+      "projectID": "P00833572MN",
+      "contractID": "24JA0023",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "a01bf3c9-9ca9-4ce5-93f3-bb54c873ef60",
+      "projectID": "P00522042MN",
+      "contractID": "21J00043",
+      "implementingOffice": "Region IX",
+      "district": "District 1"
+    },
+    {
+      "id": "da029bd6-9564-40b0-95f1-3c072c52bafd",
+      "projectID": "P00833577MN",
+      "contractID": "24JA0028",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "aa1cba67-f3c2-4625-9b7a-a125c724d3e8",
+      "projectID": "P00721591MN",
+      "contractID": "23JA0057",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "da748328-d6f7-4a74-a1be-6ef817d68c6d",
+      "projectID": "P00522033MN",
+      "contractID": "21J00002",
+      "implementingOffice": "Region IX",
+      "district": "District 1"
+    },
+    {
+      "id": "cb4a161e-682e-4a36-81f4-33652efafa4a",
+      "projectID": "P00522144MN",
+      "contractID": "21JA0123",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "5fa12e46-be05-4afa-9ce8-e7d515cbaac2",
+      "projectID": "P00732472MN",
+      "contractID": "23JA0040",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "c0cec102-3a9e-40ba-9544-af5dd1392828",
+      "projectID": "P00732470MN",
+      "contractID": "23JA0037",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "85f25388-bdcc-4685-8dc6-eabf6997ace9",
+      "projectID": "P00732471MN",
+      "contractID": "23JA0041",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "1f24f046-21bc-41da-934c-6c15beed6275",
+      "projectID": "P00835858MN",
+      "contractID": "24JA0071",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "334a9b84-77a7-4d7a-9fe7-d68116013c99",
+      "projectID": "P00223199MN",
+      "contractID": "18J00009",
+      "implementingOffice": "Region IX",
+      "district": "District 1"
+    },
+    {
+      "id": "56bd991d-bc55-432e-b0cd-50c39840f078",
+      "projectID": "P00721356MN",
+      "contractID": "23JA0015",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "c58b546c-5b7e-42c1-a6ab-510c3153772a",
+      "projectID": "P00522141MN",
+      "contractID": "21JA0017",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "e3c93c8d-2ecb-4182-8c5e-58eabfd310a3",
+      "projectID": "P00522041MN",
+      "contractID": "21JA0122",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "b4ca6364-421d-4ffe-8a30-63cadabe5a8b",
+      "projectID": "P00721593MN",
+      "contractID": "23JA0016",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "ae9f4393-b5f8-4ff0-ad68-85ca10c22e1a",
+      "projectID": "P00734016MN",
+      "contractID": "23JA0067",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "4a213962-34e0-48a7-82ed-5ff8eabedb90",
+      "projectID": "P00630565MN",
+      "contractID": "22JA0021",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "184405af-03d1-43f2-ab63-7b69970da910",
+      "projectID": "P00631082MN",
+      "contractID": "22JA0005",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "fe09262f-774f-472d-9044-7c99049bd1ce",
+      "projectID": "P00721358MN",
+      "contractID": "23JA0017",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "7afcc09a-8048-418b-b5f0-acc98824314a",
+      "projectID": "P00620110MN",
+      "contractID": "22JA0011",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "b6a6bc0e-314f-42d3-8f5e-535138ea32c7",
+      "projectID": "P00721354MN",
+      "contractID": "23JA0014",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "ae5037a7-4f6a-41a5-aee1-e24b4ed49c08",
+      "projectID": "P00732469MN",
+      "contractID": "23JA0038",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "c5e444a3-91e7-4d2f-9950-28fa4895d70a",
+      "projectID": "P00620109MN",
+      "contractID": "22JA0017",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "c5c19e28-41cd-449c-83e1-e3206cffd74f",
+      "projectID": "P00631081MN",
+      "contractID": "22JA0004",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "25457575-d6e5-4cea-b262-0b4293907796",
+      "projectID": "P00734014MN",
+      "contractID": "23JA0068",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "b62a5216-20f3-4880-81fe-a9ec56d4ac07",
+      "projectID": "P00620107MN",
+      "contractID": "22JA0009",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 1"
+    },
+    {
+      "id": "fac68b82-14b3-4d3a-ab28-82612e7ada93",
+      "projectID": "P00522142MN",
+      "contractID": "21JA0047",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 2"
+    },
+    {
+      "id": "ecde2f99-7901-43d2-99ca-6619e4b8c5d2",
+      "projectID": "P00732476MN",
+      "contractID": "23JA0043",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 2"
+    },
+    {
+      "id": "4a27c019-69d7-4807-afd8-1e17605b859c",
+      "projectID": "P00732474MN",
+      "contractID": "23JA0044",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 2"
+    },
+    {
+      "id": "893e3bfd-2649-4313-88fa-69a8461a1a2b",
+      "projectID": "P00620260MN",
+      "contractID": "22JA0023",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 2"
+    },
+    {
+      "id": "9b5929bd-9e52-46bf-b9a2-11bcb1bda9ff",
+      "projectID": "P00631079MN",
+      "contractID": "22JA0040",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 2"
+    },
+    {
+      "id": "6328fe1e-e596-4899-9486-6c408e8eb14f",
+      "projectID": "P00631077MN",
+      "contractID": "22JA0038",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 2"
+    },
+    {
+      "id": "382a3092-96ba-441a-b597-4a1fc43fe8ff",
+      "projectID": "P00631080MN",
+      "contractID": "22JA0041",
+      "implementingOffice": "Zamboanga City 2nd District Engineering Office",
+      "district": "District 2"
+    }
+  ]
+}

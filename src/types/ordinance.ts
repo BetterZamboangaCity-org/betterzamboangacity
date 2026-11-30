@@ -29,6 +29,7 @@ export interface Ordinance {
   target_audience?: string[];
   search_keywords?: string[];
   categories?: string[];
+  ordinance_category_links?: { ordinance_categories?: { name?: string | null } | null }[];
   governing_agency?: string | null;
   confidence_score?: number;
   pdf_url?: string | null;

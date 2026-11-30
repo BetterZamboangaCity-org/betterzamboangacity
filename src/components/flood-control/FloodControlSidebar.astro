@@ -17,10 +17,10 @@ floodControlProjects.forEach(p => {
 });
 
 const typeList = [
-  { name: 'Flood Mitigation', count: typeCounts['Flood Mitigation'] || 20, color: 'bg-sky-500' },
-  { name: 'Drainage Structure', count: typeCounts['Drainage Structure'] || 7, color: 'bg-emerald-500' },
-  { name: 'Shore Protection', count: typeCounts['Shore Protection'] || 4, color: 'bg-amber-500' },
-  { name: 'Slope Protection', count: typeCounts['Slope Protection'] || 3, color: 'bg-rose-500' },
+  { name: 'Flood Mitigation', count: typeCounts['Flood Mitigation'] || 0, color: 'bg-sky-500' },
+  { name: 'Drainage Structure', count: typeCounts['Drainage Structure'] || 0, color: 'bg-emerald-500' },
+  { name: 'Shore Protection', count: typeCounts['Shore Protection'] || 0, color: 'bg-amber-500' },
+  { name: 'Slope Protection', count: typeCounts['Slope Protection'] || 0, color: 'bg-rose-500' },
 ];
 
 // Top Contractors Leaderboard
@@ -42,7 +42,7 @@ const topContractors = Object.entries(contractorCounts)
   <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs p-5 space-y-4">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
       <h3 class="text-sm font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-        <svg class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg class="w-4 h-4 text-sky-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
         </svg>
         <span>Filter Facets</span>
@@ -50,7 +50,7 @@ const topContractors = Object.entries(contractorCounts)
       <button 
         id="fc-sidebar-reset-btn"
         type="button"
-        class="text-xs font-medium text-sky-600 hover:text-sky-800 transition-colors cursor-pointer"
+        class="text-xs font-medium text-sky-700 hover:text-sky-800 transition-colors cursor-pointer"
       >
         Reset Filters
       </button>
@@ -119,14 +119,14 @@ const topContractors = Object.entries(contractorCounts)
     <!-- District Budget Allocation Ratio Card -->
     <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs p-5 space-y-4">
       <h3 class="text-sm font-semibold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">
-        District Budget Breakdown
+        Project distribution by district
       </h3>
       
       <div class="space-y-4">
         <!-- District 1 -->
         <div class="space-y-1.5">
           <div class="flex justify-between items-center text-sm">
-            <span class="font-medium text-slate-900">District 1 (West Coast)</span>
+            <span class="font-medium text-slate-900">District 1</span>
             <span class="font-mono font-semibold text-slate-900">{formatPHP(stats.district1Cost)}</span>
           </div>
           <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
@@ -134,14 +134,14 @@ const topContractors = Object.entries(contractorCounts)
           </div>
           <div class="flex justify-between text-xs text-slate-500 font-mono">
             <span>{stats.district1Count} Projects</span>
-            <span>{Math.round((stats.district1Count / stats.totalProjects) * 100)}% Share</span>
+            <span>{Math.round((stats.district1Count / stats.totalProjects) * 100)}% of captured projects</span>
           </div>
         </div>
 
         <!-- District 2 -->
         <div class="space-y-1.5">
           <div class="flex justify-between items-center text-sm">
-            <span class="font-medium text-slate-900">District 2 (East Coast)</span>
+            <span class="font-medium text-slate-900">District 2</span>
             <span class="font-mono font-semibold text-slate-900">{formatPHP(stats.district2Cost)}</span>
           </div>
           <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
@@ -149,7 +149,7 @@ const topContractors = Object.entries(contractorCounts)
           </div>
           <div class="flex justify-between text-xs text-slate-500 font-mono">
             <span>{stats.district2Count} Projects</span>
-            <span>{Math.round((stats.district2Count / stats.totalProjects) * 100)}% Share</span>
+            <span>{Math.round((stats.district2Count / stats.totalProjects) * 100)}% of captured projects</span>
           </div>
         </div>
       </div>
@@ -210,6 +210,11 @@ const topContractors = Object.entries(contractorCounts)
 
 <script>
   function initSidebarScript() {
+    const root = document.getElementById('fc-sidebar-reset-btn')?.closest('aside');
+    if (!root || root.dataset.sidebarBound) return;
+    root.dataset.sidebarBound = 'true';
+    const controller = new AbortController();
+    document.addEventListener('astro:before-swap', () => controller.abort(), { once: true, signal: controller.signal });
     const districtBtns = document.querySelectorAll('.fc-district-btn');
     const yearSelect = document.getElementById('fc-sidebar-year-select') as HTMLSelectElement | null;
     const typeSelect = document.getElementById('fc-sidebar-type-select') as HTMLSelectElement | null;
@@ -289,7 +294,7 @@ const topContractors = Object.entries(contractorCounts)
           extraWidgets.classList.add('hidden');
         }
       }
-    });
+    }, { signal: controller.signal });
   }
 
   document.addEventListener('astro:page-load', initSidebarScript);

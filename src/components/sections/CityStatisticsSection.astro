@@ -58,7 +58,7 @@ const stats = [
   {
     label: 'POLITICAL SUBDIVISIONS',
     value: `${barangaysCount} Barangays`,
-    subtext: '38 West Coast & 60 East Coast Communities (2 Districts)',
+    subtext: `${barangaysRes.data.filter(record => record.district === 1).length} in District 1 & ${barangaysRes.data.filter(record => record.district === 2).length} in District 2`,
     icon: 'barangays',
     href: '/government/barangays',
     color: 'amber',

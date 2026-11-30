@@ -149,7 +149,7 @@ export const OrdinancePreviewModal: React.FC<Props> = ({
         {/* Modal Footer */}
         <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
           <span className="text-[11px] font-semibold text-slate-500">
-            Sourced from Ley De Zamboanga (by Chex)
+            Sourced from Ley De Zamboanga (by BetterZamboangaCity Volunteers)
           </span>
           <button
             type="button"

@@ -16,7 +16,7 @@ export const OrdinancePagination: React.FC<Props> = ({
   if (totalPages <= 1) return null;
 
   return (
-    <div className="p-4 border-t border-slate-200 flex items-center justify-between text-xs font-semibold bg-slate-50/50">
+    <div className="p-4 border-t border-slate-200 flex flex-wrap gap-3 items-center justify-between text-xs font-semibold bg-slate-50/50">
       <span className="text-slate-500">
         Page {currentPage} of {totalPages} ({totalEntriesCount} total entries)
       </span>

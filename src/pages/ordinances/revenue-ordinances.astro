@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import OrdinanceExplorer from '../../components/ordinances/OrdinanceExplorer';
 ---
 
-<Layout title="Revenue Ordinances - Zamboanga City Ordinances" description="Browse Zamboanga City revenue ordinance records covering local taxes, fees, and revenue measures." mainClass="grow bg-slate-50 font-sans pb-16">
+<Layout title="Revenue Subjects (Partial) - Better Zamboanga City" description="Browse records tagged Taxation and Revenue by the captured source. This partial subject view is not a complete legal revenue inventory." mainClass="grow bg-slate-50 font-sans pb-16">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen max-w-[1600px] w-full space-y-10">
     <!-- Page Header -->
     <div class="text-center max-w-3xl mx-auto space-y-4">
@@ -11,14 +11,15 @@ import OrdinanceExplorer from '../../components/ordinances/OrdinanceExplorer';
         Local Taxes & Revenue Code
       </span>
       <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-        Revenue Ordinances
+        Revenue Subjects (Partial)
       </h1>
       <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-        Browse local tax measures, fee schedules, municipal revenue codes, and assessment frameworks enacted by Zamboanga City.
+        This view contains the source’s Taxation &amp; Revenue subject tags. It does not certify legal ordinance type or complete coverage. Check the city’s published revenue records for the official inventory.
       </p>
     </div>
 
     <!-- Directory Table Component -->
     <OrdinanceExplorer initialCategory="revenue" client:load />
+    <p class="text-sm text-slate-700"><a class="text-blue-700 underline" href="https://zamboangacity.gov.ph/revenue/" target="_blank" rel="noopener noreferrer">City revenue records</a>. Source checked 30 November 2026. The linked inventory is separate from this partial subject view.</p>
   </div>
 </Layout>

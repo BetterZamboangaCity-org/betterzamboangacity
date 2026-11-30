@@ -140,7 +140,7 @@ export const OrdinanceTable: React.FC<Props> = ({
                       <span className="font-semibold text-slate-800">Year:</span> {String(ord.ordinance_year || '')}
                     </div>
                   )}
-                  <div className="text-[11px] font-bold text-[#1A9714] mt-0.5">
+                  <div className="text-[11px] font-bold text-emerald-700 mt-0.5">
                     {ord.active_status || 'Active'}
                   </div>
                 </td>

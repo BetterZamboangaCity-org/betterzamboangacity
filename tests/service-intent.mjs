@@ -1,11 +1,24 @@
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import { launchBrowser } from './browser.mjs';
 import { mkdir } from 'node:fs/promises';
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4321';
-const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chrome' });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
+  const visit = async (url) => {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+  };
+  const traverse = async (direction) => {
+    await page.evaluate(() => {
+      window.__historyReady = false;
+      document.addEventListener('astro:page-load', () => { window.__historyReady = true; }, { once: true });
+    });
+    await page[direction]({ waitUntil: 'commit' });
+    await page.waitForFunction(() => window.__historyReady === true);
+  };
   const hydrationErrors = [];
   page.on('console', (message) => {
     if (/hydration|hydrating|server rendered/i.test(message.text())) hydrationErrors.push(message.text());
@@ -14,7 +27,7 @@ try {
   const queryInput = () => page.getByRole('textbox', { name: 'Search city services', exact: true });
   const categoryHeadings = () => page.locator('#main-content').getByRole('heading', { level: 3 }).allTextContents();
   const checkSearch = async (path, search, expected) => {
-    await page.goto(baseURL + path);
+    await visit(baseURL + path);
     await queryInput().waitFor();
     await page.waitForFunction((value) => document.querySelector('input[aria-label="Search city services"]')?.value === value, search);
     assert.equal(await queryInput().inputValue(), search);
@@ -41,44 +54,45 @@ try {
     ['Health and Wellness', 'Health & Wellness'],
   ];
   for (const [category, title] of categories) {
-    await page.goto(`${baseURL}/services?category=${encodeURIComponent(category)}`);
+    await visit(`${baseURL}/services?category=${encodeURIComponent(category)}`);
     await page.getByRole('status').filter({ hasText: '1 matching category' }).waitFor();
     assert.deepEqual(await categoryHeadings(), [title]);
   }
   await checkSearch('/services?search=tax&q=birth', 'tax', 'Taxation & Payments');
-  await page.goto(baseURL + '/services?search=unlisted-service');
+  await visit(baseURL + '/services?search=unlisted-service');
   await page.getByRole('heading', { name: 'No indexed services found' }).waitFor();
   await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
   assert.equal((await categoryHeadings()).length, 10);
   assert.equal(new URL(page.url()).search, '');
-  await page.goto(baseURL + '/services?category=not-a-real-category');
+  await visit(baseURL + '/services?category=not-a-real-category');
   await page.getByRole('heading', { name: 'No indexed services found' }).waitFor();
   assert.match(await page.getByRole('status').textContent(), /not-a-real-category/);
   await page.getByRole('button', { name: 'Browse all services', exact: true }).click();
   await queryInput().fill('health certificate');
+  await page.waitForURL(url => url.searchParams.get('search') === 'health certificate', { waitUntil: 'commit' });
   assert.equal(new URL(page.url()).searchParams.get('search'), 'health certificate');
   await page.reload();
   await page.waitForFunction(() => document.querySelector('input[aria-label="Search city services"]')?.value === 'health certificate');
   assert.deepEqual(await categoryHeadings(), ['Health & Wellness']);
 
-  await page.goto(baseURL);
+  await visit(baseURL);
   await page.getByRole('textbox', { name: 'Search for city services', exact: true }).fill('birth certificate');
   await page.getByRole('button', { name: 'Submit search', exact: true }).click();
-  await page.waitForURL((url) => url.pathname === '/services' && url.searchParams.get('search') === 'birth certificate');
+  await page.waitForURL((url) => url.pathname === '/services' && url.searchParams.get('search') === 'birth certificate', { waitUntil: 'commit' });
   await page.waitForFunction(() => document.querySelector('input[aria-label="Search city services"]')?.value === 'birth certificate');
   assert.deepEqual(await categoryHeadings(), ['Certificates & Vital Records']);
-  await page.goBack();
+  await traverse('goBack');
   await page.getByRole('textbox', { name: 'Search for city services', exact: true }).waitFor();
-  await page.goForward();
+  await traverse('goForward');
   await page.waitForFunction(() => document.querySelector('input[aria-label="Search city services"]')?.value === 'birth certificate');
   assert.deepEqual(await categoryHeadings(), ['Certificates & Vital Records']);
 
-  await page.goto(baseURL);
+  await visit(baseURL);
   await page.getByRole('textbox', { name: 'Search for city services', exact: true }).fill('birth');
   await page.getByRole('link', { name: /Civil Registry & Birth Certificate/ }).click();
   await page.waitForFunction(() => document.querySelector('input[aria-label="Search city services"]')?.value === 'birth');
   assert.deepEqual(await categoryHeadings(), ['Certificates & Vital Records']);
-  await page.goto(baseURL);
+  await visit(baseURL);
   await page.getByRole('link', { name: 'Health Certificate', exact: true }).click();
   await page.waitForFunction(() => document.querySelector('input[aria-label="Search city services"]')?.value === 'health certificate');
   assert.deepEqual(await categoryHeadings(), ['Health & Wellness']);
@@ -89,27 +103,27 @@ try {
     ['Certificates & Vital Records', 'vital-records', 'Certificates & Vital Records'],
   ];
   for (const [name, category, title] of cards) {
-    await page.goto(baseURL);
+    await visit(baseURL);
     await page.getByRole('link').filter({ has: page.getByRole('heading', { name, exact: true }) }).click();
-    await page.waitForURL(`**/services?category=${category}`);
+    await page.waitForURL(`**/services?category=${category}`, { waitUntil: 'commit' });
     await page.getByRole('status').filter({ hasText: '1 matching category' }).waitFor();
     assert.deepEqual(await categoryHeadings(), [title]);
   }
-  await page.goto(baseURL + '/services?category=business-trade');
+  await visit(baseURL + '/services?category=business-trade');
   await page.getByRole('status').filter({ hasText: 'Business, Trade & Investment' }).waitFor();
   // Category navigation stays useful when Astro swaps a page at the same path.
   await page.locator('footer').getByRole('link', { name: 'Certificates and Vital Records', exact: true }).click();
   await page.getByRole('status').filter({ hasText: 'Certificates & Vital Records' }).waitFor();
   assert.deepEqual(await categoryHeadings(), ['Certificates & Vital Records']);
-  await page.goBack();
+  await traverse('goBack');
   await page.getByRole('status').filter({ hasText: 'Business, Trade & Investment' }).waitFor();
   assert.deepEqual(await categoryHeadings(), ['Business, Trade & Investment']);
 
-  await page.goto(baseURL);
+  await visit(baseURL);
   const serviceLinks = await page.getByRole('navigation', { name: 'Main Navigation' })
     .locator('a[href*="/services?category="]').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
   assert.deepEqual(serviceLinks, categories.slice(0, 10).map(([id]) => `/services?category=${id}`));
-  await page.goto(baseURL + '/services?search=health%20certificate');
+  await visit(baseURL + '/services?search=health%20certificate');
   await page.waitForFunction(() => document.querySelector('input[aria-label="Search city services"]')?.value === 'health certificate');
   assert.deepEqual(await categoryHeadings(), ['Health & Wellness']);
   const evidence = process.env.SCREENSHOT_DIR;

@@ -1,5 +1,6 @@
 import ordinanceSnapshot from '../data/ordinances.json';
 import barangaySnapshot from '../data/barangays.json';
+import barangayReconciliation from '../data/barangay-reconciliation.json';
 import cityOfficials from '../content/city-officials/zamboanga_city_officials.json';
 import emergencySnapshot from '../data/emergency-facilities.json';
 import type { Ordinance } from '../types/ordinance';
@@ -10,7 +11,12 @@ export async function fetchEmergencyFacilities(): Promise<{ data: EmergencyFacil
 }
 
 export async function fetchBarangays(): Promise<{ data: Barangay[] }> {
-  return { data: barangaySnapshot };
+  const corrections = new Map(barangayReconciliation.records.map(record => [record.id, record]));
+  return { data: barangaySnapshot.map(record => {
+    const correction = corrections.get(record.id);
+    if (!correction) throw new Error(`Barangay source identity is missing: ${record.id}`);
+    return { ...record, ...correction, populationYear: barangayReconciliation.populationYear };
+  }) };
 }
 
 export async function fetchCityOfficials(filters?: { year?: number; position?: string }): Promise<{ data: CityOfficial[] }> {

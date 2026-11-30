@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import { launchBrowser } from './browser.mjs';
 import { mkdir } from 'node:fs/promises';
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4321';
-const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chrome' });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage();
+  await page.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
   for (const width of [320, 375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(baseURL);
+    await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
     const geometry = await page.getByRole('banner').evaluate((header) => {
       const button = header.querySelector('#hdr-mobile-menu-btn');
       const box = button.getBoundingClientRect();
@@ -52,13 +53,13 @@ try {
     await mobile.locator('summary').filter({ hasText: /^Services/ }).click();
     if (evidence && visit === 0) await page.screenshot({ path: `${evidence}/navigation-mobile.png`, fullPage: false });
     await mobile.getByRole('link', { name: 'All Services', exact: true }).click();
-    await page.waitForURL('**/services');
+    await page.waitForURL('**/services', { waitUntil: 'commit' });
     assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
     assert.notEqual(await page.locator('body').evaluate((el) => el.style.overflow), 'hidden');
     await page.getByRole('link', { name: 'Better Zamboanga City Homepage' }).click();
-    await page.waitForURL(baseURL + '/');
+    await page.waitForURL(baseURL + '/', { waitUntil: 'commit' });
   }
-  await page.goto(baseURL + '/about');
+  await page.goto(baseURL + '/about', { waitUntil: 'domcontentloaded' });
   assert.equal(await page.getByRole('link', { name: 'Open an issue in the project repository' }).getAttribute('href'), 'https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues');
   console.log(`PASS: navigation at 320, 375, 768, 1440px; ${paths.length} internal destinations; keyboard/Escape; repeated navigation; correction path`);
 } finally {

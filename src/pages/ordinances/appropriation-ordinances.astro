@@ -1,9 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import OrdinanceExplorer from '../../components/ordinances/OrdinanceExplorer';
 ---
 
-<Layout title="Appropriation Ordinances - Zamboanga City Ordinances" description="Browse Zamboanga City appropriation ordinance records covering municipal budgets, supplemental funds, and public spending." mainClass="grow bg-slate-50 font-sans pb-16">
+<Layout title="Appropriation Sources - Better Zamboanga City" description="Find the city’s published appropriation records. This directory does not yet contain verified appropriation classifications." mainClass="grow bg-slate-50 font-sans pb-16">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen max-w-[1600px] w-full space-y-10">
     <!-- Page Header -->
     <div class="text-center max-w-3xl mx-auto space-y-4">
@@ -11,14 +10,14 @@ import OrdinanceExplorer from '../../components/ordinances/OrdinanceExplorer';
         Budget & Financial Allocations
       </span>
       <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-        Appropriation Ordinances
+        Appropriation Sources
       </h1>
       <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-        Explore city ordinances authorising municipal budgets, annual appropriations, supplemental funds, and public expenditure frameworks passed by the Sangguniang Panlungsod.
+        Appropriation records are not yet verified in this directory.
       </p>
     </div>
 
     <!-- Directory Table Component -->
-    <OrdinanceExplorer initialCategory="appropriation" client:load />
+    <p class="text-slate-700">This is not evidence that no appropriation ordinances exist. <a class="text-blue-700 underline" href="https://zamboangacity.gov.ph/appropriation/" target="_blank" rel="noopener noreferrer">City appropriation records</a> include published budgets and related measures. Source checked 30 November 2026.</p>
   </div>
 </Layout>
