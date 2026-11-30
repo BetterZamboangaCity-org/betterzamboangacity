@@ -7,6 +7,7 @@ export interface ServiceRecord {
   categoryId: string;
   summary: string;
   aliases: string[];
+  legacyQueries?: string[];
   eligibility: string[];
   requirements: { item: string; where?: string; condition?: string }[];
   steps: { action: string; agencyAction?: string; fee?: string; time?: string }[];
@@ -26,4 +27,5 @@ export interface ServiceSummary {
   categoryId: string;
   summary: string;
   aliases: string[];
+  legacyQueries: string[];
 }

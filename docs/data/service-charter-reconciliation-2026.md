@@ -4,7 +4,7 @@ The source is the City Government of Zamboanga's [Citizen's Charter, 2026 first 
 
 ## Inventory and identity
 
-The [source ledger](service-charter-inventory-2026.json) contains 239 public service identities and 392 reviewed dispositions. Its body-page coverage is 27–761 inclusive. The TOC was compared with consecutive body readings in three office batches. Front matter, TOC, office dividers, instructions and the office-contact directory remain source references rather than automatic service pages. The full PDF is linked, not bundled with the site.
+The [source ledger](service-charter-inventory-2026.json) contains 241 public service identities and 392 reviewed dispositions. Its body-page coverage is 27–761 inclusive. The TOC was compared with consecutive body readings in three office batches. Front matter, TOC, office dividers, instructions and the office-contact directory remain source references rather than automatic service pages. The full PDF is linked, not bundled with the site.
 
 All office complaint procedures with public intake, investigation and a reply are included, even without a numbered transaction heading. General feedback uses the same page where the office shares its intake form; conditional complaint escalation remains distinct from feedback response periods.
 
@@ -15,6 +15,10 @@ Names alone cannot decide identity. The two stallholder certifications serve dif
 The [legacy-topic crosswalk](service-topic-crosswalk-2026.json) accounts for all 47 old topic strings: 10 mapped, 14 split, 12 partially mapped and 11 unsupported. Unsupported old programme claims are not promoted into new service pages. A required document from another agency is not evidence that the city provides that agency's service.
 
 Source corrections to complaint forms and the Treasury table were compared again on 1 December 2026. Each affected record has its actual comparison date. Treasury checklists retain shared issuer cells; the common Payment Order row, conditional acknowledgment rows and parent total remain separate. A branch-specific counter sequence or total is not inferred.
+
+Distinct Civil Registrar and Colegio feedback intakes now have separate identities. Shared-form or shared-intake feedback/complaint branches stay together where the source supports a common application. Drop-box placement does not establish where a blank form is issued. The CSWDO email wording remains explicitly ambiguous for complaint filing.
+
+Search retains verified legacy office names and unique source headings as aliases. Fully mapped or split old topics also match as exact historical queries; partial and unsupported old claims do not receive those exact mappings. Compound topic text does not make an unrelated branch match a shorter query.
 
 ## Content limits
 

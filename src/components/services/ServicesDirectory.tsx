@@ -55,7 +55,9 @@ export const ServicesDirectory: React.FC<{ services: ServiceSummary[] }> = ({ se
     return services.filter((service) => {
       const categoryTitle = serviceCategories.find((item) => item.id === service.categoryId)?.title || '';
       const fields = [service.title, service.summary, service.office, categoryTitle, ...service.aliases];
-      return (!categoryQuery || service.categoryId === category?.id) && fields.some((field) => field.toLowerCase().includes(phrase));
+      // Match compound legacy topics exactly so one half does not match an unrelated branch.
+      const matches = fields.some((field) => field.toLowerCase().includes(phrase)) || service.legacyQueries.some((query) => query.toLowerCase() === phrase);
+      return (!categoryQuery || service.categoryId === category?.id) && matches;
     });
   }, [services, search, categoryQuery, category]);
   const serviceHref = (id: string) => {

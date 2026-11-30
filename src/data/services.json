@@ -8,7 +8,8 @@
     "summary": "Deposit commodities for cold storage and retrieve them after payment.",
     "aliases": [
       "Cold storage rental",
-      "Bagsakan cold storage"
+      "Bagsakan cold storage",
+      "10. Cold Storage Services Facility"
     ],
     "eligibility": [
       "Stallholders, farmers and general public."
@@ -94,7 +95,8 @@
     "summary": "Request crop production, livelihood training or other agri-fishery information materials.",
     "aliases": [
       "Crop production guide",
-      "Agri-fishery IEC materials"
+      "Agri-fishery IEC materials",
+      "Office of the City Agriculturist (OCA)"
     ],
     "eligibility": [
       "Concerned government agencies, walk-in clients and agri-fishery clients."
@@ -143,7 +145,10 @@
     "office": "City Agriculturist Office — Agribusiness Division",
     "categoryId": "agriculture-economic",
     "summary": "Request coordination for an agribusiness activity or project.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Agriculturist (OCA)",
+      "2. Linkages, collaboration, and coordination with government organizations or non-government organizations on agribusiness related activities"
+    ],
     "eligibility": [
       "Government agencies and non-government agencies."
     ],
@@ -191,7 +196,9 @@
     "summary": "Ask for agribusiness help with market matching or market links.",
     "aliases": [
       "Market matching",
-      "Agribusiness market linkage"
+      "Agribusiness market linkage",
+      "Office of the City Agriculturist (OCA)",
+      "1. Technical extension services on agribusiness for walk-in clients"
     ],
     "eligibility": [
       "Farmers, fisherfolk, RIC and 4H."
@@ -237,7 +244,9 @@
     "categoryId": "agriculture-economic",
     "summary": "Request inspection and validation of an agricultural engineering project or program site.",
     "aliases": [
-      "Agricultural engineering validation"
+      "Agricultural engineering validation",
+      "Office of the City Agriculturist (OCA)",
+      "1. Conduct of Validation and Inspection of Agricultural Engineering Related Project/ Program Site"
     ],
     "eligibility": [
       "All local farmers; government agencies, LGUs, GOCCs and other government instrumentalities are also listed."
@@ -311,7 +320,9 @@
     "summary": "Request a farm visit for crop production, pest, disease, soil or water management assistance.",
     "aliases": [
       "Crop pest assistance",
-      "Farm crop inspection"
+      "Farm crop inspection",
+      "Office of the City Agriculturist (OCA)",
+      "1. Technical Extension Services on Crop Production and Crop Protection for On-Farm Clients"
     ],
     "eligibility": [
       "Farmers in the agriculture sector."
@@ -356,7 +367,10 @@
     "office": "City Agriculturist Office — Crops Management Division",
     "categoryId": "agriculture-economic",
     "summary": "Coordinate a crop production, protection, soil or water management special project.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Agriculturist (OCA)",
+      "3. Linkage and collaboration with the Government Organizations (GO’s) and Non-Government Organizations (NGO’s) on Special Projects for Crop Production and Crop Protection and soils & Water Management Services Activities"
+    ],
     "eligibility": [
       "Farmers in the agriculture sector."
     ],
@@ -409,7 +423,8 @@
     "categoryId": "agriculture-economic",
     "summary": "Request coordination, documentation or assistance for an agri-fishery information drive.",
     "aliases": [
-      "Agri-fishery caravan information"
+      "Agri-fishery caravan information",
+      "Office of the City Agriculturist (OCA)"
     ],
     "eligibility": [
       "Concerned government agencies, walk-in clients and agri-fishery clients."
@@ -454,7 +469,9 @@
     "summary": "Request tilapia fingerlings for a backyard fishpond.",
     "aliases": [
       "Tilapia distribution",
-      "Fingerlings"
+      "Fingerlings",
+      "Office of the City Agriculturist (OCA)",
+      "1. TILAPIA DISPERSAL/DISTRIBUTION"
     ],
     "eligibility": [
       "Backyard fishpond operators."
@@ -508,7 +525,9 @@
     "summary": "Ask for crop advice and request a farm visit if needed.",
     "aliases": [
       "Soil management advice",
-      "Crop production advice"
+      "Crop production advice",
+      "Office of the City Agriculturist (OCA)",
+      "2. Technical Extension Services on Crop Production, Crop Protection and Soils and Water Management Services for Walk-In Clients"
     ],
     "eligibility": [
       "Farmers in the agriculture sector."
@@ -559,7 +578,10 @@
     "office": "City Agriculturist Office — Fisheries and Regulatory Services Division (FRSD), Veterans Avenue Ext., Tetuan",
     "categoryId": "business-trade",
     "summary": "Apply for a permit or license to operate a fishery establishment.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Agriculturist (OCA)",
+      "1. Issuance of Fishery Permits and Licenses (Fishery Establishment Operators)"
+    ],
     "eligibility": [
       "Fishery/marine product dealers, retailers/processors, ice plant/cold storage operators, fish processing/drying plants, flea markets, fish vendors, shipyards, fish landings, fishing establishments, pet shops, blast freezers, fish meal operators, salt processors and fish traders."
     ],
@@ -693,7 +715,10 @@
     "office": "City Agriculturist Office — Fisheries and Regulatory Services Division (FRSD), Veterans Avenue Ext., Tetuan",
     "categoryId": "business-trade",
     "summary": "Apply for a permit to operate an eligible fishery structure.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Agriculturist (OCA)",
+      "3. Issuance of Fishery Permits and Licenses (Fishery Structure)"
+    ],
     "eligibility": [
       "Seaweed farmers and fish cage, fish pen, backyard fishpond, fish corral, oyster or mussel culture-bed operators."
     ],
@@ -762,7 +787,9 @@
     "office": "Office of the City Mayor — Investment Promotion Services (IPS), second floor City Hall",
     "categoryId": "business-trade",
     "summary": "Eligible applicants can apply for city investment incentives.",
-    "aliases": [],
+    "aliases": [
+      "Application of Investment Incentives"
+    ],
     "eligibility": [
       "New investors/enterprises and existing enterprises"
     ],
@@ -851,7 +878,10 @@
       506
     ],
     "sourceLocator": "Application of Investment Incentives",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Investment Incentives Registration"
+    ]
   },
   {
     "id": "peso-recruitment-activity",
@@ -860,7 +890,10 @@
     "office": "City Social Welfare and Development Office — Special Operations Services Division — Public Employment Service Office",
     "categoryId": "business-trade",
     "summary": "Licensed recruitment agencies can request PESO support for a recruitment activity.",
-    "aliases": [],
+    "aliases": [
+      "City Social Welfare & Development Office (CSWDO)",
+      "3. Local Recruitment Activity/Special Recruitment Activity"
+    ],
     "eligibility": [
       "Recruitment agencies with a valid Department of Migrant Workers license."
     ],
@@ -936,7 +969,9 @@
     "office": "Office of the City Mayor — Procurement Acquisition and Awards Division (PAAD) / BAC Secretariat",
     "categoryId": "business-trade",
     "summary": "Eligible bidders can bid for city consulting services.",
-    "aliases": [],
+    "aliases": [
+      "Bidding Proper (Consulting Services)"
+    ],
     "eligibility": [
       "Accredited bidders who purchased bidding documents"
     ],
@@ -1110,7 +1145,9 @@
     "office": "Office of the City Mayor — Procurement Acquisition and Awards Division (PAAD) / BAC Secretariat",
     "categoryId": "business-trade",
     "summary": "Eligible bidders can bid for city goods or infrastructure procurement.",
-    "aliases": [],
+    "aliases": [
+      "Bidding Proper (Goods and Infrastructures)"
+    ],
     "eligibility": [
       "Accredited bidders who purchased bidding documents"
     ],
@@ -1294,7 +1331,8 @@
     "categoryId": "business-trade",
     "summary": "Eligible applicants can buy city procurement bidding documents.",
     "aliases": [
-      "BAC bidding documents"
+      "BAC bidding documents",
+      "Sale of Bidding Documents to Accredited Supplier/Bidder"
     ],
     "eligibility": [
       "Licensed private suppliers, contractors and service providers; source describes eligibility under sections 23/24 of 2016 IRR RA 9184"
@@ -1363,7 +1401,9 @@
     "office": "City General Services Office — Property Management Division",
     "categoryId": "business-trade",
     "summary": "Eligible applicants can buy unserviceable city property at public auction.",
-    "aliases": [],
+    "aliases": [
+      "Storage & Disposition of Unserviceable Property"
+    ],
     "eligibility": [
       "Bidders at the public auction; the umbrella table labels eligibility “All”"
     ],
@@ -1429,7 +1469,9 @@
     "office": "Office of the City Mayor — Tricycle Adjudication Board",
     "categoryId": "business-trade",
     "summary": "Franchise holders can apply to replace a tricycle unit.",
-    "aliases": [],
+    "aliases": [
+      "2. Application for Change Unit"
+    ],
     "eligibility": [
       "Tricycle franchise holders"
     ],
@@ -1561,7 +1603,9 @@
     "office": "City General Services Office — Supply Management Division",
     "categoryId": "business-trade",
     "summary": "Suppliers can deliver newly procured supplies to CGSO.",
-    "aliases": [],
+    "aliases": [
+      "Acceptance of New Procured Supplies"
+    ],
     "eligibility": [
       "Business entities and Procurement Depot"
     ],
@@ -1611,7 +1655,9 @@
     "office": "Office of the City Planning and Development Coordinator — Zoning Division",
     "categoryId": "business-trade",
     "summary": "Business establishments can obtain zoning clearance for their chosen location.",
-    "aliases": [],
+    "aliases": [
+      "5. Issuance of Locational Clearance for Business Permit"
+    ],
     "eligibility": [
       "Citizens; business establishments applying for a business permit."
     ],
@@ -1699,7 +1745,10 @@
     "office": "Office of the City Mayor — Business Permits and Licenses Division (BPLD)",
     "categoryId": "business-trade",
     "summary": "The office provides new business permit.",
-    "aliases": [],
+    "aliases": [
+      "Business Permits & Licensing Office (BPLO)",
+      "Issuance of New Business Permit"
+    ],
     "eligibility": [
       "Persons/entities conducting income-generating business, trade or occupation"
     ],
@@ -1809,7 +1858,11 @@
       448
     ],
     "sourceLocator": "Issuance of New Business Permit",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "New Business Permit Application (Mayor’s Permit)",
+      "New Business Permit Application (Mayor's Permit)"
+    ]
   },
   {
     "id": "occupational-permit",
@@ -1819,7 +1872,9 @@
     "categoryId": "business-trade",
     "summary": "The office provides occupational permit.",
     "aliases": [
-      "work permit"
+      "work permit",
+      "Business Permits & Licensing Office (BPLO)",
+      "Issuance of Occupational Permit"
     ],
     "eligibility": [
       "Any employed person"
@@ -1883,7 +1938,10 @@
       452
     ],
     "sourceLocator": "Issuance of Occupational Permit",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Occupational Permit & Sanitary Clearance"
+    ]
   },
   {
     "id": "direct-contracting-procurement",
@@ -1892,7 +1950,9 @@
     "office": "Office of the City Mayor — Procurement Acquisition and Awards Division (PAAD) / BAC Secretariat",
     "categoryId": "business-trade",
     "summary": "Eligible suppliers can participate in city direct contracting.",
-    "aliases": [],
+    "aliases": [
+      "Direct Contracting (Alternative Method of Procurement)"
+    ],
     "eligibility": [
       "Businesses and government end users; this record includes the prospective supplier/bidder steps"
     ],
@@ -1956,7 +2016,8 @@
     "categoryId": "business-trade",
     "summary": "Eligible suppliers can participate in small-value city procurement.",
     "aliases": [
-      "SVP"
+      "SVP",
+      "Small Value Procurement (Alternative Method of Procurement)"
     ],
     "eligibility": [
       "Businesses and government end users; this record includes the prospective supplier/bidder steps"
@@ -2051,7 +2112,10 @@
     "office": "Office of the City Environment and Natural Resources (OCENR) — Administrative Services",
     "categoryId": "business-trade",
     "summary": "Contracted utility providers can submit bills to OCENR for payment.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Processing of Payment for Utility Bills"
+    ],
     "eligibility": [
       "Utilities contracted by OCENR, such as PLDT, ZCWD and ZAMCELCO"
     ],
@@ -2098,7 +2162,10 @@
     "office": "City Social Welfare and Development Office — Special Operations Services Division — Public Employment Service Office",
     "categoryId": "business-trade",
     "summary": "Employers and recruitment agencies can request vacancy posting and applicant referrals.",
-    "aliases": [],
+    "aliases": [
+      "City Social Welfare & Development Office (CSWDO)",
+      "4. Job Posting"
+    ],
     "eligibility": [
       "Employers, companies and recruitment agencies."
     ],
@@ -2172,7 +2239,9 @@
     "summary": "Apply for registration and permits for an eligible municipal fishing boat.",
     "aliases": [
       "Fishing boat registration",
-      "Fishing gear license"
+      "Fishing gear license",
+      "Office of the City Agriculturist (OCA)",
+      "2. Issuance of Fishery Permits and Licenses (Muni cipal Fishing Boat Operators)"
     ],
     "eligibility": [
       "Fisherfolk operating within Zamboanga City waters using motorized or non-motorized boats of three (3) gross tonnage or below."
@@ -2286,7 +2355,11 @@
     "office": "Office of the City Treasurer — Business Taxes, Fees and Charges Division",
     "categoryId": "business-trade",
     "summary": "Business owners can have compliant instruments tested, sealed and licensed before use.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)",
+      "11. Registration of Instrument of Weights and Measure"
+    ],
     "eligibility": [
       "Business establishment owners; instrument must conform to standard testers."
     ],
@@ -2353,7 +2426,10 @@
     "office": "Office of the City Mayor — Business Permits and Licenses Division (BPLD)",
     "categoryId": "business-trade",
     "summary": "Applicants can renew a business permit.",
-    "aliases": [],
+    "aliases": [
+      "Business Permits & Licensing Office (BPLO)",
+      "Renewal of Business Permit"
+    ],
     "eligibility": [
       "Persons/entities conducting income-generating business, trade or occupation"
     ],
@@ -2410,7 +2486,10 @@
       450
     ],
     "sourceLocator": "Renewal of Business Permit",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Annual Business Permit Renewal"
+    ]
   },
   {
     "id": "tricycle-franchise-renewal",
@@ -2419,7 +2498,9 @@
     "office": "Office of the City Mayor — Tricycle Adjudication Board",
     "categoryId": "business-trade",
     "summary": "Tricycle franchise holders can renew their Certificate of Public Convenience.",
-    "aliases": [],
+    "aliases": [
+      "1. Application for Renewal of Tricycle Franchise"
+    ],
     "eligibility": [
       "Tricycle franchise holders"
     ],
@@ -2567,7 +2648,8 @@
     "categoryId": "business-trade",
     "summary": "Request the market stallholder certification needed for a business permit.",
     "aliases": [
-      "Stallholder certification Main Market"
+      "Stallholder certification Main Market",
+      "11 . Issuance of Certification of Stallholders for the Application of Business Permit"
     ],
     "eligibility": [
       "Stallholders/stall owners at Main Market."
@@ -2632,7 +2714,9 @@
     "summary": "Submit a port or similar fishery structure application for PIAC review.",
     "aliases": [
       "Pantalan permit",
-      "PIAC certificate of compliance"
+      "PIAC certificate of compliance",
+      "Office of the City Agriculturist (OCA)",
+      "5. Issuance of Resolution of No Objection from Pantalan Inter-Agency Committee (PIAC)"
     ],
     "eligibility": [
       "Operators of ports, wharves, piers, fish/beach landings, finger/mini wharves, shipyards and similar structures."
@@ -2750,7 +2834,8 @@
     "categoryId": "business-trade",
     "summary": "Request the market stallholder certification needed for a business permit.",
     "aliases": [
-      "Stallholder certification Sta. Cruz Market / Bagsakan Center"
+      "Stallholder certification Sta. Cruz Market / Bagsakan Center",
+      "9. Issuance of Certification of Stallholders for the Application of Business Permit"
     ],
     "eligibility": [
       "Stallholders/stall owners at Sta. Cruz Market / Bagsakan Center."
@@ -2814,7 +2899,9 @@
     "categoryId": "business-trade",
     "summary": "Request inspection and an auxiliary invoice for outgoing fishery or aquatic products.",
     "aliases": [
-      "Fish shipment invoice"
+      "Fish shipment invoice",
+      "Office of the City Agriculturist (OCA)",
+      "4. Issuance of Auxiliary Invoice to Fishery Products Shippers/Traders"
     ],
     "eligibility": [
       "Fishery product shippers; raw or processed products transported by air, land or water."
@@ -2885,7 +2972,11 @@
     "office": "Office of the City Treasurer — Business Taxes, Fees and Charges Division",
     "categoryId": "business-trade",
     "summary": "Business owners can settle taxes and request a Certificate of Retirement or Cessation.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)",
+      "12. Retirement of Business"
+    ],
     "eligibility": [
       "Business establishment owners ending operations; taxes due must be paid and cessation validated by CTO."
     ],
@@ -2971,7 +3062,10 @@
     "office": "City Health Office — Sanitation Division, Certification and Permit Section",
     "categoryId": "business-trade",
     "summary": "The office provides sanitary permit for a food or non-food business.",
-    "aliases": [],
+    "aliases": [
+      "City Health Office (CHO)",
+      "Sanitary Permit"
+    ],
     "eligibility": [
       "Transacting public, business owners and employees"
     ],
@@ -3029,7 +3123,11 @@
       415
     ],
     "sourceLocator": "Sanitary Permit",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Occupational Permit & Sanitary Clearance",
+      "Health Certificate & Sanitary Clearance"
+    ]
   },
   {
     "id": "shopping-procurement",
@@ -3039,7 +3137,8 @@
     "categoryId": "business-trade",
     "summary": "Applicants can submit a quotation for city shopping procurement.",
     "aliases": [
-      "RFQ"
+      "RFQ",
+      "Shopping (Alternative Method of Procurement)"
     ],
     "eligibility": [
       "Businesses and government end users; this record includes the prospective supplier/bidder steps"
@@ -3105,7 +3204,8 @@
     "categoryId": "business-trade",
     "summary": "Applicants can submit a quotation for emergency city procurement.",
     "aliases": [
-      "emergency RFQ"
+      "emergency RFQ",
+      "Emergency Cases (Alternative Method of Procurement)"
     ],
     "eligibility": [
       "Businesses and government end users; this record includes the prospective supplier/bidder steps"
@@ -3185,7 +3285,9 @@
     "office": "Office of the City Mayor — Tourism Division",
     "categoryId": "business-trade",
     "summary": "Tourism-oriented establishments can obtain the Tourism Division signature on their business application.",
-    "aliases": [],
+    "aliases": [
+      "1. Submission of Business Permit by TOEs"
+    ],
     "eligibility": [
       "Owners of tourism-oriented accommodation, restaurant, resort and spa establishments with a BPLO business application."
     ],
@@ -3244,7 +3346,9 @@
     "office": "Office of the City Mayor — Tourism Division",
     "categoryId": "culture-tourism",
     "summary": "The Tourism Division answers local-tour and tourism-development, promotion, marketing and regulation inquiries.",
-    "aliases": [],
+    "aliases": [
+      "3. Inquiries on local tours/sites and other tourism related concern"
+    ],
     "eligibility": [
       "All"
     ],
@@ -3283,7 +3387,9 @@
     "office": "Office of the City Mayor — Protected Area Management Office (PAMO), Sta. Cruz Islands",
     "categoryId": "culture-tourism",
     "summary": "Visitors can board for a Sta. Cruz Island visit.",
-    "aliases": [],
+    "aliases": [
+      "Facilitating Transfer/ Boarding of Guests"
+    ],
     "eligibility": [
       "All visitors; walk-ins are chance passengers"
     ],
@@ -3433,7 +3539,8 @@
     "categoryId": "culture-tourism",
     "summary": "Visitors can book a Sta. Cruz Island beach visit.",
     "aliases": [
-      "Santa Cruz Island booking"
+      "Santa Cruz Island booking",
+      "Booking an Advanced Reservation to visit the Sta. Cruz Island Beach Area"
     ],
     "eligibility": [
       "All visitors"
@@ -3488,7 +3595,9 @@
     "office": "Office of the City Mayor — Tourism Division",
     "categoryId": "culture-tourism",
     "summary": "Visitors can inquire about and reserve a visit to Once Islas.",
-    "aliases": [],
+    "aliases": [
+      "2. Inquiries and booking to Onĉe Islas"
+    ],
     "eligibility": [
       "All"
     ],
@@ -3556,7 +3665,9 @@
     "office": "Office of the City Mayor — Sports Development Services Division",
     "categoryId": "culture-tourism",
     "summary": "Affiliated local athletes and coaches can request medalist cash incentives.",
-    "aliases": [],
+    "aliases": [
+      "1. Cash Incentives for Medalists"
+    ],
     "eligibility": [
       "Athletes and coaches of Local Sports Associations affiliated with the City Mayor’s Office Sports Development Services Division.",
       "Notify the City Government before joining the national or international competition."
@@ -3626,7 +3737,9 @@
     "office": "Office of the City Mayor — Museum Division",
     "categoryId": "culture-tourism",
     "summary": "Applicants can request a travelling museum exhibit.",
-    "aliases": [],
+    "aliases": [
+      "Conduct of Travelling Exhibits (External Programs)"
+    ],
     "eligibility": [
       "Government agencies, public/private educational institutions and NGOs"
     ],
@@ -3672,7 +3785,9 @@
     "office": "Office of the City Mayor — Sports Development Services Division",
     "categoryId": "culture-tourism",
     "summary": "Affiliated Local Sports Associations can request support to participate in or host a sports event.",
-    "aliases": [],
+    "aliases": [
+      "2. Sports Participation and Hosting"
+    ],
     "eligibility": [
       "Athletes and coaches of local sports associations affiliated with CMO Sports Development Services Division.",
       "Present affiliation certification from the Philippine Sports Commission and a National Sports Association affiliated with the Philippine Olympic Committee."
@@ -3782,7 +3897,9 @@
     "office": "City Library — Office of the Secretary to the Sangguniang Panlungsod",
     "categoryId": "education-scholarship",
     "summary": "Library users can obtain a card for home book borrowing.",
-    "aliases": [],
+    "aliases": [
+      "3. Library Card Application"
+    ],
     "eligibility": [
       "Transacting public and students"
     ],
@@ -3851,7 +3968,8 @@
     "summary": "Eligible applicants can apply for the city student internship program.",
     "aliases": [
       "SIP",
-      "student internship"
+      "student internship",
+      "Application for Student Internship Program"
     ],
     "eligibility": [
       "Students from colleges and universities in Zamboanga City"
@@ -3918,7 +4036,9 @@
     "office": "Colegio de la Ciudad de Zamboanga",
     "categoryId": "education-scholarship",
     "summary": "Prospective Colegio students can submit an entrance-examination application and requirements.",
-    "aliases": [],
+    "aliases": [
+      "1. Entrance Examination for Freshmen, Senior High Grade 11 and Transferees"
+    ],
     "eligibility": [
       "Junior High School completers, Senior High School graduates, transferees and pre-K12 High School graduates."
     ],
@@ -3990,7 +4110,9 @@
     "office": "Colegio de la Ciudad de Zamboanga — Admission/Administration Office",
     "categoryId": "education-scholarship",
     "summary": "Eligible students can submit enrollment documents and return on the scheduled start of classes.",
-    "aliases": [],
+    "aliases": [
+      "2. Enrolment of Freshmen, Senior High School, Old Students and Transferees"
+    ],
     "eligibility": [
       "Junior High School completers, Senior High School graduates and pre-K12 High School graduates who passed the entrance examination."
     ],
@@ -4060,7 +4182,9 @@
     "office": "City Library — Office of the Secretary to the Sangguniang Panlungsod",
     "categoryId": "education-scholarship",
     "summary": "Library users can settle accountabilities and request a signed clearance.",
-    "aliases": [],
+    "aliases": [
+      "7. Clearance"
+    ],
     "eligibility": [
       "Eligibility table says Transacting public; client steps explicitly cover library users with or without accountabilities."
     ],
@@ -4115,7 +4239,8 @@
     "summary": "The public can request photocopies and document printing at the library.",
     "aliases": [
       "photocopy",
-      "printing"
+      "printing",
+      "4. Reprographic Services"
     ],
     "eligibility": [
       "Transacting public"
@@ -4170,7 +4295,9 @@
     "office": "City Library — Office of the Secretary to the Sangguniang Panlungsod",
     "categoryId": "education-scholarship",
     "summary": "Library users can request reference assistance and borrow or return reading materials.",
-    "aliases": [],
+    "aliases": [
+      "1. Reference Assistance, Borrowing and Returning of Reading Materials"
+    ],
     "eligibility": [
       "Transacting public; a library card is needed for overnight fiction borrowing."
     ],
@@ -4250,7 +4377,9 @@
     "office": "City Library — Office of the Secretary to the Sangguniang Panlungsod",
     "categoryId": "education-scholarship",
     "summary": "Children, students, professionals and other library users can request a library tour.",
-    "aliases": [],
+    "aliases": [
+      "5. Library Tour & Orientation"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -4301,7 +4430,9 @@
     "office": "City Library — Office of the Secretary to the Sangguniang Panlungsod",
     "categoryId": "education-scholarship",
     "summary": "Library users can ask reference questions remotely and arrange to collect available resources.",
-    "aliases": [],
+    "aliases": [
+      "8. Online Reference & Information Assistance"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -4380,7 +4511,9 @@
     "office": "Colegio de la Ciudad de Zamboanga — Registrar’s Office",
     "categoryId": "education-scholarship",
     "summary": "Colegio enrollees can request academic records through the Registrar.",
-    "aliases": [],
+    "aliases": [
+      "3. Request of Transcript of Records (TOR), Form 137, Certification, Diploma and Honorable Dismissal"
+    ],
     "eligibility": [
       "All Colegio enrollees; request slip can come from student, graduate, parent or guardian."
     ],
@@ -4446,7 +4579,9 @@
     "office": "City Library — Office of the Secretary to the Sangguniang Panlungsod",
     "categoryId": "education-scholarship",
     "summary": "Library users can request ICT training, Tech 4Ed orientation, online registration and e-government assistance.",
-    "aliases": [],
+    "aliases": [
+      "6. Tech4Ed Orientation and Digital Literacy Training"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -4485,7 +4620,9 @@
     "office": "City Library — Office of the Secretary to the Sangguniang Panlungsod",
     "categoryId": "education-scholarship",
     "summary": "The public can use library computers, internet and printing assistance.",
-    "aliases": [],
+    "aliases": [
+      "2. Learning Commons Services"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -4540,7 +4677,9 @@
     "office": "City Library — Office of the Secretary to the Sangguniang Panlungsod",
     "categoryId": "education-scholarship",
     "summary": "The library provides weekly online storytelling and reading sessions.",
-    "aliases": [],
+    "aliases": [
+      "9. Online Storytelling"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -4582,7 +4721,10 @@
     "office": "OCENR — Environmental Management Section (EMS)",
     "categoryId": "environment-resources",
     "summary": "The office provides approval to dispose solid waste at the sanitary landfill.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Issue Certification/Letter of Request-granted to dispose solid waste in Sanitary Landfill Facility (SLF)"
+    ],
     "eligibility": [
       "Transacting public, government agencies, LGUs, GOCCs, and private/nongovernment organizations"
     ],
@@ -4626,7 +4768,9 @@
     "summary": "Eligible applicants can buy compost material or soil.",
     "aliases": [
       "compost",
-      "soil fertilizer"
+      "soil fertilizer",
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Selling of Compost Material/Soil"
     ],
     "eligibility": [
       "Institutions or individuals using compost as garden/planting fertilizer"
@@ -4680,7 +4824,10 @@
     "office": "OCENR — Forest Management Protected Areas and Wildlife Section",
     "categoryId": "environment-resources",
     "summary": "The office provides certificate of participation in public-area tree or mangrove planting.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Issuance of Certificate of Participation for Tree/Mangrove Planting activity within public areas"
+    ],
     "eligibility": [
       "Government and private agencies, schools, NGOs and other stakeholders"
     ],
@@ -4728,7 +4875,10 @@
     "office": "OCENR — Environment and Natural Resources Division, Mines and Geosciences Development and Land Management Section",
     "categoryId": "environment-resources",
     "summary": "The office provides environmental certification for commercial filling-material extraction on a private lot.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "ISSUANCE OF ENVIRONMENT CERTIFICATION FOR COMMERCIAL EXTRACTION PERMIT TO EXTRACT FILLING MATERIALS WITHIN PRIVATE LOT"
+    ],
     "eligibility": [
       "Construction businesses, developers, hollow-block manufacturers and sand/gravel/filling-material retailers"
     ],
@@ -4813,7 +4963,10 @@
     "office": "OCENR — Environment and Natural Resources Division, Mines and Geosciences Development and Land Management Section",
     "categoryId": "environment-resources",
     "summary": "The office provides environmental certification for commercial river sand and gravel extraction.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "ISSUANCE OF ENVIRONMENT CERTIFICATION FOR COMMERCIAL EXTRACTION PERMIT TO EXTRACT SAND AND GRAVEL ALONG THE RIVER"
+    ],
     "eligibility": [
       "Construction businesses, developers, hollow-block manufacturers and sand/gravel/filling-material retailers",
       "Sand and gravel contractors"
@@ -4894,7 +5047,10 @@
     "office": "OCENR — Environment and Natural Resources Division, Mines and Geosciences Development and Land Management Section",
     "categoryId": "environment-resources",
     "summary": "The office provides environmental certification for industrial sand, gravel and quarry extraction.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "ISSUANCE OF ENVIRONMENT CERTIFICATIONS TO EXTRACT SAND, GRAVEL ALONG THE RIVER AND OTHER QUARRY RESOURCES FOR INDUSTRIAL PERMIT"
+    ],
     "eligibility": [
       "Construction businesses, developers, hollow-block manufacturers and sand/gravel/filling-material retailers"
     ],
@@ -4996,7 +5152,10 @@
     "office": "OCENR — Environment and Natural Resources Division, Mines and Geosciences Development and Land Management Section",
     "categoryId": "environment-resources",
     "summary": "The office provides environmental certification for river clearing, dredging or desilting.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "ISSUANCE OF ENVIRONMENT CERTIFICATION FOR SPECIAL EXTRACTION PERMIT TO CLEAR/DREDGE/DESILTATE THE RIVER WATERWAYS"
+    ],
     "eligibility": [
       "Construction businesses, developers, hollow-block manufacturers and sand/gravel/filling-material retailers"
     ],
@@ -5073,7 +5232,10 @@
     "office": "OCENR — Forest Management Protected Areas and Wildlife Section",
     "categoryId": "environment-resources",
     "summary": "The office provides no-objection certificate for a DENR special tree-cutting permit.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Issuance of Certificate of No Objection as Requirement to Secure Special Tree Cutting Permit at DENR"
+    ],
     "eligibility": [
       "Government and private agencies, schools, NGOs and other stakeholders"
     ],
@@ -5112,7 +5274,10 @@
       331
     ],
     "sourceLocator": "Issuance of Certificate of No Objection as Requirement to Secure Special Tree Cutting Permit at DENR",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Tree Cutting & Trimming Permit Request"
+    ]
   },
   {
     "id": "sta-cruz-island-community-activity",
@@ -5121,7 +5286,9 @@
     "office": "Office of the City Mayor — Protected Area Management Office (PAMO), Sta. Cruz Islands",
     "categoryId": "environment-resources",
     "summary": "Groups can request approval for community or conservation activities on Great Sta. Cruz Island.",
-    "aliases": [],
+    "aliases": [
+      "Conduct of Community-Related Activities (Humanitarian/Conservation)"
+    ],
     "eligibility": [
       "All applicants"
     ],
@@ -5173,7 +5340,9 @@
     "office": "Office of the City Mayor — Protected Area Management Office (PAMO), Sta. Cruz Islands",
     "categoryId": "environment-resources",
     "summary": "Researchers can request permission to conduct non-extractive biodiversity research on the Sta. Cruz Islands.",
-    "aliases": [],
+    "aliases": [
+      "Conduct of Biodiversity Research/Survey/Assessment"
+    ],
     "eligibility": [
       "All researchers/applicants"
     ],
@@ -5232,7 +5401,10 @@
     "office": "OCENR — Environment and Natural Resources Division, Mines and Geosciences Development and Land Management Section",
     "categoryId": "environment-resources",
     "summary": "Applicants can report environmental problems from quarry extraction or small-scale mining.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "ADDRESS ENVIRONMENTAL COMPLAINTS/ISSUES REGARDING EXTRACTION OF AGGREGATE MATERIALS AND ENFORCE LAWS ON SMALL SCALE MINING AND OTHER MINING LAWS DEVOLVED TO THE LOCAL GOVERNMENT OF ZAMBOANGA CITY"
+    ],
     "eligibility": [
       "Concerned citizens and government entities"
     ],
@@ -5285,7 +5457,10 @@
     "office": "OCENR — Environmental Management Section (EMS)",
     "categoryId": "environment-resources",
     "summary": "Applicants can request a solid waste or environmental protection speaker.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Resource Speaker on Solid Waste Management and Environmental Protection and Management"
+    ],
     "eligibility": [
       "Government agencies/LGUs/GOCCs, academe, and private/nongovernment organizations"
     ],
@@ -5327,7 +5502,10 @@
     "office": "OCENR — Environmental Management Section (EMS)",
     "categoryId": "environment-resources",
     "summary": "Applicants can request city solid waste management data.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Data and Information on City’s Solid Waste Management Program"
+    ],
     "eligibility": [
       "Transacting public, government agencies/LGUs/GOCCs, academe, and private/nongovernment organizations"
     ],
@@ -5369,7 +5547,9 @@
     "summary": "Applicants can request forest seedlings or mangrove propagules.",
     "aliases": [
       "tree seedlings",
-      "mangrove propagules"
+      "mangrove propagules",
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Provide Forest Tree Seedlings and Mangrove Propagules to Stakeholders for the for the tree planting in upland and mangrove areas"
     ],
     "eligibility": [
       "Government and private agencies, schools, NGOs and other stakeholders"
@@ -5420,7 +5600,10 @@
     "office": "OCENR — Public Services Division",
     "categoryId": "environment-resources",
     "summary": "Applicants can request garbage collection.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Request for Garbage Collection"
+    ],
     "eligibility": [
       "Commercial/agricultural establishments, industries, institutions, government agencies/instrumentalities, NGOs, barangays, families and individuals"
     ],
@@ -5462,7 +5645,10 @@
     "office": "OCENR — Public Services Division",
     "categoryId": "environment-resources",
     "summary": "Applicants can request street cleaning.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Request for Street Cleaning"
+    ],
     "eligibility": [
       "Institutions, government agencies, NGOs, barangays, families and individuals"
     ],
@@ -5504,7 +5690,9 @@
     "office": "City General Services Office — Landscaping and Maintenance Services Division",
     "categoryId": "environment-resources",
     "summary": "Applicants can request tree trimming or cutting.",
-    "aliases": [],
+    "aliases": [
+      "Request for Trimming/Cutting of Trees"
+    ],
     "eligibility": [
       "All applicants"
     ],
@@ -5548,7 +5736,10 @@
       373
     ],
     "sourceLocator": "Request for Trimming/Cutting of Trees",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Tree Cutting & Trimming Permit Request"
+    ]
   },
   {
     "id": "solid-waste-management-certificate-business",
@@ -5557,7 +5748,10 @@
     "office": "OCENR — Environmental Management Section (EMS)",
     "categoryId": "environment-resources",
     "summary": "The office provides solid waste management certificate for a business.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Issuance of Solid Waste Management Certificate"
+    ],
     "eligibility": [
       "Persons/entities conducting or operating business or trade in Zamboanga City"
     ],
@@ -5630,7 +5824,10 @@
     "office": "OCENR — Environmental Management Section (EMS)",
     "categoryId": "environment-resources",
     "summary": "The office provides solid waste management certification by request.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Issue Solid Waste Management Certification-granted to all establishment in the City of Zamboanga"
+    ],
     "eligibility": [
       "Transacting public, government agencies, LGUs, GOCCs, and private/nongovernment organizations"
     ],
@@ -5672,7 +5869,10 @@
     "office": "OCENR — Environmental Management Section (EMS)",
     "categoryId": "environment-resources",
     "summary": "Applicants can submit a waste-management system or facility proposal.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Receiving Proposals, offers and intents relative to waste management system/facility"
+    ],
     "eligibility": [
       "Government agencies/LGUs/GOCCs, academe, and private/nongovernment organizations"
     ],
@@ -5714,7 +5914,9 @@
     "office": "Office of the Sangguniang Panlungsod",
     "categoryId": "general-government",
     "summary": "Civil society organizations can apply for Sanggunian accreditation or re-accreditation.",
-    "aliases": [],
+    "aliases": [
+      "2. Sangguniang Panlungsod Accreditation and Re-Accreditation"
+    ],
     "eligibility": [
       "CSOs including NGOs, People’s Organizations and Private Sector Organizations."
     ],
@@ -5788,7 +5990,8 @@
     "summary": "Eligible applicants can apply for a vacant city government position.",
     "aliases": [
       "city job application",
-      "CHRMO employment examination"
+      "CHRMO employment examination",
+      "Receiving of Application Letters"
     ],
     "eligibility": [
       "City employees, applicants from other agencies and the general public"
@@ -5882,7 +6085,9 @@
     "office": "City Human Resource Management Office — Human Resources Conservation and Records Division",
     "categoryId": "general-government",
     "summary": "Current or former city staff can request copies of their employee records.",
-    "aliases": [],
+    "aliases": [
+      "Issuance of Certified/Photocopy of Employee Records"
+    ],
     "eligibility": [
       "Current and former city officials/employees; authorized representatives"
     ],
@@ -5961,7 +6166,8 @@
     "summary": "Current or former city staff can request an employment certificate or service record.",
     "aliases": [
       "certificate of employment",
-      "service record"
+      "service record",
+      "Issuance of Certificates of Employment and Service Records"
     ],
     "eligibility": [
       "Current/former city officials and employees; duly authorized representatives"
@@ -6106,32 +6312,37 @@
   },
   {
     "id": "budget-file-complaint",
-    "title": "File a City Budget Office complaint",
+    "title": "Send feedback or file a City Budget Office complaint",
     "sourceTitle": "FEEDBACK AND COMPLAINT MECHANISM",
     "office": "Office of the City Budget — Administrative Services",
     "categoryId": "general-government",
-    "summary": "Submit a complaint to City Budget Office Administrative Services or the concerned division.",
+    "summary": "Clients can send feedback or file a complaint through the City Budget Office’s shared drop box. Complaints may also go directly to the concerned division by telephone.",
     "aliases": [
-      "Budget complaint"
+      "Budget complaint",
+      "FEEDBACK AND COMPLAINT MECHANISM",
+      "File a City Budget Office complaint"
     ],
     "eligibility": [
-      "Citizens/clients submitting a complaint; the mechanism gives no narrower eligibility."
+      "Clients or citizens sending feedback or complaints; no narrower eligibility is stated."
     ],
     "requirements": [
       {
+        "item": "Client Feedback and Complaints Form",
+        "condition": "For paper feedback."
+      },
+      {
         "item": "Client Complaint Form",
-        "where": "Office receiving section",
-        "condition": "For drop-box submission."
+        "condition": "For a paper complaint."
       }
     ],
     "steps": [
       {
-        "action": "Complete the complaint form and put it in the drop box in front of receiving, or call the concerned division.",
-        "agencyAction": "Open the box every Friday; evaluate and send the complaint to the Division Chief for investigation."
+        "action": "For feedback, complete the Client Feedback and Complaints Form and put it in the drop box in front of the receiving section. For a complaint, use the Client Complaint Form at that drop box or call the concerned division.",
+        "agencyAction": "Administrative Services opens the drop box every Friday, compiles submissions, evaluates complaints and forwards them for investigation."
       },
       {
-        "action": "Provide information for investigation and receive feedback.",
-        "agencyAction": "Submit to Department Head for action; Administrative Services or the Division Chief responds."
+        "action": "Receive the office’s feedback or complaint response.",
+        "agencyAction": "Feedback requiring an answer goes to the relevant division for a reply within three days of receipt. For complaints, the Division Chief investigates, submits the matter to the Department Head and gives feedback to the client."
       }
     ],
     "fees": [],
@@ -6140,8 +6351,7 @@
       "Feedback requiring answers must be answered within 3 days of receipt by the relevant division; no final complaint-resolution total is stated."
     ],
     "notes": [
-      "Inquiry/follow-up: 992-5492 or 992-7762; citybudgetofficezamboanga@gmail.com.",
-      "A direct telephone complaint channel plus the distinct investigation/escalation process establishes a public complaint intake beyond a generic feedback reference."
+      "Inquiry/follow-up: 992-5492 or 992-7762; citybudgetofficezamboanga@gmail.com."
     ],
     "notStatedFields": [
       "fees"
@@ -6149,8 +6359,8 @@
     "sourcePages": [
       209
     ],
-    "sourceLocator": "How to file a complaint and How complaints are processed on p.209.",
-    "reviewedAt": "2026-11-30"
+    "sourceLocator": "How to send feedback, How feedbacks are processed, How to file a complaint and How complaints are processed on PDF page 209.",
+    "reviewedAt": "2026-12-01"
   },
   {
     "id": "civil-registrar-file-complaint",
@@ -6160,7 +6370,9 @@
     "categoryId": "general-government",
     "summary": "File a complaint with Civil Registrar Administrative Services for division action or escalation.",
     "aliases": [
-      "Civil registry complaint"
+      "Civil registry complaint",
+      "City Civil Registrar Office (CCRO)",
+      "FEEDBACK AND COMPLAINTS"
     ],
     "eligibility": [
       "Clients/citizens submitting complaints; no narrower eligibility is stated."
@@ -6182,11 +6394,10 @@
     ],
     "fees": [],
     "processingTime": [
-      "The related feedback process opens the box every Friday and requires the responsible division to answer feedback within 3 days of receipt.",
       "No final complaint-resolution time is stated."
     ],
     "notes": [
-      "Feedback may use the form/drop box near the entrance or Officer of the Day. The separately described complaint intake is at Administrative Services.",
+      "The separate Feedback Form/drop-box intake has its own feedback page. The steps here describe Administrative Services complaints.",
       "Inquiry/follow-up numbers: 062-991-0807 and 09559716029."
     ],
     "notStatedFields": [
@@ -6197,7 +6408,7 @@
       258
     ],
     "sourceLocator": "How to file a complaint and How complaints are processed on p.258.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-01"
   },
   {
     "id": "colegio-administrative-complaint",
@@ -6206,7 +6417,9 @@
     "office": "Colegio de la Ciudad de Zamboanga — Administrative Services Division",
     "categoryId": "general-government",
     "summary": "Clients can file a complaint for referral and resolution by the Colegio.",
-    "aliases": [],
+    "aliases": [
+      "FEEDBACK AND COMPLAINTS MECHANISM — How to file a complaint"
+    ],
     "eligibility": [],
     "requirements": [],
     "steps": [
@@ -6301,22 +6514,23 @@
   },
   {
     "id": "assessor-file-complaint",
-    "title": "File an Assessor’s Office complaint",
+    "title": "Send feedback or file an Assessor’s Office complaint",
     "sourceTitle": "Feedback and Complaints",
     "office": "Office of the City Assessor",
     "categoryId": "general-government",
-    "summary": "Submit a complaint about the Assessor’s Office by form, letter or telephone.",
+    "summary": "Clients can send feedback or complaints through the shared entrance-desk drop box. Complaints also have letter and telephone intake.",
     "aliases": [
-      "Assessor complaint"
+      "Assessor complaint",
+      "Feedback and Complaints",
+      "File an Assessor’s Office complaint"
     ],
     "eligibility": [
-      "Citizens/clients submitting a complaint; no narrower eligibility is stated."
+      "Clients or citizens sending feedback or complaints; no narrower eligibility is stated."
     ],
     "requirements": [
       {
         "item": "Client Feedback and Complaints Form",
-        "where": "Receiving desk at the office entrance",
-        "condition": "For drop-box submission."
+        "condition": "For paper feedback or complaints."
       },
       {
         "item": "Name of person complained about, incident and evidence",
@@ -6326,12 +6540,12 @@
     ],
     "steps": [
       {
-        "action": "Place the completed form in the receiving-desk drop box, send a letter to the Department Head or call 991-2294.",
-        "agencyAction": "Open and compile the drop-box complaints every Friday; evaluate and forward to the relevant division."
+        "action": "For feedback or a complaint, put the completed Client Feedback and Complaints Form in the receiving-desk drop box at the office entrance. Complaints may also use a letter to the Department Head or telephone 991-2294.",
+        "agencyAction": "The Administrative Officer opens the box every Friday, compiles submissions, evaluates complaints and forwards them to the relevant division."
       },
       {
-        "action": "Receive follow-up and provide information as needed.",
-        "agencyAction": "Division acts; unresolved issues go to the City Assessor."
+        "action": "Receive the office’s feedback or complaint response.",
+        "agencyAction": "The relevant division answers feedback within three days of receiving it. The division acts on complaints; unresolved issues go to the City Assessor."
       }
     ],
     "fees": [],
@@ -6340,8 +6554,7 @@
       "The feedback procedure requires answers within 3 days of the division receiving feedback. No final complaint-resolution time is stated."
     ],
     "notes": [
-      "Source lists cityassessor@gmail.com in the initial feedback contact and cityassessoroffice@gmail.com in follow-up/complaint contact lines; preserve both as different printed strings, without assuming equivalence.",
-      "The form is shared with general feedback, but letter/telephone intake and specified complaint details establish a separately actionable public complaint path."
+      "Source lists cityassessor@gmail.com in the initial feedback contact and cityassessoroffice@gmail.com in follow-up/complaint contact lines; preserve both as different printed strings, without assuming equivalence."
     ],
     "notStatedFields": [
       "fees"
@@ -6349,8 +6562,8 @@
     "sourcePages": [
       140
     ],
-    "sourceLocator": "How to file a complaint and How complaints are processed on p.140.",
-    "reviewedAt": "2026-11-30"
+    "sourceLocator": "How to send feedback, How feedbacks are processed, How to file a complaint and How complaints are processed on PDF page 140.",
+    "reviewedAt": "2026-12-01"
   },
   {
     "id": "mayors-clearance-certification",
@@ -6359,7 +6572,9 @@
     "office": "Office of the City Mayor — Public Affairs and Assistance Division",
     "categoryId": "general-government",
     "summary": "The office provides mayor’s clearance or certification.",
-    "aliases": [],
+    "aliases": [
+      "Issuance of Mayor’s Clearance/Certification:"
+    ],
     "eligibility": [
       "Applicants for government security-service employment; applicants undergoing background investigation whose future spouse is in military service; firearm owners applying for license-to-carry or license-to-operate"
     ],
@@ -6484,7 +6699,9 @@
     "office": "City General Services Office — Building Management and Services Division",
     "categoryId": "general-government",
     "summary": "Applicants can request permission for a photo shoot, promotion or marketing demonstration.",
-    "aliases": [],
+    "aliases": [
+      "Request for Photo shoot, Promos and Marketing Demos"
+    ],
     "eligibility": [
       "All applicants"
     ],
@@ -6529,7 +6746,10 @@
     "office": "Office of the City Environment and Natural Resources (OCENR) — Administrative Services",
     "categoryId": "general-government",
     "summary": "Applicants can receive acted correspondence from OCENR.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Releasing of Outgoing Documents"
+    ],
     "eligibility": [
       "Transacting public, government agencies, LGUs, GOCCs, and private/nongovernment organizations"
     ],
@@ -6568,7 +6788,9 @@
     "office": "Office of the City Budget — Budget Preparation Division",
     "categoryId": "general-government",
     "summary": "Submit a budgetary request for evaluation and a funding recommendation.",
-    "aliases": [],
+    "aliases": [
+      "3. Recommends Funding for Budgetary Requests"
+    ],
     "eligibility": [
       "Transacting public; City Government offices, schools, courts and government instrumentalities are also listed."
     ],
@@ -6622,7 +6844,8 @@
     "summary": "Request a contract for burial services at Mampang Public Cemetery.",
     "aliases": [
       "Burial contract",
-      "Mampang cemetery"
+      "Mampang cemetery",
+      "3. Issuance of Burial Contract for the Conduct of Burial Service Regulated by City Ordinance No. 394"
     ],
     "eligibility": [
       "Family or representative of the deceased."
@@ -6712,7 +6935,8 @@
       "Streamer permit",
       "Tarpaulin permit",
       "Recorida permit",
-      "Fireworks display permit"
+      "Fireworks display permit",
+      "1. Issuance of Permits for the Conduct of Activities Regulated by the City Ordinance (Motorcade, Parade, Processions, Product Exposure, Hang Streamers, and Similar Materials)"
     ],
     "eligibility": [
       "General public."
@@ -6855,7 +7079,8 @@
     "categoryId": "general-government",
     "summary": "Submit documents, pay the applicable fee and schedule city cremation services.",
     "aliases": [
-      "Cremation schedule"
+      "Cremation schedule",
+      "4. Facilitate Cremation Services Regulated by City Ordinance No. 534"
     ],
     "eligibility": [
       "Family or representative of the deceased."
@@ -6954,7 +7179,9 @@
     "office": "Office of the City Mayor — Central Receiving Unit / Secretary to the Mayor, City Hall Main",
     "categoryId": "general-government",
     "summary": "Applicants can request City Mayor assistance or submit correspondence.",
-    "aliases": [],
+    "aliases": [
+      "Request for City Mayor’s Assistance"
+    ],
     "eligibility": [
       "All; government and private offices and the general public"
     ],
@@ -6998,7 +7225,9 @@
     "office": "Office of the Sangguniang Panlungsod",
     "categoryId": "general-government",
     "summary": "The public can request final Sanggunian resolutions, ordinances, minutes, transcripts, reports and other legislative documents.",
-    "aliases": [],
+    "aliases": [
+      "1. Issuance of Sanggunian documents and certifications"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -7068,7 +7297,9 @@
     "office": "City General Services Office — Building Management and Services Division",
     "categoryId": "general-government",
     "summary": "Applicants can request special security arrangements or VIP parking.",
-    "aliases": [],
+    "aliases": [
+      "Internal Services"
+    ],
     "eligibility": [
       "All applicants; the source does not restrict eligibility to city offices"
     ],
@@ -7109,7 +7340,9 @@
     "office": "City General Services Office — Property Management Division",
     "categoryId": "general-government",
     "summary": "Applicants can submit a property-related communication for CGSO action.",
-    "aliases": [],
+    "aliases": [
+      "Communication for Action"
+    ],
     "eligibility": [
       "All; expressly includes clients and businesses"
     ],
@@ -7149,7 +7382,9 @@
     "office": "Office of the City Mayor",
     "categoryId": "general-government",
     "summary": "Applicants can email a request to the City Mayor for routing and response.",
-    "aliases": [],
+    "aliases": [
+      "Submission of the List of Services via Electronic Mail"
+    ],
     "eligibility": [
       "All applicants"
     ],
@@ -7189,7 +7424,10 @@
     "office": "Office of the City Environment and Natural Resources (OCENR) — Administrative Services",
     "categoryId": "general-government",
     "summary": "Applicants can submit correspondence to OCENR.",
-    "aliases": [],
+    "aliases": [
+      "Office of the City Environment & Natural Resources (OCENR)",
+      "Receiving of Incoming Documents"
+    ],
     "eligibility": [
       "Transacting public, government agencies, LGUs, GOCCs, and private/nongovernment organizations"
     ],
@@ -7228,7 +7466,10 @@
     "office": "City Health Office — Radiology Division",
     "categoryId": "health-wellness",
     "summary": "The office provides chest X-ray service.",
-    "aliases": [],
+    "aliases": [
+      "City Health Office (CHO)",
+      "Radiology/X-Ray Services"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -7285,7 +7526,10 @@
       406
     ],
     "sourceLocator": "Radiology/X-Ray Services",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Laboratory & Diagnostic Testing Support"
+    ]
   },
   {
     "id": "laboratory-tests",
@@ -7300,7 +7544,9 @@
       "urinalysis",
       "fecalysis",
       "drug test",
-      "water analysis"
+      "water analysis",
+      "City Health Office (CHO)",
+      "Laboratory Services"
     ],
     "eligibility": [
       "Transacting public, government employees/officials, business owners/employees"
@@ -7357,7 +7603,10 @@
       404
     ],
     "sourceLocator": "Laboratory Services",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Laboratory & Diagnostic Testing Support"
+    ]
   },
   {
     "id": "dental-certificate",
@@ -7366,7 +7615,10 @@
     "office": "City Health Office — Administrative Division, Record/Certification Section",
     "categoryId": "health-wellness",
     "summary": "The office provides dental certificate.",
-    "aliases": [],
+    "aliases": [
+      "City Health Office (CHO)",
+      "Dental Certificate"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -7440,7 +7692,10 @@
     "office": "City Health Office — Dental Division",
     "categoryId": "health-wellness",
     "summary": "The office provides dental examination and treatment.",
-    "aliases": [],
+    "aliases": [
+      "City Health Office (CHO)",
+      "Dental Services"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -7513,7 +7768,9 @@
     "categoryId": "health-wellness",
     "summary": "The office provides health certificate for food-related employment.",
     "aliases": [
-      "food health card"
+      "food health card",
+      "City Health Office (CHO)",
+      "Health Certificate (Food)"
     ],
     "eligibility": [
       "Transacting public, business owners and employees"
@@ -7582,7 +7839,11 @@
       412
     ],
     "sourceLocator": "Health Certificate (Food)",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Occupational Permit & Sanitary Clearance",
+      "Health Certificate & Sanitary Clearance"
+    ]
   },
   {
     "id": "nonfood-worker-health-certificate",
@@ -7592,7 +7853,9 @@
     "categoryId": "health-wellness",
     "summary": "The office provides health certificate for non-food employment.",
     "aliases": [
-      "non-food health card"
+      "non-food health card",
+      "City Health Office (CHO)",
+      "Health Certificate (Non-Food)"
     ],
     "eligibility": [
       "Transacting public, business owners and employees"
@@ -7649,7 +7912,11 @@
       413
     ],
     "sourceLocator": "Health Certificate (Non-Food)",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Occupational Permit & Sanitary Clearance",
+      "Health Certificate & Sanitary Clearance"
+    ]
   },
   {
     "id": "medical-certificate",
@@ -7658,7 +7925,10 @@
     "office": "City Health Office — Administrative Division, Record/Certification Section",
     "categoryId": "health-wellness",
     "summary": "The office provides medical certificate.",
-    "aliases": [],
+    "aliases": [
+      "City Health Office (CHO)",
+      "Medical Certificate"
+    ],
     "eligibility": [
       "Transacting public, government employees and officials"
     ],
@@ -7732,7 +8002,10 @@
     "office": "City Health Office — Outpatient Division",
     "categoryId": "health-wellness",
     "summary": "The office provides outpatient consultation and treatment.",
-    "aliases": [],
+    "aliases": [
+      "City Health Office (CHO)",
+      "Outpatient Services"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -7795,7 +8068,10 @@
     "office": "City Health Office — Reproductive Health and Wellness Center",
     "categoryId": "health-wellness",
     "summary": "The office provides reproductive health and wellness consultation.",
-    "aliases": [],
+    "aliases": [
+      "City Health Office (CHO)",
+      "Reproductive Health and Wellness Service"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -7858,7 +8134,9 @@
     "office": "Office of the City Planning and Development Coordinator — Zoning Division",
     "categoryId": "infrastructure-public-works",
     "summary": "Lot owners can apply for simple-subdivision approval within Zamboanga City.",
-    "aliases": [],
+    "aliases": [
+      "2. Issuance of Subdivision Approval for Simple Subdivision"
+    ],
     "eligibility": [
       "Citizens; lot owners."
     ],
@@ -7948,7 +8226,9 @@
     "summary": "The office provides building permit.",
     "aliases": [
       "construction permit",
-      "OSCP"
+      "OSCP",
+      "Office of the City Engineer",
+      "Issuance of Building Permit"
     ],
     "eligibility": [
       "Filipino citizens; the description also addresses persons, firms, corporations and government instrumentalities."
@@ -8055,7 +8335,10 @@
       275
     ],
     "sourceLocator": "Building Permit heading 267 through final release row 271; shared building fee schedule 274 and upper part 275 before Certificate of Use or Occupancy.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Building & Structural Construction Permit"
+    ]
   },
   {
     "id": "planning-development-permit",
@@ -8064,7 +8347,9 @@
     "office": "Office of the City Planning and Development Coordinator — Zoning Division",
     "categoryId": "infrastructure-public-works",
     "summary": "Lot owners and developers can apply for a Development Permit for the listed project types.",
-    "aliases": [],
+    "aliases": [
+      "4. Issuance of Development Permit for Building Permit for Projects under B.P. 220, P.D. 957, Memorial Park/Cemetery Project/Columbarium"
+    ],
     "eligibility": [
       "Citizens; lot owners and developers."
     ],
@@ -8217,7 +8502,9 @@
     "office": "Office of the City Planning and Development Coordinator — Zoning Division",
     "categoryId": "infrastructure-public-works",
     "summary": "Lot owners and developers can verify a project’s land use classification under Zoning Ordinance 273.",
-    "aliases": [],
+    "aliases": [
+      "1. Issuance of Land Use Certification"
+    ],
     "eligibility": [
       "Citizens; lot owners and developers introducing development or construction."
     ],
@@ -8283,7 +8570,9 @@
     "office": "Office of the City Planning and Development Coordinator — Zoning Division",
     "categoryId": "infrastructure-public-works",
     "summary": "Applicants can obtain zoning clearance for construction, development or a change of land use.",
-    "aliases": [],
+    "aliases": [
+      "6. Locational Clearance Application for Building Permit"
+    ],
     "eligibility": [
       "Citizens; persons and entities introducing development/construction or changing land use."
     ],
@@ -8486,7 +8775,10 @@
       633
     ],
     "sourceLocator": "6. Locational Clearance Application for Building Permit",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Occupancy & Locational Zoning Clearance"
+    ]
   },
   {
     "id": "occupancy-permit",
@@ -8496,7 +8788,9 @@
     "categoryId": "infrastructure-public-works",
     "summary": "The office provides occupancy permit.",
     "aliases": [
-      "certificate of occupancy"
+      "certificate of occupancy",
+      "Office of the City Engineer",
+      "Issuance of Occupancy Permit"
     ],
     "eligibility": [
       "Filipino citizens"
@@ -8569,7 +8863,10 @@
       275
     ],
     "sourceLocator": "Occupancy Permit heading 272 through release row 273; Certificate of Use or Occupancy schedule on 275; schedule introduction 274.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Occupancy & Locational Zoning Clearance"
+    ]
   },
   {
     "id": "planning-preliminary-approval-locational-clearance",
@@ -8578,7 +8875,9 @@
     "office": "Office of the City Planning and Development Coordinator — Zoning Division",
     "categoryId": "infrastructure-public-works",
     "summary": "Lot owners and developers can seek preliminary approval before a Development Permit.",
-    "aliases": [],
+    "aliases": [
+      "3. Issuance of Preliminary Approval for B.P. 220, P.D. 957, Memorial Park/Cemetery Project/Columbarium"
+    ],
     "eligibility": [
       "Citizens; lot owners and developers."
     ],
@@ -8652,7 +8951,9 @@
     "office": "City General Services Office — Landscaping and Maintenance Services Division",
     "categoryId": "infrastructure-public-works",
     "summary": "Applicants can request streetlight, traffic-light or city-office facility repair.",
-    "aliases": [],
+    "aliases": [
+      "Request for Repair of Streetlights, Traffic Lights and Office Facilities of the City"
+    ],
     "eligibility": [
       "All applicants"
     ],
@@ -8695,7 +8996,8 @@
     "categoryId": "public-safety",
     "summary": "Claim a driver’s license after city verification and payment of the assessed fine.",
     "aliases": [
-      "Confiscated driver’s license release"
+      "Confiscated driver’s license release",
+      "5. Release of Apprehended Driver’s Licenses"
     ],
     "eligibility": [
       "Apprehended drivers; a proxy may claim with the listed authorization and IDs."
@@ -8770,7 +9072,8 @@
     "summary": "Request release of an impounded motor vehicle after assessment and payment of penalties.",
     "aliases": [
       "Impounded tricycle release",
-      "Impounded vehicle release"
+      "Impounded vehicle release",
+      "2. Release of Impounded Motor Vehicles & Confiscated Gooods"
     ],
     "eligibility": [
       "Driver, operator or authorized representative of the impounded motor vehicle."
@@ -8855,7 +9158,8 @@
     "categoryId": "public-safety",
     "summary": "The office provides disaster emergency response.",
     "aliases": [
-      "EOC emergency response"
+      "EOC emergency response",
+      "Availment of DIsaster Response Service"
     ],
     "eligibility": [
       "All callers"
@@ -8888,7 +9192,10 @@
       264
     ],
     "sourceLocator": "Availment of DIsaster Response Service",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "24/7 Hotline 911 Emergency Medical & Rescue"
+    ]
   },
   {
     "id": "disaster-preparedness-training",
@@ -8898,7 +9205,8 @@
     "categoryId": "public-safety",
     "summary": "The office provides disaster preparedness training.",
     "aliases": [
-      "DRRM training"
+      "DRRM training",
+      "Availment of Disaster Preparedness Services"
     ],
     "eligibility": [
       "All applicants"
@@ -8947,7 +9255,9 @@
     "office": "City Disaster Risk Reduction and Management Office — Research and Planning Division",
     "categoryId": "public-safety",
     "summary": "The office provides disaster prevention and mitigation assistance.",
-    "aliases": [],
+    "aliases": [
+      "Availment of Disaster Prevention and Mitigation Services"
+    ],
     "eligibility": [
       "All applicants"
     ],
@@ -8997,7 +9307,8 @@
     "summary": "The general public can report emergencies through the city’s 911 hotline service.",
     "aliases": [
       "911",
-      "emergency hotline"
+      "emergency hotline",
+      "9. Emergency 911 hotline services"
     ],
     "eligibility": [
       "General public"
@@ -9049,7 +9360,10 @@
       579
     ],
     "sourceLocator": "9. Emergency 911 hotline services",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "24/7 Hotline 911 Emergency Medical & Rescue"
+    ]
   },
   {
     "id": "tricycle-driver-operator-complaint",
@@ -9058,7 +9372,9 @@
     "office": "Office of the City Mayor — Tricycle Adjudication Board",
     "categoryId": "public-safety",
     "summary": "TAB receives complaints and mediates disputes about tricycle drivers and operators.",
-    "aliases": [],
+    "aliases": [
+      "3. Filing of Complains Against Drivers/Operators"
+    ],
     "eligibility": [
       "Eligibility table says Tricycle Franchise Holders; introduction and client steps also describe complaints from the riding public."
     ],
@@ -9123,7 +9439,10 @@
     "office": "City Social Welfare and Development Office — Welfare Services Division — Persons with Disabilities Affairs Unit",
     "categoryId": "social-services",
     "summary": "Persons with a physician-certified disability can apply for a PWD identification card.",
-    "aliases": [],
+    "aliases": [
+      "City Social Welfare & Development Office (CSWDO)",
+      "3. Issuance of PWD ID for Persons with Disability"
+    ],
     "eligibility": [
       "Persons with disability certified by a physician."
     ],
@@ -9187,7 +9506,10 @@
       678
     ],
     "sourceLocator": "3. Issuance of PWD ID for Persons with Disability",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "PWD ID Registration & Discount Benefits"
+    ]
   },
   {
     "id": "cswdo-senior-citizen-id",
@@ -9196,7 +9518,10 @@
     "office": "City Social Welfare and Development Office — Welfare Services Division — Office for Senior Citizens Affairs",
     "categoryId": "social-services",
     "summary": "Eligible older residents can obtain a Senior Citizen identification card and purchase booklets.",
-    "aliases": [],
+    "aliases": [
+      "City Social Welfare & Development Office (CSWDO)",
+      "4. Issuance of Senior Citizens ID"
+    ],
     "eligibility": [
       "Age 60 or above, with supporting documents."
     ],
@@ -9253,7 +9578,10 @@
       680
     ],
     "sourceLocator": "4. Issuance of Senior Citizens ID",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Senior Citizen ID & Purchase Booklet Issuance"
+    ]
   },
   {
     "id": "cswdo-solo-parent-id",
@@ -9262,7 +9590,10 @@
     "office": "City Social Welfare and Development Office — Welfare Services Division",
     "categoryId": "social-services",
     "summary": "Eligible solo parents can apply for an identification card for program benefits.",
-    "aliases": [],
+    "aliases": [
+      "City Social Welfare & Development Office (CSWDO)",
+      "5. Issuance of Solo Parent ID"
+    ],
     "eligibility": [
       "An individual solely providing parental care and support to a child or children under age 22, as stated in this charter."
     ],
@@ -9318,7 +9649,10 @@
       682
     ],
     "sourceLocator": "5. Issuance of Solo Parent ID",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Solo Parent ID & Assistance Card"
+    ]
   },
   {
     "id": "relocation-resettlement-housing",
@@ -9327,7 +9661,9 @@
     "office": "Office of the City Mayor — Housing and Land Management Division (HLMD)",
     "categoryId": "social-services",
     "summary": "Eligible applicants can apply for relocation and resettlement housing.",
-    "aliases": [],
+    "aliases": [
+      "Application for Relocation and Resettlement Program"
+    ],
     "eligibility": [
       "Landless/homeless underprivileged families who qualify under RA 7279 and City Ordinance 268(2005)"
     ],
@@ -9491,7 +9827,9 @@
     "office": "Office of the City Mayor — Housing and Land Management Division (HLMD) — Urban Poor Affairs Section",
     "categoryId": "social-services",
     "summary": "The office provides assistance for women’s organization meetings or activities.",
-    "aliases": [],
+    "aliases": [
+      "Request for Assemblies, Special Meetings and Other Assistance for Women’s Organization"
+    ],
     "eligibility": [
       "Women’s organizations in Zamboanga City"
     ],
@@ -9561,7 +9899,9 @@
       "AICS",
       "Balik Probinsya",
       "financial assistance",
-      "crisis financial assistance"
+      "crisis financial assistance",
+      "City Social Welfare & Development Office (CSWDO)",
+      "1. Assistance to Individuals of Crisis Situation (AICS)"
     ],
     "eligibility": [
       "Individuals in crisis needing medical, transportation/Balik Probinsya, educational, food or other crisis assistance."
@@ -9637,7 +9977,10 @@
       674
     ],
     "sourceLocator": "1. Assistance to Individuals of Crisis Situation (AICS)",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Crisis Financial Assistance (AICS)"
+    ]
   },
   {
     "id": "cswdo-burial-assistance",
@@ -9646,7 +9989,10 @@
     "office": "City Social Welfare and Development Office — Special Operations Services Division",
     "categoryId": "social-services",
     "summary": "Eligible indigent families can request burial assistance under City Ordinance 414.",
-    "aliases": [],
+    "aliases": [
+      "City Social Welfare & Development Office (CSWDO)",
+      "1. Burial Assistance"
+    ],
     "eligibility": [
       "Indigent families of a deceased Zamboanga City resident without a memorial plan who need burial services."
     ],
@@ -9729,7 +10075,9 @@
     "office": "Office of the City Mayor — Social Services Unit",
     "categoryId": "social-services",
     "summary": "Indigent city residents can request a burial slip for further processing at CSWDO.",
-    "aliases": [],
+    "aliases": [
+      "3. Burial Assistance"
+    ],
     "eligibility": [
       "Indigent residents of the City"
     ],
@@ -9767,7 +10115,10 @@
       558
     ],
     "sourceLocator": "3. Burial Assistance",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Crisis Financial Assistance (AICS)"
+    ]
   },
   {
     "id": "administrative-demolition-compliance-certificate",
@@ -9776,7 +10127,9 @@
     "office": "Office of the City Mayor — Housing and Land Management Division (HLMD)",
     "categoryId": "social-services",
     "summary": "The office provides certificate of compliance for administrative demolition.",
-    "aliases": [],
+    "aliases": [
+      "Application for Certificate of Compliance for Administrative Demolition (Pursuant to E.O. no. 708, s. 2008)"
+    ],
     "eligibility": [
       "Private landowners and government agencies/LGUs/GOCCs/instrumentalities"
     ],
@@ -9892,7 +10245,8 @@
     "categoryId": "social-services",
     "summary": "The office provides community Mortgage Program project assistance.",
     "aliases": [
-      "CMP"
+      "CMP",
+      "Mobilize/Facilitate Community Mortgage Program (CMP) Projects"
     ],
     "eligibility": [
       "Informal settler families identified in Local Shelter Plan, threatened with demolition or occupying private/public land or hazardous areas; organized and HLURB-registered homeowners acquiring socialized housing."
@@ -10080,7 +10434,8 @@
     "categoryId": "social-services",
     "summary": "The office provides direct Purchased Negotiated housing project assistance.",
     "aliases": [
-      "DPN"
+      "DPN",
+      "Direct Purchased Negotiated (DPN) Projects"
     ],
     "eligibility": [
       "Landless/homeless people, renters, sharers, caretakers, those disqualified for resettlement by occupancy years, or identified ISF threatened with demolition/occupying private/public land or hazardous areas; legally organized HLURB-registered homeowners."
@@ -10255,7 +10610,9 @@
     "office": "Office of the City Mayor — Social Services Unit",
     "categoryId": "social-services",
     "summary": "Indigent city residents can request help with hospital bills.",
-    "aliases": [],
+    "aliases": [
+      "2. Availing of Medical Assistance (Billing Assistance; Private Hospital and Government Hospital"
+    ],
     "eligibility": [
       "Indigent residents of the City"
     ],
@@ -10305,7 +10662,10 @@
       557
     ],
     "sourceLocator": "2. Availing of Medical Assistance (Billing Assistance; Private Hospital and Government Hospital",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Crisis Financial Assistance (AICS)"
+    ]
   },
   {
     "id": "z3r-light-water-connection",
@@ -10315,7 +10675,8 @@
     "categoryId": "social-services",
     "summary": "The office provides light and water connection application for Z3R beneficiaries.",
     "aliases": [
-      "Z3R power and water"
+      "Z3R power and water",
+      "Light and Water Application under the Zamboanga Roadmap to Recovery & Reconstruction (Z3R) Program"
     ],
     "eligibility": [
       "Victims of the 2013 Zamboanga Siege who are Z3R program beneficiaries"
@@ -10427,7 +10788,9 @@
     "office": "Office of the City Mayor — Housing and Land Management Division (HLMD)",
     "categoryId": "social-services",
     "summary": "The office provides light and water connection for socialized housing.",
-    "aliases": [],
+    "aliases": [
+      "Application for Light and Water Connection under Socialized Housing Projects"
+    ],
     "eligibility": [
       "Informal settler families, homeowners associations and urban poor associations"
     ],
@@ -10523,7 +10886,8 @@
     "categoryId": "social-services",
     "summary": "The office provides local Housing Funded project assistance.",
     "aliases": [
-      "LHF"
+      "LHF",
+      "Mobilize/Facilitate Local Housing Funded (LHF) Projects"
     ],
     "eligibility": [
       "Informal settler families identified in Local Shelter Plan, threatened with demolition or occupying private/public land or hazardous areas; organized and HLURB-registered homeowners acquiring socialized housing."
@@ -10706,7 +11070,9 @@
     "office": "Office of the Sangguniang Panlungsod",
     "categoryId": "social-services",
     "summary": "Indigent ZCMC patients can seek medical assistance through the Vice Mayor and City Councilors.",
-    "aliases": [],
+    "aliases": [
+      "3. Medical Assistance to Indigent Patients confined in Zamboanga City Medical Center"
+    ],
     "eligibility": [
       "Indigent patients confined in Zamboanga City Medical Center; introduction also refers to special procedures."
     ],
@@ -10787,7 +11153,10 @@
       641
     ],
     "sourceLocator": "3. Medical Assistance to Indigent Patients confined in Zamboanga City Medical Center",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Crisis Financial Assistance (AICS)"
+    ]
   },
   {
     "id": "mayor-medicine-assistance",
@@ -10796,7 +11165,9 @@
     "office": "Office of the City Mayor — Social Services Unit",
     "categoryId": "social-services",
     "summary": "Indigent city residents can request medicine assistance.",
-    "aliases": [],
+    "aliases": [
+      "1. Availing of Medicine Assistance"
+    ],
     "eligibility": [
       "Indigent residents of the City"
     ],
@@ -10834,7 +11205,10 @@
       555
     ],
     "sourceLocator": "1. Availing of Medicine Assistance",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Crisis Financial Assistance (AICS)"
+    ]
   },
   {
     "id": "urban-poor-community-election",
@@ -10843,7 +11217,9 @@
     "office": "Office of the City Mayor — Housing and Land Management Division (HLMD) — Urban Poor Affairs Program",
     "categoryId": "social-services",
     "summary": "Applicants can organize an urban poor community association and elect officers.",
-    "aliases": [],
+    "aliases": [
+      "Organization of Community Structures and Conduct of Election of Officers under Urban Poor Affairs Program"
+    ],
     "eligibility": [
       "Informal settler families"
     ],
@@ -10931,7 +11307,9 @@
     "categoryId": "social-services",
     "summary": "Couples applying for a marriage license can attend the required orientation or counseling sessions.",
     "aliases": [
-      "PMOC"
+      "PMOC",
+      "City Social Welfare & Development Office (CSWDO)",
+      "2. PRE-MARRIAGE ORIENTATION AND COUNSELING"
     ],
     "eligibility": [
       "Would-be couples applying for a marriage license, aged 18 or above."
@@ -11001,7 +11379,10 @@
     "office": "City Social Welfare and Development Office — Special Operations Services Division — Public Employment Service Office",
     "categoryId": "social-services",
     "summary": "Job seekers can register for employment coaching and referrals to employment or livelihood services.",
-    "aliases": [],
+    "aliases": [
+      "City Social Welfare & Development Office (CSWDO)",
+      "5. Employment Registration and Referral Services"
+    ],
     "eligibility": [
       "Actual client steps serve applicants/job seekers; eligibility metadata instead names employers, companies and recruitment agencies."
     ],
@@ -11067,7 +11448,10 @@
     "office": "City Social Welfare and Development Office — Welfare Services Division — OSCA/PDAU",
     "categoryId": "social-services",
     "summary": "PWDs and Senior Citizens can file complaints about violations of their city ordinance rights.",
-    "aliases": [],
+    "aliases": [
+      "City Social Welfare & Development Office (CSWDO)",
+      "6. Complaints on Violations of PWD and Senior Citizens Ordinances"
+    ],
     "eligibility": [
       "Individuals with disability and Senior Citizens."
     ],
@@ -11117,7 +11501,8 @@
     "categoryId": "social-services",
     "summary": "Applicants can request an urban poor association assembly or cluster meeting.",
     "aliases": [
-      "UPAP"
+      "UPAP",
+      "Request for Cluster/General Assembly Meeting under Urban Poor Affairs Program (UPAP)"
     ],
     "eligibility": [
       "Informal settler families, urban poor associations and homeowners associations"
@@ -11184,7 +11569,9 @@
     "office": "Office of the City Mayor — Housing and Land Management Division (HLMD)",
     "categoryId": "social-services",
     "summary": "Applicants can request identification of informal settler families.",
-    "aliases": [],
+    "aliases": [
+      "Identification of Informal Settler Families"
+    ],
     "eligibility": [
       "Private landowners and government agencies/LGUs/GOCCs/instrumentalities"
     ],
@@ -11272,7 +11659,9 @@
     "office": "Office of the City Mayor — Housing and Land Management Division (HLMD)",
     "categoryId": "social-services",
     "summary": "Applicants can request relocation or resettlement land survey.",
-    "aliases": [],
+    "aliases": [
+      "Relocation and Resettlement Land Surveys Services"
+    ],
     "eligibility": [
       "Relocation/resettlement beneficiaries, barangays and private entities with government-development projects"
     ],
@@ -11363,7 +11752,9 @@
     "categoryId": "social-services",
     "summary": "Eligible students and out-of-school youth can apply for temporary work under SPES.",
     "aliases": [
-      "SPES"
+      "SPES",
+      "City Social Welfare & Development Office (CSWDO)",
+      "2. Special Program for Employment of Students"
     ],
     "eligibility": [
       "Students aged 15–30 enrolled in the present school year/semester with passing grades; out-of-school youth who intend to resume education.",
@@ -11474,7 +11865,8 @@
     "categoryId": "social-services",
     "summary": "The office provides z 3 R housing award and turnover assistance.",
     "aliases": [
-      "Z3R"
+      "Z3R",
+      "Zamboanga Roadmap to Recovery & Reconstruction (Z3R) Program"
     ],
     "eligibility": [
       "Victims of the 2013 Zamboanga Siege"
@@ -11531,7 +11923,11 @@
     "office": "Office of the City Treasurer — Business Taxes and Fees Division",
     "categoryId": "taxation-payments",
     "summary": "Tricycle operators can pay assessed franchise fees with a TAB-approved assessment form.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)",
+      "5. Assessment of Tricycle Franchise Payment"
+    ],
     "eligibility": [
       "Tricycle franchise operators and other clients"
     ],
@@ -11584,7 +11980,11 @@
     "office": "Office of the City Treasurer — Business Taxes and Fees Division",
     "categoryId": "taxation-payments",
     "summary": "Clients can request an assessment and pay city-property rent or other charges.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)",
+      "4. Assessment of Rentals and Other Charges"
+    ],
     "eligibility": [
       "Business owners and other clients"
     ],
@@ -11636,7 +12036,11 @@
     "office": "Office of the City Treasurer — Business Taxes and Fees Division",
     "categoryId": "taxation-payments",
     "summary": "Business owners can obtain an assessment and pay business taxes and fees.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)",
+      "1. Assessment of Business Taxes"
+    ],
     "eligibility": [
       "Business establishment owners"
     ],
@@ -11696,7 +12100,10 @@
       688
     ],
     "sourceLocator": "1. Assessment of Business Taxes",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Business Tax & Municipal Fees Settlement"
+    ]
   },
   {
     "id": "treasurer-monetary-claims",
@@ -11705,7 +12112,11 @@
     "office": "Office of the City Treasurer — Cash Disbursement Division",
     "categoryId": "taxation-payments",
     "summary": "Eligible payees or authorized representatives can receive approved city monetary claims.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)",
+      "10. Payment of Salaries and Other Monetary Claims"
+    ],
     "eligibility": [
       "City Government employees and clients."
     ],
@@ -11787,7 +12198,10 @@
     "office": "Office of the City Treasurer — Cash Receipt Division",
     "categoryId": "taxation-payments",
     "summary": "Eligible clients can pay the assessed amount for this transaction.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)"
+    ],
     "eligibility": [
       "Business owners, real property owners and other clients, as applicable."
     ],
@@ -11839,7 +12253,10 @@
     "office": "Office of the City Treasurer — Cash Receipt Division",
     "categoryId": "taxation-payments",
     "summary": "Eligible clients can pay the assessed amount for this transaction.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)"
+    ],
     "eligibility": [
       "Business owners, real property owners and other clients, as applicable."
     ],
@@ -11883,7 +12300,10 @@
       705
     ],
     "sourceLocator": "Parent transaction 9: office and eligibility on PDF 703; checklist item 1; common step 1; no separately named acknowledgment row for this payment type on PDF 704; feedback step 2 and parent total on PDF 705.",
-    "reviewedAt": "2026-12-01"
+    "reviewedAt": "2026-12-01",
+    "legacyQueries": [
+      "Business Tax & Municipal Fees Settlement"
+    ]
   },
   {
     "id": "treasurer-pay-city-abattoir",
@@ -11892,7 +12312,10 @@
     "office": "Office of the City Treasurer — Cash Receipt Division",
     "categoryId": "taxation-payments",
     "summary": "Eligible clients can pay the assessed amount for this transaction.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)"
+    ],
     "eligibility": [
       "Business owners, real property owners and other clients, as applicable."
     ],
@@ -11953,7 +12376,9 @@
     "categoryId": "taxation-payments",
     "summary": "Eligible clients can pay the assessed amount for this transaction.",
     "aliases": [
-      "cedula"
+      "cedula",
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)"
     ],
     "eligibility": [
       "Business owners, real property owners and other clients, as applicable."
@@ -12005,7 +12430,10 @@
       705
     ],
     "sourceLocator": "Parent transaction 9: office and eligibility on PDF 703; checklist item 4; common step 1, conditional acknowledgment row 1.4 on PDF 704; feedback step 2 and parent total on PDF 705.",
-    "reviewedAt": "2026-12-01"
+    "reviewedAt": "2026-12-01",
+    "legacyQueries": [
+      "Community Tax Certificate (Cedula)"
+    ]
   },
   {
     "id": "treasurer-pay-market-rentals",
@@ -12014,7 +12442,10 @@
     "office": "Office of the City Treasurer — Cash Receipt Division",
     "categoryId": "taxation-payments",
     "summary": "Eligible clients can pay the assessed amount for this transaction.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)"
+    ],
     "eligibility": [
       "Business owners, real property owners and other clients, as applicable."
     ],
@@ -12072,7 +12503,10 @@
     "office": "Office of the City Treasurer — Cash Receipt Division",
     "categoryId": "taxation-payments",
     "summary": "Eligible clients can pay the assessed amount for this transaction.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)"
+    ],
     "eligibility": [
       "Business owners, real property owners and other clients, as applicable."
     ],
@@ -12124,7 +12558,12 @@
     "office": "Office of the City Treasurer — Cash Receipt Division",
     "categoryId": "taxation-payments",
     "summary": "Eligible clients can pay the assessed amount for this transaction.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)",
+      "Real Property Tax (RPT) Payment",
+      "RPT payment"
+    ],
     "eligibility": [
       "Business owners, real property owners and other clients, as applicable."
     ],
@@ -12174,7 +12613,10 @@
       705
     ],
     "sourceLocator": "Parent transaction 9: office and eligibility on PDF 703; checklist item 3; common step 1, conditional acknowledgment row 1.3 on PDF 704; feedback step 2 and parent total on PDF 705.",
-    "reviewedAt": "2026-12-01"
+    "reviewedAt": "2026-12-01",
+    "legacyQueries": [
+      "Real Property Tax (RPT) Payment & Declaration"
+    ]
   },
   {
     "id": "treasurer-streamer-parade-recorida-fees",
@@ -12183,7 +12625,11 @@
     "office": "Office of the City Treasurer — Business Taxes and Fees Division",
     "categoryId": "taxation-payments",
     "summary": "Approved applicants can obtain an assessment and pay activity permit fees.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)",
+      "3. Assessment of Hanging of Streamers or Holding of Parade or Motorcade"
+    ],
     "eligibility": [
       "Business owners and other clients"
     ],
@@ -12245,7 +12691,10 @@
     "office": "Office of the City Treasurer — Cash Receipt Division",
     "categoryId": "taxation-payments",
     "summary": "Eligible clients can pay the assessed amount for this transaction.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)"
+    ],
     "eligibility": [
       "Business owners, real property owners and other clients, as applicable."
     ],
@@ -12297,7 +12746,9 @@
     "office": "Office of the City Budget — Budget Control Division",
     "categoryId": "taxation-payments",
     "summary": "Process an obligation request for the payment described in this transaction.",
-    "aliases": [],
+    "aliases": [
+      "2. Processing of Obligation Request (ObR) for Land"
+    ],
     "eligibility": [
       "National Government agencies/sellers; the description expressly covers payment to private individuals for land acquisition."
     ],
@@ -12387,7 +12838,9 @@
     "office": "Office of the City Budget — Budget Control Division",
     "categoryId": "taxation-payments",
     "summary": "Process an obligation request for the payment described in this transaction.",
-    "aliases": [],
+    "aliases": [
+      "Processing of Obligation Request (ObR) for External Clients"
+    ],
     "eligibility": [
       "National Government agencies, service providers, judges, prosecutors, court personnel, PLEB members, uniformed personnel, scholars, day care workers, barangay tanods, SCAA, public school teachers, indigents, barangay health workers, senior citizens and PWD.",
       "The description includes private individuals receiving per diem, honoraria, incentives, assistance or allowance."
@@ -12482,7 +12935,9 @@
     "office": "Office of the City Budget — Budget Control Division",
     "categoryId": "taxation-payments",
     "summary": "Process an obligation request for the payment described in this transaction.",
-    "aliases": [],
+    "aliases": [
+      "4. Processing of Obligation Request (ObR) for Equipment"
+    ],
     "eligibility": [
       "National Government agencies, service providers, suppliers and contractors; description includes private individuals."
     ],
@@ -12563,7 +13018,9 @@
     "office": "Office of the City Budget — Budget Control Division",
     "categoryId": "taxation-payments",
     "summary": "Process an obligation request for the payment described in this transaction.",
-    "aliases": [],
+    "aliases": [
+      "1. Processing of Obligation Request (ObR) of Travel for External Clients"
+    ],
     "eligibility": [
       "National Government agencies, service providers, judges, prosecutors, court personnel, PLEB members, uniformed personnel, scholars and public school teachers.",
       "The description expressly includes private individuals receiving travel/training allowance."
@@ -12664,7 +13121,9 @@
     "office": "Office of the City Budget — Budget Control Division",
     "categoryId": "taxation-payments",
     "summary": "Process an obligation request for the payment described in this transaction.",
-    "aliases": [],
+    "aliases": [
+      "5. Processing of Obligation Request (ObR) for Infrastructure Projects"
+    ],
     "eligibility": [
       "National Government agencies, service providers, suppliers and contractors; description also names private individuals."
     ],
@@ -12748,7 +13207,10 @@
     "categoryId": "taxation-payments",
     "summary": "Professionals can obtain a payment order and pay annual professional tax.",
     "aliases": [
-      "PTR"
+      "PTR",
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)",
+      "2. Assessment of Professional Tax Receipt (Ptr)"
     ],
     "eligibility": [
       "Professionals"
@@ -12805,7 +13267,11 @@
     "office": "Office of the City Treasurer — Real Property Tax Division",
     "categoryId": "taxation-payments",
     "summary": "Real property owners can request a tax clearance for property ownership transactions.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)",
+      "6. Issuance of Tax Clearance"
+    ],
     "eligibility": [
       "Real property owners; sale, donation, extrajudicial settlement, exchange, self-adjudication, consolidation or petition to split title."
     ],
@@ -12867,7 +13333,10 @@
       700
     ],
     "sourceLocator": "6. Issuance of Tax Clearance: checklist 697; client steps 1–2 on 698 and step 3 at top 699. Parent combined total on 700.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Local Tax Clearance Issuance"
+    ]
   },
   {
     "id": "assessor-new-tax-declaration",
@@ -12878,7 +13347,8 @@
     "summary": "Submit property documents for a new tax declaration. ",
     "aliases": [
       "Tax declaration transfer",
-      "Property tax declaration"
+      "Property tax declaration",
+      "1. Issuance of New Tax Declaration"
     ],
     "eligibility": [
       "General public, LGU, GOCC and other government instrumentalities, banks and all institutions."
@@ -12957,7 +13427,10 @@
       134
     ],
     "sourceLocator": "1. Issuance of New Tax Declaration",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Real Property Tax (RPT) Payment & Declaration"
+    ]
   },
   {
     "id": "assessor-tax-map",
@@ -12967,7 +13440,8 @@
     "categoryId": "taxation-payments",
     "summary": "Request a tax map with real property location information.",
     "aliases": [
-      "Tax map copy"
+      "Tax map copy",
+      "3. Issuance of Maps"
     ],
     "eligibility": [
       "General public, LGU, GOCC and other government instrumentalities, banks and all institutions."
@@ -13042,7 +13516,8 @@
       "Certificate of no property",
       "Certificate of landholding",
       "Certificate of improvement",
-      "Certificate of no improvement"
+      "Certificate of no improvement",
+      "2. Certificate of Improvement, Certificate of No Improvement, Certificate of No Property, Certificate of Landholding"
     ],
     "eligibility": [
       "General public, LGU, GOCC and other government instrumentalities, banks and all institutions."
@@ -13140,7 +13615,10 @@
       137
     ],
     "sourceLocator": "2. Certificate of Improvement, Certificate of No Improvement, Certificate of No Property, Certificate of Landholding",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Transfer Tax & Property Assessment Clearance"
+    ]
   },
   {
     "id": "accountant-bond-withdrawal-audit",
@@ -13151,7 +13629,8 @@
     "summary": "Request audit of a voucher to release a contractor’s or supplier’s performance bond or security deposit.",
     "aliases": [
       "Performance bond audit",
-      "Security deposit withdrawal audit"
+      "Security deposit withdrawal audit",
+      "3. Audit of Disbursement Voucher for Withdrawal of Bonds"
     ],
     "eligibility": [
       "Public claimants withdrawing bonds; contractors or suppliers who posted the bond/security deposit."
@@ -13225,7 +13704,8 @@
     "categoryId": "taxation-payments",
     "summary": "Request cancellation of a check or voucher that is invalid because of error, staleness or discrepancy.",
     "aliases": [
-      "Stale check cancellation"
+      "Stale check cancellation",
+      "3. Cancellation of Checks"
     ],
     "eligibility": [
       "Persons or entities with an existing check or voucher that needs cancellation."
@@ -13288,7 +13768,8 @@
     "aliases": [
       "Bidder bond refund",
       "Unclaimed honoraria",
-      "Performance bond withdrawal"
+      "Performance bond withdrawal",
+      "1. Withdrawal of Performance, Bidders Bond, Refund and Unclaimed Allowances and Honoraria"
     ],
     "eligibility": [
       "Suppliers, City Government employees and recipients of unpaid incentives, assistance or allowances, including teachers and athletes."
@@ -13348,7 +13829,11 @@
     "office": "Office of the City Treasurer — Real Property Tax Division",
     "categoryId": "taxation-payments",
     "summary": "Property owners can obtain a transfer-tax payment order and statement of unpaid real property tax.",
-    "aliases": [],
+    "aliases": [
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)",
+      "6. Issuance of Tax Clearance — steps4–6: transfer tax computation"
+    ],
     "eligibility": [
       "Real property owners"
     ],
@@ -13394,7 +13879,10 @@
       700
     ],
     "sourceLocator": "Under 6. Issuance of Tax Clearance: independent request step 4 on 699 through step 6/parent total on 700; checklist context 697.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Transfer Tax & Property Assessment Clearance"
+    ]
   },
   {
     "id": "veterinary-pet-adoption",
@@ -13403,7 +13891,9 @@
     "office": "Office of the City Veterinarian — Animal Health Services Division",
     "categoryId": "veterinary-services",
     "summary": "Applicants can adopt impounded animals that remain unclaimed for three days.",
-    "aliases": [],
+    "aliases": [
+      "9. PET ADOPTION"
+    ],
     "eligibility": [
       "All; animals become available when impounded and unclaimed within 3 days, as described in source."
     ],
@@ -13484,7 +13974,9 @@
     "office": "Office of the City Veterinarian — Animal Health Services Division",
     "categoryId": "veterinary-services",
     "summary": "Animal owners can request veterinary examination and treatment for sick or injured animals.",
-    "aliases": [],
+    "aliases": [
+      "2. CONSULTATION AND TREATMENT"
+    ],
     "eligibility": [
       "All livestock, poultry and pet owners."
     ],
@@ -13541,7 +14033,9 @@
     "office": "Office of the City Veterinarian — Animal Production Division",
     "categoryId": "veterinary-services",
     "summary": "Qualified city livestock and poultry raisers can request breeder animals through a dispersal contract.",
-    "aliases": [],
+    "aliases": [
+      "8. ANIMAL DISPERSAL"
+    ],
     "eligibility": [
       "Interested qualified livestock/poultry raisers who are bona fide Zamboanga City residents."
     ],
@@ -13625,7 +14119,9 @@
     "office": "Office of the City Veterinarian — City Meat Inspection Services, Veterinary Regulatory Service Division",
     "categoryId": "veterinary-services",
     "summary": "Food animals are inspected before they can proceed to slaughter.",
-    "aliases": [],
+    "aliases": [
+      "1. Conduct of Ante-Mortem Inspection"
+    ],
     "eligibility": [
       "General public; meat vendors and dealers."
     ],
@@ -13678,7 +14174,9 @@
     "office": "Office of the City Veterinarian — Animal Health Services Division",
     "categoryId": "veterinary-services",
     "summary": "Animal owners can reclaim animals from the City Pound within the source’s confinement period.",
-    "aliases": [],
+    "aliases": [
+      "10. CLAIMING OF IMPOUNDED ANIMAS"
+    ],
     "eligibility": [
       "All; owner must establish ownership."
     ],
@@ -13761,7 +14259,9 @@
     "office": "Office of the City Veterinarian — Animal Production Division / Animal Production Service Division",
     "categoryId": "veterinary-services",
     "summary": "City livestock raisers can request improved forage, pasture-grass and legume planting materials.",
-    "aliases": [],
+    "aliases": [
+      "3. FORAGE AND PASTURE DEVELOPMENT"
+    ],
     "eligibility": [
       "All interested livestock raisers in Zamboanga City."
     ],
@@ -13814,7 +14314,9 @@
     "office": "Office of the City Veterinarian — Animal Production Division / Animal Production Service Division",
     "categoryId": "veterinary-services",
     "summary": "Qualified city raisers can apply for breeder animals and production inputs through livelihood assistance.",
-    "aliases": [],
+    "aliases": [
+      "1. LIVELIHOOD ASSISTANCE"
+    ],
     "eligibility": [
       "Interested qualified livestock/poultry raisers who are bona fide Zamboanga City residents."
     ],
@@ -13890,7 +14392,9 @@
     "office": "Office of the City Veterinarian — City Meat Inspection Services, Veterinary Regulatory Service Division",
     "categoryId": "veterinary-services",
     "summary": "Meat inspectors issue certificates accompanying inspected newly slaughtered meat.",
-    "aliases": [],
+    "aliases": [
+      "3. MEAT INSPECTION CERTIFICATE"
+    ],
     "eligibility": [
       "General public; meat vendors and dealers."
     ],
@@ -13931,7 +14435,9 @@
     "office": "Office of the City Veterinarian — Veterinary Regulatory Services Division",
     "categoryId": "veterinary-services",
     "summary": "Meat workers and delivery operators can apply for a veterinary license or ID.",
-    "aliases": [],
+    "aliases": [
+      "6. VETERINARY MEAT VENDORS/ MEAT HANDLERS/ MEAT CUTTERS/ BUTCHERS/ DRESSERS ID AND MEAT DELIVERY VAN OPERATOR"
+    ],
     "eligibility": [
       "Meat vendors/dealers, handlers, cutters/butchers, dressers and meat delivery van operators."
     ],
@@ -14018,7 +14524,9 @@
     "office": "Office of the City Veterinarian — Animal Health Services Division",
     "categoryId": "veterinary-services",
     "summary": "Dog and cat owners can submit pets for surgical sterilization.",
-    "aliases": [],
+    "aliases": [
+      "1. MONTHLY SPAY AND NEUTER"
+    ],
     "eligibility": [
       "All pet dog and cat owners"
     ],
@@ -14097,7 +14605,9 @@
     "office": "Office of the City Veterinarian — Animal Health Services Division",
     "categoryId": "veterinary-services",
     "summary": "Dog and cat owners in a specified area can receive barangay-coordinated rabies vaccination.",
-    "aliases": [],
+    "aliases": [
+      "4. OPLAN ALIS-RABIS VACCINATION"
+    ],
     "eligibility": [
       "All dog and cat owners; description links the service to barangay requests and confirmed rabies cases."
     ],
@@ -14142,7 +14652,9 @@
     "office": "Office of the City Veterinarian — City Meat Inspection Services, Veterinary Regulatory Service Division",
     "categoryId": "veterinary-services",
     "summary": "Meat establishments and channels undergo inspection of meat documents and handling compliance.",
-    "aliases": [],
+    "aliases": [
+      "4. POST MEAT ESTABLISHMENT CONTROL"
+    ],
     "eligibility": [
       "Slaughterhouses, poultry dressing plants, meat processors, cold storage operators and meat markets/channels."
     ],
@@ -14192,7 +14704,9 @@
     "office": "Office of the City Veterinarian — City Meat Inspection Services, Veterinary Regulatory Service Division",
     "categoryId": "veterinary-services",
     "summary": "Inspectors examine slaughtered food-animal carcasses and parts for human consumption.",
-    "aliases": [],
+    "aliases": [
+      "2. POST-MORTEM INSPECTION"
+    ],
     "eligibility": [
       "General public; meat vendors and dealers."
     ],
@@ -14231,7 +14745,9 @@
     "office": "Office of the City Veterinarian — Animal Health Services Division",
     "categoryId": "veterinary-services",
     "summary": "Dog and cat owners in an affected area can receive vaccination in response to a confirmed rabies case.",
-    "aliases": [],
+    "aliases": [
+      "5. QUICK RESPONSE RABIES VACCINATION"
+    ],
     "eligibility": [
       "All dog and cat owners in the area of a RADDL-IX confirmed rabies case."
     ],
@@ -14274,7 +14790,9 @@
     "office": "Office of the City Veterinarian",
     "categoryId": "veterinary-services",
     "summary": "Farm transport operators can request a certificate for a live-animal or animal-feed delivery vehicle.",
-    "aliases": [],
+    "aliases": [
+      "7. LIVE ANIMAL TRANSPORT CARRIER OR ANIMAL FEED DELIVERY VAN/VEHICLE OPERATOR"
+    ],
     "eligibility": [
       "Description and client steps concern live-animal transport or animal-feed delivery van/vehicle operators; the eligibility table is blank."
     ],
@@ -14344,7 +14862,8 @@
     "summary": "Private responders and partner agencies can request a response for stranded marine or terrestrial wildlife.",
     "aliases": [
       "wildlife",
-      "stranded animal"
+      "stranded animal",
+      "3. MEDICAL RESPONSE TO WILDLIFE STRANDING"
     ],
     "eligibility": [
       "Partner government agencies and private responders."
@@ -14402,7 +14921,8 @@
     "categoryId": "veterinary-services",
     "summary": "Bring livestock for slaughter and roasting at the city abattoir roasting facility.",
     "aliases": [
-      "Lechon roasting"
+      "Lechon roasting",
+      "City Abattoir Roasting Services"
     ],
     "eligibility": [
       "Lechoneros, meat vendors, dealers, handlers, roasters and the general public."
@@ -14471,7 +14991,9 @@
     "office": "Office of the City Veterinarian — Animal Health Services Division",
     "categoryId": "veterinary-services",
     "summary": "Schools, homeowners associations and barangays can request dog-catcher training.",
-    "aliases": [],
+    "aliases": [
+      "8. TRAINING FOR DOG CATCHERS"
+    ],
     "eligibility": [
       "Barangays, schools and Home Owners Associations."
     ],
@@ -14530,7 +15052,8 @@
     "summary": "Bring livestock for city abattoir inspection and slaughter. ",
     "aliases": [
       "Hog slaughter",
-      "Goat slaughter"
+      "Goat slaughter",
+      "7. City Abattoir Hog and Goat Slaughter Services"
     ],
     "eligibility": [
       "Lechoneros, meat vendors, dealers, handlers, roasters and the general public."
@@ -14601,7 +15124,8 @@
     "categoryId": "veterinary-services",
     "summary": "Bring large animals for the slaughter service described in the charter’s transaction 8.",
     "aliases": [
-      "Large animal slaughter"
+      "Large animal slaughter",
+      "8. City Abattoir Roasting Services"
     ],
     "eligibility": [
       "Lechoneros, meat vendors, dealers, handlers, roasters and the general public."
@@ -14665,7 +15189,9 @@
     "office": "Office of the City Veterinarian — Animal Health Services Division",
     "categoryId": "veterinary-services",
     "summary": "Clients can turn animals over to the City Pound under the Pound Ordinance.",
-    "aliases": [],
+    "aliases": [
+      "7. ANIMAL IMPOUNDING"
+    ],
     "eligibility": [
       "All"
     ],
@@ -14723,7 +15249,9 @@
     "office": "Office of the City Veterinarian — Animal Production Division",
     "categoryId": "veterinary-services",
     "summary": "City swine raisers can request free artificial insemination to improve breeder stock.",
-    "aliases": [],
+    "aliases": [
+      "9. SWINE ARTIFICIAL INSEMINATION SERVICES"
+    ],
     "eligibility": [
       "All interested swine raisers in Zamboanga City."
     ],
@@ -14775,7 +15303,9 @@
     "office": "Office of the City Veterinarian — Animal Health Services Division",
     "categoryId": "veterinary-services",
     "summary": "Owners can submit healthy livestock or pets for the listed disease-prevention vaccinations.",
-    "aliases": [],
+    "aliases": [
+      "6. VACCINATION AGAINST RABIES, NEWCASTLE DISEASE AND CLASSICAL SWINE FEVER (HOG CHOLERA)"
+    ],
     "eligibility": [
       "All livestock and pet owners; the animal must be healthy for vaccination."
     ],
@@ -14836,7 +15366,9 @@
     "office": "Office of the City Veterinarian — Veterinary Regulatory Services Division",
     "categoryId": "veterinary-services",
     "summary": "Qualifying animal and meat businesses can request a veterinary inspection or compliance certificate.",
-    "aliases": [],
+    "aliases": [
+      "5. VETERINARY COMPLIANCE CERTIFICATE"
+    ],
     "eligibility": [
       "Meat establishment operators and markets/channels; commercial livestock/poultry farms; pet shops, kennels, breeders and small-animal handlers; aviaries; veterinary suppliers/clinics; feed suppliers/vendors and manufacturers."
     ],
@@ -14950,7 +15482,9 @@
     "office": "Office of the City Veterinarian — Animal Health Services Division",
     "categoryId": "veterinary-services",
     "summary": "Applicants can obtain a health certificate for an examined animal intended for slaughter or shipment.",
-    "aliases": [],
+    "aliases": [
+      "11. ISSUANCE OF VETERINARY HEALTH CERTIFICATE"
+    ],
     "eligibility": [
       "All"
     ],
@@ -15024,7 +15558,9 @@
     "aliases": [
       "Marriage application",
       "Affidavit of cohabitation",
-      "Article34"
+      "Article34",
+      "City Civil Registrar Office (CCRO)",
+      "2. APPLICATION FOR MARRIAGES/ISSUANCE OF MARRIAGE LICENSE/EXEMPTS FROM LICENSE (AFFIDAVIT OF COHABITATION (ART. 34)"
     ],
     "eligibility": [
       "General public."
@@ -15146,7 +15682,10 @@
       215
     ],
     "sourceLocator": "Transaction 2 starts below birth-registration total on p.212 and ends on p.215.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Marriage License Application & Certification"
+    ]
   },
   {
     "id": "exhumation-transfer-cadaver-permit",
@@ -15155,7 +15694,10 @@
     "office": "City Health Office — Administrative Division, Record/Certification Section",
     "categoryId": "vital-records",
     "summary": "The office provides exhumation or transfer-of-cadaver permit.",
-    "aliases": [],
+    "aliases": [
+      "City Health Office (CHO)",
+      "Death Processing: Exhumation Permit/Transfer Permit"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -15211,7 +15753,10 @@
       398
     ],
     "sourceLocator": "Death Processing: Exhumation Permit/Transfer Permit",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Death Certificate Processing"
+    ]
   },
   {
     "id": "civil-registrar-correction-petition",
@@ -15225,7 +15770,9 @@
       "Change first name",
       "Migrant petition",
       "Birth sex correction",
-      "Birth date month correction"
+      "Birth date month correction",
+      "City Civil Registrar Office (CCRO)",
+      "8. ACTS ON PETITION FOR CORRECTION OF CLERICAL ERROR AND CHANGE OF FIRST NAME UNDER THE PROVISIONS OF REPUBLIC ACT. NO. 9048 & 10172"
     ],
     "eligibility": [
       "General public."
@@ -15412,7 +15959,10 @@
       234
     ],
     "sourceLocator": "8. ACTS ON PETITION FOR CORRECTION OF CLERICAL ERROR AND CHANGE OF FIRST NAME UNDER THE PROVISIONS OF REPUBLIC ACT. NO.9048 &10172",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Correction of Clerical Error (R.A. 9048 / 10172)"
+    ]
   },
   {
     "id": "death-certificate-hospital",
@@ -15421,7 +15971,10 @@
     "office": "City Health Office — Administrative Division, Record/Certification Section",
     "categoryId": "vital-records",
     "summary": "The office processes a hospital death certificate.",
-    "aliases": [],
+    "aliases": [
+      "City Health Office (CHO)",
+      "Processing of Death Certificate (Hospital Death)"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -15488,7 +16041,10 @@
       394
     ],
     "sourceLocator": "Processing of Death Certificate (Hospital Death)",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Death Certificate Processing"
+    ]
   },
   {
     "id": "death-certificate-house",
@@ -15497,7 +16053,10 @@
     "office": "City Health Office — Administrative Division, Record/Certification Section",
     "categoryId": "vital-records",
     "summary": "The office processes a house or out-of-hospital death certificate.",
-    "aliases": [],
+    "aliases": [
+      "City Health Office (CHO)",
+      "Processing of Death Certificate (House Death)"
+    ],
     "eligibility": [
       "Transacting public"
     ],
@@ -15570,7 +16129,10 @@
       396
     ],
     "sourceLocator": "Processing of Death Certificate (House Death)",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Death Certificate Processing"
+    ]
   },
   {
     "id": "civil-registrar-delayed-birth-registration",
@@ -15580,7 +16142,9 @@
     "categoryId": "vital-records",
     "summary": "Register a birth beyond 30 days from birth.",
     "aliases": [
-      "Late birth registration"
+      "Late birth registration",
+      "City Civil Registrar Office (CCRO)",
+      "10.a. Delayed Registration of Birth Certificate"
     ],
     "eligibility": [
       "General public."
@@ -15703,7 +16267,10 @@
       240
     ],
     "sourceLocator": "10.a. Delayed Registration of Birth Certificate",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Birth Certificate Request & Registration"
+    ]
   },
   {
     "id": "civil-registrar-birth-registration",
@@ -15715,7 +16282,9 @@
     "aliases": [
       "Certificate of Live Birth",
       "Timely birth registration",
-      "Birth certificate registration"
+      "Birth certificate registration",
+      "City Civil Registrar Office (CCRO)",
+      "1. REGISTRATION OF BIRTH CERTIFICATES"
     ],
     "eligibility": [
       "General public; place of birth must be within Zamboanga City."
@@ -15782,7 +16351,10 @@
       212
     ],
     "sourceLocator": "Transaction 1; PDF p.211 through the birth total near the top of p.212, before transaction 2.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Birth Certificate Request & Registration"
+    ]
   },
   {
     "id": "civil-registrar-court-order-legal-instrument-registration",
@@ -15794,7 +16366,9 @@
     "aliases": [
       "AUSF registration",
       "Legitimation registration",
-      "Court decree registration"
+      "Court decree registration",
+      "City Civil Registrar Office (CCRO)",
+      "6. REGISTRATION OF COURT ORDERS/DECREES & LEGAL INSTRUMENTS"
     ],
     "eligibility": [
       "General public."
@@ -15868,7 +16442,10 @@
       224
     ],
     "sourceLocator": "6. REGISTRATION OF COURT ORDERS/DECREES & LEGAL INSTRUMENTS",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Legitimation & Legal Instrument Registration"
+    ]
   },
   {
     "id": "civil-registrar-delayed-court-order-registration",
@@ -15879,7 +16456,9 @@
     "summary": "Register a court order, decree or legal instrument after its prescribed filing period.",
     "aliases": [
       "Late court order registration",
-      "Late AUSF registration"
+      "Late AUSF registration",
+      "City Civil Registrar Office (CCRO)",
+      "10.d. Delayed Registration of Court Order/Decrees, Legal Instruments"
     ],
     "eligibility": [
       "General public."
@@ -15942,7 +16521,10 @@
       247
     ],
     "sourceLocator": "10.d. Delayed Registration of Court Order/Decrees, Legal Instruments",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Legitimation & Legal Instrument Registration"
+    ]
   },
   {
     "id": "civil-registrar-delayed-death-registration",
@@ -15952,7 +16534,9 @@
     "categoryId": "vital-records",
     "summary": "Register a death in Zamboanga City beyond 30 days.",
     "aliases": [
-      "Late death registration"
+      "Late death registration",
+      "City Civil Registrar Office (CCRO)",
+      "10.c. Delayed Registration of Death"
     ],
     "eligibility": [
       "General public; place of death within Zamboanga City; registration beyond 30 days."
@@ -16022,7 +16606,10 @@
       244
     ],
     "sourceLocator": "10.c. Delayed Registration of Death",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Death Certificate Processing"
+    ]
   },
   {
     "id": "civil-registrar-death-registration",
@@ -16033,7 +16620,9 @@
     "summary": "Submit death-registration documents for city civil registry recording.",
     "aliases": [
       "Death certificate registration",
-      "Fetal death registration"
+      "Fetal death registration",
+      "City Civil Registrar Office (CCRO)",
+      "4. REGISTRATION OF DEATH CERTIFICATES"
     ],
     "eligibility": [
       "General public."
@@ -16090,7 +16679,10 @@
       219
     ],
     "sourceLocator": "4. REGISTRATION OF DEATH CERTIFICATES",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Death Certificate Processing"
+    ]
   },
   {
     "id": "civil-registrar-foundling-registration",
@@ -16099,7 +16691,10 @@
     "office": "Office of the City Civil Registrar",
     "categoryId": "vital-records",
     "summary": "Submit the foundling’s civil registration documents.",
-    "aliases": [],
+    "aliases": [
+      "City Civil Registrar Office (CCRO)",
+      "5. REGISTRATION OF FOUNDLING"
+    ],
     "eligibility": [
       "General public."
     ],
@@ -16157,7 +16752,9 @@
     "categoryId": "vital-records",
     "summary": "Register foundling documents beyond 30 days from finding or commitment of the child.",
     "aliases": [
-      "Late foundling registration"
+      "Late foundling registration",
+      "City Civil Registrar Office (CCRO)",
+      "10.e. Delayed Registration of Foundling"
     ],
     "eligibility": [
       "General public."
@@ -16230,7 +16827,9 @@
     "categoryId": "vital-records",
     "summary": "Register a marriage certificate after its timely filing period.",
     "aliases": [
-      "Late marriage registration"
+      "Late marriage registration",
+      "City Civil Registrar Office (CCRO)",
+      "10.b. Delayed Registration of Marriage Certificate"
     ],
     "eligibility": [
       "General public; with license beyond 15 days after solemnization, or license-exempt beyond 30 days."
@@ -16310,7 +16909,9 @@
     "categoryId": "vital-records",
     "summary": "Register a marriage solemnized within Zamboanga City.",
     "aliases": [
-      "Marriage certificate registration"
+      "Marriage certificate registration",
+      "City Civil Registrar Office (CCRO)",
+      "3. REGISTRATION OF MARRIAGE CERTIFICATES"
     ],
     "eligibility": [
       "General public; marriage must have been solemnized within Zamboanga City."
@@ -16376,7 +16977,10 @@
       217
     ],
     "sourceLocator": "3. REGISTRATION OF MARRIAGE CERTIFICATES",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Marriage License Application & Certification"
+    ]
   },
   {
     "id": "civil-registrar-out-of-town-zamboanga-birth-registration",
@@ -16386,7 +16990,8 @@
     "categoryId": "vital-records",
     "summary": "Register a Zamboanga City birth certificate that was filed through a registrar outside Zamboanga City.",
     "aliases": [
-      "Out-of-town registration of Zamboanga birth"
+      "Out-of-town registration of Zamboanga birth",
+      "City Civil Registrar Office (CCRO)"
     ],
     "eligibility": [
       "General public; birth occurred in Zamboanga City but the certificate was filed outside it."
@@ -16482,7 +17087,10 @@
       253
     ],
     "sourceLocator": "Subworkflow 11.b starts with the incoming Zamboanga-birth description on p.252; its distinct table ends on p.253.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Birth Certificate Request & Registration"
+    ]
   },
   {
     "id": "civil-registrar-out-of-town-birth-forwarding",
@@ -16493,7 +17101,8 @@
     "summary": "Submit an out-of-town birth report in Zamboanga City for forwarding to the registrar where the birth occurred.",
     "aliases": [
       "Out-of-town birth reporting",
-      "Birth outside Zamboanga"
+      "Birth outside Zamboanga",
+      "City Civil Registrar Office (CCRO)"
     ],
     "eligibility": [
       "General public; birth occurred outside the city/municipality where the certificate is presented."
@@ -16611,7 +17220,10 @@
       251
     ],
     "sourceLocator": "Transaction 11.a starts below delayed-foundling total on p.249; ends on p.251.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Birth Certificate Request & Registration"
+    ]
   },
   {
     "id": "civil-registrar-annotated-record-copies",
@@ -16622,7 +17234,9 @@
     "summary": "Request copies of city-registered court orders, legal instruments or amended/annotated civil registry documents.",
     "aliases": [
       "Annotated birth certificate",
-      "Amended civil registry copy"
+      "Amended civil registry copy",
+      "City Civil Registrar Office (CCRO)",
+      "7. ISSUANCE OF COURT ORDER/ LEGAL INSTRUMENTS AND AMENDED/ANNOTATED CIVIL REGISTRY DOCUMENTS – REGISTERED IN CCRO, ZAMBOANGA CITY"
     ],
     "eligibility": [
       "General public; documents registered in Zamboanga City; requests subject to the source’s birth-information non-disclosure/privacy qualification."
@@ -16697,7 +17311,10 @@
       227
     ],
     "sourceLocator": "7. ISSUANCE OF COURT ORDER/ LEGAL INSTRUMENTS AND AMENDED/ANNOTATED CIVIL REGISTRY DOCUMENTS – REGISTERED IN CCRO, ZAMBOANGA CITY",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Legitimation & Legal Instrument Registration"
+    ]
   },
   {
     "id": "civil-registrar-certified-copies-non-availability",
@@ -16710,7 +17327,9 @@
       "Certified birth certificate copy",
       "Certified marriage certificate copy",
       "Certified death certificate copy",
-      "Certificate of non-availability of record"
+      "Certificate of non-availability of record",
+      "City Civil Registrar Office (CCRO)",
+      "9. ISSUANCE OF CERTIFIED COPIES OF CIVIL REGISTRY DOCUMENTS AND CERTIFICATION OF NON-AVAILABILITY OF RECORD"
     ],
     "eligibility": [
       "General public; requests remain subject to the source’s non-disclosure and privacy qualification."
@@ -16768,7 +17387,11 @@
       236
     ],
     "sourceLocator": "Transaction 9, complete shared application and continuation through total.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-11-30",
+    "legacyQueries": [
+      "Birth Certificate Request & Registration",
+      "Marriage License Application & Certification"
+    ]
   },
   {
     "id": "civil-registrar-psa-manila-endorsement",
@@ -16779,7 +17402,9 @@
     "summary": "Request endorsement of annotated, amended or corrected civil registry documents to PSA Manila for security-paper issuance.",
     "aliases": [
       "PSA Manila endorsement",
-      "Annotated SECPA endorsement"
+      "Annotated SECPA endorsement",
+      "City Civil Registrar Office (CCRO)",
+      "12. ENDORSEMENT OF CIVIL REGISTRY DOCUMENTS TO PHILIPPINE STATISTICS AUTHORITY (PSA) MANILA"
     ],
     "eligibility": [
       "General public."
@@ -16864,7 +17489,9 @@
     "summary": "Request local PSA endorsement for a civil registry document with a PSA negative/non-availability result.",
     "aliases": [
       "PSA negative record endorsement",
-      "PSA Zamboanga endorsement"
+      "PSA Zamboanga endorsement",
+      "City Civil Registrar Office (CCRO)",
+      "13. ENDORSEMENT OF CIVIL REGISTRY DOCUMENTS TO PHILIPPINE STATISTICS AUTHORITY (PSA) ZAMBOANGA CITY"
     ],
     "eligibility": [
       "General public."
@@ -16970,7 +17597,7 @@
     ],
     "steps": [
       {
-        "action": "For feedback, put the client feedback form in the receiving-desk drop box on the ground floor of ZCDRRMO, or email feedback to zcdrrmo2014@gmail.com. For a complaint, use the Client Complaint Form at that drop box or file by telephone.",
+        "action": "For feedback, put the client feedback form in the receiving-desk drop box on the ground floor of ZCDRRMO. The source also lists 990-1171 and zcdrrmo2014@gmail.com as feedback contacts. For a complaint, use the Client Complaint Form at that drop box or file by telephone.",
         "agencyAction": "The Administrative Officer V opens complaint submissions daily, evaluates them, investigates and submits the matter to CDRRMO for action."
       },
       {
@@ -16985,6 +17612,7 @@
       "The charter does not state a final complaint-resolution time."
     ],
     "notes": [
+      "For feedback, the source does not state whether the listed telephone contact uses voice calls or SMS. Do not assume a particular mode from the contact number alone.",
       "The complaint and feedback review schedules differ. Follow-up telephone printed in this mechanism: (062) 990-1171. The feedback contact also lists zcdrrmo2014@gmail.com."
     ],
     "notStatedFields": [
@@ -17010,7 +17638,8 @@
     "summary": "Submit feedback or a complaint to Office of the City Environment and Natural Resources through the channels stated in the charter.",
     "aliases": [
       "File an OCENR complaint or grievance",
-      "Feedback and complaints"
+      "Feedback and complaints",
+      "Office of the City Environment & Natural Resources (OCENR)"
     ],
     "eligibility": [
       "Clients or citizens submitting feedback or complaints; the mechanism gives no narrower eligibility."
@@ -17274,7 +17903,8 @@
     "summary": "Submit feedback or a complaint to Office of the City Social Welfare and Development through the channels stated in the charter.",
     "aliases": [
       "File a Social Welfare and Development Office complaint",
-      "Feedback and complaints"
+      "Feedback and complaints",
+      "City Social Welfare & Development Office (CSWDO)"
     ],
     "eligibility": [
       "Clients or citizens submitting feedback or complaints; the mechanism gives no narrower eligibility."
@@ -17286,7 +17916,7 @@
     ],
     "steps": [
       {
-        "action": "Complete the form and place it in the designated office drop box. The mechanism also permits email feedback and complaints.",
+        "action": "Complete the form and place it in the designated office drop box. The source also lists email feedback.",
         "agencyAction": "The Administrative Officer or Officer on Duty compiles submissions every Friday. The Division Chief evaluates, investigates and requests explanations from the relevant division, field office or center."
       },
       {
@@ -17301,6 +17931,7 @@
       "The charter does not state a final complaint-resolution time."
     ],
     "notes": [
+      "The complaint-intake paragraph repeats wording about email feedback. It does not clearly confirm that email submits a complaint. Confirm complaint filing arrangements with the office.",
       "The general contact rows print 991-2896, 992-0807 and cswdozc@gmail.com. The complaint-intake row also lists 975-1514.",
       "This office complaint mechanism is separate from the specific PWD and Senior Citizen ordinance-violation complaint transaction."
     ],
@@ -17311,7 +17942,7 @@
       685
     ],
     "sourceLocator": "How to send feedback, How to file a complaint and their processing sections; PDF pages 685.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-01"
   },
   {
     "id": "treasurer-file-complaint",
@@ -17322,7 +17953,9 @@
     "summary": "Submit feedback or a complaint to Office of the City Treasurer through the channels stated in the charter.",
     "aliases": [
       "File a Treasurer’s Office complaint",
-      "Feedback and complaints"
+      "Feedback and complaints",
+      "City Treasurer’s Office (CTO)",
+      "City Treasurer's Office (CTO)"
     ],
     "eligibility": [
       "Clients or citizens submitting feedback or complaints; the mechanism gives no narrower eligibility."
@@ -17406,5 +18039,106 @@
     ],
     "sourceLocator": "How to send feedback, How to file a complaint and their processing sections; PDF pages 752, 753.",
     "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "civil-registrar-send-feedback",
+    "title": "Send Civil Registrar feedback",
+    "sourceTitle": "How to send feedback",
+    "office": "Office of the City Civil Registrar",
+    "contact": {
+      "label": "Feedback inquiries and follow-up",
+      "text": "(062) 991-0807 · 09559716029",
+      "page": 258
+    },
+    "categoryId": "general-government",
+    "summary": "Clients can send feedback to Office of the City Civil Registrar through its Feedback Form and drop box.",
+    "aliases": [
+      "CCRO feedback",
+      "City Civil Registrar Office (CCRO)"
+    ],
+    "eligibility": [],
+    "requirements": [
+      {
+        "item": "Completed Feedback Form"
+      }
+    ],
+    "steps": [
+      {
+        "action": "Complete the Feedback Form and put it in the designated drop box at the corner near the office entrance.",
+        "agencyAction": "The person in charge opens the box every Friday, compiles feedback and records it."
+      },
+      {
+        "action": "For inquiries and follow-ups, approach the Officer of the Day or use the source-listed contacts.",
+        "agencyAction": "Feedback requiring an answer goes to the respective division, which must answer within three days of receiving it."
+      }
+    ],
+    "fees": [],
+    "processingTime": [
+      "The drop box is opened every Friday.",
+      "The respective division must answer feedback that requires a response within three days of receiving it. This is a conditional response period, not a complaint-resolution total."
+    ],
+    "notes": [
+      "This feedback form and drop-box workflow is separate from the administrative complaint intake and escalation on the same source page.",
+      "The source does not state a narrower eligible-client class or where to obtain the blank form."
+    ],
+    "notStatedFields": [
+      "eligibility",
+      "fees"
+    ],
+    "sourcePages": [
+      258
+    ],
+    "sourceLocator": "FEEDBACK AND COMPLAINTS MECHANISM: How to send feedback and How feedbacks are processed, PDF page 258.",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "colegio-send-feedback",
+    "title": "Send Colegio feedback",
+    "sourceTitle": "How to send feedback",
+    "office": "Colegio de la Ciudad de Zamboanga",
+    "contact": {
+      "label": "Feedback inquiries and follow-up",
+      "text": "(062) 982-0862 · 0975-455-7201",
+      "page": 761
+    },
+    "categoryId": "general-government",
+    "summary": "Clients can send feedback to Colegio de la Ciudad de Zamboanga through its Feedback Form and drop box.",
+    "aliases": [
+      "Colegio feedback"
+    ],
+    "eligibility": [],
+    "requirements": [
+      {
+        "item": "Completed Feedback Form"
+      }
+    ],
+    "steps": [
+      {
+        "action": "Complete the Feedback Form and put it in the designated drop box at the corner of the guard house.",
+        "agencyAction": "The person in charge opens the box every Friday, compiles feedback and records it."
+      },
+      {
+        "action": "For inquiries and follow-ups, approach the Officer of the Day or use the source-listed contacts.",
+        "agencyAction": "Feedback requiring an answer goes to the respective division, which must answer within three days of receiving it."
+      }
+    ],
+    "fees": [],
+    "processingTime": [
+      "The drop box is opened every Friday.",
+      "The respective division must answer feedback that requires a response within three days of receiving it. This is a conditional response period, not a complaint-resolution total."
+    ],
+    "notes": [
+      "This feedback form and drop-box workflow is separate from the administrative complaint intake and escalation on the same source page.",
+      "The source does not state a narrower eligible-client class or where to obtain the blank form."
+    ],
+    "notStatedFields": [
+      "eligibility",
+      "fees"
+    ],
+    "sourcePages": [
+      761
+    ],
+    "sourceLocator": "FEEDBACK AND COMPLAINTS MECHANISM: How to send feedback and How feedbacks are processed, PDF page 761.",
+    "reviewedAt": "2026-12-01"
   }
 ]

@@ -10,8 +10,8 @@ export const charter = {
 export const services: ServiceRecord[] = records;
 
 // The directory needs search fields, not every requirement and procedure.
-export const serviceIndex: ServiceSummary[] = services.map(({ id, title, office, categoryId, summary, aliases }) =>
-  ({ id, title, office, categoryId, summary, aliases })
+export const serviceIndex: ServiceSummary[] = services.map(({ id, title, office, categoryId, summary, aliases, legacyQueries = [] }) =>
+  ({ id, title, office, categoryId, summary, aliases, legacyQueries })
 );
 
 // These office-directory rows were checked in the parent reconciliation.

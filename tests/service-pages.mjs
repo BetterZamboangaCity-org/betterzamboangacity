@@ -106,6 +106,31 @@ try {
   assert.match(complaintContact, /Complaint inquiries and follow-up:.*990-1171/);
   assert.doesNotMatch(complaintContact, /955-9601/);
   assert.match(await page.getByRole('link', { name: 'Office contact source', exact: true }).getAttribute('href'), /#page=265$/);
+  const feedbackOptions = (await page.locator('#service-steps li').first().innerText()).split('For a complaint')[0];
+  assert.match(feedbackOptions, /990-1171/);
+  assert.match(await page.locator('main').innerText(), /does not state whether.*voice.*SMS/i);
+  for (const [id, place, phone] of [
+    ['civil-registrar-send-feedback', /corner near the office entrance/, /09559716029/],
+    ['colegio-send-feedback', /corner of the guard house/, /0975-455-7201/],
+  ]) {
+    const response = await page.goto(`${base}/services/${id}`);
+    assert.equal(response.status(), 200);
+    assert.match(await page.locator('#requirements').innerText(), /Feedback Form/);
+    assert.match(await page.locator('#service-steps').innerText(), place);
+    assert.match(await page.locator('#processing-time').innerText(), /every Friday/);
+    assert.match(await page.locator('#processing-time').innerText(), /within three days/);
+    assert.match(await page.locator('main article > header').innerText(), phone);
+    assert.match(await page.locator('#fees').innerText(), /does not state a fee/);
+  }
+  for (const id of ['budget-file-complaint', 'assessor-file-complaint']) {
+    await page.goto(`${base}/services/${id}`);
+    assert.match(await page.locator('#requirements li').first().innerText(), /Where to secure: Not stated in the charter/);
+  }
+  await page.goto(base + '/services/accountant-file-complaint');
+  assert.match(await page.locator('#requirements li').first().innerText(), /Where to secure: Outside the Accounting Office/, 'PDF62 explicitly provides a pickup source; PDF140/209 only give drop-off points');
+  await page.goto(base + '/services/cswdo-file-complaint');
+  assert.doesNotMatch(await page.locator('#service-steps').innerText(), /permits email feedback and complaints/);
+  assert.match(await page.locator('main').innerText(), /does not clearly confirm.*email.*complaint/i);
   await page.goto(base + '/services/ocenr-file-complaint');
   assert.match(await page.locator('#requirements').innerText(), /Customer’s Feedback Form/);
   assert.doesNotMatch(await page.locator('#requirements').innerText(), /Client Feedback and Complaints Form/);
@@ -164,6 +189,18 @@ try {
     await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
     await page.waitForFunction(value => document.querySelector('#service-search')?.value === value, search);
   };
+  for (const [query, targets] of [
+    ['City Treasurer’s Office', ['treasurer-pay-real-property-tax']],
+    ["City Treasurer's Office", ['treasurer-pay-real-property-tax']],
+    ['Real Property Tax (RPT) Payment', ['treasurer-pay-real-property-tax']],
+    ['Real Property Tax (RPT) Payment & Declaration', ['treasurer-pay-real-property-tax', 'assessor-new-tax-declaration']],
+    ['Health Certificate & Sanitary Clearance', ['food-worker-health-certificate', 'nonfood-worker-health-certificate', 'sanitary-business-permit']],
+    ['Pet Adoption', ['veterinary-pet-adoption']],
+  ]) {
+    await page.goto(`${base}/services?q=${encodeURIComponent(query)}`);
+    await directoryReady(query);
+    for (const id of targets) await page.locator(`main a[href^="/services/${id}"]`).waitFor();
+  }
   for (const title of ['Health & Wellness', 'Public Safety & Security']) {
     await page.goto(`${base}/services?search=${encodeURIComponent(title)}`);
     await directoryReady(title);
