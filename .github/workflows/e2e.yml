@@ -1,0 +1,74 @@
+name: Checks and E2E
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chromium:
+    name: Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.23.4
+          cache: npm
+      - name: Clean install
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps --no-shell chromium
+      - name: Type and source-data checks
+        run: npm run check
+      - name: Build and inspect output
+        run: |
+          npm run build
+          node tests/data-assets.mjs --built
+          node tests/metadata.mjs
+          node tests/barangay-metadata.mjs
+      - name: Start test server
+        id: server
+        run: |
+          mkdir -p test-results
+          npm run astro -- dev --background --host 127.0.0.1 --port 4321
+      - name: E2E journeys
+        env:
+          BROWSER_CHANNEL: chromium
+          PLAYWRIGHT_CHANNEL: chromium
+          BASE_URL: http://127.0.0.1:4321
+          TEST_BASE_URL: http://127.0.0.1:4321
+          EMERGENCY_TEST_URL: http://127.0.0.1:4321
+          SCREENSHOT_DIR: test-results/navigation-services
+          TEST_EVIDENCE_DIR: test-results/directory-dialogs
+          EMERGENCY_TEST_OUTPUT: test-results/emergency
+          EMERGENCY_TEST_SKIP_CDN: '1'
+        run: npm run test:e2e 2>&1 | tee test-results/e2e.log
+      - name: Collect server logs and stop
+        if: ${{ always() && steps.server.outcome == 'success' }}
+        run: |
+          trap 'npm run astro -- dev stop' EXIT
+          npm run astro -- dev logs > test-results/astro.log
+      - name: Upload browser evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: chromium-evidence
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

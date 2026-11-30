@@ -71,6 +71,35 @@ npm run astro -- dev status
 
 Run browser suites sequentially against the server you own. Their JSON fixtures run in the browser; they need no database or extra fixture server. Keep the Astro server lock and coordinate shared ports.
 
+### Automated checks and E2E
+
+Run type diagnostics and the fixed source-data parity checks with:
+
+```sh
+npm run check
+```
+
+With the background server running at `http://127.0.0.1:4321`, run the existing browser and API suites in sequence:
+
+```sh
+TEST_BASE_URL=http://127.0.0.1:4321 npm run test:e2e
+```
+
+The command covers navigation, service search, ordinance filters and states, all barangay profiles, dialogs, emergency behavior, JSON assets and native CORS. It stops at the first failure. It does not start or stop the app; use the background server commands above. Most scripts use `BASE_URL`; the accessibility and emergency suites retain their documented per-suite URL overrides below.
+
+Set test URLs only for the test command. Leave `BASE_URL` unset when building or starting Astro; Astro also uses that name for its asset base.
+
+The default browser is installed Google Chrome. For the same Playwright-managed Chromium and controlled network cases used in CI:
+
+```sh
+npx playwright install --no-shell chromium
+BROWSER_CHANNEL=chromium PLAYWRIGHT_CHANNEL=chromium TEST_BASE_URL=http://127.0.0.1:4321 EMERGENCY_TEST_SKIP_CDN=1 npm run test:e2e
+```
+
+[Checks and E2E](.github/workflows/e2e.yml) runs one Chromium job for pull requests and `master` pushes. It uses Node 22.23.4, a clean lockfile install, the pinned checker tools, build/output checks and the E2E command. CI sets all suite URLs to the owned local server, retains logs/screenshots under `test-results/`, and stops that server after test failure or success. Puppeteer browser downloads are disabled; Playwright installs its own Chromium. Local installs can also set `PUPPETEER_SKIP_DOWNLOAD=true` when only Playwright is needed.
+
+Browser suites use Astro dev rendering; separate tests inspect the built static assets and request handler. Production acceptance remains [#18](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/18). Dependency advisory remediation, automated contrast and additional browsers remain under [#17](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/17).
+
 ### Choose checks
 
 | Changed area | Checks and evidence |
@@ -97,7 +126,7 @@ The metadata tests inspect `.vercel/output/static` and the built request handler
 node tests/barangay-metadata.mjs --source
 ```
 
-There is currently no `npm run check` alias or checked-in CI workflow, although the PR template requests that alias. Record this gap instead of claiming it passed. [Issue #17](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/17) owns the reproducible diagnostic command, dependencies, and CI. The `filter-officials` package script references an absent root script; it is not a working setup step.
+`npm run check` uses the checker and TypeScript versions pinned in the lockfile, then checks source-data parity. The workflow also runs the build and built-output commands above. [Issue #17](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/17) retains the dependency and broader validation follow-ups. The `filter-officials` package script references an absent root script; it is not a working setup step.
 
 #### Navigation and service intent
 
@@ -145,7 +174,7 @@ The suite replaces only `/api/v1/emergency-facilities.json` in its browser. It r
 EMERGENCY_TEST_URL=http://127.0.0.1:4321 EMERGENCY_TEST_OUTPUT=.agents/handoffs/local-check/emergency node tests/emergency-directory.mjs
 ```
 
-It uses installed Google Chrome. The real-library case needs the Leaflet CDN; other cases use a controlled map stub. Inspect output images and report unavailable network coverage. Fixture results establish interaction behavior only.
+It uses installed Google Chrome by default; `BROWSER_CHANNEL=chromium` selects the Playwright-managed browser. The real-library case needs the Leaflet CDN; other cases use a controlled map stub. `EMERGENCY_TEST_SKIP_CDN=1` explicitly logs a skip for only the live CDN case. CI uses that mode and still runs the controlled map, hostile-input, cleanup and failure cases. Unset the flag for the online integration check. Inspect output images and report actual network coverage. Fixture results establish interaction behavior only.
 
 ### Data provenance and versions
 

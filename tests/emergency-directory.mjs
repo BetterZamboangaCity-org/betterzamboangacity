@@ -53,7 +53,7 @@ window.L = {
     }
   }; }
 };`;
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true });
 const log = [];
 async function fresh({ leaflet = 'stub' } = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -81,6 +81,7 @@ async function fresh({ leaflet = 'stub' } = {}) {
   page.setDefaultNavigationTimeout(15000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  if (leaflet !== 'real') await page.route('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', route => route.abort());
   if (leaflet !== 'real') await page.route('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', async route => {
     if (leaflet === 'failure') await route.abort();
     else await route.fulfill({ contentType: 'application/javascript', body: stub, headers: { 'access-control-allow-origin': '*' } });
@@ -269,25 +270,31 @@ try {
     assert.deepEqual(errors, []); await context.close();
   });
 
-  await check('real Leaflet browser load and desktop/mobile evidence', async () => {
-    const { context, page, errors } = await fresh({ leaflet: 'real' });
-    await page.goto(`${base}/contact/disaster`); await ready(page);
-    await page.waitForSelector('#leaflet-emergency-map .leaflet-pane', { state: 'attached', timeout: 30000 });
-    assert.ok(await page.locator('#leaflet-emergency-map').evaluate(node => node.clientWidth > 0 && node.clientHeight > 0));
-    await page.locator('.facility-card button').first().click();
-    await page.waitForSelector('.leaflet-popup');
-    assert.equal(await page.locator('.leaflet-popup img').count(), 0);
-    await page.locator('#map-search-input').fill('West Police');
-    assert.equal(await page.locator('.leaflet-marker-icon').count(), 1);
-    await page.locator('#map-search-input').fill('');
-    await page.addStyleTag({ content: 'astro-dev-toolbar { display:none !important; }' });
-    await page.locator('#disaster-directory').screenshot({ path: `${output}/desktop.png` });
-    await page.locator('section').filter({ has: page.locator('#leaflet-emergency-map') }).screenshot({ path: `${output}/desktop-map.png` });
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.locator('#disaster-directory').screenshot({ path: `${output}/mobile-375.png` });
-    await page.locator('section').filter({ has: page.locator('#leaflet-emergency-map') }).screenshot({ path: `${output}/mobile-375-map.png` });
-    assert.deepEqual(errors, []); await context.close();
-  });
+  if (process.env.EMERGENCY_TEST_SKIP_CDN === '1') {
+    const message = 'SKIP real Leaflet CDN smoke (EMERGENCY_TEST_SKIP_CDN=1); controlled map/fallback checks still run';
+    log.push(message);
+    console.log(message);
+  } else {
+    await check('real Leaflet browser load and desktop/mobile evidence', async () => {
+      const { context, page, errors } = await fresh({ leaflet: 'real' });
+      await page.goto(`${base}/contact/disaster`); await ready(page);
+      await page.waitForSelector('#leaflet-emergency-map .leaflet-pane', { state: 'attached', timeout: 30000 });
+      assert.ok(await page.locator('#leaflet-emergency-map').evaluate(node => node.clientWidth > 0 && node.clientHeight > 0));
+      await page.locator('.facility-card button').first().click();
+      await page.waitForSelector('.leaflet-popup');
+      assert.equal(await page.locator('.leaflet-popup img').count(), 0);
+      await page.locator('#map-search-input').fill('West Police');
+      assert.equal(await page.locator('.leaflet-marker-icon').count(), 1);
+      await page.locator('#map-search-input').fill('');
+      await page.addStyleTag({ content: 'astro-dev-toolbar { display:none !important; }' });
+      await page.locator('#disaster-directory').screenshot({ path: `${output}/desktop.png` });
+      await page.locator('section').filter({ has: page.locator('#leaflet-emergency-map') }).screenshot({ path: `${output}/desktop-map.png` });
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.locator('#disaster-directory').screenshot({ path: `${output}/mobile-375.png` });
+      await page.locator('section').filter({ has: page.locator('#leaflet-emergency-map') }).screenshot({ path: `${output}/mobile-375-map.png` });
+      assert.deepEqual(errors, []); await context.close();
+    });
+  }
   assert.deepEqual(databaseRequests, [], 'No database requests');
 } finally {
   await browser.close();
