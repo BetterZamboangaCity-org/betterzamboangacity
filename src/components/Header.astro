@@ -320,5 +320,7 @@ function isItemActive(item: NavItem): boolean {
       controller.abort();
     };
   }
-  document.addEventListener('astro:page-load', initHeader);
+  // Do not wait for images to load before making the visible menu interactive.
+  initHeader();
+  document.addEventListener('astro:after-swap', initHeader);
 </script>
