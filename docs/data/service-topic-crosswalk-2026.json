@@ -27,13 +27,13 @@
       "legacyTopic": "Death Certificate Processing",
       "disposition": "split",
       "serviceIds": [
-        "exhumation-transfer-cadaver-permit",
         "death-certificate-hospital",
         "death-certificate-house",
         "civil-registrar-delayed-death-registration",
-        "civil-registrar-death-registration"
+        "civil-registrar-death-registration",
+        "civil-registrar-certified-copies-non-availability"
       ],
-      "reason": "Civil registration and health-office death/exhumation processing are distinct."
+      "reason": "Health-office death certificates, civil registration, delayed registration and certified civil-registry copies are distinct outputs. Exhumation/transfer requires an existing registered death certificate; it does not process that certificate."
     },
     {
       "legacyTopic": "Legitimation & Legal Instrument Registration",

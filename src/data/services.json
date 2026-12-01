@@ -160,14 +160,9 @@
     "steps": [
       {
         "action": "Send official communication to the office.",
-        "agencyAction": "Receive (1 minute), act on (5 minutes) and communicate with the agencies concerned (5 minutes).",
+        "agencyAction": "Receive the communication, act on it and communicate with the agencies concerned. Then set a meeting with the agencies and implement the activity/project.",
         "fee": "None",
-        "time": "1 minute; 5 minutes; 5 minutes"
-      },
-      {
-        "action": "Coordinate the proposed activity or project.",
-        "agencyAction": "Set a meeting and implement the activity/project; these stages have dash time entries.",
-        "fee": "None"
+        "time": "Receive: 1 minute; act on communication: 5 minutes; communicate with agencies: 5 minutes. Meeting and implementation have dash time entries."
       }
     ],
     "fees": [
@@ -185,7 +180,7 @@
       102
     ],
     "sourceLocator": "2. Linkages, collaboration, and coordination with government organizations or non-government organizations on agribusiness related activities",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-01"
   },
   {
     "id": "agriculturist-agribusiness-advice",
@@ -211,15 +206,9 @@
     "steps": [
       {
         "action": "Request assistance with agribusiness matters.",
-        "agencyAction": "Discuss marketing of the client’s produce or product.",
+        "agencyAction": "Discuss marketing of the client’s produce or product. Then contact potential buyers, schedule a meeting and establish the producer–buyer link.",
         "fee": "None",
-        "time": "15 minutes"
-      },
-      {
-        "action": "Provide details for a buyer meeting.",
-        "agencyAction": "Contact potential buyers, schedule a meeting and establish the producer–buyer link.",
-        "fee": "None",
-        "time": "1 day"
+        "time": "Marketing discussion: 15 minutes; buyer contact, meeting scheduling and linkage: 1 day."
       }
     ],
     "fees": [
@@ -234,7 +223,7 @@
       101
     ],
     "sourceLocator": "1. Technical extension services on agribusiness for walk-in clients",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-01"
   },
   {
     "id": "agriculturist-engineering-inspection",
@@ -382,20 +371,9 @@
     "steps": [
       {
         "action": "Send official communication to OCA.",
-        "agencyAction": "Receive the communication.",
+        "agencyAction": "Receive the communication. Conduct a meeting with the concerned agency on project guidelines/protocol and set an implementation schedule. Then supervise, monitor and gather project data.",
         "fee": "None",
-        "time": "1 minute"
-      },
-      {
-        "action": "Coordinate with the concerned agency.",
-        "agencyAction": "Meet on project guidelines/protocol and set an implementation schedule.",
-        "fee": "None",
-        "time": "4 hours"
-      },
-      {
-        "action": "Participate in the project.",
-        "agencyAction": "Supervise, monitor and gather project data.",
-        "fee": "None"
+        "time": "Receive communication: 1 minute; meeting and scheduling: 4 hours; supervision, monitoring and data gathering: dash (not stated)."
       }
     ],
     "fees": [
@@ -413,7 +391,7 @@
       105
     ],
     "sourceLocator": "3. Linkage and collaboration with the Government Organizations (GO’s) and Non-Government Organizations (NGO’s) on Special Projects for Crop Production and Crop Protection and soils & Water Management Services Activities",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-01"
   },
   {
     "id": "agriculturist-information-drive-assistance",
@@ -6381,15 +6359,7 @@
     "steps": [
       {
         "action": "File the complaint at Administrative Services Division.",
-        "agencyAction": "Determine veracity and direct it to the relevant division."
-      },
-      {
-        "action": "Provide details for resolution.",
-        "agencyAction": "The division resolves the issue or escalates unresolved concerns to top management, the Civil Registrar."
-      },
-      {
-        "action": "Receive office action on the complaint.",
-        "agencyAction": "Civil Registrar acts on conflicts/complaints."
+        "agencyAction": "Determine veracity and direct the complaint to the relevant division. The division resolves the issue or escalates unresolved concerns to top management, the Civil Registrar. The Civil Registrar acts on conflicts/complaints."
       }
     ],
     "fees": [],
@@ -6397,8 +6367,7 @@
       "No final complaint-resolution time is stated."
     ],
     "notes": [
-      "The separate Feedback Form/drop-box intake has its own feedback page. The steps here describe Administrative Services complaints.",
-      "Inquiry/follow-up numbers: 062-991-0807 and 09559716029."
+      "The separate Feedback Form/drop-box intake has its own feedback page. The steps here describe Administrative Services complaints."
     ],
     "notStatedFields": [
       "requirements",
@@ -8278,7 +8247,8 @@
       },
       {
         "item": "Regulatory clearances from concerned authorities",
-        "condition": "Whenever necessary for the structure; source lists DPWH, ATO, HLURB, LGU, Tourism, DENR, DOTC, DILG, PPA, DepEd, DOH, PHIVOLCS, DAR, DA, DOLE and NHA"
+        "condition": "Whenever necessary for the structure; source lists DPWH, ATO, HLURB, LGU, Tourism, DENR, DOTC, DILG, PPA, DepEd, DOH, PHIVOLCS, DAR, DA, DOLE and NHA",
+        "where": "Concerned National Government Agencies or Office"
       },
       {
         "item": "Fire Safety Evaluation Clearance and locational clearance",
@@ -8335,7 +8305,7 @@
       275
     ],
     "sourceLocator": "Building Permit heading 267 through final release row 271; shared building fee schedule 274 and upper part 275 before Certificate of Use or Occupancy.",
-    "reviewedAt": "2026-11-30",
+    "reviewedAt": "2026-12-01",
     "legacyQueries": [
       "Building & Structural Construction Permit"
     ]
@@ -15258,7 +15228,7 @@
     "requirements": [
       {
         "item": "Community Tax Certificate",
-        "where": "City/Barangay Treasurer"
+        "where": "PDF 732: City Treasurer’s Office / Barangay Treasurer. PDF 750: Barangay Council / City Treasurer’s Office."
       }
     ],
     "steps": [
@@ -15285,7 +15255,7 @@
       "Stage times: 2 minutes log, 1 minute CTC, 10 minutes appointment, 20 minutes semen collection/processing, 15 minutes insemination. No overall total or appointment waiting period stated."
     ],
     "notes": [
-      "Two source entries name the same Animal Production Division and match description, CTC checklist, client steps and stage times. Group as one workflow with both citations; division identity, not heading similarity, supports this.",
+      "Two source entries name the same Animal Production Division and share the description, Community Tax Certificate requirement, client steps and stage times. They give different issuer wording, retained with each page reference above. Group as one workflow with both citations.",
       "P732 adds COVID-era masks/eye protection, sanitizer and contact tracing; p 750 does not repeat them. No live operational confirmation."
     ],
     "notStatedFields": [],
@@ -15294,7 +15264,7 @@
       750
     ],
     "sourceLocator": "9. SWINE ARTIFICIAL INSEMINATION SERVICES on 732; repeated as 2. SWINE ARTIFICIAL INSEMINATION SERVICES on 750 under Animal Production Service Division.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-01"
   },
   {
     "id": "veterinary-animal-vaccination",
@@ -15753,10 +15723,7 @@
       398
     ],
     "sourceLocator": "Death Processing: Exhumation Permit/Transfer Permit",
-    "reviewedAt": "2026-11-30",
-    "legacyQueries": [
-      "Death Certificate Processing"
-    ]
+    "reviewedAt": "2026-11-30"
   },
   {
     "id": "civil-registrar-correction-petition",
@@ -17390,7 +17357,8 @@
     "reviewedAt": "2026-11-30",
     "legacyQueries": [
       "Birth Certificate Request & Registration",
-      "Marriage License Application & Certification"
+      "Marriage License Application & Certification",
+      "Death Certificate Processing"
     ]
   },
   {
@@ -18079,7 +18047,8 @@
     ],
     "notes": [
       "This feedback form and drop-box workflow is separate from the administrative complaint intake and escalation on the same source page.",
-      "The source does not state a narrower eligible-client class or where to obtain the blank form."
+      "The source does not state a narrower eligible-client class or where to obtain the blank form.",
+      "The inquiry/follow-up line is clipped in the visible PDF. The mobile number above is retained from the PDF text layer; it is a feedback contact, not a confirmed complaint contact."
     ],
     "notStatedFields": [
       "eligibility",

@@ -7,7 +7,7 @@ const lifeEvents = [
   { title: 'Getting Married', search: 'marriage' },
   { title: 'Having a Baby', search: 'birth' },
   { title: 'Need Financial Help', search: 'financial assistance' },
-  { title: 'Senior Citizen Services', search: 'senior' },
+  { title: 'Senior Citizen Services', search: 'senior citizen' },
   { title: 'Person with Disability', search: 'PWD' },
   { title: 'Building/Home Improvement', category: 'infrastructure-public-works' },
   { title: 'Public Safety & Assistance', category: 'public-safety' },

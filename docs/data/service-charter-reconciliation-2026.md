@@ -18,7 +18,9 @@ Source corrections to complaint forms and the Treasury table were compared again
 
 Distinct Civil Registrar and Colegio feedback intakes now have separate identities. Shared-form or shared-intake feedback/complaint branches stay together where the source supports a common application. Drop-box placement does not establish where a blank form is issued. The CSWDO email wording remains explicitly ambiguous for complaint filing.
 
-Search retains verified legacy office names and unique source headings as aliases. Fully mapped or split old topics also match as exact historical queries; partial and unsupported old claims do not receive those exact mappings. Compound topic text does not make an unrelated branch match a shorter query.
+Search retains verified legacy office names and all source headings as aliases, including headings shared by distinct service pages. Fully mapped or split old topics also match as exact historical queries; partial and unsupported old claims do not receive those exact mappings. Compound topic text does not make an unrelated branch match a shorter query. The Senior Citizen shortcut uses the older-adult phrase rather than matching senior-high admissions. Death Certificate Processing maps to certificate preparation, registration and copies; an exhumation permit requires an existing certificate and is excluded from that topic.
+
+The 1 December source comparison retains the regulatory-clearance issuer on PDF 268 and both Community Tax Certificate issuer variants on PDF 732/750. The single client requests on PDF 101/102/105 keep later office actions under the office response. Civil Registrar feedback contacts remain separate from complaints; its clipped PDF 258 phone line is identified as text-layer evidence.
 
 ## Content limits
 

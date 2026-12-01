@@ -145,6 +145,29 @@ try {
   }
   await page.goto(base + '/services/agriculturist-crop-special-projects');
   assert.match(await page.locator('#requirements').innerText(), /Where to secure: Not stated in the charter/);
+  // PDF101/102/105 each has one client submission; later stages belong to the office.
+  for (const [id, officeAction, times] of [
+    ['agriculturist-agribusiness-advice', /potential buyers/, /15 minutes.*1 day/],
+    ['agriculturist-agribusiness-collaboration', /implement/i, /1 minute.*5 minutes.*5 minutes.*dash/],
+    ['agriculturist-crop-special-projects', /supervise/i, /1 minute.*4 hours.*dash/],
+  ]) {
+    await page.goto(`${base}/services/${id}`);
+    assert.equal(await page.locator('#service-steps li').count(), 1, `${id}: no invented client duties`);
+    assert.match(await page.locator('#service-steps').innerText(), officeAction);
+    assert.match(await page.locator('#service-steps').innerText(), times);
+  }
+  await page.goto(base + '/services/civil-registrar-file-complaint');
+  assert.equal(await page.locator('#service-steps li').count(), 1, 'PDF258: file once; division and registrar actions remain office actions');
+  assert.doesNotMatch(await page.locator('main').innerText(), /09559716029/, 'PDF258 feedback-only contact is not a complaint contact');
+  assert.match(await page.locator('main article > header').innerText(), /2026 office contact.*991-0807/, 'PDF762 general-office contact remains labeled');
+  await page.goto(base + '/services/civil-registrar-send-feedback');
+  assert.match(await page.locator('main').innerText(), /clipped in the visible PDF/);
+  await page.goto(base + '/services/building-permit');
+  assert.match(await page.locator('#requirements li').filter({ hasText: 'Regulatory clearances from concerned authorities' }).innerText(), /Where to secure: Concerned National Government Agencies or Office/, 'PDF268 states the issuer');
+  await page.goto(base + '/services/veterinary-swine-artificial-insemination');
+  const swineIssuers = await page.locator('#requirements').innerText();
+  assert.match(swineIssuers, /732.*City Treasurer.*Barangay Treasurer/);
+  assert.match(swineIssuers, /750.*Barangay Council.*City Treasurer/, 'The merged page preserves both source issuer variants');
   await page.goto(base + '/services/civil-registrar-correction-petition');
   const readable = await page.locator('#requirements').innerText();
   assert.match(readable, /At least 3 documents/);
@@ -206,12 +229,27 @@ try {
     await directoryReady(title);
     assert.ok(await page.locator('main a[href^="/services/"]').count() > 0, `Search retains category title: ${title}`);
   }
+  // Literal headings can identify several distinct pages. Keep every supported branch discoverable.
+  for (const [query, targets] of [
+    ['Information Dissemination on Agri-Fishery Production', ['agriculturist-agri-fishery-information', 'agriculturist-information-drive-assistance']],
+    ['Conduct of Educational Tours in the City Museum Exhibit', ['city-museum-group-tour', 'city-museum-individual-visit']],
+    ['9. Payment of Taxes, Rentals and Other Fees', ['treasurer-pay-business-retirement', 'treasurer-pay-business-taxes', 'treasurer-pay-city-abattoir', 'treasurer-community-tax-certificate', 'treasurer-pay-market-rentals', 'treasurer-pay-slaughter-amusement', 'treasurer-pay-real-property-tax', 'treasurer-pay-traffic-retrieve-license']],
+    ['OUT-OF-TOWN REPORTING OF BIRTH', ['civil-registrar-out-of-town-zamboanga-birth-registration', 'civil-registrar-out-of-town-birth-forwarding']],
+    ['6. Facilitate Transport of Passengers in Vehicles/Buses Utilizing the Integrated Bus Terminal (IBT) in Divisoria', ['ibt-arrival-security', 'ibt-passenger-departure', 'ibt-parking']],
+    ['How to send feedback', ['civil-registrar-send-feedback', 'colegio-send-feedback']],
+    ['Death Certificate Processing', ['civil-registrar-certified-copies-non-availability', 'civil-registrar-death-registration', 'civil-registrar-delayed-death-registration', 'death-certificate-hospital', 'death-certificate-house']],
+  ]) {
+    await page.goto(`${base}/services?search=${encodeURIComponent(query)}`);
+    await directoryReady(query);
+    const ids = await page.locator('main a[href^="/services/"]').evaluateAll(links => links.map(link => new URL(link.href).pathname.split('/').at(-1)).sort());
+    assert.deepEqual(ids, targets.sort(), query);
+  }
   for (const [event, query, target] of [
     ['Starting a Business', 'new business', 'new-business-permit'],
     ['Getting Married', 'marriage', 'cswdo-pre-marriage-orientation-counseling'],
     ['Having a Baby', 'birth', 'civil-registrar-birth-registration'],
     ['Need Financial Help', 'financial assistance', 'cswdo-aics'],
-    ['Senior Citizen Services', 'senior', 'cswdo-senior-citizen-id'],
+    ['Senior Citizen Services', 'senior citizen', 'cswdo-senior-citizen-id'],
     ['Person with Disability', 'PWD', 'cswdo-pwd-id'],
   ]) {
     await page.goto(base + '/services');
@@ -221,6 +259,10 @@ try {
     await page.locator(`main a[href^="/services/${target}"]`).waitFor();
     if (event === 'Having a Baby' || event === 'Getting Married') assert.equal(await page.locator('main a[href*="exhumation"]').count(), 0);
     if (event === 'Starting a Business') assert.doesNotMatch((await page.locator('main a[href^="/services/"] h2').allTextContents()).join('\n'), /Retire a business|business retirement/i);
+    if (event === 'Senior Citizen Services') {
+      const ids = await page.locator('main a[href^="/services/"]').evaluateAll(links => links.map(link => new URL(link.href).pathname.split('/').at(-1)).sort());
+      assert.deepEqual(ids, ['cswdo-pwd-senior-ordinance-complaints', 'cswdo-senior-citizen-id'], 'Older-adult shortcut excludes senior-high admissions');
+    }
   }
   for (const [event, category, target] of [
     ['Building/Home Improvement', 'infrastructure-public-works', 'building-permit'],
