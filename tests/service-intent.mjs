@@ -8,6 +8,9 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
   const visit = async (url) => {
+    // Hard-load cases must not inherit a hover-prefetch timer from the previous page.
+    // WebKit can report that fetch as an access-control error during document replacement.
+    await page.mouse.move(0, 0);
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
   };
@@ -35,6 +38,7 @@ try {
   };
   await checkSearch('/services?search=birth%20certificate', 'birth certificate', 'Certificates & Vital Records');
   await checkSearch('/services?q=business%20permit', 'business permit', 'Business, Trade & Investment');
+  await page.mouse.move(0, 0);
   await page.reload();
   await page.waitForFunction(() => document.querySelector('input[aria-label="Search city services"]')?.value === 'business permit');
   assert.ok((await resultCategories()).includes('Business, Trade & Investment'));
@@ -71,6 +75,7 @@ try {
   await queryInput().fill('health certificate');
   await page.waitForURL(url => url.searchParams.get('search') === 'health certificate', { waitUntil: 'commit' });
   assert.equal(new URL(page.url()).searchParams.get('search'), 'health certificate');
+  await page.mouse.move(0, 0);
   await page.reload();
   await page.waitForFunction(() => document.querySelector('input[aria-label="Search city services"]')?.value === 'health certificate');
   assert.ok((await resultCategories()).includes('Health & Wellness'));
@@ -109,6 +114,11 @@ try {
     await page.getByRole('status').filter({ hasText: title }).waitFor();
     assert.deepEqual(await resultCategories(), [title]);
   }
+  await visit(baseURL + '/services?search=Annual%20Business%20Permit%20Renewal');
+  await page.waitForFunction(() => document.querySelector('#service-search')?.value === 'Annual Business Permit Renewal');
+  const prefetch = page.waitForResponse(response => new URL(response.url()).pathname === '/services/renew-business-permit');
+  await page.locator('main a[href^="/services/renew-business-permit"]').hover();
+  assert.equal((await prefetch).status(), 200, 'An intentional service-card hover still prefetches its page');
   await visit(baseURL + '/services?category=business-trade');
   await page.getByRole('status').filter({ hasText: 'Business, Trade & Investment' }).waitFor();
   // Category navigation stays useful when Astro swaps a page at the same path.
