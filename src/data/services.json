@@ -1341,13 +1341,13 @@
       {
         "action": "Receive BAC note and pay document price at City Treasurer; keep receipt.",
         "agencyAction": "Prepare documents while awaiting receipt.",
-        "fee": "Prescribed rates under Resolution 2019-01",
+        "fee": "Printed fee cell: None. The client action nevertheless instructs payment of the document price at CTO; see the source note.",
         "time": "5 minutes for document-preparation stage"
       },
       {
         "action": "Show receipt to BAC Secretariat.",
         "agencyAction": "Copy receipt; give bid documents; write receipt number on ITB in blue ink.",
-        "fee": "Prescribed rates under Resolution 2019-01",
+        "fee": "Prescribed rate under Resolution 2019-01, already paid at step 3; this row records presentation of the receipt.",
         "time": "1 minute"
       },
       {
@@ -1358,19 +1358,21 @@
       }
     ],
     "fees": [
-      "Per prescribed rates under Resolution 2019-01; this table gives no amounts."
+      "One document-price payment at CTO. The source total refers to prescribed rates under Resolution 2019-01; this table gives no amounts."
     ],
     "processingTime": [
       "Source total: 9 minutes."
     ],
-    "notes": [],
+    "notes": [
+      "Step 3 instructs payment at CTO, but its printed fee cell says None. Step 4 prints the prescribed rate beside receipt presentation. It does not describe a second payment. The stage cells and the single document-price payment must be read together."
+    ],
     "notStatedFields": [],
     "sourcePages": [
       528,
       529
     ],
     "sourceLocator": "Sale of Bidding Documents to Accredited Supplier/Bidder",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "city-unserviceable-property-auction",
@@ -6316,11 +6318,7 @@
     "steps": [
       {
         "action": "For feedback, complete the Client Feedback and Complaints Form and put it in the drop box in front of the receiving section. For a complaint, use the Client Complaint Form at that drop box or call the concerned division.",
-        "agencyAction": "Administrative Services opens the drop box every Friday, compiles submissions, evaluates complaints and forwards them for investigation."
-      },
-      {
-        "action": "Receive the office’s feedback or complaint response.",
-        "agencyAction": "Feedback requiring an answer goes to the relevant division for a reply within three days of receipt. For complaints, the Division Chief investigates, submits the matter to the Department Head and gives feedback to the client."
+        "agencyAction": "Administrative Services opens the drop box every Friday, compiles submissions, evaluates complaints and forwards them for investigation. Feedback requiring an answer goes to the relevant division for a reply within three days of receipt. For complaints, the Division Chief investigates, submits the matter to the Department Head and gives feedback to the client."
       }
     ],
     "fees": [],
@@ -6338,7 +6336,7 @@
       209
     ],
     "sourceLocator": "How to send feedback, How feedbacks are processed, How to file a complaint and How complaints are processed on PDF page 209.",
-    "reviewedAt": "2026-12-01"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "civil-registrar-file-complaint",
@@ -6394,15 +6392,7 @@
     "steps": [
       {
         "action": "File complaint at Administrative Services Division.",
-        "agencyAction": "Determine complaint veracity and direct to responsible division."
-      },
-      {
-        "action": "Follow the division’s resolution process.",
-        "agencyAction": "Resolve issue or elevate unresolved concerns to top management."
-      },
-      {
-        "action": "Await Colegio action.",
-        "agencyAction": "Colegio acts on conflict/complaint."
+        "agencyAction": "Determine complaint veracity and direct to responsible division. Resolve issue or elevate unresolved concerns to top management. Colegio acts on conflict/complaint."
       }
     ],
     "fees": [],
@@ -6420,7 +6410,7 @@
       761
     ],
     "sourceLocator": "FEEDBACK AND COMPLAINTS MECHANISM — How to file a complaint",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "accountant-file-complaint",
@@ -6450,15 +6440,7 @@
     "steps": [
       {
         "action": "Submit the paper form to the complaint box or file the complaint with the Administrative Services Division; alternatively email zcacctg@gmail.com or message Acctg ZamboCity.",
-        "agencyAction": "Acknowledge email/messenger receipt; review and record feedback daily."
-      },
-      {
-        "action": "Provide complaint details for evaluation.",
-        "agencyAction": "The Complaint Officer evaluates and investigates; the division resolves the issue or refers it to the City Accountant."
-      },
-      {
-        "action": "Receive the response.",
-        "agencyAction": "Give feedback by email, letter or verbal communication."
+        "agencyAction": "Acknowledge email/messenger receipt; review and record feedback daily. The Complaint Officer evaluates and investigates; the division resolves the issue or refers it to the City Accountant. Give feedback by email, letter or verbal communication."
       }
     ],
     "fees": [],
@@ -6479,7 +6461,7 @@
       64
     ],
     "sourceLocator": "FEEDBACK AND COMPLAINTS MECHANISM",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "assessor-file-complaint",
@@ -6510,11 +6492,7 @@
     "steps": [
       {
         "action": "For feedback or a complaint, put the completed Client Feedback and Complaints Form in the receiving-desk drop box at the office entrance. Complaints may also use a letter to the Department Head or telephone 991-2294.",
-        "agencyAction": "The Administrative Officer opens the box every Friday, compiles submissions, evaluates complaints and forwards them to the relevant division."
-      },
-      {
-        "action": "Receive the office’s feedback or complaint response.",
-        "agencyAction": "The relevant division answers feedback within three days of receiving it. The division acts on complaints; unresolved issues go to the City Assessor."
+        "agencyAction": "The Administrative Officer opens the box every Friday, compiles submissions, evaluates complaints and forwards them to the relevant division. The relevant division answers feedback within three days of receiving it. The division acts on complaints; unresolved issues go to the City Assessor."
       }
     ],
     "fees": [],
@@ -6532,7 +6510,7 @@
       140
     ],
     "sourceLocator": "How to send feedback, How feedbacks are processed, How to file a complaint and How complaints are processed on PDF page 140.",
-    "reviewedAt": "2026-12-01"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "mayors-clearance-certification",
@@ -7149,7 +7127,8 @@
     "categoryId": "general-government",
     "summary": "Applicants can request City Mayor assistance or submit correspondence.",
     "aliases": [
-      "Request for City Mayor’s Assistance"
+      "Request for City Mayor’s Assistance",
+      "1. Receiving of Incoming Communications for Local Chief Executive"
     ],
     "eligibility": [
       "All; government and private offices and the general public"
@@ -7185,7 +7164,7 @@
       526
     ],
     "sourceLocator": "Mayor Assistance 439–440 and Secretary/CRU Incoming Communications 525–526; identical checklist and seven agency stages, 49-minute total.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "sanggunian-documents-certifications",
@@ -14145,7 +14124,8 @@
     "categoryId": "veterinary-services",
     "summary": "Animal owners can reclaim animals from the City Pound within the source’s confinement period.",
     "aliases": [
-      "10. CLAIMING OF IMPOUNDED ANIMAS"
+      "10. CLAIMING OF IMPOUNDED ANIMAS",
+      "Claiming of Impounded Animal"
     ],
     "eligibility": [
       "All; owner must establish ownership."
@@ -14220,7 +14200,7 @@
       745
     ],
     "sourceLocator": "10. CLAIMING OF IMPOUNDED ANIMAS",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "veterinary-forage-pasture",
@@ -14285,7 +14265,8 @@
     "categoryId": "veterinary-services",
     "summary": "Qualified city raisers can apply for breeder animals and production inputs through livelihood assistance.",
     "aliases": [
-      "1. LIVELIHOOD ASSISTANCE"
+      "1. LIVELIHOOD ASSISTANCE",
+      "Livelihood Assistance Program"
     ],
     "eligibility": [
       "Interested qualified livestock/poultry raisers who are bona fide Zamboanga City residents."
@@ -14353,7 +14334,7 @@
       749
     ],
     "sourceLocator": "1. LIVELIHOOD ASSISTANCE",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "veterinary-meat-inspection-certificate",
@@ -14363,7 +14344,8 @@
     "categoryId": "veterinary-services",
     "summary": "Meat inspectors issue certificates accompanying inspected newly slaughtered meat.",
     "aliases": [
-      "3. MEAT INSPECTION CERTIFICATE"
+      "3. MEAT INSPECTION CERTIFICATE",
+      "Issuance of Meat inspection Certificate"
     ],
     "eligibility": [
       "General public; meat vendors and dealers."
@@ -14396,7 +14378,7 @@
       719
     ],
     "sourceLocator": "3. MEAT INSPECTION CERTIFICATE",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "veterinary-meat-handler-id",
@@ -14406,7 +14388,8 @@
     "categoryId": "veterinary-services",
     "summary": "Meat workers and delivery operators can apply for a veterinary license or ID.",
     "aliases": [
-      "6. VETERINARY MEAT VENDORS/ MEAT HANDLERS/ MEAT CUTTERS/ BUTCHERS/ DRESSERS ID AND MEAT DELIVERY VAN OPERATOR"
+      "6. VETERINARY MEAT VENDORS/ MEAT HANDLERS/ MEAT CUTTERS/ BUTCHERS/ DRESSERS ID AND MEAT DELIVERY VAN OPERATOR",
+      "Issuance of Veterinary Meat Vendors/Meat Handlers/Meat Cutter Butcher/Dresser and Meat Delivery Van Operator ID"
     ],
     "eligibility": [
       "Meat vendors/dealers, handlers, cutters/butchers, dressers and meat delivery van operators."
@@ -14485,7 +14468,7 @@
       727
     ],
     "sourceLocator": "6. VETERINARY MEAT VENDORS/ MEAT HANDLERS/ MEAT CUTTERS/ BUTCHERS/ DRESSERS ID AND MEAT DELIVERY VAN OPERATOR",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "veterinary-spay-neuter",
@@ -14576,7 +14559,8 @@
     "categoryId": "veterinary-services",
     "summary": "Dog and cat owners in a specified area can receive barangay-coordinated rabies vaccination.",
     "aliases": [
-      "4. OPLAN ALIS-RABIS VACCINATION"
+      "4. OPLAN ALIS-RABIS VACCINATION",
+      "Oplan Alis –Rabis Vaccination"
     ],
     "eligibility": [
       "All dog and cat owners; description links the service to barangay requests and confirmed rabies cases."
@@ -14613,7 +14597,7 @@
       738
     ],
     "sourceLocator": "4. OPLAN ALIS-RABIS VACCINATION",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "veterinary-post-meat-establishment-inspection",
@@ -14623,7 +14607,8 @@
     "categoryId": "veterinary-services",
     "summary": "Meat establishments and channels undergo inspection of meat documents and handling compliance.",
     "aliases": [
-      "4. POST MEAT ESTABLISHMENT CONTROL"
+      "4. POST MEAT ESTABLISHMENT CONTROL",
+      "Conduct of Post-Meat Establishment Inspection (PMEI)"
     ],
     "eligibility": [
       "Slaughterhouses, poultry dressing plants, meat processors, cold storage operators and meat markets/channels."
@@ -14665,7 +14650,7 @@
       721
     ],
     "sourceLocator": "4. POST MEAT ESTABLISHMENT CONTROL",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "veterinary-post-mortem-inspection",
@@ -14675,7 +14660,8 @@
     "categoryId": "veterinary-services",
     "summary": "Inspectors examine slaughtered food-animal carcasses and parts for human consumption.",
     "aliases": [
-      "2. POST-MORTEM INSPECTION"
+      "2. POST-MORTEM INSPECTION",
+      "Conduct of Post-Mortem Inspection"
     ],
     "eligibility": [
       "General public; meat vendors and dealers."
@@ -14706,7 +14692,7 @@
       718
     ],
     "sourceLocator": "2. POST-MORTEM INSPECTION",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "veterinary-quick-response-rabies",
@@ -14761,7 +14747,8 @@
     "categoryId": "veterinary-services",
     "summary": "Farm transport operators can request a certificate for a live-animal or animal-feed delivery vehicle.",
     "aliases": [
-      "7. LIVE ANIMAL TRANSPORT CARRIER OR ANIMAL FEED DELIVERY VAN/VEHICLE OPERATOR"
+      "7. LIVE ANIMAL TRANSPORT CARRIER OR ANIMAL FEED DELIVERY VAN/VEHICLE OPERATOR",
+      "Issuance of Live Animal Transport Carrier or Animal Feed Delivery Van/Vehicle Operator Certificate"
     ],
     "eligibility": [
       "Description and client steps concern live-animal transport or animal-feed delivery van/vehicle operators; the eligibility table is blank."
@@ -14821,7 +14808,7 @@
       729
     ],
     "sourceLocator": "7. LIVE ANIMAL TRANSPORT CARRIER OR ANIMAL FEED DELIVERY VAN/VEHICLE OPERATOR",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "veterinary-wildlife-stranding",
@@ -15220,7 +15207,8 @@
     "categoryId": "veterinary-services",
     "summary": "City swine raisers can request free artificial insemination to improve breeder stock.",
     "aliases": [
-      "9. SWINE ARTIFICIAL INSEMINATION SERVICES"
+      "9. SWINE ARTIFICIAL INSEMINATION SERVICES",
+      "2. SWINE ARTIFICIAL INSEMINATION SERVICES"
     ],
     "eligibility": [
       "All interested swine raisers in Zamboanga City."
@@ -15264,7 +15252,7 @@
       750
     ],
     "sourceLocator": "9. SWINE ARTIFICIAL INSEMINATION SERVICES on 732; repeated as 2. SWINE ARTIFICIAL INSEMINATION SERVICES on 750 under Animal Production Service Division.",
-    "reviewedAt": "2026-12-01"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "veterinary-animal-vaccination",
@@ -15337,7 +15325,8 @@
     "categoryId": "veterinary-services",
     "summary": "Qualifying animal and meat businesses can request a veterinary inspection or compliance certificate.",
     "aliases": [
-      "5. VETERINARY COMPLIANCE CERTIFICATE"
+      "5. VETERINARY COMPLIANCE CERTIFICATE",
+      "Issuance of Veterinary Compliance Certificate"
     ],
     "eligibility": [
       "Meat establishment operators and markets/channels; commercial livestock/poultry farms; pet shops, kennels, breeders and small-animal handlers; aviaries; veterinary suppliers/clinics; feed suppliers/vendors and manufacturers."
@@ -15443,7 +15432,7 @@
       724
     ],
     "sourceLocator": "5. VETERINARY COMPLIANCE CERTIFICATE",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "veterinary-health-certificate",
@@ -15453,7 +15442,9 @@
     "categoryId": "veterinary-services",
     "summary": "Applicants can obtain a health certificate for an examined animal intended for slaughter or shipment.",
     "aliases": [
-      "11. ISSUANCE OF VETERINARY HEALTH CERTIFICATE"
+      "11. ISSUANCE OF VETERINARY HEALTH CERTIFICATE",
+      "Issuance of Veterinary Health Certificate for Slaughter",
+      "Issuance of Veterinary Health Certificate for Shipment/transport"
     ],
     "eligibility": [
       "All"
@@ -15516,7 +15507,7 @@
       746
     ],
     "sourceLocator": "11. ISSUANCE OF VETERINARY HEALTH CERTIFICATE",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "civil-registrar-marriage-license",
@@ -17566,11 +17557,7 @@
     "steps": [
       {
         "action": "For feedback, put the client feedback form in the receiving-desk drop box on the ground floor of ZCDRRMO. The source also lists 990-1171 and zcdrrmo2014@gmail.com as feedback contacts. For a complaint, use the Client Complaint Form at that drop box or file by telephone.",
-        "agencyAction": "The Administrative Officer V opens complaint submissions daily, evaluates them, investigates and submits the matter to CDRRMO for action."
-      },
-      {
-        "action": "Receive the office response.",
-        "agencyAction": "The Administrative Officer V gives feedback to the client."
+        "agencyAction": "The Administrative Officer V opens complaint submissions daily, evaluates them, investigates and submits the matter to CDRRMO for action. The Administrative Officer V gives feedback to the client."
       }
     ],
     "fees": [],
@@ -17590,7 +17577,7 @@
       265
     ],
     "sourceLocator": "How to send feedback, How to file a complaint and their processing sections; PDF pages 265.",
-    "reviewedAt": "2026-12-01",
+    "reviewedAt": "2026-12-02",
     "contact": {
       "label": "Complaint inquiries and follow-up",
       "text": "(062) 990-1171",
@@ -17685,11 +17672,7 @@
     "steps": [
       {
         "action": "Complete the form and put it in the designated drop box at the Office of the City General Services.",
-        "agencyAction": "The Administrative Officer opens submissions every Friday, evaluates complaints, investigates and asks the relevant division for an explanation."
-      },
-      {
-        "action": "Receive the office response.",
-        "agencyAction": "The Administrative Officer prepares a report for the Department Head’s action and gives feedback to the client."
+        "agencyAction": "The Administrative Officer opens submissions every Friday, evaluates complaints, investigates and asks the relevant division for an explanation. The Administrative Officer prepares a report for the Department Head’s action and gives feedback to the client."
       }
     ],
     "fees": [],
@@ -17708,7 +17691,7 @@
       391
     ],
     "sourceLocator": "How to send feedback, How to file a complaint and their processing sections; PDF pages 391.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "chrmo-file-complaint",
@@ -17732,11 +17715,7 @@
     "steps": [
       {
         "action": "Put the completed form in the office drop box, or use the Google form through the link or QR code posted outside CHRMO.",
-        "agencyAction": "The Human Resource Planning and Information Division Chief opens the drop box and online forms every Friday, evaluates complaints and starts investigation with the relevant division."
-      },
-      {
-        "action": "Receive the office response.",
-        "agencyAction": "The Division Chief prepares an investigation report for the Department Head’s action and gives feedback to the client."
+        "agencyAction": "The Human Resource Planning and Information Division Chief opens the drop box and online forms every Friday, evaluates complaints and starts investigation with the relevant division. The Division Chief prepares an investigation report for the Department Head’s action and gives feedback to the client."
       }
     ],
     "fees": [],
@@ -17756,7 +17735,7 @@
       437
     ],
     "sourceLocator": "How to send feedback, How to file a complaint and their processing sections; PDF pages 437.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "command-center-file-complaint",
@@ -17789,11 +17768,7 @@
     "steps": [
       {
         "action": "For feedback, put the client feedback form in the drop box in front of the City Public Relations and Information Office. For a complaint, use the Client Complaint Form at that drop box or file by telephone.",
-        "agencyAction": "The Complaints Officer opens complaint submissions daily, evaluates and investigates them, and submits the matter to the Head of the Agency for action."
-      },
-      {
-        "action": "Receive the office response.",
-        "agencyAction": "The Complaints Officer gives feedback to the client."
+        "agencyAction": "The Complaints Officer opens complaint submissions daily, evaluates and investigates them, and submits the matter to the Head of the Agency for action. The Complaints Officer gives feedback to the client."
       }
     ],
     "fees": [],
@@ -17813,7 +17788,7 @@
       580
     ],
     "sourceLocator": "How to send feedback, How to file a complaint and their processing sections; PDF pages 580.",
-    "reviewedAt": "2026-12-01"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "planning-file-complaint",
@@ -17837,11 +17812,7 @@
     "steps": [
       {
         "action": "Complete the form and put it in the designated drop box at the City Planning and Development Office.",
-        "agencyAction": "At the end of each day, the Administrative Officer compiles complaints, evaluates and investigates them, and seeks written explanations from the relevant division or employees."
-      },
-      {
-        "action": "Receive the office response by telephone or an appointment.",
-        "agencyAction": "Written explanations go through the Administrative Officer to the Department Head for action; the office relays its answer to the citizen."
+        "agencyAction": "At the end of each day, the Administrative Officer compiles complaints, evaluates and investigates them, and seeks written explanations from the relevant division or employees. Written explanations go through the Administrative Officer to the Department Head for action; the office relays its answer to the citizen by telephone or an appointment."
       }
     ],
     "fees": [],
@@ -17860,7 +17831,7 @@
       634
     ],
     "sourceLocator": "How to send feedback, How to file a complaint and their processing sections; PDF pages 634.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "cswdo-file-complaint",
@@ -17885,11 +17856,7 @@
     "steps": [
       {
         "action": "Complete the form and place it in the designated office drop box. The source also lists email feedback.",
-        "agencyAction": "The Administrative Officer or Officer on Duty compiles submissions every Friday. The Division Chief evaluates, investigates and requests explanations from the relevant division, field office or center."
-      },
-      {
-        "action": "Receive the office response.",
-        "agencyAction": "The concerned field office prepares a report for the Division Chief and Department Head. The Division Chief or field workers give feedback to the client."
+        "agencyAction": "The Administrative Officer or Officer on Duty compiles submissions every Friday. The Division Chief evaluates, investigates and requests explanations from the relevant division, field office or center. The concerned field office prepares a report for the Division Chief and Department Head. The Division Chief or field workers give feedback to the client."
       }
     ],
     "fees": [],
@@ -17910,7 +17877,7 @@
       685
     ],
     "sourceLocator": "How to send feedback, How to file a complaint and their processing sections; PDF pages 685.",
-    "reviewedAt": "2026-12-01"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "treasurer-file-complaint",
@@ -17936,11 +17903,7 @@
     "steps": [
       {
         "action": "Complete the form and put it in the designated drop box at the Office of the City Treasurer.",
-        "agencyAction": "Every Friday, the Administrative Officer compiles and evaluates submissions, investigates complaints and requests the relevant division’s explanation."
-      },
-      {
-        "action": "Receive the office response.",
-        "agencyAction": "The Administrative Officer prepares a report for the Department Head’s action and gives feedback to the client."
+        "agencyAction": "Every Friday, the Administrative Officer compiles and evaluates submissions, investigates complaints and requests the relevant division’s explanation. The Administrative Officer prepares a report for the Department Head’s action and gives feedback to the client."
       }
     ],
     "fees": [],
@@ -17959,7 +17922,7 @@
       713
     ],
     "sourceLocator": "How to send feedback, How to file a complaint and their processing sections; PDF pages 713.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "veterinary-file-complaint",
@@ -17983,11 +17946,7 @@
     "steps": [
       {
         "action": "Put the completed form in the drop box at the Office of the City Veterinarian or Veterinary Services Field Office entrance. The source also permits emailing forms to ocvetzamboangacity@gmail.com.",
-        "agencyAction": "Every Friday, the Chief of Administrative Services or District Veterinarian compiles submissions. The Administrative Officer or District Veterinarian evaluates and refers complaints for investigation and action."
-      },
-      {
-        "action": "Receive the office response.",
-        "agencyAction": "The responsible officer prepares a report and recommendations for the Department Head and informs the client of the action taken."
+        "agencyAction": "Every Friday, the Chief of Administrative Services or District Veterinarian compiles submissions. The Administrative Officer or District Veterinarian evaluates and refers complaints for investigation and action. The responsible officer prepares a report and recommendations for the Department Head and informs the client of the action taken."
       }
     ],
     "fees": [],
@@ -18006,7 +17965,7 @@
       753
     ],
     "sourceLocator": "How to send feedback, How to file a complaint and their processing sections; PDF pages 752, 753.",
-    "reviewedAt": "2026-11-30"
+    "reviewedAt": "2026-12-02"
   },
   {
     "id": "civil-registrar-send-feedback",

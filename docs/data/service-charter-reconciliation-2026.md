@@ -24,6 +24,8 @@ The 1 December source comparison retains the regulatory-clearance issuer on PDF 
 
 ## Content limits
 
+The 2 December comparison adds the alternate Mayor correspondence and swine headings, and the Veterinary Office’s printed SERVICE NAME labels, to search aliases. Complaint intake pages keep later office processing and replies under the submitted request; OCENR retains its distinct client escalation actions. Bidding-document sale keeps the printed stage-fee cells and explains that receipt presentation does not require a second payment. The Budget Office ledger distinguishes inferred public intake from an eligibility class that the source does not state.
+
 Requirements stay paired with issuers, copy counts and conditions. Client actions, agency actions, applicable stage charges/times, source totals, filing periods and release periods stay separate. No source total is recalculated into a new promise. Explicit None differs from a fee or time that the source does not state.
 
 Some pages contain incomplete cells, inconsistent totals, clipped schedules, old copied text or mismatched requirement/issuer pairs. These limitations appear before the affected steps. Examples include conditional birth-document charges, copies/non-availability agency text, boat and occupancy schedules, housing checklists, procurement posting duration, accreditation timelines and admission-record text. The ledger's central conflict list records the B-batch exceptions; additional A/C exceptions are retained in the corresponding service notes and source locators. It is not an exhaustive central list of every note.

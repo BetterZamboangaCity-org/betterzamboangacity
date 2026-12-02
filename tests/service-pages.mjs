@@ -160,6 +160,21 @@ try {
   assert.equal(await page.locator('#service-steps li').count(), 1, 'PDF258: file once; division and registrar actions remain office actions');
   assert.doesNotMatch(await page.locator('main').innerText(), /09559716029/, 'PDF258 feedback-only contact is not a complaint contact');
   assert.match(await page.locator('main article > header').innerText(), /2026 office contact.*991-0807/, 'PDF762 general-office contact remains labeled');
+  // These mechanisms describe submission followed by office processing, not more client duties.
+  for (const id of ['budget-file-complaint', 'colegio-administrative-complaint', 'accountant-file-complaint', 'assessor-file-complaint', 'cdrrmo-file-complaint', 'cgso-file-complaint', 'chrmo-file-complaint', 'command-center-file-complaint', 'planning-file-complaint', 'cswdo-file-complaint', 'treasurer-file-complaint', 'veterinary-file-complaint']) {
+    await page.goto(`${base}/services/${id}`);
+    assert.equal(await page.locator('#service-steps li').count(), 1, `${id}: office processing belongs to the intake step`);
+    assert.match(await page.locator('#service-steps').innerText(), /Office action:/);
+  }
+  await page.goto(base + '/services/buy-bidding-documents');
+  // PDF634 names the reply channel; keep it when office processing moves under intake.
+  await page.goto(base + '/services/planning-file-complaint');
+  assert.match(await page.locator('#service-steps').innerText(), /by telephone or an appointment/);
+  await page.goto(base + '/services/buy-bidding-documents');
+  const biddingSteps = page.locator('#service-steps li');
+  assert.match(await biddingSteps.nth(2).innerText(), /Printed fee cell: None/);
+  assert.match(await biddingSteps.nth(3).innerText(), /already paid at step 3/);
+  assert.match(await page.locator('main').innerText(), /does not describe a second payment/i, 'PDF528/529: receipt presentation references the same document-price payment');
   await page.goto(base + '/services/civil-registrar-send-feedback');
   assert.match(await page.locator('main').innerText(), /clipped in the visible PDF/);
   await page.goto(base + '/services/building-permit');
@@ -238,6 +253,19 @@ try {
     ['6. Facilitate Transport of Passengers in Vehicles/Buses Utilizing the Integrated Bus Terminal (IBT) in Divisoria', ['ibt-arrival-security', 'ibt-passenger-departure', 'ibt-parking']],
     ['How to send feedback', ['civil-registrar-send-feedback', 'colegio-send-feedback']],
     ['Death Certificate Processing', ['civil-registrar-certified-copies-non-availability', 'civil-registrar-death-registration', 'civil-registrar-delayed-death-registration', 'death-certificate-hospital', 'death-certificate-house']],
+    ['Receiving of Incoming Communications for Local Chief Executive', ['mayor-assistance-correspondence']],
+    ['2. SWINE ARTIFICIAL INSEMINATION SERVICES', ['veterinary-swine-artificial-insemination']],
+    ['Conduct of Post-Meat Establishment Inspection (PMEI)', ['veterinary-post-meat-establishment-inspection']],
+    ['Conduct of Post-Mortem Inspection', ['veterinary-post-mortem-inspection']],
+    ['Issuance of Meat inspection Certificate', ['veterinary-meat-inspection-certificate']],
+    ['Issuance of Veterinary Compliance Certificate', ['veterinary-compliance-certificate']],
+    ['Claiming of Impounded Animal', ['veterinary-claim-impounded-animal']],
+    ['Livelihood Assistance Program', ['veterinary-livelihood-assistance']],
+    ['Issuance of Veterinary Meat Vendors/Meat Handlers/Meat Cutter Butcher/Dresser and Meat Delivery Van Operator ID', ['veterinary-meat-handler-id']],
+    ['Issuance of Live Animal Transport Carrier or Animal Feed Delivery Van/Vehicle Operator Certificate', ['veterinary-animal-feed-vehicle-certificate']],
+    ['Issuance of Veterinary Health Certificate for Slaughter', ['veterinary-health-certificate']],
+    ['Issuance of Veterinary Health Certificate for Shipment/transport', ['veterinary-health-certificate']],
+    ['Oplan Alis –Rabis Vaccination', ['veterinary-oplan-alis-rabis']],
   ]) {
     await page.goto(`${base}/services?search=${encodeURIComponent(query)}`);
     await directoryReady(query);

@@ -8,7 +8,7 @@
     27,
     761
   ],
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-02",
   "publicServiceCount": 241,
   "scope": "Public applicants who can initiate the workflow, including mixed private/public clients; staff-only official and inter-agency workflows excluded. Source labels alone do not determine eligibility.",
   "ledger": [
@@ -1169,7 +1169,7 @@
       "serviceIds": [
         "budget-file-complaint"
       ],
-      "reason": "The source explicitly lists a public/private applicant class that can prepare and submit the client request, despite any government transaction label.",
+      "reason": "Public inclusion is inferred from the described feedback and complaint intake; no eligible-client class or government transaction label is stated. Both paper forms use the same drop box in front of the receiving section, so they share one office-intake page with separate form conditions. Complaints also have a telephone branch.",
       "reviewStatus": "reviewed"
     },
     {
