@@ -35,6 +35,15 @@ for (const [name, count] of [['ordinances', 862], ['barangays', 98], ['emergency
   if (name === 'ordinances') {
     assert.equal(new Set(records.map(record => record.id)).size, count);
     for (const record of records) assert.equal(canonicalHash(record), parity.ordinances.normalizedById[record.id], `Public legacy parity: ${record.id}`);
+  } else if (name === 'barangays') {
+    const baseline = JSON.parse(await readFile('src/data/barangays.json', 'utf8'));
+    assert.equal(canonicalHash(baseline), parity.datasets.barangays.canonicalSha256, 'Raw barangay capture remains unchanged');
+    const approvedFields = new Set(['district', 'category', 'population', 'psgcUrl', 'sourceName', 'populationYear']);
+    const unchanged = rows => rows.map(record => Object.fromEntries(Object.entries(record).filter(([key]) => !approvedFields.has(key))));
+    assert.equal(canonicalHash(unchanged(records)), canonicalHash(unchanged(baseline)), 'Only approved barangay fields change, with stable identity and source order');
+    const corrections = await readFile('src/data/barangay-reconciliation.json');
+    assert.equal(info.reconciliation.revision, `sha256:${createHash('sha256').update(corrections).digest('hex')}`);
+    assert.equal(info.reconciliation.populationYear, 2024);
   } else {
     assert.equal(canonicalHash(records), parity.datasets[name].canonicalSha256, `Complete public ${name} parity`);
   }

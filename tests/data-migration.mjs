@@ -13,7 +13,7 @@ try {
     const source = page.getByRole('link', { name: 'Ley De Zamboanga', exact: true });
     assert.equal(await source.getAttribute('href'), 'https://zamboangacity-ordinance.vercel.app/');
     await page.getByText(/^Snapshot captured \d{4}-\d{2}-\d{2} from$/).waitFor();
-    await page.getByText('Created & Maintained by Chex', { exact: true }).waitFor();
+    await page.getByText('Created & Maintained by BetterZamboangaCity Volunteers', { exact: true }).waitFor();
   }
   const databaseRequests = [];
   const errors = [];
@@ -139,14 +139,14 @@ try {
   await page.waitForFunction(() => !document.querySelector('astro-island[client="load"][ssr]'));
   await page.getByText(/of 98 barangays/).waitFor();
   await page.getByRole('combobox', { name: /^District:/ }).selectOption('1');
-  await page.getByText(/of 38 barangays/).waitFor();
+  await page.getByText(/of 37 barangays/).waitFor();
   await page.getByRole('combobox', { name: /^District:/ }).selectOption('all');
   await page.getByRole('combobox', { name: /^Category:/ }).selectOption('Urban');
-  await page.getByText(/of 29 barangays/).waitFor();
+  await page.getByText(/of 61 barangays/).waitFor();
   await page.getByRole('textbox', { name: 'Search barangays', exact: true }).fill('__no_snapshot_match__');
   await page.getByText(/of 0 barangays/).waitFor();
   await page.getByRole('button', { name: 'Clear barangay search', exact: true }).click();
-  await page.getByText(/of 29 barangays/).waitFor();
+  await page.getByText(/of 61 barangays/).waitFor();
   await page.goto(`${base}/zamboanga-city/officials`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !document.querySelector('astro-island[client="load"][ssr]'));
   await page.getByText(/Showing 18 official records/).waitFor();

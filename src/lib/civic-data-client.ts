@@ -5,6 +5,14 @@ function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function subjectLinks(value: unknown): boolean {
+  return value === undefined || (Array.isArray(value) && value.every(link =>
+    record(link) && (link.ordinance_categories == null ||
+      (record(link.ordinance_categories) &&
+        (link.ordinance_categories.name == null || typeof link.ordinance_categories.name === 'string')))
+  ));
+}
+
 function ordinance(value: unknown): value is Ordinance {
   return record(value) && typeof value.ordinance_number === 'string' && typeof value.official_title === 'string' &&
     (typeof value.ordinance_year === 'number' || typeof value.ordinance_year === 'string') &&
@@ -14,6 +22,7 @@ function ordinance(value: unknown): value is Ordinance {
     [value.date_enacted, value.date_approved].every(date => date == null || typeof date === 'string') &&
     typeof value.eli5_summary === 'string' && Array.isArray(value.authors) && value.authors.every(item => typeof item === 'string') &&
     Array.isArray(value.categories) && value.categories.every(item => typeof item === 'string') &&
+    subjectLinks(value.ordinance_category_links) &&
     Array.isArray(value.articles_and_sections) && value.articles_and_sections.every(item => record(item) && typeof item.title === 'string' && typeof item.eli5_explanation === 'string') &&
     Array.isArray(value.fines) && value.fines.every(item => record(item) && typeof item.offense_level === 'string' && typeof item.penalty === 'string');
 }

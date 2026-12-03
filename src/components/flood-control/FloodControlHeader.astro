@@ -4,7 +4,7 @@ import { getFloodControlStats, formatPHP } from '../../data/flood-control-data';
 const stats = getFloodControlStats();
 ---
 
-<div class="mb-8 space-y-6">
+<div id="fc-header-wrapper" class="mb-8 space-y-6">
   <!-- Top Hero Header Row -->
   <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs p-6 space-y-4">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -18,7 +18,7 @@ const stats = getFloodControlStats();
           >
             Sumbong sa Pangulo Open Data
           </a>
-          <span class="text-xs text-slate-400 font-mono font-medium">• Zamboanga City (Districts 1 & 2)</span>
+          <span class="text-xs text-slate-600 font-mono font-medium">• Zamboanga City (Districts 1 & 2)</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
           Flood Control Infrastructure Command Center
@@ -26,6 +26,7 @@ const stats = getFloodControlStats();
         <p class="text-xs sm:text-sm text-slate-500 mt-1">
           Interactive civic transparency directory for {stats.totalProjects} DPWH flood control structure contracts in Zamboanga City.
         </p>
+        <p class="text-xs text-slate-600 mt-2">Project districts follow the captured project source. They can differ from barangay directory districts. Implementing offices are separate. Costs are recorded contract values, not verified current expenditure.</p>
       </div>
 
       <!-- Action Buttons (Export CSV) -->
@@ -52,9 +53,9 @@ const stats = getFloodControlStats();
           type="text"
           aria-label="Search flood control projects"
           placeholder="Search description, contractor or barangay"
-          class="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-slate-50/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all font-medium text-slate-900 placeholder:text-slate-400"
+          class="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-slate-50/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all font-medium text-slate-900 placeholder:text-slate-600"
         />
-        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg class="w-4 h-4 text-slate-600 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </div>
@@ -100,30 +101,30 @@ const stats = getFloodControlStats();
   <!-- Executive Metric Callout Bar -->
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
     <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
-      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Infrastructure Budget</span>
-      <div class="text-lg sm:text-xl font-bold font-mono text-slate-900 mt-1 truncate" title={formatPHP(stats.totalContractCost)}>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Total recorded contract cost</span>
+      <div class="text-sm sm:text-xl font-bold font-mono text-slate-900 mt-1 break-all" title={formatPHP(stats.totalContractCost)}>
         {formatPHP(stats.totalContractCost)}
       </div>
     </div>
 
     <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
-      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Awarded Projects</span>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Total Awarded Projects</span>
       <div class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
-        {stats.totalProjects} <span class="text-xs font-normal text-slate-400 font-sans">Contracts</span>
+        {stats.totalProjects} <span class="text-xs font-normal text-slate-600 font-sans">Contracts</span>
       </div>
     </div>
 
     <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
-      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Average Contract Cost</span>
-      <div class="text-lg sm:text-xl font-bold font-mono text-slate-900 mt-1 truncate" title={formatPHP(stats.averageProjectCost)}>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Average Contract Cost</span>
+      <div class="text-sm sm:text-xl font-bold font-mono text-slate-900 mt-1 break-all" title={formatPHP(stats.averageProjectCost)}>
         {formatPHP(stats.averageProjectCost)}
       </div>
     </div>
 
     <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
-      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Awarded Contractors</span>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Awarded Contractors</span>
       <div class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
-        {stats.uniqueContractorsCount} <span class="text-xs font-normal text-slate-400 font-sans">Firms</span>
+        {stats.uniqueContractorsCount} <span class="text-xs font-normal text-slate-600 font-sans">Firms</span>
       </div>
     </div>
   </div>
@@ -133,6 +134,9 @@ const stats = getFloodControlStats();
   import { floodControlProjects } from '../../data/flood-control-data';
 
   function initHeaderScripts() {
+    const root = document.getElementById('fc-header-wrapper');
+    if (!root || root.dataset.headerBound) return;
+    root.dataset.headerBound = 'true';
     // Detailed & Clean Export Data CSV Downloader
     const exportBtn = document.getElementById('fc-export-btn');
     if (exportBtn) {
@@ -149,8 +153,8 @@ const stats = getFloodControlStats();
           'Implementing Office',
           'Approved Budget (ABC in PHP)',
           'Awarded Contract Cost (PHP)',
-          'Budget Savings (PHP)',
-          'Budget Utilization Rate',
+          'ABC minus Contract Cost (PHP)',
+          'Contract Cost / ABC',
           'Project Description',
           'Latitude',
           'Longitude'
@@ -175,7 +179,7 @@ const stats = getFloodControlStats();
             escapeCSV(p.typeOfWork || ''),
             escapeCSV(p.infraType || 'Flood Control Structures'),
             escapeCSV(p.contractor || 'NOT SPECIFIED'),
-            escapeCSV(p.implementingOffice || 'Zamboanga City 2nd District Engineering Office'),
+            escapeCSV(p.implementingOffice || 'Office not recorded'),
             abc > 0 ? abc.toFixed(2) : '0.00',
             cost > 0 ? cost.toFixed(2) : '0.00',
             savings.toFixed(2),

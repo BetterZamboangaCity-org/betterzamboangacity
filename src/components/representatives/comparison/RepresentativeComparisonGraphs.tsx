@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { LegislativePipelineGraph } from './LegislativePipelineGraph';
 import { AuthorshipWeightGraph } from './AuthorshipWeightGraph';
 import { CommitteeFocusGraph } from './CommitteeFocusGraph';
+import { isEnactedBill } from '../enactment';
 
 import l020Data from '../../../content/congressman/congresswoman_L020_bills.json';
 import l095Data from '../../../content/congressman/congressman_L095_bills.json';
@@ -27,7 +28,7 @@ export const RepresentativeComparisonGraphs: React.FC = () => {
         const status = (b.billStatus || '').toLowerCase();
         const historyText = (b.history?.fullHistoryText || '').toLowerCase();
 
-        const isRA = status.includes('republic act') || historyText.includes('republic act');
+        const isRA = isEnactedBill(b);
         const isFloor =
           isRA ||
           status.includes('approved by the house') ||

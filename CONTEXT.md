@@ -17,7 +17,7 @@ Better Zamboanga City is an independent, volunteer-maintained civic-information 
 
 ## Architecture and entry points
 
-- [package.json](package.json) defines the runtime and scripts. Node **>=22.12.0** is required. [package-lock.json](package-lock.json) pins npm dependencies.
+- [package.json](package.json) defines the runtime and scripts. Node **>=22.23.4** and npm **>=9.6.5** are required. [package-lock.json](package-lock.json) pins npm dependencies.
 - [astro.config.mjs](astro.config.mjs) configures Astro, React islands, Tailwind CSS through Vite, the public site origin, and the Vercel adapter.
 - `src/pages/` defines routes. Most pages are prerendered. [government/barangays.astro](src/pages/government/barangays.astro) uses request rendering and the `slug` query parameter for detail pages.
 - [Layout.astro](src/layouts/Layout.astro) owns shared metadata, `ClientRouter`, analytics, header/footer, and the `main#main-content` landmark. Check both first load and client navigation when changing shared behavior.
@@ -32,7 +32,7 @@ Better Zamboanga City is an independent, volunteer-maintained civic-information 
 
 | Feature | Active data path |
 | --- | --- |
-| Barangays | `src/data/barangays.json`, passed to the island by the server and exposed at `/api/v1/barangays.json`. Detail pages keep the existing name-based roster join and population precedence using `src/content/Barangay-officials/`. |
+| Barangays | `src/data/barangays.json` retains the raw capture. `src/data/barangay-reconciliation.json` supplies reviewed 2024 population/category, PSGC links, source names and city districts through the server reader. List, profiles and `/api/v1/barangays.json` use the same corrected view. Profiles join the retained server-side roster by source name; missing and unverified roster states remain explicit. |
 | Ordinances | `src/data/ordinances.json` preserves all captured public records and category links. The server retains legacy normalization; the island reads `/api/v1/ordinances.json`. |
 | City officials | `src/content/city-officials/zamboanga_city_officials.json`, passed to the island by the page. |
 | Emergency directory | `src/data/emergency-facilities.json` feeds `/api/v1/emergency-facilities.json`. Police/fire lists still use `src/data/disaster-data.ts`. Separate `src/content/hotlines/` snapshots do not replace those active lists. |
@@ -41,7 +41,7 @@ Better Zamboanga City is an independent, volunteer-maintained civic-information 
 | History and ethnic groups | Components contain local content. |
 | Services | The catalog is embedded in `src/components/services/ServicesDirectory.tsx`. |
 
-The ordinance capture contains 862 records: 745 Active, 83 Amended, 33 Repealed and one Reenacted. Its manifest identifies Ley de Zamboanga as the upstream source and records the capture interval and checksum. It covers the public read-policy view. Barangay and emergency data are preserved repository baselines, not exports of an unavailable main database. Existing civic-data conflicts remain for #16.
+The ordinance capture contains 862 records: 745 Active, 83 Amended, 33 Repealed and one Reenacted. Its manifest identifies Ley de Zamboanga as the upstream source and records the capture interval and checksum. It covers the public read-policy view. Barangay and emergency data are preserved repository baselines, not exports of an unavailable main database. The 30 November 2026 [source reconciliation](docs/data/reconciliation-2026-11-30.md) verifies all 98 population/category values against the PSA table and 34 project offices against bundled CSVs. Conflicting House identities, roster currency, full transaction/emergency verification and legal ordinance coverage remain for #16.
 
 Ordinance record parity is compared by stable ID, preserving nested values, array order and nulls. Loader output uses year descending and ID ascending for ties. The previous database query had no specified tie order. A data refresh is a reviewed file update; read [README data instructions](README.md#data-provenance-and-versions) before changing a snapshot or its fixed oracle. There are no Supabase clients or database configuration in application paths.
 
@@ -52,3 +52,11 @@ Ordinance record parity is compared by stable ID, preserving nested values, arra
 - Show unavailable or unverified information honestly. Keep unknown values distinct from zero and empty results distinct from a verified absence. Do not invent contacts, statistics, officials, or verification claims.
 - Preserve source credits and check redistribution rights. A source comment, existing snapshot, successful fetch, or passing fixture test alone does not establish data accuracy.
 - [Issue #16](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/16) owns civic-data reconciliation. [Issue #17](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/17) owns reproducible checks, CI, and dependency work. [Issue #18](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/18) owns production launch acceptance.
+
+## Reconciled views and remaining launch work
+
+The barangay base capture stays unchanged. Its public reader applies the stable-ID crosswalk and preserves IDs/slugs. Metadata records both the base source revision and the separate reconciliation revision/date/URLs. The public body revision identifies all corrected bytes. District counts derive from the same view:37/61. Roster name joins do not establish current officeholders. Flood project districts and implementing offices retain their separate recorded CSV meanings; the obsolete fuzzy district lookup is removed.
+
+House charts and enacted action filtering require an explicit enacted status for that captured row. Keep conflicting source rows intact pending primary identity evidence. Revenue browsing is partial source-subject coverage; appropriation coverage is unavailable in this directory and links the city inventory. No title substring establishes a legal ordinance type. Service office contacts cite the2026 charter; transaction-specific timing and requirements remain source-dependent. CDRRMO955-9601 is charter-backed, with no test call. Other emergency records remain unverified.
+
+Policy drafts and launch acceptance evidence stay local until owner facts and approval exist. User confirmed volunteer operation and BetterZamboangaCity’s organizational privacy channel, betterzamboangacity@gmail.com. Public site credits use BetterZamboangaCity Volunteers. Recovery ownership and the final launch decision owner remain unconfirmed.

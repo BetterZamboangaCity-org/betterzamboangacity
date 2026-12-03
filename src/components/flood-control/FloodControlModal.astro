@@ -2,11 +2,9 @@
 ---
 
 <!-- Light Translucent Backdrop Inspection Modal -->
-<div 
+<dialog
   id="fc-project-modal" 
-  class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/30 backdrop-blur-xs flex items-center justify-center p-4"
-  role="dialog"
-  aria-modal="true"
+  class="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-xl max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border-0 p-0 bg-white text-slate-800 backdrop:bg-slate-900/30 backdrop:backdrop-blur-xs"
   aria-labelledby="fc-modal-title"
 >
   <div 
@@ -33,7 +31,7 @@
       <button 
         id="fc-modal-close-btn" 
         type="button" 
-        class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+        class="text-slate-600 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
         aria-label="Close dialog"
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -44,6 +42,14 @@
 
     <!-- Contract Details Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+        <span class="text-xs font-medium uppercase tracking-wider text-slate-500">Project ID</span>
+        <div id="fc-modal-project-id" class="font-mono font-semibold break-all">Not recorded</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+        <span class="text-xs font-medium uppercase tracking-wider text-slate-500">Contract ID</span>
+        <div id="fc-modal-contract-id" class="font-mono font-semibold break-all">Not recorded</div>
+      </div>
       
       <!-- Contract Cost Box -->
       <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
@@ -76,7 +82,7 @@
       <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1 sm:col-span-2">
         <span class="text-xs font-medium uppercase tracking-wider text-slate-500">Implementing Office</span>
         <div id="fc-modal-office" class="text-xs sm:text-sm font-semibold uppercase text-slate-900 leading-snug">
-          ZAMBOANGA CITY 2ND DISTRICT ENGINEERING OFFICE
+          Office not recorded
         </div>
       </div>
 
@@ -85,7 +91,7 @@
     <!-- Modal Footer Actions -->
     <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
       <span class="text-xs text-slate-500 font-medium">
-        Source: <a href="https://sumbongsapangulo.ph/flood-control-map/" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:text-sky-800 underline font-medium">https://sumbongsapangulo.ph/flood-control-map/</a>
+        Source: <a href="https://sumbongsapangulo.ph/flood-control-map/" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:text-sky-800 underline font-medium">https://sumbongsapangulo.ph/flood-control-map/</a>
       </span>
       <button 
         id="fc-modal-done-btn"
@@ -97,34 +103,61 @@
     </div>
 
   </div>
-</div>
+</dialog>
 
 <script>
+  let dispose: (() => void) | undefined;
   function initModalLogic() {
-    const modal = document.getElementById('fc-project-modal');
+    dispose?.();
+    const modal = document.getElementById('fc-project-modal') as HTMLDialogElement | null;
+    if (!modal) return;
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    const body = document.body;
+    let previousOverflow = body.style.overflow;
+    let locked = false;
     const closeBtn = document.getElementById('fc-modal-close-btn');
     const doneBtn = document.getElementById('fc-modal-done-btn');
 
+    function restoreOverflow() {
+      if (locked) body.style.overflow = previousOverflow;
+      locked = false;
+    }
     function closeModal() {
-      if (modal) modal.classList.add('hidden');
+      modal?.close();
+      restoreOverflow();
     }
 
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    if (doneBtn) doneBtn.addEventListener('click', closeModal);
-
-    if (modal) {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
+    closeBtn?.addEventListener('click', closeModal, options);
+    doneBtn?.addEventListener('click', closeModal, options);
+    modal.addEventListener('close', () => {
+      // A queued close event can arrive after the next inspection opens.
+      if (!modal.open) restoreOverflow();
+    }, options);
+    modal.addEventListener('cancel', event => {
+      event.preventDefault();
+      closeModal();
+    }, options);
+    modal.addEventListener('click', event => {
+      const rect = modal.getBoundingClientRect();
+      if (event.target === modal && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) closeModal();
+    }, options);
+    modal.addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || event.ctrlKey || event.altKey || event.metaKey) return;
+      const controls = [...modal.querySelectorAll<HTMLElement>('button, a[href], [tabindex]')]
+        .filter(control => control.tabIndex >= 0 && !control.matches(':disabled') && control.getClientRects().length > 0);
+      event.preventDefault();
+      const current = controls.indexOf(document.activeElement as HTMLElement);
+      const next = current < 0 ? (event.shiftKey ? controls.length - 1 : 0)
+        : (current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
+      controls[next]?.focus();
+    }, options);
 
     // Listen for custom event to populate and show modal
     window.addEventListener('fc-open-modal', (e: Event) => {
       const customEvent = e as CustomEvent<{
+        projectID: string;
+        contractID: string;
         title: string;
         district: string;
         year: number | string;
@@ -140,6 +173,8 @@
       if (!d || !modal) return;
 
       const titleEl = document.getElementById('fc-modal-title');
+      const projectIdEl = document.getElementById('fc-modal-project-id');
+      const contractIdEl = document.getElementById('fc-modal-contract-id');
       const distEl = document.getElementById('fc-modal-district-badge');
       const yrEl = document.getElementById('fc-modal-year-badge');
       const typeEl = document.getElementById('fc-modal-type-badge');
@@ -150,6 +185,8 @@
       const officeEl = document.getElementById('fc-modal-office');
 
       if (titleEl) titleEl.textContent = d.title || 'Project Information';
+      if (projectIdEl) projectIdEl.textContent = d.projectID || 'Not recorded';
+      if (contractIdEl) contractIdEl.textContent = d.contractID || 'Not recorded';
       if (distEl) distEl.textContent = (d.district || 'District').toUpperCase();
       if (yrEl) yrEl.textContent = `Year ${d.year || '----'}`;
       if (typeEl) typeEl.textContent = d.type || 'Structure';
@@ -160,10 +197,20 @@
         brgyEl.textContent = rawBrgy ? `BARANGAY ${rawBrgy.toUpperCase()}, ZAMBOANGA CITY` : 'ZAMBOANGA CITY';
       }
       if (contractorEl) contractorEl.textContent = (d.contractor || 'N/A').toUpperCase();
-      if (officeEl) officeEl.textContent = (d.implementingOffice || 'ZAMBOANGA CITY 2ND DISTRICT ENGINEERING OFFICE').toUpperCase();
+      if (officeEl) officeEl.textContent = (d.implementingOffice || 'Office not recorded').toUpperCase();
 
-      modal.classList.remove('hidden');
-    });
+      if (!modal.open) {
+        previousOverflow = body.style.overflow;
+        locked = true;
+        body.style.overflow = 'hidden';
+        modal.showModal();
+      }
+    }, options);
+    dispose = () => {
+      closeModal();
+      controller.abort();
+    };
+    document.addEventListener('astro:before-swap', dispose, { once: true, signal: controller.signal });
   }
 
   document.addEventListener('astro:page-load', initModalLogic);

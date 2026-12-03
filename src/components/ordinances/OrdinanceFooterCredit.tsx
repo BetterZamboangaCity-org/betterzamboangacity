@@ -21,7 +21,7 @@ export const OrdinanceFooterCredit: React.FC = () => {
         </a>
       </div>
       <div className="font-medium text-slate-600">
-        Created & Maintained by <span className="font-bold text-slate-900">Chex</span>
+        Created & Maintained by <span className="font-bold text-slate-900">BetterZamboangaCity Volunteers</span>
       </div>
     </div>
   );

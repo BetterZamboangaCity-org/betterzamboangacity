@@ -19,7 +19,7 @@ import FloodControlModal from '../../components/flood-control/FloodControlModal.
 
   <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px] pt-6">
+  <div id="fc-command-center" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px] pt-6">
     <!-- Header with Search, Executive KPIs & View Mode Controller -->
     <FloodControlHeader />
 
@@ -56,6 +56,15 @@ import FloodControlModal from '../../components/flood-control/FloodControlModal.
 
 <script>
   function initCommandCenterPage() {
+    const root = document.getElementById('fc-command-center');
+    if (!root || root.dataset.pageBound) return;
+    root.dataset.pageBound = 'true';
+    const controller = new AbortController();
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    document.addEventListener('astro:before-swap', () => {
+      controller.abort();
+      clearTimeout(resizeTimer);
+    }, { once: true, signal: controller.signal });
     window.addEventListener('fc-viewmode-change', (e: Event) => {
       const customEvent = e as CustomEvent<{ mode: string }>;
       const mode = customEvent.detail?.mode;
@@ -86,12 +95,13 @@ import FloodControlModal from '../../components/flood-control/FloodControlModal.
       }
 
       // Trigger Leaflet map recalculation when map container is shown
+      clearTimeout(resizeTimer);
       if (mode === 'split' || mode === 'map') {
-        setTimeout(() => {
+        resizeTimer = setTimeout(() => {
           window.dispatchEvent(new Event('resize'));
         }, 100);
       }
-    });
+    }, { signal: controller.signal });
   }
 
   document.addEventListener('astro:page-load', initCommandCenterPage);

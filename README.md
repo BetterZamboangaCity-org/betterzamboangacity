@@ -37,7 +37,7 @@ Run commands from the repository root. Read [AGENTS.md](AGENTS.md) and [CONTEXT.
 
 ### Setup
 
-Use Node >=22.12.0 and npm. The lockfile is the dependency source for a clean install.
+Use Node >=22.23.4 and npm >=9.6.5. The lockfile is the dependency source for a clean install.
 
 ```sh
 git clone https://github.com/BetterZamboangaCity-org/betterzamboangacity.git
@@ -96,9 +96,22 @@ npx playwright install --no-shell chromium
 BROWSER_CHANNEL=chromium PLAYWRIGHT_CHANNEL=chromium TEST_BASE_URL=http://127.0.0.1:4321 EMERGENCY_TEST_SKIP_CDN=1 npm run test:e2e
 ```
 
-[Checks and E2E](.github/workflows/e2e.yml) runs one Chromium job for pull requests and `master` pushes. It uses Node 22.23.4, a clean lockfile install, the pinned checker tools, build/output checks and the E2E command. CI sets all suite URLs to the owned local server, retains logs/screenshots under `test-results/`, and stops that server after test failure or success. Puppeteer browser downloads are disabled; Playwright installs its own Chromium. Local installs can also set `PUPPETEER_SKIP_DOWNLOAD=true` when only Playwright is needed.
+[Checks and E2E](.github/workflows/e2e.yml) runs one Chromium job for pull requests and `master` pushes. It uses Node 22.23.4, a clean lockfile install, the pinned checker tools, build/output checks and the E2E command. CI sets all suite URLs to the owned local server, retains logs/screenshots under `test-results/`, and stops that server after test failure or success. Playwright installs the browser engines.
 
-Browser suites use Astro dev rendering; separate tests inspect the built static assets and request handler. Production acceptance remains [#18](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/18). Dependency advisory remediation, automated contrast and additional browsers remain under [#17](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/17).
+Browser suites use Astro dev rendering; separate tests inspect the built static assets and request handler. Production acceptance remains [#18](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/18). See the [dependency audit](docs/dependency-audit-2026-11-30.md) and [civic-data reconciliation](docs/data/reconciliation-2026-11-30.md) for source boundaries and remaining gaps.
+
+The full 14-suite Chromium command also checks House enactment, reconciled barangay fields, all 34 exported flood offices/districts, service source contacts and ordinance coverage. Run navigation, service and keyboard/dialog journeys in the other browser engines. The seven-suite command below also checks flood inspection and counts, mobile/desktop revenue filters and paging, hotline copying after repeated Astro client navigation, and flood map disposal, bounded library failure and keyboard sorting:
+
+```sh
+npx playwright install --no-shell firefox webkit
+BROWSER_ENGINE=firefox BASE_URL=http://127.0.0.1:4321 TEST_BASE_URL=http://127.0.0.1:4321 SCREENSHOT_DIR=.agents/handoffs/local-check/firefox/navigation TEST_EVIDENCE_DIR=.agents/handoffs/local-check/firefox/dialogs npm run test:browsers
+BROWSER_ENGINE=webkit BASE_URL=http://127.0.0.1:4321 TEST_BASE_URL=http://127.0.0.1:4321 SCREENSHOT_DIR=.agents/handoffs/local-check/webkit/navigation TEST_EVIDENCE_DIR=.agents/handoffs/local-check/webkit/dialogs npm run test:browsers
+BROWSER_CHANNEL=chromium npm run test:contrast
+```
+
+`BROWSER_ENGINE` selects an actual engine; browser channel variables apply only to Chromium. Evidence directories must differ between engines. The CI job runs all three in sequence. The contrast command uses axe's `color-contrast` rule on home, service, ordinance and emergency pages at 375/1280 pixels, including service and ordinance dialogs and a selected revenue subject with its inactive Overall count. Flood pages and inspection dialogs are also checked at both widths, for 18 states. It saves JSON, screenshots and incomplete cases under `test-results/contrast`. External browser media are blocked for these deterministic checks. They do not verify external map/provider integration or full WCAG conformance.
+
+On macOS, Firefox can fail with “Could not find profile folder” when its shared app-data directory is protected. [Upstream report](https://github.com/microsoft/playwright/issues/42768). A task-specific `CFFIXED_USER_HOME` can isolate its app data without accessing your personal Firefox profile. This local workaround is not needed by the Ubuntu CI job.
 
 ### Choose checks
 
@@ -108,6 +121,7 @@ Browser suites use Astro dev rendering; separate tests inspect the built static 
 | Shared layout, navigation, search | Build, relevant metadata tests, `navigation.mjs`, and `service-intent.mjs`. Capture desktop/mobile and keyboard behavior. |
 | Dialogs or focus behavior | `accessibility.mjs` with its local fixture configuration. |
 | Emergency directory or map | `emergency-directory.mjs` with its own fixture configuration. |
+| Flood records or map | `flood-records.mjs` checks CSV/table/dialog identity and rapid popup actions with a controlled Leaflet interface. Use `FLOOD_TEST_LIVE_MAP=1 node tests/flood-records.mjs` for the separate online library/marker check. |
 | Metadata or barangay routing | Build and both metadata tests. The barangay test also has a source mode. |
 | Civic data | Run `civic-data.mjs`, `data-assets.mjs`, `data-migration.mjs`, and `barangay-data.mjs`. Compare records and provenance; fixtures and parity do not verify real civic facts. |
 
@@ -126,7 +140,7 @@ The metadata tests inspect `.vercel/output/static` and the built request handler
 node tests/barangay-metadata.mjs --source
 ```
 
-`npm run check` uses the checker and TypeScript versions pinned in the lockfile, then checks source-data parity. The workflow also runs the build and built-output commands above. [Issue #17](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/17) retains the dependency and broader validation follow-ups. The `filter-officials` package script references an absent root script; it is not a working setup step.
+`npm run check` uses the checker and TypeScript versions pinned in the lockfile, then checks retained capture integrity and source-backed flood corrections. The workflow also runs the build and built-output commands above. The obsolete `filter-officials` command was removed because its script was absent.
 
 #### Navigation and service intent
 
@@ -205,6 +219,14 @@ For a deliberate data update:
 3. Compare the old and new records, relationships and status counts. Review civic corrections under #16. Record actual source/verification dates separately from capture dates.
 4. Update manifests and fixed test expectations only for reviewed changes. `tests/fixtures/data-parity.json` and `barangay-profiles.json` are independent pre-migration oracles. Never generate expected records from the new production loader just to make a test pass.
 5. Run snapshot, build, metadata and relevant browser checks. Review the full diff before publishing. Builds and app startup must stay independent of external database access.
+
+The ordinance API retains legacy `categories` values for compatibility, including inferred labels on five untagged records. Actual source subjects are in `ordinance_category_links`. The public explorer uses those relationships for subject filters and subject search; it does not treat a legacy inferred category as a verified legal classification.
+
+The browser reader accepts omitted legacy subject relationships, empty arrays, and optional null category/name values. It rejects malformed supplied relationship shapes and shows the unavailable state. A damaged payload must not silently reduce a subject view.
+
+### Reconciled barangay data
+
+The raw barangay capture and old migration oracles remain unchanged. The server applies `src/data/barangay-reconciliation.json`, a reviewed stable-ID crosswalk to the PSA2024 population/category and city district sources. List, profiles and API use that view. Metadata keeps the base `sourceRevision` and adds `reconciliation.revision`, source URLs and actual check date. Its exact public `revision` includes the corrected response bytes. A roster name match does not certify current tenure. Read the [source record](docs/data/reconciliation-2026-11-30.md) before changing the crosswalk or related expectations.
 
 ### UI evidence and handoff
 

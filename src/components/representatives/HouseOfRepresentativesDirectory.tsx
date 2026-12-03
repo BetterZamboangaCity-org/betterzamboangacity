@@ -8,6 +8,7 @@ import { BillCardItem } from './BillCardItem';
 import { BillHistoryModal } from './BillHistoryModal';
 import { RepresentativeComparisonGraphs } from './comparison/RepresentativeComparisonGraphs';
 import { RepresentativeIndividualAnalytics } from './individual/RepresentativeIndividualAnalytics';
+import { isEnactedBill } from './enactment';
 
 const repsData: Record<string, RepresentativeData> = {
   L020: l020Data as unknown as RepresentativeData,
@@ -25,6 +26,7 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
   const [authorshipFilter, setAuthorshipFilter] = useState<'principal' | 'coauthor' | 'all'>('principal');
   const [significanceFilter, setSignificanceFilter] = useState<'all' | 'local' | 'national'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [enactedOnly, setEnactedOnly] = useState(false);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [historyModalBill, setHistoryModalBill] = useState<Bill | null>(null);
 
@@ -49,11 +51,12 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
   // Reset pagination when filters or selected rep change
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedRepId, authorshipFilter, significanceFilter, searchQuery]);
+  }, [selectedRepId, authorshipFilter, significanceFilter, searchQuery, enactedOnly]);
 
   const filteredBills = useMemo(() => {
     if (!currentRep) return [];
     return currentRep.bills.filter((bill) => {
+      if (enactedOnly && !isEnactedBill(bill)) return false;
       // Authorship filter
       if (authorshipFilter === 'principal') {
         if (!bill.authorshipType.toLowerCase().includes('principal')) return false;
@@ -81,7 +84,7 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
 
       return true;
     });
-  }, [currentRep, authorshipFilter, significanceFilter, searchQuery]);
+  }, [currentRep, authorshipFilter, significanceFilter, searchQuery, enactedOnly]);
 
   const totalPages = Math.ceil(filteredBills.length / pageSize) || 1;
   const paginatedBills = useMemo(() => {
@@ -113,6 +116,7 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
 
         {/* Dynamic 3-Tab Public Records Comparison Visualizer Container */}
         <RepresentativeComparisonGraphs />
+        <p className="text-xs text-slate-600">Counts describe captured authorship rows. Repeated bill numbers await identity verification.</p>
       </div>
     );
   }
@@ -141,8 +145,16 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
       {/* Individual Analytics Graphs */}
       <RepresentativeIndividualAnalytics
         currentRep={currentRep}
-        onSelectStatusFilter={(keyword) => setSearchQuery(keyword)}
+        onSelectStatusFilter={(keyword) => {
+          setEnactedOnly(keyword === 'enacted');
+          if (keyword !== 'enacted') setSearchQuery(keyword);
+        }}
       />
+
+      <p className="text-xs text-slate-600">
+        Counts describe captured authorship rows. Some bill numbers have conflicting source rows; they are retained pending identity verification.
+      </p>
+      {enactedOnly && <button type="button" onClick={() => setEnactedOnly(false)} className="text-sm text-blue-700 underline">Clear enacted filter</button>}
 
       {/* Filter and Search Bar */}
       <div className="bg-white border border-slate-200 rounded-[4px] p-4 sm:p-5 shadow-xs space-y-4">
@@ -263,6 +275,7 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
                 setAuthorshipFilter('all');
                 setSignificanceFilter('all');
                 setSearchQuery('');
+                setEnactedOnly(false);
               }}
               className="text-xs font-bold text-blue-600 hover:underline inline-block"
             >
@@ -272,7 +285,7 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
         ) : (
           paginatedBills.map((bill) => (
             <BillCardItem
-              key={bill.billNo}
+              key={`${bill.billNo}:${bill.authorshipType}:${bill.dateFiled}`}
               bill={bill}
               onOpenHistory={(targetBill) => setHistoryModalBill(targetBill)}
             />

@@ -10,6 +10,16 @@ import { OrdinanceFooterCredit } from './OrdinanceFooterCredit';
 
 const LEY_DE_ZAMBOANGA_URL = 'https://zamboangacity-ordinance.vercel.app/';
 
+function sourceSubjects(ordinance: Ordinance): string[] {
+  if (Array.isArray(ordinance.ordinance_category_links)) {
+    return ordinance.ordinance_category_links.flatMap(link => {
+      const name = link?.ordinance_categories?.name;
+      return typeof name === 'string' && name ? [name] : [];
+    });
+  }
+  return [];
+}
+
 // Convert category string to URL-safe slug
 function toSlug(name: string): string {
   return name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -69,7 +79,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
 
   // Filters & State
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory === 'revenue' ? 'all' : initialCategory);
   const [selectedYear, setSelectedYear] = useState<string>('all');
   const [sidebarMode, setSidebarMode] = useState<'categories' | 'years'>('categories');
   const [sortBy, setSortBy] = useState<'number-desc' | 'number-asc' | 'year-desc' | 'year-asc'>('number-desc');
@@ -91,11 +101,16 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
     return () => controller.abort();
   }, []);
 
+  // The route's source scope stays fixed when residents change UI filters.
+  const scopedOrdinances = useMemo(() => initialCategory === 'revenue'
+    ? ordinances.filter(ord => sourceSubjects(ord).includes('Taxation & Revenue'))
+    : ordinances, [ordinances, initialCategory]);
+
   // Compute Categories list with counts (excluding redundant regulatory category)
   const categoryCounts = useMemo(() => {
     const map = new Map<string, number>();
-    ordinances.forEach((ord) => {
-      (ord.categories || []).forEach((cat) => {
+    scopedOrdinances.forEach((ord) => {
+      sourceSubjects(ord).forEach((cat) => {
         const count = map.get(cat) || 0;
         map.set(cat, count + 1);
       });
@@ -110,12 +125,12 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
         name,
         count,
       }));
-  }, [ordinances]);
+  }, [scopedOrdinances]);
 
   // Extract unique available years from dataset
   const availableYears = useMemo(() => {
     const yearsSet = new Set<string>();
-    ordinances.forEach((ord) => {
+    scopedOrdinances.forEach((ord) => {
       if (ord.ordinance_year) {
         yearsSet.add(String(ord.ordinance_year).trim());
       } else if (ord.date_approved) {
@@ -128,7 +143,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
       }
     });
     return Array.from(yearsSet).sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
-  }, [ordinances]);
+  }, [scopedOrdinances]);
 
   const handleCategorySelect = (slug: string) => {
     setSelectedCategory(slug);
@@ -149,19 +164,17 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
 
   // Filter ordinances
   const filteredOrdinances = useMemo(() => {
-    return ordinances.filter((ord) => {
+    return scopedOrdinances.filter((ord) => {
       if (selectedCategory !== 'all' && selectedCategory !== 'regulatory') {
         if (selectedCategory === 'revenue') {
-          const isRevenue = (ord.categories || []).some(cat => cat.toLowerCase().includes('tax') || cat.toLowerCase().includes('revenue'))
-            || ord.official_title?.toLowerCase().includes('tax') || ord.official_title?.toLowerCase().includes('revenue') || ord.official_title?.toLowerCase().includes('fee');
+          const isRevenue = sourceSubjects(ord).includes('Taxation & Revenue');
           if (!isRevenue) return false;
         } else if (selectedCategory === 'appropriation') {
-          const isAppropriation = (ord.categories || []).some(cat => cat.toLowerCase().includes('appropriat') || cat.toLowerCase().includes('budget'))
-            || ord.official_title?.toLowerCase().includes('appropriat') || ord.official_title?.toLowerCase().includes('budget') || ord.official_title?.toLowerCase().includes('fund');
+          const isAppropriation = sourceSubjects(ord).includes('Appropriation');
           if (!isAppropriation) return false;
         } else {
           const selectedSlug = toSlug(selectedCategory);
-          const matchesCat = (ord.categories || []).some(
+          const matchesCat = sourceSubjects(ord).some(
             (cat) => toSlug(cat) === selectedSlug || cat.toLowerCase() === selectedCategory.toLowerCase()
           );
           if (!matchesCat) return false;
@@ -181,7 +194,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
         const numMatch = ord.ordinance_number?.toLowerCase().includes(q);
         const titleMatch = ord.official_title?.toLowerCase().includes(q);
         const summaryMatch = ord.eli5_summary?.toLowerCase().includes(q);
-        const catMatch = (ord.categories || []).some((cat) => cat.toLowerCase().includes(q));
+        const catMatch = sourceSubjects(ord).some((cat) => cat.toLowerCase().includes(q));
 
         if (!numMatch && !titleMatch && !summaryMatch && !catMatch) {
           return false;
@@ -190,7 +203,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
 
       return true;
     });
-  }, [ordinances, selectedCategory, selectedYear, searchQuery]);
+  }, [scopedOrdinances, selectedCategory, selectedYear, searchQuery]);
 
   // Sort ordinances
   const sortedOrdinances = useMemo(() => {
@@ -283,8 +296,8 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
               }`}
             >
               <span>Overall</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-white/20 text-white font-bold">
-                {ordinances.length}
+              <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-200 text-slate-800 font-bold">
+                {scopedOrdinances.length}
               </span>
             </button>
 
@@ -312,7 +325,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
             {sidebarMode === 'years' &&
               availableYears.map((yr) => {
                 const isSelected = selectedYear === yr;
-                const yearCount = ordinances.filter(
+                const yearCount = scopedOrdinances.filter(
                   (o) => String(o.ordinance_year).trim() === yr || (o.date_approved && String(new Date(o.date_approved).getFullYear()) === yr)
                 ).length;
                 return (
@@ -400,8 +413,8 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
           handleYearSelect={handleYearSelect}
           categoryCounts={categoryCounts}
           availableYears={availableYears}
-          totalOrdinancesCount={ordinances.length}
-          ordinances={ordinances}
+          totalOrdinancesCount={scopedOrdinances.length}
+          ordinances={scopedOrdinances}
         />
 
         {/* RIGHT DESKTOP TABLE AREA */}
@@ -470,15 +483,15 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
             setSelectedYear={setSelectedYear}
           />
 
-          {/* PAGINATION FOOTER */}
-          <OrdinancePagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            totalEntriesCount={sortedOrdinances.length}
-            setCurrentPage={setCurrentPage}
-          />
         </div>
       </div>
+
+      <OrdinancePagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        totalEntriesCount={sortedOrdinances.length}
+        setCurrentPage={setCurrentPage}
+      />
 
       {/* Clean Footer Credit */}
       <OrdinanceFooterCredit />

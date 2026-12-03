@@ -9,9 +9,8 @@ export interface CategoryCardData {
   themeKey: 'amber' | 'blue' | 'purple' | 'emerald' | 'indigo' | 'teal' | 'orange' | 'sky' | 'rose' | 'forest';
   office: string;
   servicesList: string[];
-  requirements: string[];
-  processingTime: string;
   contact: string;
+  sourcePage: number;
 }
 
 export interface LifeEventData {
@@ -26,11 +25,11 @@ const COLOR_THEMES: Record<string, { bg: string; text: string; borderHover: stri
   amber: { bg: 'bg-amber-500', text: 'text-amber-700', borderHover: 'hover:border-amber-400', iconBg: 'bg-amber-50' },
   blue: { bg: 'bg-[#0032A0]', text: 'text-[#0032A0]', borderHover: 'hover:border-[#0032A0]/50', iconBg: 'bg-blue-50' },
   purple: { bg: 'bg-purple-600', text: 'text-purple-700', borderHover: 'hover:border-purple-400', iconBg: 'bg-purple-50' },
-  emerald: { bg: 'bg-[#1A9714]', text: 'text-[#1A9714]', borderHover: 'hover:border-emerald-400', iconBg: 'bg-emerald-50' },
+  emerald: { bg: 'bg-[#1A9714]', text: 'text-emerald-700', borderHover: 'hover:border-emerald-400', iconBg: 'bg-emerald-50' },
   indigo: { bg: 'bg-indigo-600', text: 'text-indigo-700', borderHover: 'hover:border-indigo-400', iconBg: 'bg-indigo-50' },
   teal: { bg: 'bg-teal-600', text: 'text-teal-700', borderHover: 'hover:border-teal-400', iconBg: 'bg-teal-50' },
-  orange: { bg: 'bg-orange-500', text: 'text-orange-600', borderHover: 'hover:border-orange-400', iconBg: 'bg-orange-50' },
-  sky: { bg: 'bg-sky-500', text: 'text-sky-600', borderHover: 'hover:border-sky-400', iconBg: 'bg-sky-50' },
+  orange: { bg: 'bg-orange-500', text: 'text-orange-700', borderHover: 'hover:border-orange-400', iconBg: 'bg-orange-50' },
+  sky: { bg: 'bg-sky-500', text: 'text-sky-700', borderHover: 'hover:border-sky-400', iconBg: 'bg-sky-50' },
   rose: { bg: 'bg-[#B32435]', text: 'text-[#B32435]', borderHover: 'hover:border-rose-400', iconBg: 'bg-rose-50' },
   forest: { bg: 'bg-emerald-700', text: 'text-emerald-700', borderHover: 'hover:border-emerald-500', iconBg: 'bg-emerald-50' },
 };
@@ -50,13 +49,8 @@ const CATEGORIES_DATA: CategoryCardData[] = [
       'Legitimation & Legal Instrument Registration',
       'Correction of Clerical Error (R.A. 9048 / 10172)',
     ],
-    requirements: [
-      'Valid Government-issued ID',
-      'Duly accomplished application form',
-      'Barangay Certification (if applicable)',
-    ],
-    processingTime: '1 - 3 Working Days',
-    contact: '(062) 991-2345 · civilregistry@zamboangacity.gov.ph',
+    contact: '(062) 991-0807 · 09359684001',
+    sourcePage: 762,
   },
   {
     id: 'business-trade',
@@ -72,13 +66,8 @@ const CATEGORIES_DATA: CategoryCardData[] = [
       'Occupational Permit & Sanitary Clearance',
       'Investment Incentives Registration',
     ],
-    requirements: [
-      'DTI / SEC Registration',
-      'Barangay Business Clearance',
-      'Occupancy Permit & Real Property Tax Clearance',
-    ],
-    processingTime: '3 - 5 Working Days',
-    contact: '(062) 992-5678 · bplo@zamboangacity.gov.ph',
+    contact: 'Contact not confirmed in the charter office directory.',
+    sourcePage: 762,
   },
   {
     id: 'social-services',
@@ -94,13 +83,8 @@ const CATEGORIES_DATA: CategoryCardData[] = [
       'Solo Parent ID & Assistance Card',
       'Child & Youth Protection Services',
     ],
-    requirements: [
-      '1x1 or 2x2 Recent ID Photo',
-      'Barangay Certificate of Indigency',
-      'Medical Certificate (for PWD applicants)',
-    ],
-    processingTime: 'Same Day Issuance',
-    contact: '(062) 991-8899 · cswdo@zamboangacity.gov.ph',
+    contact: '(062) 991-2896',
+    sourcePage: 763,
   },
   {
     id: 'health-wellness',
@@ -116,13 +100,8 @@ const CATEGORIES_DATA: CategoryCardData[] = [
       'Free Essential Medicine Distribution',
       'Laboratory & Diagnostic Testing Support',
     ],
-    requirements: [
-      'Urinalysis & Chest X-Ray Results (for Health Cert)',
-      'Valid ID',
-      'PhilHealth Card / Number (if available)',
-    ],
-    processingTime: '1 Working Day',
-    contact: '(062) 991-4432 · health@zamboangacity.gov.ph',
+    contact: '(062) 991-3781',
+    sourcePage: 762,
   },
   {
     id: 'taxation-payments',
@@ -138,13 +117,8 @@ const CATEGORIES_DATA: CategoryCardData[] = [
       'Community Tax Certificate (Cedula)',
       'Transfer Tax & Property Assessment Clearance',
     ],
-    requirements: [
-      'Previous Real Property Tax Receipt',
-      'Tax Declaration Document',
-      'Valid Government ID',
-    ],
-    processingTime: '15 - 30 Minutes',
-    contact: '(062) 991-1122 · treasurer@zamboangacity.gov.ph',
+    contact: '(062) 991-2938',
+    sourcePage: 763,
   },
   {
     id: 'agriculture-economic',
@@ -160,13 +134,8 @@ const CATEGORIES_DATA: CategoryCardData[] = [
       'Agricultural Machinery & Equipment Support',
       'Technical Livelihood Workshops & Training',
     ],
-    requirements: [
-      'RSBSA Registration Record',
-      'Barangay Certification of Farming/Fishing Activity',
-      'Valid ID',
-    ],
-    processingTime: '2 - 4 Working Days',
-    contact: '(062) 991-7788 · agri@zamboangacity.gov.ph',
+    contact: '(062) 985-0910',
+    sourcePage: 762,
   },
   {
     id: 'infrastructure-public-works',
@@ -174,7 +143,7 @@ const CATEGORIES_DATA: CategoryCardData[] = [
     description: 'Construction permits, road maintenance requests, and public facilities.',
     icon: 'building',
     themeKey: 'orange',
-    office: 'City Engineer’s Office & Office of the Building Official (OBO)',
+    office: 'Office of the City Engineer',
     servicesList: [
       'Building & Structural Construction Permit',
       'Occupancy & Locational Zoning Clearance',
@@ -182,13 +151,8 @@ const CATEGORIES_DATA: CategoryCardData[] = [
       'Drainage & Flood Infrastructure Complaints',
       'Public Facility Reservation & Usage Permit',
     ],
-    requirements: [
-      'Building Plans signed by Licensed Civil Engineer',
-      'Land Title / Deed of Absolute Sale',
-      'Zoning & Locational Clearance',
-    ],
-    processingTime: '5 - 7 Working Days',
-    contact: '(062) 991-3344 · obo@zamboangacity.gov.ph',
+    contact: '(062) 991-0101',
+    sourcePage: 762,
   },
   {
     id: 'education-scholarship',
@@ -203,13 +167,8 @@ const CATEGORIES_DATA: CategoryCardData[] = [
       'Student Public Transport Discount Card',
       'Book Allowance & Laptop Grant Program',
     ],
-    requirements: [
-      'Report Card / Transcript of Records',
-      'Certificate of Enrollment / Registration',
-      'Parents’ Income Tax Return / Certificate of Indigency',
-    ],
-    processingTime: '2 Weeks (Per Academic Semester)',
-    contact: '(062) 991-6677 · scholarships@zamboangacity.gov.ph',
+    contact: 'Contact not confirmed in the charter office directory.',
+    sourcePage: 763,
   },
   {
     id: 'public-safety',
@@ -224,11 +183,8 @@ const CATEGORIES_DATA: CategoryCardData[] = [
       'Police Clearance & Barangay Tanod Coordination',
       'Fire Safety & Prevention Inspection Clearance',
     ],
-    requirements: [
-      'Immediate 24/7 Hotline Access via 911 or ZCDRRMO Dispatch',
-    ],
-    processingTime: 'Immediate 24/7 Response',
-    contact: 'Hotline 911 · (062) 991-2378 (ZCDRRMO)',
+    contact: '(062) 955-9601 (CDRRMO, listed as 24/7)',
+    sourcePage: 762,
   },
   {
     id: 'environment-resources',
@@ -243,13 +199,8 @@ const CATEGORIES_DATA: CategoryCardData[] = [
       'Environmental Compliance & Clearance',
       'Coastal Cleanup & Mangrove Reforestation Participation',
     ],
-    requirements: [
-      'Letter of Intent / Application Form',
-      'Barangay Environmental Clearance',
-      'Site Location Map',
-    ],
-    processingTime: '2 - 3 Working Days',
-    contact: '(062) 991-9900 · ocenr@zamboangacity.gov.ph',
+    contact: '(062) 992-1306',
+    sourcePage: 762,
   },
 ];
 
@@ -475,7 +426,7 @@ export const ServicesDirectory: React.FC = () => {
               Municipal Services Directory
             </h1>
             <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed max-w-lg mx-auto">
-              Browse all services offered by the City Government of Zamboanga
+              Find service topics and office contacts. Confirm the exact transaction in the city’s Citizen’s Charter.
             </p>
           </div>
 
@@ -650,7 +601,7 @@ export const ServicesDirectory: React.FC = () => {
             <div className="space-y-4">
               <div>
                 <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider mb-2 text-slate-500">
-                  Available Services & Applications
+                  Service Topics
                 </h4>
                 <ul className="space-y-2">
                   {selectedCard.servicesList.map((item, idx) => (
@@ -665,8 +616,9 @@ export const ServicesDirectory: React.FC = () => {
               </div>
 
               <div className="p-4 bg-slate-50 border border-slate-200 text-xs space-y-1.5 text-slate-600 font-medium rounded-[4px]">
-                <div><strong className="text-slate-800">Processing Time:</strong> {selectedCard.processingTime}</div>
-                <div><strong className="text-slate-800">Contact / Email:</strong> {selectedCard.contact}</div>
+                <p>Requirements and processing time depend on the transaction. Check the city’s Citizen’s Charter before applying.</p>
+                <div><strong className="text-slate-800">Office contact:</strong> {selectedCard.contact}</div>
+                <p><a className="text-blue-700 underline" href={`https://zamboangacity.gov.ph/wp-content/uploads/2026/03/LGU-ZAMBOANGA_CITIZENS-CHARTER-1ST-EDITION-2026_compressed.pdf#page=${selectedCard.sourcePage}`} target="_blank" rel="noopener noreferrer">2026 Citizen’s Charter, page {selectedCard.sourcePage}</a>. Office contact directory checked 30 November 2026. Listed service topics need transaction-specific confirmation.</p>
               </div>
             </div>
 

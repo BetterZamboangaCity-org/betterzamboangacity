@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'vite';
-import { getViteConfig } from 'astro/config';
 
 const expected = JSON.parse(await readFile('tests/fixtures/data-parity.json', 'utf8'));
 const canonical = value => JSON.stringify(value, (_, item) => item && typeof item === 'object' && !Array.isArray(item)
   ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
 const hash = value => createHash('sha256').update(canonical(value)).digest('hex');
 const datasets = ['ordinances', 'barangays', 'emergency-facilities'];
-const config = await getViteConfig({
+// These checks load TS/JSON readers, not Astro pages or a request server.
+const config = {
   server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true }, logLevel: 'error',
   plugins: [{
     name: 'raw-source-whitespace-fixture', enforce: 'pre',
@@ -20,7 +20,7 @@ const config = await getViteConfig({
       }
     },
   }],
-})({ mode: 'test', command: 'serve' });
+};
 const server = await createServer({ ...config, configFile: false });
 try {
   const data = await server.ssrLoadModule('/src/lib/civic-data.ts');
@@ -36,7 +36,7 @@ try {
       (previous.ordinance_year === current.ordinance_year && previous.id < current.id), 'Year descending, ID ascending ties');
   }
   console.log('PASS: all 862 ordinance records match the pre-migration legacy oracle, with deterministic ordering');
-  assert.equal(hash((await data.fetchBarangays()).data), expected.datasets.barangays.canonicalSha256, 'All barangay values and source order');
+  assert.equal(hash(JSON.parse(await readFile('src/data/barangays.json', 'utf8'))), expected.datasets.barangays.canonicalSha256, 'Raw barangay capture stays unchanged; reconciled public fields have separate source checks');
   assert.equal(hash((await data.fetchCityOfficials()).data), expected.datasets['city-officials'].canonicalSha256, 'All city-official values and source order');
   assert.equal(hash((await data.fetchEmergencyFacilities()).data), expected.datasets['emergency-facilities'].canonicalSha256, 'All emergency-facility values and source order');
   const directories = await server.ssrLoadModule('/src/data/disaster-data.ts');
@@ -44,7 +44,22 @@ try {
   assert.equal(hash(directories.fireStations), expected.datasets['fire-stations'].canonicalSha256);
   assert.equal(createHash('sha256').update(await readFile('src/data/ordinances.json')).digest('hex'), expected.ordinances.rawSha256, 'Raw capture remains byte-identical');
   for (const [file, sha256] of Object.entries(expected.unchangedSourceFiles)) {
+    // These two legacy code captures are replaced by the source-backed field checks below.
+    if (['src/data/flood-control-data.ts', 'src/data/zamboanga-barangays.ts'].includes(file)) continue;
     assert.equal(createHash('sha256').update(await readFile(file)).digest('hex'), sha256, `Unchanged baseline source: ${file}`);
+  }
+  const flood = await server.ssrLoadModule('/src/data/flood-control-data.ts');
+  const baseline = JSON.parse(await readFile('tests/fixtures/flood-records-baseline.json', 'utf8')).rows;
+  const offices = JSON.parse(await readFile('tests/fixtures/flood-offices.json', 'utf8')).rows;
+  assert.equal(flood.floodControlProjects.length, 34);
+  for (const [index, project] of flood.floodControlProjects.entries()) {
+    const { district, implementingOffice, ...unchanged } = project;
+    assert.equal(hash(unchanged), hash(baseline[index]), `Preserve captured project fields: ${project.projectID}`);
+    const source = offices.find(record => record.projectID === project.projectID);
+    assert.equal(project.id, source.id);
+    assert.equal(project.contractID, source.contractID);
+    assert.equal(implementingOffice, source.implementingOffice);
+    assert.equal(district, source.district);
   }
   console.log('PASS: all barangay, official, emergency, police/fire records and untouched source files match the pinned repository baselines');
   const route = await server.ssrLoadModule('/src/pages/api/v1/metadata.json.ts');

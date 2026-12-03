@@ -1,9 +1,6 @@
 ---
 import type { Barangay } from '../../types/civic-data';
 import officialsData from '../../content/Barangay-officials/barangay-officials.json';
-import popDataRaw from '../../content/Barangay-officials/population2024.json';
-
-const popData: Record<string, { population: string, url: string, category: string }> = popDataRaw as any;
 
 interface Props {
   barangay: Barangay;
@@ -12,7 +9,7 @@ interface Props {
 const { barangay } = Astro.props;
 
 const jsonOfficials = officialsData.filter(
-  (o) => o.barangay_m.toLowerCase() === barangay.name.toLowerCase()
+  (o) => o.barangay_m.toLowerCase() === (barangay.sourceName || barangay.name).toLowerCase()
 );
 const bgyOfficials = jsonOfficials.map(o => {
   const fn = o.FIRSTNAME || '';
@@ -32,9 +29,8 @@ const skChairObj = bgyOfficials.find((o) => o.POSITION === 'SK Chairperson');
 const pbName = punongBarangayObj ? punongBarangayObj.fullName : (barangay.barangayCaptain || 'Punong Barangay Roster Pending');
 const skName = skChairObj ? skChairObj.fullName : 'SK Chairperson Roster Pending';
 
-const popInfo = popData[barangay.name];
-const displayPop = barangay.population || (popInfo ? popInfo.population : 'Data Pending');
-const psgcUrl = barangay.psgcUrl || (popInfo ? popInfo.url : null);
+const displayPop = barangay.population || 'Data Pending';
+const psgcUrl = barangay.psgcUrl;
 ---
 
 <div class="space-y-6 font-sans max-w-[1200px] mx-auto">
@@ -64,7 +60,7 @@ const psgcUrl = barangay.psgcUrl || (popInfo ? popInfo.url : null);
             </h1>
             
             <p class="text-xs sm:text-sm text-slate-600">
-              Zamboanga City · District {barangay.district} ({barangay.coast}) · ZIP {barangay.zipCode}
+              Zamboanga City · District {barangay.district} · Captured coast: {barangay.coast} · ZIP {barangay.zipCode}
             </p>
           </div>
         </div>
@@ -100,7 +96,7 @@ const psgcUrl = barangay.psgcUrl || (popInfo ? popInfo.url : null);
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
           <span class="text-xs font-semibold text-slate-500 block">District</span>
           <div class="text-xl font-bold text-slate-900 mt-0.5">District {barangay.district}</div>
-          <span class="text-[11px] text-slate-600 block mt-1">{barangay.coast}</span>
+          <span class="text-[11px] text-slate-600 block mt-1">Captured coast: {barangay.coast}</span>
         </div>
 
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
@@ -126,10 +122,10 @@ const psgcUrl = barangay.psgcUrl || (popInfo ? popInfo.url : null);
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
       <div>
         <h2 class="text-xl font-bold text-slate-900">Barangay Officials</h2>
-        <p class="text-xs text-slate-500">Elected officials for Term 2023–2026</p>
+        <p class="text-xs text-slate-500">Retained roster. Current officeholders and term are not verified.</p>
       </div>
       <span class="text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1 rounded-md self-start sm:self-auto">
-        Term 2023–2026
+        Retained roster
       </span>
     </div>
 
@@ -161,7 +157,7 @@ const psgcUrl = barangay.psgcUrl || (popInfo ? popInfo.url : null);
           Barangay Kagawads (Councilors)
         </h3>
         <span class="text-xs text-slate-500 font-medium">
-          {kagawadsObj.length} Members
+          {kagawadsObj.length > 0 ? `${kagawadsObj.length} Captured Members` : 'Member count unavailable'}
         </span>
       </div>
 
@@ -184,7 +180,7 @@ const psgcUrl = barangay.psgcUrl || (popInfo ? popInfo.url : null);
           ))
         ) : (
           <div class="col-span-full p-6 bg-slate-50 border border-slate-200 rounded-xl text-slate-500 text-xs text-center font-medium">
-            Barangay Kagawad roster pending synchronization with DILG.
+            Barangay Kagawad roster is not available in this capture.
           </div>
         )}
       </div>
@@ -192,7 +188,7 @@ const psgcUrl = barangay.psgcUrl || (popInfo ? popInfo.url : null);
 
     <!-- Data Credit Footer -->
     <div class="pt-3 border-t border-slate-100 text-xs text-slate-500">
-      Data sourced from DILG official records and PSA Census 2024.
+      Population and urban/rural category: PSA 2024 POPCEN. District membership: <a href="https://zamboangacity.gov.ph/by-district/" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">city district directory</a>. These sources were checked on 30 November 2026. Other profile fields, including coast labels and the retained roster, have not been re-verified for current conditions or officeholders.
     </div>
 
   </div>

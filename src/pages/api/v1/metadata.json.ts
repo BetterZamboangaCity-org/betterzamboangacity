@@ -7,6 +7,8 @@ import repositorySource from '../../../data/repository.manifest.json';
 import ordinanceRaw from '../../../data/ordinances.json?raw';
 import barangayRaw from '../../../data/barangays.json?raw';
 import facilitiesRaw from '../../../data/emergency-facilities.json?raw';
+import reconciliation from '../../../data/barangay-reconciliation.json';
+import reconciliationRaw from '../../../data/barangay-reconciliation.json?raw';
 
 export const prerender = true;
 
@@ -34,10 +36,18 @@ export const GET: APIRoute = async () => {
       barangays: {
         ...metadata('barangays', barangays.data, repositorySource.capturedAt, barangayRaw),
         source: { kind: 'repository', baseCommit: repositorySource.baseCommit },
+        reconciliation: {
+          verifiedAt: reconciliation.verifiedAt,
+          populationYear: reconciliation.populationYear,
+          populationSource: reconciliation.populationSource,
+          districtSource: reconciliation.districtSource,
+          revision: `sha256:${createHash('sha256').update(reconciliationRaw, 'utf8').digest('hex')}`,
+        },
       },
       'emergency-facilities': {
         ...metadata('emergency-facilities', facilities.data, repositorySource.capturedAt, facilitiesRaw),
         source: { kind: 'repository', baseCommit: repositorySource.baseCommit },
+        verification: 'Retained repository capture. Facility contacts and coordinates have not been re-verified against current primary sources.',
       },
     },
   });

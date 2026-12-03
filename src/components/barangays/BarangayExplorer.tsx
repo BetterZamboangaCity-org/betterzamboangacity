@@ -76,8 +76,8 @@ export const BarangayExplorer: React.FC<Props> = ({ initialBarangays = [] }) => 
                 className="bg-white text-slate-900 border border-slate-300 rounded-xl px-3 py-2 font-bold shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0032A0]"
               >
                 <option value="all">All 98 Barangays</option>
-                <option value="1">District 1 (West Coast · {district1Count})</option>
-                <option value="2">District 2 (East Coast · {district2Count})</option>
+                <option value="1">District 1 ({district1Count})</option>
+                <option value="2">District 2 ({district2Count})</option>
               </select>
             </div>
 
@@ -95,9 +95,7 @@ export const BarangayExplorer: React.FC<Props> = ({ initialBarangays = [] }) => 
               >
                 <option value="all">All Categories</option>
                 <option value="Urban">Urban</option>
-                <option value="Suburban">Suburban</option>
                 <option value="Rural">Rural</option>
-                <option value="Island">Island</option>
               </select>
             </div>
 
@@ -180,7 +178,7 @@ export const BarangayExplorer: React.FC<Props> = ({ initialBarangays = [] }) => 
                           : 'bg-blue-50 text-[#0032A0] border-blue-300'
                       }`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${b.district === 1 ? 'bg-amber-600' : 'bg-blue-600'}`}></span>
-                        District {b.district} · {b.coast}
+                        District {b.district}
                       </span>
 
                       <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
@@ -198,6 +196,7 @@ export const BarangayExplorer: React.FC<Props> = ({ initialBarangays = [] }) => 
 
                     {/* Info Metadata */}
                     <div className="space-y-2 text-xs text-slate-700 font-medium pt-1">
+                      <p>Captured coast: {b.coast}</p>
                       <div className="flex items-start gap-2">
                         <svg className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -216,7 +215,7 @@ export const BarangayExplorer: React.FC<Props> = ({ initialBarangays = [] }) => 
 
                   {/* Card Footer Link Hint */}
                   <div className="px-5 py-2.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500 group-hover:bg-blue-50/50 transition-colors">
-                    <span>View Official Page</span>
+                    <span>View Barangay Profile</span>
                     <span className="font-bold text-[#0032A0] group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
                       <span>Explore</span>
                       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
