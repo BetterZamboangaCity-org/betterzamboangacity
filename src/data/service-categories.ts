@@ -1,0 +1,15 @@
+export const serviceCategories = [
+  { id: 'vital-records', title: 'Certificates & Vital Records' },
+  { id: 'business-trade', title: 'Business, Trade & Investment' },
+  { id: 'social-services', title: 'Social Services & Assistance' },
+  { id: 'health-wellness', title: 'Health & Wellness' },
+  { id: 'taxation-payments', title: 'Taxation & Payments' },
+  { id: 'agriculture-economic', title: 'Agriculture & Economic Development' },
+  { id: 'infrastructure-public-works', title: 'Infrastructure & Public Works' },
+  { id: 'education-scholarship', title: 'Education & Scholarship' },
+  { id: 'public-safety', title: 'Public Safety & Security' },
+  { id: 'environment-resources', title: 'Environment & Natural Resources' },
+  { id: 'general-government', title: 'Government Records & Assistance' },
+  { id: 'culture-tourism', title: 'Culture, Libraries & Tourism' },
+  { id: 'veterinary-services', title: 'Veterinary & Animal Services' },
+];

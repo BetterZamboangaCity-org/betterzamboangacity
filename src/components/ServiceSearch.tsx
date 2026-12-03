@@ -18,7 +18,7 @@ const suggestedServices = [
   { id: '2', title: 'Business Permit Application & Renewal', category: 'Business & Trade', link: '/services?search=business' },
   { id: '3', title: 'Marriage License Request', category: 'Certificates & Vital Records', link: '/services?search=marriage' },
   { id: '4', title: 'Health Clearance & Sanitary Permit', category: 'Health & Wellness', link: '/services?search=health' },
-  { id: '5', title: 'Real Property Tax Online Payment', category: 'Finance & Taxation', link: '/services?search=tax' },
+  { id: '5', title: 'Tax Assessment & Payment', category: 'Finance & Taxation', link: '/services?search=tax' },
 ];
 
 export const ServiceSearch: React.FC = () => {

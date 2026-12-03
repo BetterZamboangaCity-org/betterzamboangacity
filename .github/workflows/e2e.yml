@@ -40,6 +40,7 @@ jobs:
           node tests/data-assets.mjs --built
           node tests/metadata.mjs
           node tests/barangay-metadata.mjs
+          node tests/service-coverage.mjs
       - name: Start test server
         id: server
         run: |

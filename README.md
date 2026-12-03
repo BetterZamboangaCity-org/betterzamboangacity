@@ -100,7 +100,7 @@ BROWSER_CHANNEL=chromium PLAYWRIGHT_CHANNEL=chromium TEST_BASE_URL=http://127.0.
 
 Browser suites use Astro dev rendering; separate tests inspect the built static assets and request handler. Production acceptance remains [#18](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/18). See the [dependency audit](docs/dependency-audit-2026-11-30.md) and [civic-data reconciliation](docs/data/reconciliation-2026-11-30.md) for source boundaries and remaining gaps.
 
-The full 14-suite Chromium command also checks House enactment, reconciled barangay fields, all 34 exported flood offices/districts, service source contacts and ordinance coverage. Run navigation, service and keyboard/dialog journeys in the other browser engines. The seven-suite command below also checks flood inspection and counts, mobile/desktop revenue filters and paging, hotline copying after repeated Astro client navigation, and flood map disposal, bounded library failure and keyboard sorting:
+The full 15-suite Chromium command also checks House enactment, reconciled barangay fields, all 34 exported flood offices/districts, service source contacts and ordinance coverage. Run navigation, service and keyboard/dialog journeys in the other browser engines. The eight-suite command below also checks flood inspection and counts, mobile/desktop revenue filters and paging, hotline copying after repeated Astro client navigation, and flood map disposal, bounded library failure and keyboard sorting:
 
 ```sh
 npx playwright install --no-shell firefox webkit
@@ -109,7 +109,7 @@ BROWSER_ENGINE=webkit BASE_URL=http://127.0.0.1:4321 TEST_BASE_URL=http://127.0.
 BROWSER_CHANNEL=chromium npm run test:contrast
 ```
 
-`BROWSER_ENGINE` selects an actual engine; browser channel variables apply only to Chromium. Evidence directories must differ between engines. The CI job runs all three in sequence. The contrast command uses axe's `color-contrast` rule on home, service, ordinance and emergency pages at 375/1280 pixels, including service and ordinance dialogs and a selected revenue subject with its inactive Overall count. Flood pages and inspection dialogs are also checked at both widths, for 18 states. It saves JSON, screenshots and incomplete cases under `test-results/contrast`. External browser media are blocked for these deterministic checks. They do not verify external map/provider integration or full WCAG conformance.
+`BROWSER_ENGINE` selects an actual engine; browser channel variables apply only to Chromium. Evidence directories must differ between engines. The CI job runs all three in sequence. The contrast command uses axe's `color-contrast` rule on home, service, ordinance and emergency pages at 375/1280 pixels, including individual service pages and ordinance dialogs and a selected revenue subject with its inactive Overall count. Flood pages and inspection dialogs are also checked at both widths, for 20 states, including the emergency911 service page. It saves JSON, screenshots and incomplete cases under `test-results/contrast`. External browser media are blocked for these deterministic checks. They do not verify external map/provider integration or full WCAG conformance.
 
 On macOS, Firefox can fail with “Could not find profile folder” when its shared app-data directory is protected. [Upstream report](https://github.com/microsoft/playwright/issues/42768). A task-specific `CFFIXED_USER_HOME` can isolate its app data without accessing your personal Firefox profile. This local workaround is not needed by the Ubuntu CI job.
 
@@ -132,6 +132,7 @@ npm run build
 node tests/data-assets.mjs --built
 node tests/metadata.mjs
 node tests/barangay-metadata.mjs
+node tests/service-coverage.mjs
 ```
 
 The metadata tests inspect `.vercel/output/static` and the built request handler under `.vercel/output/functions/_render.func`. Build the candidate first. For a source-only barangay routing check without a listening HTTP server:
@@ -233,3 +234,11 @@ The raw barangay capture and old migration oracles remain unchanged. The server 
 For a visible change, inspect desktop and mobile layouts, keyboard focus, empty/error states, and Astro client navigation. Record viewport sizes, URLs, and relevant states with screenshots. Identify browser and dev-server versus built-output coverage. Keep local images and logs in `.agents/handoffs/<issue-or-task>/`; publish selected evidence only within the authorized PR scope.
 
 Use the candidate's base/head SHA or a local changed-file manifest in the handoff. Record exact commands and results, unavailable checks, review findings, remaining risks, and server cleanup. A local pass does not establish GitHub approval, civic-data verification, deployment, or launch acceptance.
+
+### Charter-backed service pages
+
+`src/data/services.json` supplies static `/services/<slug>` pages through `src/lib/services.ts`. The directory receives a compact search index. Full requirements, steps, fees and source notes stay in the generated detail HTML. The source edition and exact PDF page references are visible on every page. New detail pages use the shared header/footer without the live-information bar, so building the catalog does not multiply its weather/forex server reads. Existing pages keep their current widget behavior.
+
+The source ledger in `docs/data/service-charter-inventory-2026.json` records 241 public workflows, exclusions, references and grouping decisions across body pages 27–761. `service-topic-crosswalk-2026.json` records all 47 prior topic dispositions. These are reviews of what the dated charter says, not current agency or production acceptance. Source conflicts remain explicit on affected pages.
+
+After a build, run `node tests/service-coverage.mjs` for exact directory/detail/sitemap parity and `node tests/metadata.mjs` for canonical and social metadata. `tests/service-pages.mjs` runs in both existing browser commands. Service-page checks replace the old category-dialog assertions; shared ordinance and bill dialog checks remain.
