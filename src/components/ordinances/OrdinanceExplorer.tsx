@@ -248,7 +248,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
         <p role="status" className="p-8 text-center text-slate-600">
           {loadError ? 'Ordinance records are unavailable. Try again later.' : 'No ordinance records are included in this snapshot.'}
         </p>
-        <OrdinanceFooterCredit />
+        <OrdinanceFooterCredit isRevenue={initialCategory === 'revenue'} />
       </div>
     );
   }
@@ -399,6 +399,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
           formatDateStr={formatDateStr}
           toFormalTitleCase={toFormalTitleCase}
           setActiveModalOrdinance={setActiveModalOrdinance}
+          isRevenue={initialCategory === 'revenue'}
         />
       </div>
 
@@ -496,7 +497,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
       />
 
       {/* Clean Footer Credit */}
-      <OrdinanceFooterCredit />
+      <OrdinanceFooterCredit isRevenue={initialCategory === 'revenue'} />
 
       {/* LIGHT & CLEAN QUICK PREVIEW MODAL */}
       <OrdinancePreviewModal
@@ -504,6 +505,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
         onClose={() => setActiveModalOrdinance(null)}
         getExternalLink={getExternalLink}
         toFormalTitleCase={toFormalTitleCase}
+        isRevenue={initialCategory === 'revenue'}
       />
     </div>
   );
