@@ -33,7 +33,7 @@ Better Zamboanga City is an independent, volunteer-maintained civic-information 
 | Feature | Active data path |
 | --- | --- |
 | Barangays | `src/data/barangays.json` retains the raw capture. `src/data/barangay-reconciliation.json` supplies reviewed 2024 population/category, PSGC links, source names and city districts through the server reader. List, profiles and `/api/v1/barangays.json` use the same corrected view. Profiles join the retained server-side roster by source name; missing and unverified roster states remain explicit. |
-| Ordinances | `src/data/ordinances.json` preserves all captured public records and category links. The server retains legacy normalization; the island reads `/api/v1/ordinances.json`. |
+| Ordinances | `src/data/ordinances.json` preserves all captured public records and category links. The server retains legacy normalization; the island reads `/api/v1/ordinances/regulatory.json`. |
 | City officials | `src/content/city-officials/zamboanga_city_officials.json`, passed to the island by the page. |
 | Emergency directory | `src/data/emergency-facilities.json` feeds `/api/v1/emergency-facilities.json`. Police/fire lists still use `src/data/disaster-data.ts`. Separate `src/content/hotlines/` snapshots do not replace those active lists. |
 | Flood control | Components import `src/data/flood-control-data.ts`. Source CSV snapshots are in `src/content/Flood-control/`. |

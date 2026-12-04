@@ -40,24 +40,24 @@ try {
     await visible(page.getByRole('textbox', { name: 'Search ordinances', exact: true })).fill('regulatory');
     await page.getByText('Page 1 of 2 (11 total entries)', { exact: true }).waitFor();
   }
-  const sourceRows = await (await fetch(base + '/api/v1/ordinances.json')).json();
+  const sourceRows = await (await fetch(base + '/api/v1/ordinances/regulatory.json')).json();
   const tagged = sourceRows.find(row => row.ordinance_number === 'Ordinance No. 286');
   assert.ok(tagged);
   for (const links of ['Taxation & Revenue', {}, null, [null], [{ ordinance_categories: 'Taxation & Revenue' }], [{ ordinance_categories: { name: 123 } }]]) {
-    await page.route('**/api/v1/revenue-ordinances.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ ...tagged, ordinance_category_links: links }]) }));
+    await page.route('**/api/v1/ordinances/revenue.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ ...tagged, ordinance_category_links: links }]) }));
     await page.goto(base + '/ordinances/revenue-ordinances');
     await page.getByText('Ordinance records are unavailable. Try again later.', { exact: true }).waitFor();
   }
-  await page.unroute('**/api/v1/revenue-ordinances.json');
+  await page.unroute('**/api/v1/ordinances/revenue.json');
   for (const links of [[], [{}], [{ ordinance_categories: null }], [{ ordinance_categories: {} }], [{ ordinance_categories: { name: null } }]]) {
-    await page.route('**/api/v1/ordinances.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ ...tagged, ordinance_category_links: links }]) }));
+    await page.route('**/api/v1/ordinances/regulatory.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ ...tagged, ordinance_category_links: links }]) }));
     await page.goto(base + '/ordinances/regulatory-ordinances');
     await visible(page.getByRole('button', { name: 'Quick Preview', exact: true })).waitFor();
   }
   const sample = sourceRows[0];
   const { ordinance_category_links, ...legacyOnly } = sample;
   legacyOnly.categories = ['unverified-source-label-zz'];
-  await page.route('**/api/v1/ordinances.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([legacyOnly]) }));
+  await page.route('**/api/v1/ordinances/regulatory.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([legacyOnly]) }));
   await page.goto(base + '/ordinances/regulatory-ordinances');
   await visible(page.getByRole('button', { name: 'Quick Preview', exact: true })).first().waitFor();
   await visible(page.getByRole('textbox', { name: 'Search ordinances', exact: true })).fill('unverified-source-label-zz');
