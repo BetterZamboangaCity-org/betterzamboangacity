@@ -7,6 +7,7 @@ interface Props {
   onClose: () => void;
   getExternalLink: (ord: Ordinance) => string;
   toFormalTitleCase: (str: string) => string;
+  isRevenue?: boolean;
 }
 
 export const OrdinancePreviewModal: React.FC<Props> = ({
@@ -14,6 +15,7 @@ export const OrdinancePreviewModal: React.FC<Props> = ({
   onClose,
   getExternalLink,
   toFormalTitleCase,
+  isRevenue = false,
 }) => {
   const dialogRef = useModalDialog(Boolean(ordinance));
   const titleId = useId();
@@ -130,7 +132,9 @@ export const OrdinancePreviewModal: React.FC<Props> = ({
           {/* Link Box */}
           <div className="bg-sky-50/70 border border-sky-200/80 rounded-xl p-4 text-center space-y-2.5 shadow-xs">
             <p className="text-slate-700 text-xs font-medium">
-              Access official PDF gazette documents, full text, and search on <strong>Ley De Zamboanga</strong>:
+              {isRevenue
+                ? <>Access the official PDF document from the <strong>Zamboanga City Website</strong>:</>
+                : <>Access official PDF gazette documents, full text, and search on <strong>Ley De Zamboanga</strong>:</>}
             </p>
             <a
               href={getExternalLink(ordinance)}
@@ -138,7 +142,7 @@ export const OrdinancePreviewModal: React.FC<Props> = ({
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0032A0] hover:bg-[#002680] active:bg-[#001c60] text-white font-extrabold text-xs rounded-xl shadow-md transition-all border border-blue-900"
             >
-              <span>Open Full Ordinance on Ley De Zamboanga</span>
+              <span>{isRevenue ? 'Open Official Revenue Ordinance PDF' : 'Open Full Ordinance on Ley De Zamboanga'}</span>
               <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
@@ -149,7 +153,9 @@ export const OrdinancePreviewModal: React.FC<Props> = ({
         {/* Modal Footer */}
         <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
           <span className="text-[11px] font-semibold text-slate-500">
-            Sourced from Ley De Zamboanga (by BetterZamboangaCity Volunteers)
+            {isRevenue
+              ? 'Sourced from Zamboanga City Website (zamboangacity.gov.ph/revenue/)'
+              : 'Sourced from Ley De Zamboanga (by BetterZamboangaCity Volunteers)'}
           </span>
           <button
             type="button"
