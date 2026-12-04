@@ -1,10 +1,11 @@
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
-import { fetchBarangays, fetchEmergencyFacilities, fetchOrdinances } from '../../../lib/civic-data';
+import { fetchBarangays, fetchEmergencyFacilities, fetchOrdinances, fetchRevenueOrdinances } from '../../../lib/civic-data';
 import { civicJsonResponse } from '../../../lib/civic-api';
 import ordinanceSource from '../../../data/ordinances.manifest.json';
 import repositorySource from '../../../data/repository.manifest.json';
 import ordinanceRaw from '../../../data/ordinances.json?raw';
+import revenueOrdinanceRaw from '../../../data/revenue-ordinances.json?raw';
 import barangayRaw from '../../../data/barangays.json?raw';
 import facilitiesRaw from '../../../data/emergency-facilities.json?raw';
 import reconciliation from '../../../data/barangay-reconciliation.json';
@@ -23,8 +24,8 @@ function metadata(name: string, data: unknown[], capturedAt: string, rawSource: 
 }
 
 export const GET: APIRoute = async () => {
-  const [ordinances, barangays, facilities] = await Promise.all([
-    fetchOrdinances(), fetchBarangays(), fetchEmergencyFacilities(),
+  const [ordinances, revenueOrdinances, barangays, facilities] = await Promise.all([
+    fetchOrdinances(), fetchRevenueOrdinances(), fetchBarangays(), fetchEmergencyFacilities(),
   ]);
   return civicJsonResponse({
     apiVersion: 'v1',
@@ -32,6 +33,10 @@ export const GET: APIRoute = async () => {
       ordinances: {
         ...metadata('ordinances', ordinances.data, ordinanceSource.capturedFrom, ordinanceRaw),
         source: ordinanceSource.sourcePublisher,
+      },
+      'revenue-ordinances': {
+        ...metadata('revenue-ordinances', revenueOrdinances.data, '2026-12-04', revenueOrdinanceRaw),
+        source: { publisher: 'Zamboanga City Government', url: 'https://zamboangacity.gov.ph/revenue/' },
       },
       barangays: {
         ...metadata('barangays', barangays.data, repositorySource.capturedAt, barangayRaw),
