@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import type { Ordinance } from '../../types/ordinance';
-import { fetchOrdinances } from '../../lib/civic-data-client';
+import { fetchOrdinances, fetchRevenueOrdinances } from '../../lib/civic-data-client';
 import { OrdinanceFilterSidebar } from './OrdinanceFilterSidebar';
 import { OrdinanceTable } from './OrdinanceTable';
 import { OrdinanceMobileCard } from './OrdinanceMobileCard';
@@ -91,7 +91,8 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchOrdinances(controller.signal).then(result => {
+    const loader = initialCategory === 'revenue' ? fetchRevenueOrdinances : fetchOrdinances;
+    loader(controller.signal).then(result => {
       if (!controller.signal.aborted) setOrdinances(result.data);
     }).catch(() => {
       if (!controller.signal.aborted) setLoadError(true);
@@ -99,12 +100,10 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
       if (!controller.signal.aborted) setIsLoading(false);
     });
     return () => controller.abort();
-  }, []);
+  }, [initialCategory]);
 
-  // The route's source scope stays fixed when residents change UI filters.
-  const scopedOrdinances = useMemo(() => initialCategory === 'revenue'
-    ? ordinances.filter(ord => sourceSubjects(ord).includes('Taxation & Revenue'))
-    : ordinances, [ordinances, initialCategory]);
+  // All records in the selected dataset belong to the route's scope.
+  const scopedOrdinances = ordinances;
 
   // Compute Categories list with counts (excluding redundant regulatory category)
   const categoryCounts = useMemo(() => {
@@ -236,6 +235,9 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
   }, [sortedOrdinances, currentPage, itemsPerPage]);
 
   const getExternalLink = (ord: Ordinance) => {
+    if (initialCategory === 'revenue') {
+      return ord.pdf_url || 'https://zamboangacity.gov.ph/revenue/';
+    }
     const cleanNum = cleanOrdinanceNum(ord.ordinance_number);
     return cleanNum ? `${LEY_DE_ZAMBOANGA_URL}ordinance/${cleanNum}` : LEY_DE_ZAMBOANGA_URL;
   };

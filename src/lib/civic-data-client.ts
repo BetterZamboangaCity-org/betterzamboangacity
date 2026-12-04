@@ -40,6 +40,10 @@ export function fetchOrdinances(signal?: AbortSignal) {
   return readJSON('ordinances', ordinance, signal);
 }
 
+export function fetchRevenueOrdinances(signal?: AbortSignal) {
+  return readJSON('revenue-ordinances', ordinance, signal);
+}
+
 function facility(value: unknown): value is EmergencyFacility {
   return record(value) && typeof value.id === 'string' && typeof value.name === 'string' &&
     typeof value.category === 'string' && typeof value.catLabel === 'string' &&
