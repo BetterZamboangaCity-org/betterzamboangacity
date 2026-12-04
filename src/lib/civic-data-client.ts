@@ -37,11 +37,11 @@ async function readJSON<T>(name: string, valid: (value: unknown) => value is T, 
 }
 
 export function fetchOrdinances(signal?: AbortSignal) {
-  return readJSON('ordinances', ordinance, signal);
+  return readJSON('ordinances/regulatory', ordinance, signal);
 }
 
 export function fetchRevenueOrdinances(signal?: AbortSignal) {
-  return readJSON('revenue-ordinances', ordinance, signal);
+  return readJSON('ordinances/revenue', ordinance, signal);
 }
 
 function facility(value: unknown): value is EmergencyFacility {

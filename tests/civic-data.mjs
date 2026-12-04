@@ -69,7 +69,8 @@ try {
     const originalHash = createHash('sha256').update(original).digest('hex');
     const changedHash = createHash('sha256').update(original + '\n').digest('hex');
     assert.notEqual(changedHash, originalHash);
-    assert.equal(metadata.datasets[name].sourceRevision, `sha256:${changedHash}`, `${name} source revision follows raw bytes, not the stored capture checksum`);
+    const datasetKey = name === 'ordinances' ? 'regulatory-ordinances' : name;
+    assert.equal(metadata.datasets[datasetKey].sourceRevision, `sha256:${changedHash}`, `${name} source revision follows raw bytes, not the stored capture checksum`);
   }
   console.log('PASS: API source revisions follow formatting-only raw file changes without manifest edits');
 } finally {

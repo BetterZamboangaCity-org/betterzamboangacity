@@ -30,12 +30,12 @@ export const GET: APIRoute = async () => {
   return civicJsonResponse({
     apiVersion: 'v1',
     datasets: {
-      ordinances: {
-        ...metadata('ordinances', ordinances.data, ordinanceSource.capturedFrom, ordinanceRaw),
+      'regulatory-ordinances': {
+        ...metadata('ordinances/regulatory', ordinances.data, ordinanceSource.capturedFrom, ordinanceRaw),
         source: ordinanceSource.sourcePublisher,
       },
       'revenue-ordinances': {
-        ...metadata('revenue-ordinances', revenueOrdinances.data, '2026-12-04', revenueOrdinanceRaw),
+        ...metadata('ordinances/revenue', revenueOrdinances.data, '2026-12-04', revenueOrdinanceRaw),
         source: { publisher: 'Zamboanga City Government', url: 'https://zamboangacity.gov.ph/revenue/' },
       },
       barangays: {
