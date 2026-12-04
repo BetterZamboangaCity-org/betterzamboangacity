@@ -19,26 +19,23 @@ try {
     const overall = visible(page.getByRole('button', { name: /^Overall/ }));
     await click(overall);
     const total = visible(page.getByText(/total entries\)/));
-    assert.match(await total.innerText(), /38 total entries/, 'Overall must preserve the 38-row source-tag scope');
-    for (let pageNumber = 1; pageNumber < 4; pageNumber++) await click(visible(page.getByRole('button', { name: 'Next', exact: true })));
-    assert.match(await total.innerText(), /Page 4 of 4 \(38 total entries\)/);
-    assert.equal(await visible(page.getByRole('button', { name: 'Quick Preview', exact: true })).count(), 8, 'All final revenue records are reachable on mobile and desktop');
-    await click(visible(page.getByRole('button', { name: /^Business & Trade/ })));
-    assert.equal(await visible(page.getByRole('button', { name: 'Quick Preview', exact: true })).count(), 5, 'Five revenue records also have the Business & Trade source subject');
+    assert.match(await total.innerText(), /272 total entries/, 'Overall must preserve the 272-row revenue dataset');
+    await click(visible(page.getByRole('button', { name: 'Next', exact: true })));
+    assert.match(await total.innerText(), /Page 2 of 28 \(272 total entries\)/);
     await click(overall);
     await click(visible(page.getByRole('button', { name: 'Years', exact: true })));
-    assert.equal(await visible(page.getByRole('button', { name: /^(Year )?2026\b/ })).count(), 0, 'No 2026 record has the captured revenue tag');
-    await click(visible(page.getByRole('button', { name: /^(Year )?2020\b/ })));
-    assert.equal(await visible(page.getByRole('button', { name: 'Quick Preview', exact: true })).count(), 2, '2020 has two captured revenue records');
+    assert.equal(await visible(page.getByRole('button', { name: /^(Year )?2026\b/ })).count(), 1, '2026 revenue records exist');
+    await click(visible(page.getByRole('button', { name: /^(Year )?2026\b/ })));
+    assert.equal(await visible(page.getByRole('button', { name: 'Quick Preview', exact: true })).count(), 3, '2026 has three revenue records');
     await click(overall);
-    assert.match(await total.innerText(), /38 total entries/);
+    assert.match(await total.innerText(), /272 total entries/);
     await visible(page.getByRole('textbox', { name: 'Search ordinances', exact: true })).fill('no-captured-record-9876');
     await visible(page.getByRole('heading', { name: 'No Ordinances Found', exact: true })).waitFor();
     if (width === 1280) await page.getByRole('button', { name: 'Reset Filters', exact: true }).click();
     else await visible(page.getByRole('button', { name: 'Clear ordinance search', exact: true })).click();
-    assert.match(await total.innerText(), /38 total entries/, 'Reset must preserve route scope');
+    assert.match(await total.innerText(), /272 total entries/, 'Reset must preserve route scope');
     await page.goto(base + '/ordinances/regulatory-ordinances', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('heading', { name: 'All Ordinance Records', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Regulatory Ordinances', exact: true }).waitFor();
     await visible(page.getByRole('button', { name: 'Quick Preview', exact: true })).first().waitFor();
     await visible(page.getByRole('textbox', { name: 'Search ordinances', exact: true })).fill('regulatory');
     await page.getByText('Page 1 of 2 (11 total entries)', { exact: true }).waitFor();
@@ -47,10 +44,11 @@ try {
   const tagged = sourceRows.find(row => row.ordinance_number === 'Ordinance No. 286');
   assert.ok(tagged);
   for (const links of ['Taxation & Revenue', {}, null, [null], [{ ordinance_categories: 'Taxation & Revenue' }], [{ ordinance_categories: { name: 123 } }]]) {
-    await page.route('**/api/v1/ordinances.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ ...tagged, ordinance_category_links: links }]) }));
+    await page.route('**/api/v1/revenue-ordinances.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ ...tagged, ordinance_category_links: links }]) }));
     await page.goto(base + '/ordinances/revenue-ordinances');
     await page.getByText('Ordinance records are unavailable. Try again later.', { exact: true }).waitFor();
   }
+  await page.unroute('**/api/v1/revenue-ordinances.json');
   for (const links of [[], [{}], [{ ordinance_categories: null }], [{ ordinance_categories: {} }], [{ ordinance_categories: { name: null } }]]) {
     await page.route('**/api/v1/ordinances.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ ...tagged, ordinance_category_links: links }]) }));
     await page.goto(base + '/ordinances/regulatory-ordinances');
@@ -65,15 +63,15 @@ try {
   await visible(page.getByRole('textbox', { name: 'Search ordinances', exact: true })).fill('unverified-source-label-zz');
   await visible(page.getByRole('heading', { name: 'No Ordinances Found', exact: true })).waitFor();
   await page.goto(base + '/ordinances/appropriation-ordinances', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('heading', { name: 'Appropriation Sources', exact: true }).waitFor();
-  await page.getByText('Appropriation records are not yet verified in this directory.', { exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Appropriation Ordinances (In Development)', exact: true }).waitFor();
+  await page.getByText('No directory page yet—verified appropriation ordinance data is not available in this repository yet.', { exact: true }).waitFor();
   assert.equal(await page.getByRole('link', { name: 'City appropriation records', exact: true }).getAttribute('href'), 'https://zamboangacity.gov.ph/appropriation/');
   await page.goto(base + '/site-map');
   const siteMap = page.locator('main');
-  assert.equal(await siteMap.getByRole('link', { name: 'All Ordinance Records', exact: true }).getAttribute('href'), '/ordinances/regulatory-ordinances');
-  assert.equal(await siteMap.getByRole('link', { name: 'Revenue Subjects (Partial)', exact: true }).getAttribute('href'), '/ordinances/revenue-ordinances');
-  assert.equal(await siteMap.getByRole('link', { name: 'Appropriation Sources', exact: true }).getAttribute('href'), '/ordinances/appropriation-ordinances');
-  console.log('PASS: persistent source-tagged revenue scope through filters/reset and all mobile/desktop pages; unavailable appropriation coverage');
+  assert.equal(await siteMap.getByRole('link', { name: 'Regulatory Ordinances', exact: true }).getAttribute('href'), '/ordinances/regulatory-ordinances');
+  assert.equal(await siteMap.getByRole('link', { name: 'Revenue Ordinances', exact: true }).getAttribute('href'), '/ordinances/revenue-ordinances');
+  assert.equal(await siteMap.getByRole('link', { name: 'Appropriation Ordinances (In Development)', exact: true }).getAttribute('href'), '/ordinances/appropriation-ordinances');
+  console.log('PASS: 272-row revenue dataset, regulatory ordinances, and in-development appropriation page');
 } finally {
   await browser.close();
 }
