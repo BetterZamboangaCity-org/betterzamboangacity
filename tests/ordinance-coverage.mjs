@@ -63,15 +63,16 @@ try {
   await visible(page.getByRole('textbox', { name: 'Search ordinances', exact: true })).fill('unverified-source-label-zz');
   await visible(page.getByRole('heading', { name: 'No Ordinances Found', exact: true })).waitFor();
   await page.goto(base + '/ordinances/appropriation-ordinances', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('heading', { name: 'Appropriation Ordinances (In Development)', exact: true }).waitFor();
-  await page.getByText('No directory page yet—verified appropriation ordinance data is not available in this repository yet.', { exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Appropriation Ordinances', exact: true }).waitFor();
+  await visible(page.getByRole('button', { name: 'Quick Preview', exact: true })).first().waitFor();
+  assert.match(await visible(page.getByText(/total entries\)/)).innerText(), /70 total entries/);
   assert.equal(await page.getByRole('link', { name: 'City appropriation records', exact: true }).getAttribute('href'), 'https://zamboangacity.gov.ph/appropriation/');
   await page.goto(base + '/site-map');
   const siteMap = page.locator('main');
   assert.equal(await siteMap.getByRole('link', { name: 'Regulatory Ordinances', exact: true }).getAttribute('href'), '/ordinances/regulatory-ordinances');
   assert.equal(await siteMap.getByRole('link', { name: 'Revenue Ordinances', exact: true }).getAttribute('href'), '/ordinances/revenue-ordinances');
-  assert.equal(await siteMap.getByRole('link', { name: 'Appropriation Ordinances (In Development)', exact: true }).getAttribute('href'), '/ordinances/appropriation-ordinances');
-  console.log('PASS: 272-row revenue dataset, regulatory ordinances, and in-development appropriation page');
+  assert.equal(await siteMap.getByRole('link', { name: 'Appropriation Ordinances', exact: true }).getAttribute('href'), '/ordinances/appropriation-ordinances');
+  console.log('PASS: 272-row revenue dataset, 70-row appropriation dataset, and regulatory ordinances');
 } finally {
   await browser.close();
 }
