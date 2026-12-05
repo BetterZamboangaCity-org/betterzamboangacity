@@ -26,6 +26,8 @@ const datasets = [
   ['appropriation-ordinances', 'ordinances/appropriation', 'appropriation-ordinances', 70],
   ['barangays', 'barangays', 'barangays', 98],
   ['emergency-facilities', 'emergency-facilities', 'emergency-facilities', 22],
+  ['schools-basic-education', 'schools/basic-education', 'schools-basic-education', 342],
+  ['schools-higher-education', 'schools/higher-education', 'schools-higher-education', 20],
 ];
 assert.deepEqual(Object.keys(metadata.datasets).sort(), datasets.map(([key]) => key).sort());
 for (const [key, assetPath, sourceFile, count] of datasets) {
@@ -46,6 +48,18 @@ for (const [key, assetPath, sourceFile, count] of datasets) {
   } else if (key === 'revenue-ordinances' || key === 'appropriation-ordinances') {
     assert.equal(new Set(records.map(record => record.id)).size, count);
     for (const record of records) assert.ok(record.id && record.ordinance_number && record.official_title, `Valid ${key} record: ${record.id}`);
+  } else if (key === 'schools-basic-education') {
+    assert.equal(info.redistribution, 'confirmed');
+    assert.equal(new Set(records.map(record => record.id)).size, count);
+    for (const record of records) {
+      assert.ok(record.id && record.name && (record.sector === 'Public' || record.sector === 'Private') && record.curricular_classification, `Valid ${key} record: ${record.id}`);
+    }
+  } else if (key === 'schools-higher-education') {
+    assert.equal(info.redistribution, 'confirmed');
+    assert.equal(new Set(records.map(record => record.id)).size, count);
+    for (const record of records) {
+      assert.ok(record.id && record.name && record.institution_type && record.municipality === 'City of Zamboanga', `Valid ${key} record: ${record.id}`);
+    }
   } else if (key === 'barangays') {
     const baseline = JSON.parse(await readFile('src/data/barangays.json', 'utf8'));
     assert.equal(canonicalHash(baseline), parity.datasets.barangays.canonicalSha256, 'Raw barangay capture remains unchanged');
