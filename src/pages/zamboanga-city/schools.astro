@@ -5,6 +5,7 @@ import schoolManifest from '../../data/schools.manifest.json';
 
 const basic = schoolManifest.datasets.find((dataset) => dataset.dataset === 'basic-education')!;
 const higher = schoolManifest.datasets.find((dataset) => dataset.dataset === 'higher-education')!;
+const retrieved = new Date(`${basic.retrievedAt}T00:00:00Z`).toLocaleDateString('en-PH', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Layout
@@ -41,7 +42,7 @@ const higher = schoolManifest.datasets.find((dataset) => dataset.dataset === 'hi
         </div>
         <div class="flex items-center gap-2">
           <dt class="font-semibold text-slate-500">Retrieved:</dt>
-          <dd>6 December 2026</dd>
+          <dd>{retrieved}</dd>
         </div>
       </dl>
     </header>
