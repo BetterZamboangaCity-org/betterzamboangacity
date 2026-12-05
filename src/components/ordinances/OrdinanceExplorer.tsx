@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import type { Ordinance } from '../../types/ordinance';
-import { fetchOrdinances } from '../../lib/civic-data-client';
+import { fetchAppropriationOrdinances, fetchOrdinances, fetchRevenueOrdinances } from '../../lib/civic-data-client';
 import { OrdinanceFilterSidebar } from './OrdinanceFilterSidebar';
 import { OrdinanceTable } from './OrdinanceTable';
 import { OrdinanceMobileCard } from './OrdinanceMobileCard';
@@ -78,8 +78,16 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
   const [loadError, setLoadError] = useState(false);
 
   // Filters & State
+  const isCityWebsite = initialCategory === 'revenue' || initialCategory === 'appropriation';
+  const cityWebsiteUrl = initialCategory === 'appropriation'
+    ? 'https://zamboangacity.gov.ph/appropriation/'
+    : 'https://zamboangacity.gov.ph/revenue/';
+  const sourceLabel = initialCategory === 'appropriation'
+    ? 'zamboangacity.gov.ph/appropriation/'
+    : 'zamboangacity.gov.ph/revenue/';
+
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory === 'revenue' ? 'all' : initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState<string>(isCityWebsite ? 'all' : initialCategory);
   const [selectedYear, setSelectedYear] = useState<string>('all');
   const [sidebarMode, setSidebarMode] = useState<'categories' | 'years'>('categories');
   const [sortBy, setSortBy] = useState<'number-desc' | 'number-asc' | 'year-desc' | 'year-asc'>('number-desc');
@@ -91,7 +99,12 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchOrdinances(controller.signal).then(result => {
+    const loader = initialCategory === 'revenue'
+      ? fetchRevenueOrdinances
+      : initialCategory === 'appropriation'
+        ? fetchAppropriationOrdinances
+        : fetchOrdinances;
+    loader(controller.signal).then(result => {
       if (!controller.signal.aborted) setOrdinances(result.data);
     }).catch(() => {
       if (!controller.signal.aborted) setLoadError(true);
@@ -99,12 +112,10 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
       if (!controller.signal.aborted) setIsLoading(false);
     });
     return () => controller.abort();
-  }, []);
+  }, [initialCategory]);
 
-  // The route's source scope stays fixed when residents change UI filters.
-  const scopedOrdinances = useMemo(() => initialCategory === 'revenue'
-    ? ordinances.filter(ord => sourceSubjects(ord).includes('Taxation & Revenue'))
-    : ordinances, [ordinances, initialCategory]);
+  // All records in the selected dataset belong to the route's scope.
+  const scopedOrdinances = ordinances;
 
   // Compute Categories list with counts (excluding redundant regulatory category)
   const categoryCounts = useMemo(() => {
@@ -236,6 +247,9 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
   }, [sortedOrdinances, currentPage, itemsPerPage]);
 
   const getExternalLink = (ord: Ordinance) => {
+    if (isCityWebsite) {
+      return ord.pdf_url || cityWebsiteUrl;
+    }
     const cleanNum = cleanOrdinanceNum(ord.ordinance_number);
     return cleanNum ? `${LEY_DE_ZAMBOANGA_URL}ordinance/${cleanNum}` : LEY_DE_ZAMBOANGA_URL;
   };
@@ -246,7 +260,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
         <p role="status" className="p-8 text-center text-slate-600">
           {loadError ? 'Ordinance records are unavailable. Try again later.' : 'No ordinance records are included in this snapshot.'}
         </p>
-        <OrdinanceFooterCredit />
+        <OrdinanceFooterCredit isCityWebsite={isCityWebsite} cityWebsiteUrl={cityWebsiteUrl} />
       </div>
     );
   }
@@ -397,6 +411,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
           formatDateStr={formatDateStr}
           toFormalTitleCase={toFormalTitleCase}
           setActiveModalOrdinance={setActiveModalOrdinance}
+          isCityWebsite={isCityWebsite}
         />
       </div>
 
@@ -494,7 +509,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
       />
 
       {/* Clean Footer Credit */}
-      <OrdinanceFooterCredit />
+      <OrdinanceFooterCredit isCityWebsite={isCityWebsite} cityWebsiteUrl={cityWebsiteUrl} />
 
       {/* LIGHT & CLEAN QUICK PREVIEW MODAL */}
       <OrdinancePreviewModal
@@ -502,6 +517,8 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
         onClose={() => setActiveModalOrdinance(null)}
         getExternalLink={getExternalLink}
         toFormalTitleCase={toFormalTitleCase}
+        isCityWebsite={isCityWebsite}
+        sourceLabel={sourceLabel}
       />
     </div>
   );

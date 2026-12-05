@@ -1,4 +1,6 @@
 import ordinanceSnapshot from '../data/ordinances.json';
+import revenueOrdinanceSnapshot from '../data/revenue-ordinances.json';
+import appropriationOrdinanceSnapshot from '../data/appropriation-ordinances.json';
 import barangaySnapshot from '../data/barangays.json';
 import barangayReconciliation from '../data/barangay-reconciliation.json';
 import cityOfficials from '../content/city-officials/zamboanga_city_officials.json';
@@ -52,5 +54,31 @@ export async function fetchOrdinances(): Promise<{ data: Ordinance[] }> {
     };
   });
   data.sort((a, b) => b.ordinance_year - a.ordinance_year || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  return { data };
+}
+
+export async function fetchRevenueOrdinances(): Promise<{ data: Ordinance[] }> {
+  const data = (revenueOrdinanceSnapshot as Ordinance[]).map(record => ({
+    ...record,
+    categories: Array.isArray(record.categories) && record.categories.length ? record.categories : ['Taxation & Revenue'],
+    authors: Array.isArray(record.authors) ? record.authors : [],
+    co_authors: Array.isArray(record.co_authors) ? record.co_authors : [],
+    articles_and_sections: record.articles_and_sections || [],
+    fines: record.fines || [],
+  }));
+  data.sort((a, b) => Number(b.ordinance_year) - Number(a.ordinance_year) || (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0));
+  return { data };
+}
+
+export async function fetchAppropriationOrdinances(): Promise<{ data: Ordinance[] }> {
+  const data = (appropriationOrdinanceSnapshot as Ordinance[]).map(record => ({
+    ...record,
+    categories: Array.isArray(record.categories) && record.categories.length ? record.categories : ['Budget & Appropriations'],
+    authors: Array.isArray(record.authors) ? record.authors : [],
+    co_authors: Array.isArray(record.co_authors) ? record.co_authors : [],
+    articles_and_sections: record.articles_and_sections || [],
+    fines: record.fines || [],
+  }));
+  data.sort((a, b) => Number(b.ordinance_year) - Number(a.ordinance_year) || (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0));
   return { data };
 }

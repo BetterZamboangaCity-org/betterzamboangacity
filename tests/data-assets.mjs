@@ -19,23 +19,33 @@ async function asset(name) {
 }
 const metadata = JSON.parse(await asset('metadata'));
 assert.equal(metadata.apiVersion, 'v1');
-assert.deepEqual(Object.keys(metadata.datasets).sort(), ['barangays', 'emergency-facilities', 'ordinances']);
-for (const [name, count] of [['ordinances', 862], ['barangays', 98], ['emergency-facilities', 22]]) {
-  const text = await asset(name);
+const datasets = [
+  ['regulatory-ordinances', 'ordinances/regulatory', 'ordinances', 862],
+  ['revenue-ordinances', 'ordinances/revenue', 'revenue-ordinances', 272],
+  ['appropriation-ordinances', 'ordinances/appropriation', 'appropriation-ordinances', 70],
+  ['barangays', 'barangays', 'barangays', 98],
+  ['emergency-facilities', 'emergency-facilities', 'emergency-facilities', 22],
+];
+assert.deepEqual(Object.keys(metadata.datasets).sort(), datasets.map(([key]) => key).sort());
+for (const [key, assetPath, sourceFile, count] of datasets) {
+  const text = await asset(assetPath);
   const records = JSON.parse(text);
   assert.ok(Array.isArray(records), 'Record endpoints retain array responses');
-  assert.equal(records.length, count, `Complete ${name} dataset`);
-  const info = metadata.datasets[name];
-  assert.equal(info.url, `/api/v1/${name}.json`);
+  assert.equal(records.length, count, `Complete ${key} dataset`);
+  const info = metadata.datasets[key];
+  assert.equal(info.url, `/api/v1/${assetPath}.json`);
   assert.equal(info.recordCount, count);
   assert.equal(info.revision, `sha256:${createHash('sha256').update(text).digest('hex')}`, 'Revision identifies exact served UTF8 JSON bytes');
-  const source = await readFile(`src/data/${name}.json`);
+  const source = await readFile(`src/data/${sourceFile}.json`);
   assert.equal(info.sourceRevision, `sha256:${createHash('sha256').update(source).digest('hex')}`, 'Source revision identifies raw file bytes');
   assert.ok(Number.isFinite(Date.parse(info.capturedAt)), 'Capture date is source metadata');
-  if (name === 'ordinances') {
+  if (key === 'regulatory-ordinances') {
     assert.equal(new Set(records.map(record => record.id)).size, count);
     for (const record of records) assert.equal(canonicalHash(record), parity.ordinances.normalizedById[record.id], `Public legacy parity: ${record.id}`);
-  } else if (name === 'barangays') {
+  } else if (key === 'revenue-ordinances' || key === 'appropriation-ordinances') {
+    assert.equal(new Set(records.map(record => record.id)).size, count);
+    for (const record of records) assert.ok(record.id && record.ordinance_number && record.official_title, `Valid ${key} record: ${record.id}`);
+  } else if (key === 'barangays') {
     const baseline = JSON.parse(await readFile('src/data/barangays.json', 'utf8'));
     assert.equal(canonicalHash(baseline), parity.datasets.barangays.canonicalSha256, 'Raw barangay capture remains unchanged');
     const approvedFields = new Set(['district', 'category', 'population', 'psgcUrl', 'sourceName', 'populationYear']);
@@ -45,7 +55,7 @@ for (const [name, count] of [['ordinances', 862], ['barangays', 98], ['emergency
     assert.equal(info.reconciliation.revision, `sha256:${createHash('sha256').update(corrections).digest('hex')}`);
     assert.equal(info.reconciliation.populationYear, 2024);
   } else {
-    assert.equal(canonicalHash(records), parity.datasets[name].canonicalSha256, `Complete public ${name} parity`);
+    assert.equal(canonicalHash(records), parity.datasets[key].canonicalSha256, `Complete public ${key} parity`);
   }
 }
 if (!built) {
