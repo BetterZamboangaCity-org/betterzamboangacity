@@ -26,6 +26,7 @@ const datasets = [
   ['appropriation-ordinances', 'ordinances/appropriation', 'appropriation-ordinances', 70],
   ['barangays', 'barangays', 'barangays', 98],
   ['emergency-facilities', 'emergency-facilities', 'emergency-facilities', 22],
+  ['minimum-wage', 'minimum-wage', 'minimum-wage', 5],
 ];
 assert.deepEqual(Object.keys(metadata.datasets).sort(), datasets.map(([key]) => key).sort());
 for (const [key, assetPath, sourceFile, count] of datasets) {
@@ -55,6 +56,19 @@ for (const [key, assetPath, sourceFile, count] of datasets) {
     const corrections = await readFile('src/data/barangay-reconciliation.json');
     assert.equal(info.reconciliation.revision, `sha256:${createHash('sha256').update(corrections).digest('hex')}`);
     assert.equal(info.reconciliation.populationYear, 2024);
+  } else if (key === 'minimum-wage') {
+    assert.equal(new Set(records.map(record => record.id)).size, count);
+    for (const record of records) {
+      assert.ok(record.id && record.orderNumber && record.effectiveDate && record.retrievedDate && record.officialOrderUrl);
+      assert.ok(typeof record.currentAmount === 'number' && record.currentAmount > 0);
+    }
+    const byId = new Map(records.map(record => [record.id, record]));
+    assert.equal(byId.get('rix-24-non-agriculture')?.currentAmount, 464);
+    assert.equal(byId.get('rix-24-non-agriculture')?.appliesToZamboangaCity, true);
+    assert.equal(byId.get('rix-24-agriculture')?.currentAmount, 451);
+    assert.equal(byId.get('rix-24-agriculture')?.appliesToZamboangaCity, true);
+    assert.equal(byId.get('rix-dw-06-chartered-cities')?.currentAmount, 6000);
+    assert.equal(byId.get('rix-dw-06-chartered-cities')?.appliesToZamboangaCity, true);
   } else {
     assert.equal(canonicalHash(records), parity.datasets[key].canonicalSha256, `Complete public ${key} parity`);
   }

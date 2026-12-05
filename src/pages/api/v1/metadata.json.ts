@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
-import { fetchAppropriationOrdinances, fetchBarangays, fetchEmergencyFacilities, fetchOrdinances, fetchRevenueOrdinances } from '../../../lib/civic-data';
+import { fetchAppropriationOrdinances, fetchBarangays, fetchEmergencyFacilities, fetchMinimumWageRates, fetchOrdinances, fetchRevenueOrdinances } from '../../../lib/civic-data';
 import { civicJsonResponse } from '../../../lib/civic-api';
 import ordinanceSource from '../../../data/ordinances.manifest.json';
 import repositorySource from '../../../data/repository.manifest.json';
@@ -9,6 +9,7 @@ import revenueOrdinanceRaw from '../../../data/revenue-ordinances.json?raw';
 import appropriationOrdinanceRaw from '../../../data/appropriation-ordinances.json?raw';
 import barangayRaw from '../../../data/barangays.json?raw';
 import facilitiesRaw from '../../../data/emergency-facilities.json?raw';
+import minimumWageRaw from '../../../data/minimum-wage.json?raw';
 import reconciliation from '../../../data/barangay-reconciliation.json';
 import reconciliationRaw from '../../../data/barangay-reconciliation.json?raw';
 
@@ -25,8 +26,8 @@ function metadata(name: string, data: unknown[], capturedAt: string, rawSource: 
 }
 
 export const GET: APIRoute = async () => {
-  const [ordinances, revenueOrdinances, appropriationOrdinances, barangays, facilities] = await Promise.all([
-    fetchOrdinances(), fetchRevenueOrdinances(), fetchAppropriationOrdinances(), fetchBarangays(), fetchEmergencyFacilities(),
+  const [ordinances, revenueOrdinances, appropriationOrdinances, barangays, facilities, minimumWageRates] = await Promise.all([
+    fetchOrdinances(), fetchRevenueOrdinances(), fetchAppropriationOrdinances(), fetchBarangays(), fetchEmergencyFacilities(), fetchMinimumWageRates(),
   ]);
   return civicJsonResponse({
     apiVersion: 'v1',
@@ -62,6 +63,14 @@ export const GET: APIRoute = async () => {
         ...metadata('emergency-facilities', facilities.data, repositorySource.capturedAt, facilitiesRaw),
         source: { kind: 'repository', baseCommit: repositorySource.baseCommit },
         verification: 'Retained repository capture. Facility contacts and coordinates have not been re-verified against current primary sources.',
+      },
+      'minimum-wage': {
+        ...metadata('minimum-wage', minimumWageRates.data, '2026-12-05', minimumWageRaw),
+        source: {
+          publisher: 'National Wages and Productivity Commission (NWPC) – DOLE / RTWPB IX',
+          url: 'https://nwpc.dole.gov.ph/region-ix/',
+          wageOrders: ['Wage Order No. RIX-24', 'Wage Order No. RIX-DW-06'],
+        },
       },
     },
   });
