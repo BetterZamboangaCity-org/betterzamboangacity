@@ -167,7 +167,7 @@ try {
   }
   await visit('/zamboanga-city/history');
   await page.getByRole('navigation', { name: 'Main Navigation', exact: true }).locator('summary').filter({ hasText: /^Ordinances/ }).click();
-  await page.getByRole('link', { name: 'All Ordinance Records', exact: true }).click();
+  await page.getByRole('link', { name: 'Regulatory Ordinances', exact: true }).click();
   await page.waitForURL('**/ordinances/regulatory-ordinances');
   await page.waitForFunction(() => !document.querySelector('astro-island[client="load"][ssr]'));
   await page.evaluate(() => {
