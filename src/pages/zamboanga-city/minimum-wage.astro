@@ -1,0 +1,761 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WageRateChecker from '../../components/wage/WageRateChecker';
+import {
+  AGENCY_CONTACTS,
+  COMPLAINT_STEPS,
+  DOCUMENTS_TO_PREPARE,
+  formatPhp,
+  KASAMBAHAY_RATES,
+  NLRC_GUIDANCE,
+  OFFICIAL_CHANNELS,
+  PRIVATE_SECTOR_RATES,
+  RETRIEVED_DATE_LABEL,
+  WAGE_ORDERS,
+  WAGE_SOURCES,
+} from '../../data/regional-wage';
+
+const privateOrder = WAGE_ORDERS.privateSector;
+const domesticOrder = WAGE_ORDERS.domesticWorkers;
+const zamboangaKasambahay = KASAMBAHAY_RATES.find((rate) => rate.appliesToZamboangaCity)!;
+
+const sectionNav = [
+  { label: 'Daily minimum wage', href: '#wage-rates' },
+  { label: 'Kasambahay wage', href: '#kasambahay-rates' },
+  { label: 'Quick pay check', href: '#wage-checker' },
+  { label: 'How to complain', href: '#how-to-complain' },
+  { label: 'DOLE & NLRC contacts', href: '#contacts' },
+  { label: 'Sources & limits', href: '#sources' },
+];
+---
+
+<Layout
+  title="Region IX Minimum Wage & Wage Complaints | Better Zamboanga City"
+  description="Check current Region IX minimum wage rates for Zamboanga City private-sector and domestic workers, cite official RTWPB IX wage orders, and follow DOLE SEnA complaint steps."
+  mainClass="grow bg-slate-50 font-sans pb-16"
+>
+  <div id="regional-wage-page" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl space-y-10 pt-8 sm:pt-10">
+    <!-- Page Header & Independent-Portal Notice -->
+    <header class="space-y-5">
+      <div class="space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-900 text-xs font-extrabold uppercase tracking-wider border border-blue-200 rounded-[2px]">
+          Region IX (Zamboanga Peninsula) · RTWPB IX
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          Zamboanga City Minimum Wage &amp; Wage Complaints
+        </h1>
+        <p class="text-base sm:text-lg text-slate-700 font-medium leading-relaxed max-w-3xl">
+          Check current statutory minimum wage rates for private-sector and domestic workers in Zamboanga City, verify official RTWPB IX wage orders, and follow the steps to file a wage complaint with DOLE.
+        </p>
+      </div>
+
+      <div class="p-4 bg-amber-50 border border-amber-300 rounded-[4px] text-sm text-amber-950 leading-relaxed">
+        <strong>This is not an official government website.</strong> Better Zamboanga City is an independent, volunteer-maintained civic portal. Confirm current wage orders, exemptions, and filing instructions directly with NWPC, RTWPB IX, or DOLE before acting.
+      </div>
+
+      <nav aria-label="On this page" class="flex flex-wrap gap-2 pt-1">
+        {sectionNav.map((item) => (
+          <a
+            href={item.href}
+            class="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 bg-white hover:bg-blue-50 hover:text-blue-900 border border-slate-300 rounded-[4px] transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <!-- Private-Sector Daily Minimum Wage (#wage-rates) -->
+    <section id="wage-rates" aria-labelledby="wage-rates-heading" class="space-y-6 scroll-mt-24">
+      <div class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-950 border border-emerald-300 rounded-[2px]">
+              Active Wage Order · Private Sector
+            </span>
+            <h2 id="wage-rates-heading" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              Daily Minimum Wage in Zamboanga City
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">
+              {privateOrder.orderNumber}, issued by {privateOrder.issuingBoard}, sets the current daily minimum wage rates across {privateOrder.coverage}.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href={privateOrder.officialOrderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-blue-700 hover:bg-blue-800 rounded-[4px] transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-1"
+            >
+              <span>Official Wage Order No. RIX-24 (PDF)</span>
+            </a>
+            <a
+              href={privateOrder.regionalSummaryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-[4px] transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600"
+            >
+              <span>NWPC Region IX Wage Page</span>
+            </a>
+          </div>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-slate-200 text-xs sm:text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-[4px] p-3">
+            <dt class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Issuing Board</dt>
+            <dd class="font-semibold text-slate-900 mt-1">RTWPB IX (NWPC – DOLE)</dd>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-[4px] p-3">
+            <dt class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Issued &amp; Published</dt>
+            <dd class="font-semibold text-slate-900 mt-1">
+              Issued {privateOrder.issuedDateLabel}; published {privateOrder.publishedDateLabel}
+            </dd>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-[4px] p-3">
+            <dt class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Tranche Effectivity</dt>
+            <dd class="font-semibold text-slate-900 mt-1">
+              1st: {privateOrder.firstTrancheEffectiveDateLabel} · Current: {privateOrder.effectiveDateLabel}
+            </dd>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-[4px] p-3">
+            <dt class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Retrieved Date</dt>
+            <dd class="font-semibold text-slate-900 mt-1">{privateOrder.retrievedDateLabel}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Zamboanga City Rate Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {PRIVATE_SECTOR_RATES.map((rate) => (
+          <article class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 shadow-2xs flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg sm:text-xl font-black text-slate-900">
+                  {rate.sector}
+                </h3>
+                <span class="px-2.5 py-0.5 text-xs font-bold bg-blue-50 text-blue-900 border border-blue-200 rounded-[2px] shrink-0">
+                  {rate.orderNumber}
+                </span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                {rate.scopeNote}
+              </p>
+              <div class="p-4 bg-slate-50 border border-slate-200 rounded-[4px]">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Current Daily Minimum Wage
+                </div>
+                <div class="text-3xl sm:text-4xl font-black font-mono text-slate-900 mt-1">
+                  {formatPhp(rate.currentAmount)} <span class="text-base font-bold font-sans text-slate-700">/ day</span>
+                </div>
+                <p class="text-xs text-slate-700 mt-2">
+                  Cites {rate.orderNumber} · Effective {rate.effectiveDateLabel} · Retrieved {rate.retrievedDateLabel}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 text-xs text-slate-700 space-y-1">
+              <div>
+                <strong>1st tranche ({rate.firstTrancheEffectiveDateLabel}):</strong>{' '}
+                <span class="font-mono font-semibold text-slate-900">{formatPhp(rate.firstTrancheAmount)}</span> / day ({rate.orderNumber})
+              </div>
+              <div>
+                <strong>Previous rate ({rate.previousOrderNumber}, eff. {rate.previousEffectiveDateLabel}):</strong>{' '}
+                <span class="font-mono font-semibold text-slate-900">{formatPhp(rate.previousAmount)}</span> / day
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Accessible Comparison Table -->
+      <div class="overflow-x-auto bg-white border border-slate-200 rounded-[4px] shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-600" tabindex="0" role="region" aria-label="Private-sector daily minimum wage rates table">
+        <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+          <caption class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-50 border-b border-slate-200">
+            Region IX Private-Sector Daily Minimum Wage Breakdown (Including Zamboanga City)
+          </caption>
+          <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-800">
+            <tr>
+              <th scope="col" class="px-5 py-3">Sector &amp; Establishment Size</th>
+              <th scope="col" class="px-5 py-3">Previous Rate ({privateOrder.previousOrderNumber})</th>
+              <th scope="col" class="px-5 py-3">1st Tranche (1 Jan 2026)</th>
+              <th scope="col" class="px-5 py-3">Current Rate (1 Jun 2026)</th>
+              <th scope="col" class="px-5 py-3">Citation &amp; Retrieval</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-800">
+            {PRIVATE_SECTOR_RATES.map((rate) => (
+              <tr>
+                <th scope="row" class="px-5 py-4 font-bold text-slate-900 align-top">
+                  <div>{rate.sector}</div>
+                  <div class="text-xs font-normal text-slate-700 mt-0.5">{rate.scopeNote}</div>
+                </th>
+                <td class="px-5 py-4 font-mono whitespace-nowrap align-top">
+                  {formatPhp(rate.previousAmount)}
+                  <div class="text-xs font-sans text-slate-700">Eff. {rate.previousEffectiveDateLabel}</div>
+                </td>
+                <td class="px-5 py-4 font-mono whitespace-nowrap align-top">
+                  {formatPhp(rate.firstTrancheAmount)}
+                  <div class="text-xs font-sans text-slate-700">+₱25.00 increase</div>
+                </td>
+                <td class="px-5 py-4 font-mono font-bold text-slate-900 whitespace-nowrap align-top">
+                  {formatPhp(rate.currentAmount)}
+                  <div class="text-xs font-sans font-normal text-slate-700">+₱25.00 increase</div>
+                </td>
+                <td class="px-5 py-4 text-xs text-slate-700 align-top">
+                  <div>{rate.orderNumber}</div>
+                  <div>Effective {rate.effectiveDateLabel}</div>
+                  <div>Retrieved {rate.retrievedDateLabel}</div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-700 bg-white border border-slate-200 rounded-[4px] p-4">
+        <strong>Note on previous rates:</strong> {privateOrder.increaseSummary} Prior rates under{' '}
+        <a
+          href={privateOrder.previousOrderUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-blue-700 underline font-semibold hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+        >
+          {privateOrder.previousOrderNumber} (PDF)
+        </a>{' '}
+        (effective {privateOrder.previousOrderEffectiveDateLabel}) were ₱414.00/day for Non-Agriculture and ₱401.00/day for Agriculture.
+      </p>
+    </section>
+
+    <!-- Domestic Workers / Kasambahay Monthly Wage (#kasambahay-rates) -->
+    <section id="kasambahay-rates" aria-labelledby="kasambahay-heading" class="space-y-6 scroll-mt-24">
+      <div class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-950 border border-indigo-200 rounded-[2px]">
+              Separate Wage Order · RA No. 10361 (Batas Kasambahay)
+            </span>
+            <h2 id="kasambahay-heading" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              Domestic Worker (Kasambahay) Monthly Minimum Wage
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">
+              Domestic workers are covered by a separate regional wage order: {domesticOrder.orderNumber}, issued by {domesticOrder.issuingBoard}.
+            </p>
+          </div>
+
+          <a
+            href={domesticOrder.officialOrderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-blue-700 hover:bg-blue-800 rounded-[4px] transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-1"
+          >
+            <span>Official Wage Order No. RIX-DW-06 (PDF)</span>
+          </a>
+        </div>
+
+        <!-- Zamboanga City Highlight -->
+        <div class="p-4 sm:p-5 bg-blue-50/70 border border-blue-200 rounded-[4px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-900">
+              Applies to Zamboanga City · {zamboangaKasambahay.areaClassification}
+            </div>
+            <p class="text-sm text-slate-800">
+              {zamboangaKasambahay.scopeNote}
+            </p>
+            <p class="text-xs text-slate-700">
+              Cites {zamboangaKasambahay.orderNumber} · Effective {zamboangaKasambahay.effectiveDateLabel} · Retrieved {zamboangaKasambahay.retrievedDateLabel}
+            </p>
+          </div>
+          <div class="shrink-0 sm:text-right">
+            <div class="text-3xl font-black font-mono text-slate-900">
+              {formatPhp(zamboangaKasambahay.currentAmount)}
+            </div>
+            <div class="text-xs font-bold text-slate-700">
+              per month (up from {formatPhp(zamboangaKasambahay.previousAmount)} under {zamboangaKasambahay.previousOrderNumber})
+            </div>
+          </div>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-[4px] p-3">
+            <dt class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Issued &amp; Published</dt>
+            <dd class="font-semibold text-slate-900 mt-1">
+              Issued {domesticOrder.issuedDateLabel}; published {domesticOrder.publishedDateLabel}
+            </dd>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-[4px] p-3">
+            <dt class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Effective Date</dt>
+            <dd class="font-semibold text-slate-900 mt-1">{domesticOrder.effectiveDateLabel}</dd>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-[4px] p-3">
+            <dt class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Retrieved Date</dt>
+            <dd class="font-semibold text-slate-900 mt-1">{domesticOrder.retrievedDateLabel}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="overflow-x-auto bg-white border border-slate-200 rounded-[4px] shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-600" tabindex="0" role="region" aria-label="Domestic worker monthly minimum wage rates table">
+        <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+          <caption class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-50 border-b border-slate-200">
+            Region IX Kasambahay Monthly Minimum Wage Rates ({domesticOrder.orderNumber})
+          </caption>
+          <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-800">
+            <tr>
+              <th scope="col" class="px-5 py-3">Area / Location Classification</th>
+              <th scope="col" class="px-5 py-3">Previous Rate</th>
+              <th scope="col" class="px-5 py-3">Increase</th>
+              <th scope="col" class="px-5 py-3">Current Monthly Rate</th>
+              <th scope="col" class="px-5 py-3">Citation &amp; Retrieval</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-800">
+            {KASAMBAHAY_RATES.map((rate) => (
+              <tr class={rate.appliesToZamboangaCity ? 'bg-blue-50/30' : undefined}>
+                <th scope="row" class="px-5 py-4 font-bold text-slate-900 align-top">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span>{rate.areaClassification}</span>
+                    {rate.appliesToZamboangaCity && (
+                      <span class="px-2 py-0.5 text-[11px] font-bold bg-blue-100 text-blue-900 border border-blue-200 rounded-[2px]">
+                        Zamboanga City
+                      </span>
+                    )}
+                  </div>
+                  <div class="text-xs font-normal text-slate-700 mt-1">{rate.scopeNote}</div>
+                </th>
+                <td class="px-5 py-4 font-mono whitespace-nowrap align-top">
+                  {formatPhp(rate.previousAmount)}
+                  <div class="text-xs font-sans text-slate-700">{rate.previousOrderNumber}</div>
+                </td>
+                <td class="px-5 py-4 font-mono whitespace-nowrap align-top">
+                  +{formatPhp(rate.increaseAmount)}
+                </td>
+                <td class="px-5 py-4 font-mono font-bold text-slate-900 whitespace-nowrap align-top">
+                  {formatPhp(rate.currentAmount)}
+                </td>
+                <td class="px-5 py-4 text-xs text-slate-700 align-top">
+                  <div>{rate.orderNumber}</div>
+                  <div>Effective {rate.effectiveDateLabel}</div>
+                  <div>Retrieved {rate.retrievedDateLabel}</div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-700 bg-white border border-slate-200 rounded-[4px] p-4">
+        <strong>Previous kasambahay order:</strong>{' '}
+        <a
+          href={domesticOrder.previousOrderUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-blue-700 underline font-semibold hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+        >
+          {domesticOrder.previousOrderNumber} (PDF)
+        </a>{' '}
+        (effective {domesticOrder.previousOrderEffectiveDateLabel}) previously set the rate for chartered cities (including Zamboanga City) at ₱5,500.00/month and other municipalities at ₱5,000.00/month. {domesticOrder.increaseSummary}
+      </p>
+    </section>
+
+    <!-- Interactive Quick Pay Checker (#wage-checker) -->
+    <section id="wage-checker" aria-label="Interactive minimum wage check" class="scroll-mt-24">
+      <WageRateChecker client:load />
+    </section>
+
+    <!-- How to File a Wage Complaint (#how-to-complain) -->
+    <section id="how-to-complain" aria-labelledby="complain-heading" class="space-y-6 scroll-mt-24">
+      <div class="space-y-1.5">
+        <span class="inline-block px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-rose-50 text-rose-950 border border-rose-200 rounded-[2px]">
+          Worker Rights &amp; Remedies
+        </span>
+        <h2 id="complain-heading" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          How to File a Wage Complaint in Zamboanga City
+        </h2>
+        <p class="text-sm sm:text-base text-slate-700 max-w-3xl">
+          Follow DOLE’s Single Entry Approach (SEnA) to request free conciliation-mediation when an employer pays below the minimum wage or withholds statutory pay.
+        </p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-7 shadow-2xs">
+        <h3 class="text-lg font-black text-slate-900 mb-4">
+          Step-by-step SEnA filing guide
+        </h3>
+        <ol class="space-y-4">
+          {COMPLAINT_STEPS.map((step) => (
+            <li class="flex items-start gap-3.5 p-3.5 bg-slate-50 border border-slate-200 rounded-[4px]">
+              <span class="w-7 h-7 rounded-full bg-blue-700 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                {step.number}
+              </span>
+              <div class="space-y-1">
+                <div class="text-sm sm:text-base font-bold text-slate-900">
+                  {step.title}
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  {step.detail}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Documents to Prepare -->
+        <div class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 shadow-2xs space-y-4">
+          <h3 class="text-lg font-black text-slate-900">
+            What documents to prepare
+          </h3>
+          <p class="text-sm text-slate-700">
+            Bring or upload copies of what you have. Do not delay filing if your employer did not issue payslips.
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-sm text-slate-800 leading-relaxed">
+            {DOCUMENTS_TO_PREPARE.map((doc) => (
+              <li>{doc}</li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- When a Case Goes to NLRC -->
+        <div class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 shadow-2xs space-y-4">
+          <h3 class="text-lg font-black text-slate-900">
+            When a case goes to NLRC
+          </h3>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            {NLRC_GUIDANCE.summary}
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 leading-relaxed">
+            {NLRC_GUIDANCE.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+          <div class="pt-2">
+            <a
+              href="#contact-nlrc-rab9"
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 underline hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+            >
+              View NLRC RAB IX Zamboanga City contact details
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official DOLE, RTWPB IX & NLRC Contacts (#contacts) -->
+    <section id="contacts" aria-labelledby="contacts-heading" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div class="space-y-1.5">
+          <h2 id="contacts-heading" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            Official DOLE, RTWPB IX &amp; NLRC Contacts
+          </h2>
+          <p class="text-sm text-slate-700 max-w-3xl">
+            Contacts distinguish directly retrieved official pages from indexed official directory records. No test calls were placed; verify office hours and street addresses before visiting in person.
+          </p>
+        </div>
+        <div id="wage-copy-feedback" role="status" aria-live="polite" class="text-xs font-bold text-emerald-900 min-h-4"></div>
+      </div>
+
+      <!-- Direct 24/7 Online & Hotline Bar -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {OFFICIAL_CHANNELS.map((channel) => (
+          <div class="bg-white border border-blue-200 rounded-[4px] p-5 shadow-2xs flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base sm:text-lg font-black text-slate-900">{channel.name}</h3>
+                <span class="px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-950 border border-emerald-300 rounded-[2px]">
+                  {channel.badge}
+                </span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">{channel.summary}</p>
+            </div>
+
+            <div class="space-y-2 pt-3 border-t border-slate-200">
+              <div class="flex flex-wrap items-center gap-2">
+                <a
+                  href={channel.primaryHref}
+                  target={channel.isExternal ? '_blank' : undefined}
+                  rel={channel.isExternal ? 'noopener noreferrer' : undefined}
+                  class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-bold text-white bg-blue-700 hover:bg-blue-800 rounded-[4px] transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600"
+                >
+                  {channel.primaryLabel}
+                </a>
+                {channel.copyValue && (
+                  <button
+                    type="button"
+                    data-copy-phone={channel.copyValue}
+                    aria-label={`Copy ${channel.copyValue}`}
+                    class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-[4px] transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  >
+                    <svg class="w-4 h-4 copy-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <svg class="w-4 h-4 check-icon hidden text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Copy {channel.copyValue}</span>
+                  </button>
+                )}
+              </div>
+              <p class="text-xs text-slate-700">{channel.note}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- 4 Office Contact Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {AGENCY_CONTACTS.map((agency) => (
+          <article
+            id={`contact-${agency.id}`}
+            class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 shadow-2xs flex flex-col justify-between gap-4 scroll-mt-24"
+          >
+            <div class="space-y-4">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    {agency.role}
+                  </span>
+                  <span
+                    class={`px-2.5 py-0.5 text-[11px] font-bold border rounded-[2px] ${
+                      agency.verificationStatus === 'direct'
+                        ? 'bg-emerald-50 text-emerald-950 border-emerald-300'
+                        : 'bg-amber-50 text-amber-950 border-amber-300'
+                    }`}
+                  >
+                    {agency.verificationBadge}
+                  </span>
+                </div>
+                <h3 class="text-lg font-black text-slate-900">{agency.name}</h3>
+              </div>
+
+              <dl class="space-y-3 text-sm">
+                <div>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Address</dt>
+                  <dd class="text-slate-900 font-medium mt-0.5">
+                    {agency.address}
+                    {agency.addressNote && (
+                      <p class="mt-1.5 p-2.5 text-xs text-amber-950 bg-amber-50 border border-amber-200 rounded-[4px]">
+                        {agency.addressNote}
+                      </p>
+                    )}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Phone</dt>
+                  <dd class="mt-1 flex flex-wrap gap-2">
+                    {agency.phones.map((phone) => (
+                      <div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-[4px] px-2.5 py-1">
+                        <a
+                          href={phone.href}
+                          class="font-mono text-sm font-semibold text-slate-900 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+                        >
+                          {phone.display}
+                        </a>
+                        <span class="text-xs text-slate-700">({phone.label})</span>
+                        <button
+                          type="button"
+                          data-copy-phone={phone.display}
+                          aria-label={`Copy ${phone.display}`}
+                          title={`Copy ${phone.display}`}
+                          class="p-1 text-slate-700 hover:text-blue-700 rounded-[2px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600"
+                        >
+                          <svg class="w-4 h-4 copy-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                          </svg>
+                          <svg class="w-4 h-4 check-icon hidden text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                          </svg>
+                        </button>
+                      </div>
+                    ))}
+                  </dd>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Email</dt>
+                    <dd class="mt-0.5 break-all">
+                      <a
+                        href={`mailto:${agency.email}`}
+                        class="text-blue-700 underline font-medium hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+                      >
+                        {agency.email}
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Office Hours</dt>
+                    <dd class="mt-0.5 text-slate-800">
+                      {agency.officeHours ? (
+                        <span>{agency.officeHours}</span>
+                      ) : (
+                        <span class="font-medium text-amber-950">{agency.missingHoursText}</span>
+                      )}
+                    </dd>
+                  </div>
+                </div>
+
+                <div>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Official Page</dt>
+                  <dd class="mt-0.5">
+                    <a
+                      href={agency.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-blue-700 underline font-medium hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+                    >
+                      {agency.websiteLabel}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <p class="pt-3 border-t border-slate-200 text-xs text-slate-700">
+              {agency.verificationNote}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Sources, Provenance & Data Limits (#sources) -->
+    <section id="sources" aria-labelledby="sources-heading" class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 shadow-2xs space-y-4 scroll-mt-24">
+      <div class="space-y-1">
+        <h2 id="sources-heading" class="text-xl sm:text-2xl font-black text-slate-900">
+          Sources, Provenance &amp; Verification Limits
+        </h2>
+        <p class="text-sm text-slate-700">
+          All official NWPC wage orders, RTWPB IX board details, and DOLE ARMS filing links on this page were checked on {RETRIEVED_DATE_LABEL}.
+        </p>
+      </div>
+
+      <ul class="divide-y divide-slate-200 text-sm">
+        {WAGE_SOURCES.map((source) => (
+          <li class="py-3 space-y-1">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-bold text-blue-700 underline hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+              >
+                {source.title}
+              </a>
+              <span class="text-xs font-semibold text-slate-700">
+                Retrieved {source.retrievedDateLabel}
+              </span>
+            </div>
+            <div class="text-xs text-slate-700">
+              <strong>Publisher:</strong> {source.publisher} · <strong>Period:</strong> {source.period}
+            </div>
+            <div class="text-xs text-slate-700">{source.accessNote}</div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="pt-3 border-t border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
+        <p>
+          <strong>Open Data API:</strong> Read the structured Region IX wage dataset at{' '}
+          <a
+            href="/api/v1/minimum-wage.json"
+            class="text-blue-700 underline font-mono text-xs sm:text-sm hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+          >
+            /api/v1/minimum-wage.json
+          </a>{' '}
+          and its SHA-256 dataset metadata at{' '}
+          <a
+            href="/api/v1/metadata.json"
+            class="text-blue-700 underline font-mono text-xs sm:text-sm hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+          >
+            /api/v1/metadata.json
+          </a>
+          .
+        </p>
+        <p>
+          <strong>Verification limits:</strong> Direct automated requests to{' '}
+          <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded-[2px]">ro9.dole.gov.ph</code>,{' '}
+          <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded-[2px]">www.dole.gov.ph</code>, and{' '}
+          <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded-[2px]">nlrc.dole.gov.ph</code>{' '}
+          returned HTTP 403 on {RETRIEVED_DATE_LABEL}. Office phone lines were not test-called, and office hours are shown as missing where official pages did not state them.
+        </p>
+        <p>
+          Found an updated wage order or office address?{' '}
+          <a
+            href="https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-blue-700 underline font-semibold hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+          >
+            Report a data correction in the project repository
+          </a>
+          .
+        </p>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  let activeWageRoot: HTMLElement | null = null;
+  let disposeWagePage: (() => void) | null = null;
+
+  function cleanupWagePage() {
+    disposeWagePage?.();
+    disposeWagePage = null;
+    activeWageRoot = null;
+  }
+
+  function initWagePage() {
+    const root = document.getElementById('regional-wage-page');
+    if (root && root === activeWageRoot) return;
+    cleanupWagePage();
+    if (!root) return;
+    activeWageRoot = root;
+
+    const controller = new AbortController();
+    const timers = new Set<number>();
+    const feedback = document.getElementById('wage-copy-feedback');
+
+    root.addEventListener(
+      'click',
+      async (event) => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest<HTMLButtonElement>('button[data-copy-phone]');
+        if (!button) return;
+        const phone = button.dataset.copyPhone;
+        if (!phone) return;
+        try {
+          await navigator.clipboard.writeText(phone);
+          if (activeWageRoot !== root) return;
+          if (feedback) feedback.textContent = `Copied ${phone} to clipboard.`;
+          button.querySelector('.copy-icon')?.classList.add('hidden');
+          button.querySelector('.check-icon')?.classList.remove('hidden');
+          const timer = window.setTimeout(() => {
+            timers.delete(timer);
+            if (activeWageRoot !== root) return;
+            button.querySelector('.copy-icon')?.classList.remove('hidden');
+            button.querySelector('.check-icon')?.classList.add('hidden');
+          }, 2000);
+          timers.add(timer);
+        } catch {
+          if (activeWageRoot === root && feedback) {
+            feedback.textContent = `Could not copy ${phone}. Select and copy the number manually.`;
+          }
+        }
+      },
+      { signal: controller.signal },
+    );
+
+    disposeWagePage = () => {
+      controller.abort();
+      timers.forEach((timer) => window.clearTimeout(timer));
+      timers.clear();
+    };
+  }
+
+  document.addEventListener('astro:before-swap', cleanupWagePage);
+  document.addEventListener('astro:page-load', initWagePage);
+  if (document.readyState !== 'loading') initWagePage();
+</script>

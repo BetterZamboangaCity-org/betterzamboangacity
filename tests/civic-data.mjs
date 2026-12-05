@@ -7,7 +7,7 @@ const expected = JSON.parse(await readFile('tests/fixtures/data-parity.json', 'u
 const canonical = value => JSON.stringify(value, (_, item) => item && typeof item === 'object' && !Array.isArray(item)
   ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
 const hash = value => createHash('sha256').update(canonical(value)).digest('hex');
-const datasets = ['ordinances', 'barangays', 'emergency-facilities'];
+const datasets = ['ordinances', 'barangays', 'emergency-facilities', 'minimum-wage'];
 // These checks load TS/JSON readers, not Astro pages or a request server.
 const config = {
   server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true }, logLevel: 'error',
