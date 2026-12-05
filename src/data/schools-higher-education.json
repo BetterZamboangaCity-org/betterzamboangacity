@@ -1,0 +1,238 @@
+[
+  {
+    "id": "ched-ateneo-de-zamboanga-university",
+    "name": "Ateneo de Zamboanga University",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.adzu.edu.ph",
+    "contact_numbers": [
+      "62 991-0871"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-brent-hospital-and-colleges",
+    "name": "Brent Hospital and Colleges",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": null,
+    "contact_numbers": [
+      "(062) 992-447"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-colegio-de-la-ciudad-de-zamboanga",
+    "name": "Colegio de La Ciudad de Zamboanga",
+    "institution_type": "LUC",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": null,
+    "contact_numbers": [
+      "(062) 982-0862"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-computer-technologies-institute-of-zamboanga-city",
+    "name": "Computer Technologies Institute of Zamboanga City",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": null,
+    "contact_numbers": null,
+    "data_quality": null
+  },
+  {
+    "id": "ched-ebenezer-bible-college-and-seminary",
+    "name": "Ebenezer Bible College and Seminary",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "https://ebcs.edu.ph",
+    "contact_numbers": [
+      "(062) 975-0401"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-emmauss-college-of-theology-foundation",
+    "name": "Emmauss College of Theology Foundation",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.emmauscollegeoftheology.com/",
+    "contact_numbers": [
+      "062-983-0952"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-ferndale-college-zamboanga-peninsula",
+    "name": "Ferndale College – Zamboanga Peninsula",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.ferndale.colleges.com",
+    "contact_numbers": [
+      "(062) 992-1113",
+      "(062) 984-0882"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-hmij-foundation-philippine-islamic-college",
+    "name": "HMIJ Foundation Philippine Islamic College",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": null,
+    "contact_numbers": null,
+    "data_quality": null
+  },
+  {
+    "id": "ched-immaculate-conception-archdiocesan-school",
+    "name": "Immaculate Conception Archdiocesan School",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.icas.com",
+    "contact_numbers": null,
+    "data_quality": null
+  },
+  {
+    "id": "ched-metro-zampen-college",
+    "name": "Metro Zampen College",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": null,
+    "contact_numbers": [
+      "(062) 3082951"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-nuevo-zamboanga-college",
+    "name": "Nuevo Zamboanga College",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": null,
+    "contact_numbers": [
+      "630000000"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-pilar-colege-of-zamboanga-city",
+    "name": "Pilar Colege of Zamboanga City",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.pczc.edu.ph",
+    "contact_numbers": [
+      "(062) 991-5410",
+      "(062) 991-1098"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-southern-city-colleges",
+    "name": "Southern City Colleges",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.scci.edu.ph",
+    "contact_numbers": [
+      "(062) 975 6892"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-southern-city-colleges-west-campus",
+    "name": "Southern City Colleges-West Campus",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.scci.edu.ph",
+    "contact_numbers": [
+      "(62) 975-6892"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-universidad-de-zamboanga",
+    "name": "Universidad de Zamboanga",
+    "institution_type": "Private",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.uz.edu.ph",
+    "contact_numbers": [
+      "(062) 991-1135"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-western-mindanao-state-university",
+    "name": "Western Mindanao State University",
+    "institution_type": "SUC",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.wmsu.edu.ph",
+    "contact_numbers": [
+      "062 991-1771"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-western-mindanao-state-university-curuan",
+    "name": "Western Mindanao State University-Curuan",
+    "institution_type": "SUC",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.wmsu.edu.ph",
+    "contact_numbers": [
+      "062 991-1771"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-zamboanga-peninsula-polytechic-state-university-vitali",
+    "name": "Zamboanga Peninsula Polytechic State University-Vitali",
+    "institution_type": "SUC",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.zppsu.edu.ph",
+    "contact_numbers": [
+      "062 975-3137"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-zamboanga-peninsula-polytechnic-state-university",
+    "name": "Zamboanga Peninsula Polytechnic State University",
+    "institution_type": "SUC",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.zppsu.edu.ph",
+    "contact_numbers": [
+      "062 975-3137"
+    ],
+    "data_quality": null
+  },
+  {
+    "id": "ched-zamboanga-state-college-of-marine-sciences-and-technology",
+    "name": "Zamboanga State College of Marine Sciences and Technology",
+    "institution_type": "SUC",
+    "municipality": "City of Zamboanga",
+    "province_as_listed": "Zamboanga Del Sur",
+    "website": "http://www.zscmst.edu.ph",
+    "contact_numbers": [
+      "(062) 992-3092"
+    ],
+    "data_quality": null
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "captureKind": "Cleaned derived datasets for the Zamboanga City school directory (issue #36). Each cleaned JSON is produced from a retained raw source snapshot; it is not a live database export.",
+  "builtBy": "Better Zamboanga City Volunteers",
+  "builtWith": "src/content/schools/build-schools-data.py",
+  "cleanedAt": "2026-12-06",
+  "missingDataPolicy": "Absent or unreadable source values become null (never guessed). 'Not listed', 'N/A', 'n/a', '-' and blanks are treated as missing. DepEd School ID, barangay, district and website are null because the provided extracts do not supply them.",
+  "datasets": [
+    {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "source": {
+        "name": "DepEd EBEIS Masterlist of Schools",
+        "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist"
+      },
+      "sourcePeriod": null,
+      "sourcePeriodNote": "School year not provided by the source extract. Maintainer confirmed (2026-12-06) it is acceptable to publish without it; do not infer a year.",
+      "retrievedAt": "2026-12-06",
+      "verification": "Field normalization and merges are checked. Civic accuracy (school existence, levels, addresses) is not independently verified against primary DepEd records; remains open under issue #16.",
+      "coverage": "Basic-education schools listed for Zamboanga City, grouped by public and private sector.",
+      "rawSnapshot": {
+        "file": "src/content/schools/deped-basic-education.tsv",
+        "sha256": "84ae126b6aa10a83c40a4a9e76c6de20ac7f0c4f6fbb01142f2c8ad8f9e3a41a",
+        "sourceRows": 347,
+        "sourceRowsBySector": { "Public": 235, "Private": 112 }
+      },
+      "cleaned": {
+        "file": "schools-basic-education.json",
+        "sha256": "23f45c8fa90637971f0258e174dffe324b62c90dc6ae0054e013df9bec09cc54",
+        "byteLength": 170044,
+        "recordCount": 342,
+        "recordsBySector": { "Public": 233, "Private": 109 },
+        "curricularClassifications": {
+          "Purely ES": 185,
+          "JHS with SHS": 44,
+          "Purely SHS": 30,
+          "All Offering (K to 12)": 24,
+          "Purely Kindergarten": 23,
+          "Purely JHS": 20,
+          "ES and JHS (K to 10)": 16
+        }
+      },
+      "classificationScheme": "DepEd Modified Curricular Offering Classification. 'Purely Kindergarten' is a documented extension for kinder-only private centers and is not an official DepEd class.",
+      "merges": [
+        { "canonical": "Lumbangan Integrated School", "folded": "Lumbangan Ingtegrated School", "reason": "typo variant, identical level and address" },
+        { "canonical": "Tuan Datu Hadji Abdullah Nuño Memorial Integrated School", "folded": "Tuan Datu Hj. Abdulla Nuño Integrated School", "reason": "abbreviation variant, identical level and address" },
+        { "canonical": "Bethany Child Development Center", "folded": "Bethany Child Development", "reason": "name variant, identical level and address" },
+        { "canonical": "Creche Integrated Studies Centre", "folded": "Creche Integrated Study Centre", "reason": "typo variant, identical level and address" },
+        { "canonical": "Talisayan Little Lamb Learning Center, Inc.", "folded": "Talisayan Little Lamb Learning Center", "reason": "name variant, same kindergarten center" }
+      ]
+    },
+    {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "source": {
+        "name": "CHED List of Higher Education Institutions",
+        "file": "List of Higher Education Institutions_1252026.csv"
+      },
+      "sourcePeriod": "List date not confirmed; filename encodes 1252026",
+      "retrievedAt": "2026-12-06",
+      "verification": "Field normalization is checked. Institution type and websites are not independently re-verified; remains open under issue #16.",
+      "coverage": "Zamboanga City institutions only. The source CSV covers the whole Zamboanga Peninsula (Region IX); 70 institutions outside the City of Zamboanga were excluded for this directory but retained in the raw snapshot.",
+      "note": "The source CSV lists the City of Zamboanga under province 'Zamboanga Del Sur'. Zamboanga City is a highly urbanized city independent of that province; the source value is preserved verbatim in `province_as_listed`.",
+      "rawSnapshot": {
+        "file": "src/content/schools/ched-region9-higher-education.csv",
+        "sha256": "33523946a8de014be15e505f60faad83848eea2173f00ba774340bae7b91891b",
+        "sourceRows": 90
+      },
+      "cleaned": {
+        "file": "schools-higher-education.json",
+        "sha256": "96c674ca8cd5efde41bc80fb060b83826620b045b976717593da0fd3b33f3010",
+        "byteLength": 7027,
+        "recordCount": 20,
+        "recordsByType": { "Private": 14, "SUC": 5, "LUC": 1, "OGS": 0 }
+      }
+    }
+  ],
+  "redistribution": {
+    "status": "confirmed",
+    "confirmedAt": "2026-12-06",
+    "authority": "Maintainer confirmed (Q2, 2026-12-06) that these cleaned DepEd and CHED public-education directory lists may be redistributed on the public site.",
+    "scope": "These cleaned lists and their source attribution; no broader upstream license is inferred."
+  }
+}
