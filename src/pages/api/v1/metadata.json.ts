@@ -1,16 +1,22 @@
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
-import { fetchAppropriationOrdinances, fetchBarangays, fetchEmergencyFacilities, fetchOrdinances, fetchRevenueOrdinances } from '../../../lib/civic-data';
+import { fetchAppropriationOrdinances, fetchBarangays, fetchBasicEducationSchools, fetchEmergencyFacilities, fetchHigherEducationInstitutions, fetchOrdinances, fetchRevenueOrdinances } from '../../../lib/civic-data';
 import { civicJsonResponse } from '../../../lib/civic-api';
 import ordinanceSource from '../../../data/ordinances.manifest.json';
 import repositorySource from '../../../data/repository.manifest.json';
+import schoolSource from '../../../data/schools.manifest.json';
 import ordinanceRaw from '../../../data/ordinances.json?raw';
 import revenueOrdinanceRaw from '../../../data/revenue-ordinances.json?raw';
 import appropriationOrdinanceRaw from '../../../data/appropriation-ordinances.json?raw';
 import barangayRaw from '../../../data/barangays.json?raw';
 import facilitiesRaw from '../../../data/emergency-facilities.json?raw';
+import basicEducationRaw from '../../../data/schools-basic-education.json?raw';
+import higherEducationRaw from '../../../data/schools-higher-education.json?raw';
 import reconciliation from '../../../data/barangay-reconciliation.json';
 import reconciliationRaw from '../../../data/barangay-reconciliation.json?raw';
+
+const basicEducationSource = schoolSource.datasets.find(dataset => dataset.dataset === 'basic-education')!;
+const higherEducationSource = schoolSource.datasets.find(dataset => dataset.dataset === 'higher-education')!;
 
 export const prerender = true;
 
@@ -25,8 +31,9 @@ function metadata(name: string, data: unknown[], capturedAt: string, rawSource: 
 }
 
 export const GET: APIRoute = async () => {
-  const [ordinances, revenueOrdinances, appropriationOrdinances, barangays, facilities] = await Promise.all([
+  const [ordinances, revenueOrdinances, appropriationOrdinances, barangays, facilities, basicEducation, higherEducation] = await Promise.all([
     fetchOrdinances(), fetchRevenueOrdinances(), fetchAppropriationOrdinances(), fetchBarangays(), fetchEmergencyFacilities(),
+    fetchBasicEducationSchools(), fetchHigherEducationInstitutions(),
   ]);
   return civicJsonResponse({
     apiVersion: 'v1',
@@ -58,6 +65,20 @@ export const GET: APIRoute = async () => {
         ...metadata('emergency-facilities', facilities.data, repositorySource.capturedAt, facilitiesRaw),
         source: { kind: 'repository', baseCommit: repositorySource.baseCommit },
         verification: 'Retained repository capture. Facility contacts and coordinates have not been re-verified against current primary sources.',
+      },
+      'schools-basic-education': {
+        ...metadata('schools/basic-education', basicEducation.data, basicEducationSource.retrievedAt, basicEducationRaw),
+        source: { publisher: basicEducationSource.publisher, ...basicEducationSource.source },
+        sourcePeriod: basicEducationSource.sourcePeriod,
+        verification: basicEducationSource.verification,
+        redistribution: schoolSource.redistribution.status,
+      },
+      'schools-higher-education': {
+        ...metadata('schools/higher-education', higherEducation.data, higherEducationSource.retrievedAt, higherEducationRaw),
+        source: { publisher: higherEducationSource.publisher, ...higherEducationSource.source },
+        sourcePeriod: higherEducationSource.sourcePeriod,
+        verification: higherEducationSource.verification,
+        redistribution: schoolSource.redistribution.status,
       },
     },
   });

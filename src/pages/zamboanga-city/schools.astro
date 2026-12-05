@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SchoolDirectory from '../../components/schools/SchoolDirectory';
+import schoolManifest from '../../data/schools.manifest.json';
+
+const basic = schoolManifest.datasets.find((dataset) => dataset.dataset === 'basic-education')!;
+const higher = schoolManifest.datasets.find((dataset) => dataset.dataset === 'higher-education')!;
+const retrieved = new Date(`${basic.retrievedAt}T00:00:00Z`).toLocaleDateString('en-PH', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Layout
+  title="School Directory | Better Zamboanga City"
+  description="Browse Zamboanga City basic-education schools (DepEd) and higher-education institutions (CHED). Filter by level, public or private, curricular classification, and CHED type."
+  mainClass="grow bg-slate-50 font-sans pb-16"
+>
+  <div class="container mx-auto w-full max-w-6xl space-y-8 px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">
+    <header class="space-y-4">
+      <span class="inline-flex items-center gap-1.5 rounded-[2px] border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-blue-900">
+        Zamboanga City · Education
+      </span>
+      <h1 class="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+        School Directory
+      </h1>
+      <p class="max-w-3xl text-base leading-relaxed text-slate-600">
+        Schools and higher-education institutions in Zamboanga City, grouped by sector. Filter
+        basic-education schools by level, public or private, and curricular classification, and
+        filter higher-education institutions by CHED type. This is an independent, volunteer-run
+        civic portal, not an official government website.
+      </p>
+      <dl class="flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-600">
+        <div class="flex items-center gap-2">
+          <dt class="font-semibold text-slate-500">Basic education source:</dt>
+          <dd>
+            <a href={basic.source.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900">
+              {basic.source.name}
+            </a>
+          </dd>
+        </div>
+        <div class="flex items-center gap-2">
+          <dt class="font-semibold text-slate-500">Higher education source:</dt>
+          <dd>{higher.source.name} (CHED Region IX)</dd>
+        </div>
+        <div class="flex items-center gap-2">
+          <dt class="font-semibold text-slate-500">Retrieved:</dt>
+          <dd>{retrieved}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <SchoolDirectory client:load />
+  </div>
+</Layout>
