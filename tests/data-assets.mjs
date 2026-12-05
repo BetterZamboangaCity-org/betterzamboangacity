@@ -19,8 +19,8 @@ async function asset(name) {
 }
 const metadata = JSON.parse(await asset('metadata'));
 assert.equal(metadata.apiVersion, 'v1');
-assert.deepEqual(Object.keys(metadata.datasets).sort(), ['barangays', 'emergency-facilities', 'ordinances']);
-for (const [name, count] of [['ordinances', 862], ['barangays', 98], ['emergency-facilities', 22]]) {
+assert.deepEqual(Object.keys(metadata.datasets).sort(), ['barangays', 'emergency-facilities', 'minimum-wage', 'ordinances']);
+for (const [name, count] of [['ordinances', 862], ['barangays', 98], ['emergency-facilities', 22], ['minimum-wage', 5]]) {
   const text = await asset(name);
   const records = JSON.parse(text);
   assert.ok(Array.isArray(records), 'Record endpoints retain array responses');
@@ -44,6 +44,19 @@ for (const [name, count] of [['ordinances', 862], ['barangays', 98], ['emergency
     const corrections = await readFile('src/data/barangay-reconciliation.json');
     assert.equal(info.reconciliation.revision, `sha256:${createHash('sha256').update(corrections).digest('hex')}`);
     assert.equal(info.reconciliation.populationYear, 2024);
+  } else if (name === 'minimum-wage') {
+    assert.equal(new Set(records.map(record => record.id)).size, count);
+    for (const record of records) {
+      assert.ok(record.id && record.orderNumber && record.effectiveDate && record.retrievedDate && record.officialOrderUrl);
+      assert.ok(typeof record.currentAmount === 'number' && record.currentAmount > 0);
+    }
+    const byId = new Map(records.map(record => [record.id, record]));
+    assert.equal(byId.get('rix-24-non-agriculture')?.currentAmount, 464);
+    assert.equal(byId.get('rix-24-non-agriculture')?.appliesToZamboangaCity, true);
+    assert.equal(byId.get('rix-24-agriculture')?.currentAmount, 451);
+    assert.equal(byId.get('rix-24-agriculture')?.appliesToZamboangaCity, true);
+    assert.equal(byId.get('rix-dw-06-chartered-cities')?.currentAmount, 6000);
+    assert.equal(byId.get('rix-dw-06-chartered-cities')?.appliesToZamboangaCity, true);
   } else {
     assert.equal(canonicalHash(records), parity.datasets[name].canonicalSha256, `Complete public ${name} parity`);
   }
