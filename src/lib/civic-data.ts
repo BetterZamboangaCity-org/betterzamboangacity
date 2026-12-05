@@ -5,11 +5,22 @@ import barangaySnapshot from '../data/barangays.json';
 import barangayReconciliation from '../data/barangay-reconciliation.json';
 import cityOfficials from '../content/city-officials/zamboanga_city_officials.json';
 import emergencySnapshot from '../data/emergency-facilities.json';
+import basicEducationSnapshot from '../data/schools-basic-education.json';
+import higherEducationSnapshot from '../data/schools-higher-education.json';
 import type { Ordinance } from '../types/ordinance';
 import type { Barangay, CityOfficial, EmergencyFacility } from '../types/civic-data';
+import type { BasicEducationSchool, HigherEducationInstitution } from '../types/school';
 
 export async function fetchEmergencyFacilities(): Promise<{ data: EmergencyFacility[] }> {
   return { data: emergencySnapshot };
+}
+
+export async function fetchBasicEducationSchools(): Promise<{ data: BasicEducationSchool[] }> {
+  return { data: basicEducationSnapshot as BasicEducationSchool[] };
+}
+
+export async function fetchHigherEducationInstitutions(): Promise<{ data: HigherEducationInstitution[] }> {
+  return { data: higherEducationSnapshot as HigherEducationInstitution[] };
 }
 
 export async function fetchBarangays(): Promise<{ data: Barangay[] }> {

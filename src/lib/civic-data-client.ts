@@ -1,5 +1,6 @@
 import type { Ordinance } from '../types/ordinance';
 import type { EmergencyFacility } from '../types/civic-data';
+import type { BasicEducationSchool, HigherEducationInstitution } from '../types/school';
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -58,4 +59,38 @@ function facility(value: unknown): value is EmergencyFacility {
 
 export function fetchEmergencyFacilities(signal?: AbortSignal) {
   return readJSON('emergency-facilities', facility, signal);
+}
+
+function nullableString(value: unknown): value is string | null {
+  return value === null || typeof value === 'string';
+}
+
+function basicEducationSchool(value: unknown): value is BasicEducationSchool {
+  if (!record(value)) return false;
+  const offers = value.offers;
+  return typeof value.id === 'string' && typeof value.name === 'string' &&
+    (value.sector === 'Public' || value.sector === 'Private') &&
+    nullableString(value.deped_school_id) && typeof value.levels_offered_raw === 'string' &&
+    nullableString(value.curricular_classification) &&
+    record(offers) && ['kindergarten', 'elementary', 'junior_high', 'senior_high'].every(key => typeof offers[key] === 'boolean') &&
+    nullableString(value.address) && nullableString(value.barangay) && nullableString(value.district) &&
+    nullableString(value.website) && nullableString(value.data_quality);
+}
+
+function higherEducationInstitution(value: unknown): value is HigherEducationInstitution {
+  if (!record(value)) return false;
+  return typeof value.id === 'string' && typeof value.name === 'string' &&
+    ['SUC', 'LUC', 'OGS', 'Private'].includes(value.institution_type as string) &&
+    typeof value.municipality === 'string' && nullableString(value.province_as_listed) &&
+    nullableString(value.website) &&
+    (value.contact_numbers === null || (Array.isArray(value.contact_numbers) && value.contact_numbers.every(item => typeof item === 'string'))) &&
+    nullableString(value.data_quality);
+}
+
+export function fetchBasicEducationSchools(signal?: AbortSignal) {
+  return readJSON('schools/basic-education', basicEducationSchool, signal);
+}
+
+export function fetchHigherEducationInstitutions(signal?: AbortSignal) {
+  return readJSON('schools/higher-education', higherEducationInstitution, signal);
 }
