@@ -1,7 +1,8 @@
 [
   {
     "id": "rix-24-non-agriculture",
-    "psgcCode": "090000000",
+    "psgcCode": "0900000000",
+    "psgcCorrespondenceCode": "090000000",
     "region": "Region IX (Zamboanga Peninsula)",
     "category": "private-sector",
     "sector": "Non-Agriculture",
@@ -35,16 +36,23 @@
     "publishedDate": "2025-12-16",
     "effectiveDate": "2026-06-01",
     "firstTrancheEffectiveDate": "2026-01-01",
-    "previousOrderNumber": "Wage Order No. RIX-23",
-    "previousEffectiveDate": "2024-12-12",
     "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2025/12/Wage-Order-No.-RIX-24.pdf",
-    "previousOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2024/11/Wage-Order-No.-RIX-23.pdf",
+    "previousOrders": [
+      {
+        "orderNumber": "Wage Order No. RIX-23",
+        "territory": "Region IX (Zamboanga Peninsula)",
+        "previousAmount": 414,
+        "effectiveDate": "2024-12-12",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2024/11/Wage-Order-No.-RIX-23.pdf"
+      }
+    ],
     "regionalSummaryUrl": "https://nwpc.dole.gov.ph/region-ix/",
     "retrievedDate": "2026-12-05"
   },
   {
     "id": "rix-24-agriculture",
-    "psgcCode": "090000000",
+    "psgcCode": "0900000000",
+    "psgcCorrespondenceCode": "090000000",
     "region": "Region IX (Zamboanga Peninsula)",
     "category": "private-sector",
     "sector": "Agriculture",
@@ -78,16 +86,23 @@
     "publishedDate": "2025-12-16",
     "effectiveDate": "2026-06-01",
     "firstTrancheEffectiveDate": "2026-01-01",
-    "previousOrderNumber": "Wage Order No. RIX-23",
-    "previousEffectiveDate": "2024-12-12",
     "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2025/12/Wage-Order-No.-RIX-24.pdf",
-    "previousOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2024/11/Wage-Order-No.-RIX-23.pdf",
+    "previousOrders": [
+      {
+        "orderNumber": "Wage Order No. RIX-23",
+        "territory": "Region IX (Zamboanga Peninsula)",
+        "previousAmount": 401,
+        "effectiveDate": "2024-12-12",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2024/11/Wage-Order-No.-RIX-23.pdf"
+      }
+    ],
     "regionalSummaryUrl": "https://nwpc.dole.gov.ph/region-ix/",
     "retrievedDate": "2026-12-05"
   },
   {
     "id": "rix-dw-06-chartered-cities",
-    "psgcCode": "090000000",
+    "psgcCode": "0900000000",
+    "psgcCorrespondenceCode": "090000000",
     "region": "Region IX (Zamboanga Peninsula)",
     "category": "domestic-workers",
     "sector": "Domestic Workers (Kasambahays)",
@@ -115,16 +130,23 @@
     "publishedDate": "2026-05-04",
     "effectiveDate": "2026-05-20",
     "firstTrancheEffectiveDate": null,
-    "previousOrderNumber": "Wage Order No. RIX-DW-05",
-    "previousEffectiveDate": "2025-04-03",
     "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2026/05/Wage-Order-No.-RIX-DW-06.pdf",
-    "previousOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2025/03/Wage-Order-No.-RIX-DW-05.pdf",
+    "previousOrders": [
+      {
+        "orderNumber": "Wage Order No. RIX-DW-05",
+        "territory": "Chartered Cities and First-Class Municipalities in Region IX (including Zamboanga City)",
+        "previousAmount": 5500,
+        "effectiveDate": "2025-04-03",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2025/03/Wage-Order-No.-RIX-DW-05.pdf"
+      }
+    ],
     "regionalSummaryUrl": "https://nwpc.dole.gov.ph/region-ix/",
     "retrievedDate": "2026-12-05"
   },
   {
     "id": "rix-dw-06-sulu-first-class",
-    "psgcCode": "090000000",
+    "psgcCode": "0900000000",
+    "psgcCorrespondenceCode": "090000000",
     "region": "Region IX (Zamboanga Peninsula)",
     "category": "domestic-workers",
     "sector": "Domestic Workers (Kasambahays)",
@@ -152,16 +174,23 @@
     "publishedDate": "2026-05-04",
     "effectiveDate": "2026-05-20",
     "firstTrancheEffectiveDate": null,
-    "previousOrderNumber": "Wage Order No. BARMM-DW-01",
-    "previousEffectiveDate": "2024-09-19",
     "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2026/05/Wage-Order-No.-RIX-DW-06.pdf",
-    "previousOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2025/03/Wage-Order-No.-RIX-DW-05.pdf",
+    "previousOrders": [
+      {
+        "orderNumber": "Wage Order No. BARMM-DW-01",
+        "territory": "First-Class Municipalities in Sulu Province (prior to transfer under Executive Order No. 91)",
+        "previousAmount": 5000,
+        "effectiveDate": "2024-09-19",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2024/09/WO-No.-BARMM-DW-01.pdf"
+      }
+    ],
     "regionalSummaryUrl": "https://nwpc.dole.gov.ph/region-ix/",
-    "retrievedDate": "2026-12-05"
+    "retrievedDate": "2026-12-07"
   },
   {
     "id": "rix-dw-06-other-municipalities",
-    "psgcCode": "090000000",
+    "psgcCode": "0900000000",
+    "psgcCorrespondenceCode": "090000000",
     "region": "Region IX (Zamboanga Peninsula)",
     "category": "domestic-workers",
     "sector": "Domestic Workers (Kasambahays)",
@@ -189,11 +218,24 @@
     "publishedDate": "2026-05-04",
     "effectiveDate": "2026-05-20",
     "firstTrancheEffectiveDate": null,
-    "previousOrderNumber": "Wage Order No. RIX-DW-05 / BARMM-DW-01",
-    "previousEffectiveDate": "2025-04-03",
     "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2026/05/Wage-Order-No.-RIX-DW-06.pdf",
-    "previousOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2025/03/Wage-Order-No.-RIX-DW-05.pdf",
+    "previousOrders": [
+      {
+        "orderNumber": "Wage Order No. RIX-DW-05",
+        "territory": "Other Municipalities in Region IX",
+        "previousAmount": 5000,
+        "effectiveDate": "2025-04-03",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2025/03/Wage-Order-No.-RIX-DW-05.pdf"
+      },
+      {
+        "orderNumber": "Wage Order No. BARMM-DW-01",
+        "territory": "Other Municipalities in Sulu Province (prior to transfer under Executive Order No. 91)",
+        "previousAmount": 5000,
+        "effectiveDate": "2024-09-19",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2024/09/WO-No.-BARMM-DW-01.pdf"
+      }
+    ],
     "regionalSummaryUrl": "https://nwpc.dole.gov.ph/region-ix/",
-    "retrievedDate": "2026-12-05"
+    "retrievedDate": "2026-12-07"
   }
 ]

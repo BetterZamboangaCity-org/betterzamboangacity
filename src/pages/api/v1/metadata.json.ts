@@ -65,7 +65,7 @@ export const GET: APIRoute = async () => {
         verification: 'Retained repository capture. Facility contacts and coordinates have not been re-verified against current primary sources.',
       },
       'minimum-wage': {
-        ...metadata('minimum-wage', minimumWageRates.data, '2026-12-05', minimumWageRaw),
+        ...metadata('minimum-wage', minimumWageRates.data, '2026-12-07', minimumWageRaw),
         source: {
           publisher: 'National Wages and Productivity Commission (NWPC) – DOLE / RTWPB IX',
           url: 'https://nwpc.dole.gov.ph/region-ix/',

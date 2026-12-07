@@ -1,5 +1,9 @@
 import minimumWageSnapshot from './minimum-wage.json';
-import type { MinimumWageRate } from '../types/civic-data';
+import type { MinimumWageRate, PreviousWageOrder } from '../types/civic-data';
+
+export interface PreviousWageOrderDisplay extends PreviousWageOrder {
+  effectiveDateLabel: string;
+}
 
 export interface WageOrderMeta {
   orderNumber: string;
@@ -20,10 +24,7 @@ export interface WageOrderMeta {
   retrievedDateLabel: string;
   officialOrderUrl: string;
   regionalSummaryUrl: string;
-  previousOrderNumber: string;
-  previousOrderEffectiveDate: string;
-  previousOrderEffectiveDateLabel: string;
-  previousOrderUrl: string;
+  previousOrders: PreviousWageOrderDisplay[];
   increaseSummary: string;
 }
 
@@ -41,13 +42,10 @@ export interface PrivateSectorRate {
   effectiveDateLabel: string;
   firstTrancheEffectiveDate: string;
   firstTrancheEffectiveDateLabel: string;
-  previousOrderNumber: string;
-  previousEffectiveDate: string;
-  previousEffectiveDateLabel: string;
+  previousOrders: PreviousWageOrderDisplay[];
   retrievedDate: string;
   retrievedDateLabel: string;
   officialOrderUrl: string;
-  previousOrderUrl: string;
 }
 
 export interface KasambahayRate {
@@ -63,12 +61,20 @@ export interface KasambahayRate {
   orderNumber: string;
   effectiveDate: string;
   effectiveDateLabel: string;
-  previousOrderNumber: string;
-  previousEffectiveDateLabel: string;
+  previousOrders: PreviousWageOrderDisplay[];
   retrievedDate: string;
   retrievedDateLabel: string;
   officialOrderUrl: string;
-  previousOrderUrl: string;
+}
+
+export interface JurisdictionPath {
+  id: 'kasambahay-dole' | 'private-dole' | 'private-nlrc';
+  audience: string;
+  venue: string;
+  legalBasis: string;
+  summary: string;
+  contactAnchor: string;
+  contactLabel: string;
 }
 
 export interface ComplaintStep {
@@ -141,6 +147,13 @@ function formatDateLabel(isoDate: string): string {
   return dateFormatter.format(new Date(`${isoDate}T00:00:00Z`));
 }
 
+function toPreviousOrders(orders: PreviousWageOrder[]): PreviousWageOrderDisplay[] {
+  return orders.map((order) => ({
+    ...order,
+    effectiveDateLabel: formatDateLabel(order.effectiveDate),
+  }));
+}
+
 const nonAgriRecord = requireRate('rix-24-non-agriculture');
 const agriRecord = requireRate('rix-24-agriculture');
 const charteredKasambahayRecord = requireRate('rix-dw-06-chartered-cities');
@@ -181,10 +194,7 @@ export const WAGE_ORDERS: {
     retrievedDateLabel: formatDateLabel(nonAgriRecord.retrievedDate),
     officialOrderUrl: nonAgriRecord.officialOrderUrl,
     regionalSummaryUrl: nonAgriRecord.regionalSummaryUrl,
-    previousOrderNumber: nonAgriRecord.previousOrderNumber,
-    previousOrderEffectiveDate: nonAgriRecord.previousEffectiveDate,
-    previousOrderEffectiveDateLabel: formatDateLabel(nonAgriRecord.previousEffectiveDate),
-    previousOrderUrl: nonAgriRecord.previousOrderUrl,
+    previousOrders: toPreviousOrders(nonAgriRecord.previousOrders),
     increaseSummary:
       'Total +₱50.00/day basic wage increase over Wage Order No. RIX-23, implemented in two ₱25.00 tranches (1 January 2026 and 1 June 2026).',
   },
@@ -202,14 +212,26 @@ export const WAGE_ORDERS: {
     publishedIn: 'Daily Zamboanga Times and Sibugay Express',
     effectiveDate: charteredKasambahayRecord.effectiveDate,
     effectiveDateLabel: formatDateLabel(charteredKasambahayRecord.effectiveDate),
-    retrievedDate: charteredKasambahayRecord.retrievedDate,
-    retrievedDateLabel: formatDateLabel(charteredKasambahayRecord.retrievedDate),
+    retrievedDate: suluKasambahayRecord.retrievedDate,
+    retrievedDateLabel: formatDateLabel(suluKasambahayRecord.retrievedDate),
     officialOrderUrl: charteredKasambahayRecord.officialOrderUrl,
     regionalSummaryUrl: charteredKasambahayRecord.regionalSummaryUrl,
-    previousOrderNumber: charteredKasambahayRecord.previousOrderNumber,
-    previousOrderEffectiveDate: charteredKasambahayRecord.previousEffectiveDate,
-    previousOrderEffectiveDateLabel: formatDateLabel(charteredKasambahayRecord.previousEffectiveDate),
-    previousOrderUrl: charteredKasambahayRecord.previousOrderUrl,
+    previousOrders: toPreviousOrders([
+      {
+        orderNumber: charteredKasambahayRecord.previousOrders[0].orderNumber,
+        territory: 'Region IX chartered cities (₱5,500.00/mo) and other Region IX municipalities (₱5,000.00/mo)',
+        previousAmount: charteredKasambahayRecord.previousOrders[0].previousAmount,
+        effectiveDate: charteredKasambahayRecord.previousOrders[0].effectiveDate,
+        officialOrderUrl: charteredKasambahayRecord.previousOrders[0].officialOrderUrl,
+      },
+      {
+        orderNumber: suluKasambahayRecord.previousOrders[0].orderNumber,
+        territory: 'Sulu Province (prior to transfer under Executive Order No. 91)',
+        previousAmount: suluKasambahayRecord.previousOrders[0].previousAmount,
+        effectiveDate: suluKasambahayRecord.previousOrders[0].effectiveDate,
+        officialOrderUrl: suluKasambahayRecord.previousOrders[0].officialOrderUrl,
+      },
+    ]),
     increaseSummary:
       '+₱500.00/month in chartered cities (including Zamboanga City), first-class municipalities, and other municipalities; +₱1,000.00/month in first-class municipalities of Sulu Province.',
   },
@@ -235,13 +257,10 @@ function toPrivateSectorRate(
     effectiveDateLabel: formatDateLabel(record.effectiveDate),
     firstTrancheEffectiveDate: firstTranche.effectiveDate,
     firstTrancheEffectiveDateLabel: formatDateLabel(firstTranche.effectiveDate),
-    previousOrderNumber: record.previousOrderNumber,
-    previousEffectiveDate: record.previousEffectiveDate,
-    previousEffectiveDateLabel: formatDateLabel(record.previousEffectiveDate),
+    previousOrders: toPreviousOrders(record.previousOrders),
     retrievedDate: record.retrievedDate,
     retrievedDateLabel: formatDateLabel(record.retrievedDate),
     officialOrderUrl: record.officialOrderUrl,
-    previousOrderUrl: record.previousOrderUrl,
   };
 }
 
@@ -249,7 +268,6 @@ function toKasambahayRate(
   id: 'chartered-cities' | 'sulu-first-class' | 'other-municipalities',
   record: MinimumWageRate,
   shortLabel: string,
-  previousEffectiveDateLabelOverride?: string,
 ): KasambahayRate {
   return {
     id,
@@ -264,13 +282,10 @@ function toKasambahayRate(
     orderNumber: record.orderNumber,
     effectiveDate: record.effectiveDate,
     effectiveDateLabel: formatDateLabel(record.effectiveDate),
-    previousOrderNumber: record.previousOrderNumber,
-    previousEffectiveDateLabel:
-      previousEffectiveDateLabelOverride ?? formatDateLabel(record.previousEffectiveDate),
+    previousOrders: toPreviousOrders(record.previousOrders),
     retrievedDate: record.retrievedDate,
     retrievedDateLabel: formatDateLabel(record.retrievedDate),
     officialOrderUrl: record.officialOrderUrl,
-    previousOrderUrl: record.previousOrderUrl,
   };
 }
 
@@ -282,12 +297,7 @@ export const PRIVATE_SECTOR_RATES: PrivateSectorRate[] = [
 export const KASAMBAHAY_RATES: KasambahayRate[] = [
   toKasambahayRate('chartered-cities', charteredKasambahayRecord, 'Domestic Worker / Kasambahay (Zamboanga City)'),
   toKasambahayRate('sulu-first-class', suluKasambahayRecord, 'First-Class Municipalities in Sulu Province'),
-  toKasambahayRate(
-    'other-municipalities',
-    otherKasambahayRecord,
-    'Other Municipalities (Region IX & Sulu)',
-    '3 April 2025 / 19 September 2024',
-  ),
+  toKasambahayRate('other-municipalities', otherKasambahayRecord, 'Other Municipalities (Region IX & Sulu)'),
 ];
 
 export const COMPLAINT_STEPS: ComplaintStep[] = [
@@ -323,9 +333,9 @@ export const COMPLAINT_STEPS: ComplaintStep[] = [
   },
   {
     number: 6,
-    title: 'Ask for a SEnA Referral if mediation fails.',
+    title: 'Follow the post-SEnA referral path if mediation fails.',
     detail:
-      'If no settlement is reached within 30 calendar days, request a SEnA Referral (Certificate of Non-Settlement) to elevate the case to the NLRC or DOLE enforcement unit.',
+      'If no settlement is reached within 30 calendar days, DOLE closes SEnA and routes the case by worker category and claim: kasambahay labor disputes stay with DOLE Regional Office IX for resolution (RA No. 10361 Sec. 37 and IRR Rule XI), private-sector simple money claims (₱5,000.00 or less without reinstatement) and workplace inspections stay with DOLE Regional Office IX, while illegal dismissal, reinstatement, damages, or private-sector money claims over ₱5,000.00 go to NLRC RAB IX.',
   },
 ];
 
@@ -337,15 +347,47 @@ export const DOCUMENTS_TO_PREPARE: string[] = [
   'Supporting records (if available): text messages, chat logs, emails, memos, or suspension or termination notices',
 ];
 
-export const NLRC_GUIDANCE = {
+export const POST_SENA_JURISDICTION: {
+  summary: string;
+  paths: JurisdictionPath[];
+  prescriptiveNote: string;
+} = {
   summary:
-    'Under Republic Act No. 10396, SEnA conciliation-mediation (up to 30 calendar days) is a mandatory first step before filing a formal labor arbitration case.',
-  points: [
-    'A case moves to NLRC Regional Arbitration Branch IX (RAB IX) after SEnA closes without a settlement and the SEADO issues a SEnA Referral (Certificate of Non-Settlement).',
-    'Typical NLRC cases include illegal dismissal, unfair labor practices, reinstatement claims, and unresolved money claims (unpaid minimum wages, overtime, holiday pay, and 13th-month pay) arising from employer-employee relations.',
-    'Active-workplace labor-standards inspections may remain with DOLE Regional Office IX; adversarial disputes and illegal-dismissal claims proceed to NLRC RAB IX.',
-    'Prescriptive period note: wage and money claims under the Labor Code generally prescribe within 3 years from when the cause of action accrued. Confirm deadlines directly with DOLE or legal counsel.',
+    'Under Republic Act No. 10396, SEnA conciliation-mediation (up to 30 calendar days) is the mandatory first step. If SEnA ends without a settlement, the next venue depends on whether you are a kasambahay or a private-sector worker and on the nature and amount of your claim.',
+  paths: [
+    {
+      id: 'kasambahay-dole',
+      audience: 'Domestic workers (kasambahays)',
+      venue: 'DOLE Regional Office IX / Field Office (does not go to NLRC)',
+      legalBasis: 'RA No. 10361, Section 37 & IRR Rule XI',
+      summary:
+        'All labor-related kasambahay disputes are filed with and resolved by the DOLE Regional or Field Office having jurisdiction over the household. When SEnA conciliation-mediation ends without settlement, DOLE Regional Office IX handles formal disposition and decision (appealable to the DOLE Secretary). Separate criminal or civil actions are filed with regular courts.',
+      contactAnchor: '#contact-dole-ro9',
+      contactLabel: 'View DOLE Regional Office IX contact details',
+    },
+    {
+      id: 'private-dole',
+      audience: 'Private-sector simple money claims & workplace inspections',
+      venue: 'DOLE Regional Office IX',
+      legalBasis: 'Labor Code Articles 128 & 129',
+      summary:
+        'Simple money claims of ₱5,000.00 or less per worker without a claim for reinstatement fall under the DOLE Regional Director (Art. 129). Active-workplace labor-standards inspections and compliance orders stay with DOLE Regional Office IX regardless of amount (Art. 128).',
+      contactAnchor: '#contact-dole-ro9',
+      contactLabel: 'View DOLE Regional Office IX contact details',
+    },
+    {
+      id: 'private-nlrc',
+      audience: 'Private-sector adversarial, reinstatement, or higher-value money claims',
+      venue: 'NLRC Regional Arbitration Branch IX (RAB IX)',
+      legalBasis: 'Labor Code Article 224 (formerly Art. 217)',
+      summary:
+        'After SEnA issues a Referral (Certificate of Non-Settlement), private-sector cases proceed to NLRC RAB IX only when they involve illegal dismissal, unfair labor practices, claims accompanied by reinstatement, damages, or monetary claims exceeding ₱5,000.00.',
+      contactAnchor: '#contact-nlrc-rab9',
+      contactLabel: 'View NLRC RAB IX Zamboanga City contact details',
+    },
   ],
+  prescriptiveNote:
+    'Prescriptive period note: wage and money claims under the Labor Code generally prescribe within 3 years from when the cause of action accrued. Confirm filing deadlines and venue directly with DOLE or legal counsel.',
 };
 
 export const OFFICIAL_CHANNELS: OfficialChannel[] = [
@@ -399,7 +441,7 @@ export const AGENCY_CONTACTS: AgencyContact[] = [
   {
     id: 'dole-ro9',
     name: 'DOLE Regional Office IX (Zamboanga Peninsula)',
-    role: 'Regional Labor Office & Enforcement',
+    role: 'Regional Labor Office, Enforcement & Kasambahay Dispute Resolution',
     verificationStatus: 'indexed-only',
     verificationBadge: 'Indexed official directory · Confirm before visiting',
     address: 'Cortez Building, Evangelista Street, Sta. Catalina, Zamboanga City',
@@ -437,7 +479,7 @@ export const AGENCY_CONTACTS: AgencyContact[] = [
   {
     id: 'nlrc-rab9',
     name: 'NLRC Regional Arbitration Branch IX (RAB IX)',
-    role: 'Formal Labor Cases After SEnA Referral',
+    role: 'Conditional Formal Arbitration (Private Sector After SEnA)',
     verificationStatus: 'indexed-only',
     verificationBadge: 'Indexed official directory · Confirm before visiting',
     address:
@@ -496,6 +538,38 @@ export const WAGE_SOURCES: WageSourceRecord[] = [
     period: 'Effective 3 April 2025',
     retrievedDateLabel: RETRIEVED_DATE_LABEL,
     accessNote: 'Direct PDF HTTP 200 verification.',
+  },
+  {
+    title: 'Wage Order No. BARMM-DW-01 (Previous Sulu Domestic Workers Order)',
+    publisher: 'BTWPB / MOLE-BARMM (via NWPC – DOLE)',
+    url: 'https://nwpc.dole.gov.ph/wp-content/uploads/2024/09/WO-No.-BARMM-DW-01.pdf',
+    period: 'Signed 19 Aug 2024; published 3 Sep 2024; effective 19 Sep 2024',
+    retrievedDateLabel: '7 December 2026',
+    accessNote: 'Direct PDF HTTP 200 verification.',
+  },
+  {
+    title: 'Republic Act No. 10361 (Batas Kasambahay), Section 37',
+    publisher: 'Supreme Court E-Library',
+    url: 'https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/51514',
+    period: 'Mechanism for Settlement of Disputes (DOLE Regional Office jurisdiction)',
+    retrievedDateLabel: '7 December 2026',
+    accessNote: 'Direct HTTP 200 verification.',
+  },
+  {
+    title: 'Implementing Rules and Regulations of RA No. 10361 (Rule XI, p. 18)',
+    publisher: 'DOLE / NWPC',
+    url: 'https://nwpc.dole.gov.ph/wp-content/uploads/2023/04/IRR-of-RA-10361-Batas-Kasambahay.pdf',
+    period: 'Post-SEnA dispute settlement and DOLE Regional Office disposition',
+    retrievedDateLabel: '7 December 2026',
+    accessNote: 'Direct PDF HTTP 200 verification.',
+  },
+  {
+    title: 'NWPC Frequently Asked Questions (Normal 8-Hour Working Day Basis)',
+    publisher: 'National Wages and Productivity Commission (NWPC) – DOLE',
+    url: 'https://nwpc.dole.gov.ph/faqs/',
+    period: 'Normal working hours (not exceeding 8 hours/day) and wage computation basis',
+    retrievedDateLabel: '7 December 2026',
+    accessNote: 'Direct HTTP 200 verification.',
   },
   {
     title: 'NWPC Connect With Us (National & RTWPB Directory)',

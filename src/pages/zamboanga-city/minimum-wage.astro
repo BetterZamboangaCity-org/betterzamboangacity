@@ -7,8 +7,8 @@ import {
   DOCUMENTS_TO_PREPARE,
   formatPhp,
   KASAMBAHAY_RATES,
-  NLRC_GUIDANCE,
   OFFICIAL_CHANNELS,
+  POST_SENA_JURISDICTION,
   PRIVATE_SECTOR_RATES,
   RETRIEVED_DATE_LABEL,
   WAGE_ORDERS,
@@ -16,8 +16,10 @@ import {
 } from '../../data/regional-wage';
 
 const privateOrder = WAGE_ORDERS.privateSector;
+const privatePrevOrder = privateOrder.previousOrders[0];
 const domesticOrder = WAGE_ORDERS.domesticWorkers;
 const zamboangaKasambahay = KASAMBAHAY_RATES.find((rate) => rate.appliesToZamboangaCity)!;
+const zamboangaKasambahayPrev = zamboangaKasambahay.previousOrders[0];
 
 const sectionNav = [
   { label: 'Daily minimum wage', href: '#wage-rates' },
@@ -77,7 +79,7 @@ const sectionNav = [
               Daily Minimum Wage in Zamboanga City
             </h2>
             <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">
-              {privateOrder.orderNumber}, issued by {privateOrder.issuingBoard}, sets the current daily minimum wage rates across {privateOrder.coverage}.
+              {privateOrder.orderNumber}, issued by {privateOrder.issuingBoard}, sets the current daily minimum wage rates (for a normal 8-hour working day) across {privateOrder.coverage}.
             </p>
           </div>
 
@@ -127,45 +129,48 @@ const sectionNav = [
 
       <!-- Zamboanga City Rate Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {PRIVATE_SECTOR_RATES.map((rate) => (
-          <article class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 shadow-2xs flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <h3 class="text-lg sm:text-xl font-black text-slate-900">
-                  {rate.sector}
-                </h3>
-                <span class="px-2.5 py-0.5 text-xs font-bold bg-blue-50 text-blue-900 border border-blue-200 rounded-[2px] shrink-0">
-                  {rate.orderNumber}
-                </span>
-              </div>
-              <p class="text-sm text-slate-700 leading-relaxed">
-                {rate.scopeNote}
-              </p>
-              <div class="p-4 bg-slate-50 border border-slate-200 rounded-[4px]">
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Current Daily Minimum Wage
+        {PRIVATE_SECTOR_RATES.map((rate) => {
+          const prevOrder = rate.previousOrders[0];
+          return (
+            <article class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 shadow-2xs flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="text-lg sm:text-xl font-black text-slate-900">
+                    {rate.sector}
+                  </h3>
+                  <span class="px-2.5 py-0.5 text-xs font-bold bg-blue-50 text-blue-900 border border-blue-200 rounded-[2px] shrink-0">
+                    {rate.orderNumber}
+                  </span>
                 </div>
-                <div class="text-3xl sm:text-4xl font-black font-mono text-slate-900 mt-1">
-                  {formatPhp(rate.currentAmount)} <span class="text-base font-bold font-sans text-slate-700">/ day</span>
-                </div>
-                <p class="text-xs text-slate-700 mt-2">
-                  Cites {rate.orderNumber} · Effective {rate.effectiveDateLabel} · Retrieved {rate.retrievedDateLabel}
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  {rate.scopeNote}
                 </p>
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-[4px]">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    Current Daily Minimum Wage (8-Hour Normal Day)
+                  </div>
+                  <div class="text-3xl sm:text-4xl font-black font-mono text-slate-900 mt-1">
+                    {formatPhp(rate.currentAmount)} <span class="text-base font-bold font-sans text-slate-700">/ day</span>
+                  </div>
+                  <p class="text-xs text-slate-700 mt-2">
+                    Cites {rate.orderNumber} · Effective {rate.effectiveDateLabel} · Retrieved {rate.retrievedDateLabel}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <div class="pt-3 border-t border-slate-200 text-xs text-slate-700 space-y-1">
-              <div>
-                <strong>1st tranche ({rate.firstTrancheEffectiveDateLabel}):</strong>{' '}
-                <span class="font-mono font-semibold text-slate-900">{formatPhp(rate.firstTrancheAmount)}</span> / day ({rate.orderNumber})
+              <div class="pt-3 border-t border-slate-200 text-xs text-slate-700 space-y-1">
+                <div>
+                  <strong>1st tranche ({rate.firstTrancheEffectiveDateLabel}):</strong>{' '}
+                  <span class="font-mono font-semibold text-slate-900">{formatPhp(rate.firstTrancheAmount)}</span> / day ({rate.orderNumber})
+                </div>
+                <div>
+                  <strong>Previous rate ({prevOrder.orderNumber}, eff. {prevOrder.effectiveDateLabel}):</strong>{' '}
+                  <span class="font-mono font-semibold text-slate-900">{formatPhp(prevOrder.previousAmount)}</span> / day
+                </div>
               </div>
-              <div>
-                <strong>Previous rate ({rate.previousOrderNumber}, eff. {rate.previousEffectiveDateLabel}):</strong>{' '}
-                <span class="font-mono font-semibold text-slate-900">{formatPhp(rate.previousAmount)}</span> / day
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
       <!-- Accessible Comparison Table -->
@@ -177,38 +182,41 @@ const sectionNav = [
           <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-800">
             <tr>
               <th scope="col" class="px-5 py-3">Sector &amp; Establishment Size</th>
-              <th scope="col" class="px-5 py-3">Previous Rate ({privateOrder.previousOrderNumber})</th>
+              <th scope="col" class="px-5 py-3">Previous Rate ({privatePrevOrder.orderNumber})</th>
               <th scope="col" class="px-5 py-3">1st Tranche (1 Jan 2026)</th>
               <th scope="col" class="px-5 py-3">Current Rate (1 Jun 2026)</th>
               <th scope="col" class="px-5 py-3">Citation &amp; Retrieval</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 text-slate-800">
-            {PRIVATE_SECTOR_RATES.map((rate) => (
-              <tr>
-                <th scope="row" class="px-5 py-4 font-bold text-slate-900 align-top">
-                  <div>{rate.sector}</div>
-                  <div class="text-xs font-normal text-slate-700 mt-0.5">{rate.scopeNote}</div>
-                </th>
-                <td class="px-5 py-4 font-mono whitespace-nowrap align-top">
-                  {formatPhp(rate.previousAmount)}
-                  <div class="text-xs font-sans text-slate-700">Eff. {rate.previousEffectiveDateLabel}</div>
-                </td>
-                <td class="px-5 py-4 font-mono whitespace-nowrap align-top">
-                  {formatPhp(rate.firstTrancheAmount)}
-                  <div class="text-xs font-sans text-slate-700">+₱25.00 increase</div>
-                </td>
-                <td class="px-5 py-4 font-mono font-bold text-slate-900 whitespace-nowrap align-top">
-                  {formatPhp(rate.currentAmount)}
-                  <div class="text-xs font-sans font-normal text-slate-700">+₱25.00 increase</div>
-                </td>
-                <td class="px-5 py-4 text-xs text-slate-700 align-top">
-                  <div>{rate.orderNumber}</div>
-                  <div>Effective {rate.effectiveDateLabel}</div>
-                  <div>Retrieved {rate.retrievedDateLabel}</div>
-                </td>
-              </tr>
-            ))}
+            {PRIVATE_SECTOR_RATES.map((rate) => {
+              const prevOrder = rate.previousOrders[0];
+              return (
+                <tr>
+                  <th scope="row" class="px-5 py-4 font-bold text-slate-900 align-top">
+                    <div>{rate.sector}</div>
+                    <div class="text-xs font-normal text-slate-700 mt-0.5">{rate.scopeNote}</div>
+                  </th>
+                  <td class="px-5 py-4 font-mono whitespace-nowrap align-top">
+                    {formatPhp(prevOrder.previousAmount)}
+                    <div class="text-xs font-sans text-slate-700">Eff. {prevOrder.effectiveDateLabel}</div>
+                  </td>
+                  <td class="px-5 py-4 font-mono whitespace-nowrap align-top">
+                    {formatPhp(rate.firstTrancheAmount)}
+                    <div class="text-xs font-sans text-slate-700">+₱25.00 increase</div>
+                  </td>
+                  <td class="px-5 py-4 font-mono font-bold text-slate-900 whitespace-nowrap align-top">
+                    {formatPhp(rate.currentAmount)}
+                    <div class="text-xs font-sans font-normal text-slate-700">+₱25.00 increase</div>
+                  </td>
+                  <td class="px-5 py-4 text-xs text-slate-700 align-top">
+                    <div>{rate.orderNumber}</div>
+                    <div>Effective {rate.effectiveDateLabel}</div>
+                    <div>Retrieved {rate.retrievedDateLabel}</div>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -216,14 +224,14 @@ const sectionNav = [
       <p class="text-xs sm:text-sm text-slate-700 bg-white border border-slate-200 rounded-[4px] p-4">
         <strong>Note on previous rates:</strong> {privateOrder.increaseSummary} Prior rates under{' '}
         <a
-          href={privateOrder.previousOrderUrl}
+          href={privatePrevOrder.officialOrderUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="text-blue-700 underline font-semibold hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
         >
-          {privateOrder.previousOrderNumber} (PDF)
+          {privatePrevOrder.orderNumber} (PDF)
         </a>{' '}
-        (effective {privateOrder.previousOrderEffectiveDateLabel}) were ₱414.00/day for Non-Agriculture and ₱401.00/day for Agriculture.
+        (effective {privatePrevOrder.effectiveDateLabel}) were ₱414.00/day for Non-Agriculture and ₱401.00/day for Agriculture.
       </p>
     </section>
 
@@ -271,7 +279,7 @@ const sectionNav = [
               {formatPhp(zamboangaKasambahay.currentAmount)}
             </div>
             <div class="text-xs font-bold text-slate-700">
-              per month (up from {formatPhp(zamboangaKasambahay.previousAmount)} under {zamboangaKasambahay.previousOrderNumber})
+              per month (up from {formatPhp(zamboangaKasambahay.previousAmount)} under {zamboangaKasambahayPrev.orderNumber})
             </div>
           </div>
         </div>
@@ -310,7 +318,10 @@ const sectionNav = [
           </thead>
           <tbody class="divide-y divide-slate-200 text-slate-800">
             {KASAMBAHAY_RATES.map((rate) => (
-              <tr class={rate.appliesToZamboangaCity ? 'bg-blue-50/30' : undefined}>
+              <tr
+                data-kasambahay-row={rate.id}
+                class={rate.appliesToZamboangaCity ? 'bg-blue-50/30' : undefined}
+              >
                 <th scope="row" class="px-5 py-4 font-bold text-slate-900 align-top">
                   <div class="flex flex-wrap items-center gap-2">
                     <span>{rate.areaClassification}</span>
@@ -322,9 +333,26 @@ const sectionNav = [
                   </div>
                   <div class="text-xs font-normal text-slate-700 mt-1">{rate.scopeNote}</div>
                 </th>
-                <td class="px-5 py-4 font-mono whitespace-nowrap align-top">
-                  {formatPhp(rate.previousAmount)}
-                  <div class="text-xs font-sans text-slate-700">{rate.previousOrderNumber}</div>
+                <td class="px-5 py-4 align-top min-w-[230px]">
+                  <ul class="space-y-2.5">
+                    {rate.previousOrders.map((prev) => (
+                      <li class="space-y-0.5">
+                        <div class="font-mono text-slate-900">{formatPhp(prev.previousAmount)}</div>
+                        <div class="text-xs font-sans">
+                          <a
+                            href={prev.officialOrderUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-blue-700 underline font-semibold hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+                          >
+                            {prev.orderNumber} (PDF)
+                          </a>{' '}
+                          <span class="text-slate-700">· Eff. {prev.effectiveDateLabel}</span>
+                        </div>
+                        <div class="text-xs font-sans text-slate-700 leading-snug">{prev.territory}</div>
+                      </li>
+                    ))}
+                  </ul>
                 </td>
                 <td class="px-5 py-4 font-mono whitespace-nowrap align-top">
                   +{formatPhp(rate.increaseAmount)}
@@ -343,18 +371,27 @@ const sectionNav = [
         </table>
       </div>
 
-      <p class="text-xs sm:text-sm text-slate-700 bg-white border border-slate-200 rounded-[4px] p-4">
-        <strong>Previous kasambahay order:</strong>{' '}
-        <a
-          href={domesticOrder.previousOrderUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-blue-700 underline font-semibold hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
-        >
-          {domesticOrder.previousOrderNumber} (PDF)
-        </a>{' '}
-        (effective {domesticOrder.previousOrderEffectiveDateLabel}) previously set the rate for chartered cities (including Zamboanga City) at ₱5,500.00/month and other municipalities at ₱5,000.00/month. {domesticOrder.increaseSummary}
-      </p>
+      <div class="text-xs sm:text-sm text-slate-700 bg-white border border-slate-200 rounded-[4px] p-4 space-y-1.5">
+        <div>
+          <strong>Previous kasambahay orders:</strong>{' '}
+          {domesticOrder.previousOrders.map((prev, index) => (
+            <>
+              {index > 0 && ' · '}
+              <a
+                href={prev.officialOrderUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-blue-700 underline font-semibold hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+              >
+                {prev.orderNumber} (PDF)
+              </a>{' '}
+              (effective {prev.effectiveDateLabel}: {prev.territory})
+            </>
+          ))}
+          .
+        </div>
+        <div>{domesticOrder.increaseSummary}</div>
+      </div>
     </section>
 
     <!-- Interactive Quick Pay Checker (#wage-checker) -->
@@ -415,27 +452,48 @@ const sectionNav = [
           </ul>
         </div>
 
-        <!-- When a Case Goes to NLRC -->
-        <div class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 shadow-2xs space-y-4">
+        <!-- Where an Unsettled Case Goes After SEnA (#post-sena-jurisdiction) -->
+        <div id="post-sena-jurisdiction" class="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 shadow-2xs space-y-4 scroll-mt-24">
           <h3 class="text-lg font-black text-slate-900">
-            When a case goes to NLRC
+            Where an unsettled case goes after SEnA
           </h3>
           <p class="text-sm text-slate-800 leading-relaxed">
-            {NLRC_GUIDANCE.summary}
+            {POST_SENA_JURISDICTION.summary}
           </p>
-          <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 leading-relaxed">
-            {NLRC_GUIDANCE.points.map((point) => (
-              <li>{point}</li>
+          <div class="space-y-3">
+            {POST_SENA_JURISDICTION.paths.map((path) => (
+              <article
+                data-jurisdiction-path={path.id}
+                class="p-4 bg-slate-50 border border-slate-200 rounded-[4px] space-y-2"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="text-sm sm:text-base font-bold text-slate-900">
+                    {path.audience}
+                  </h4>
+                  <span class="px-2 py-0.5 text-[11px] font-bold bg-blue-50 text-blue-900 border border-blue-200 rounded-[2px]">
+                    {path.legalBasis}
+                  </span>
+                </div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-900">
+                  Venue: {path.venue}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  {path.summary}
+                </p>
+                <div>
+                  <a
+                    href={path.contactAnchor}
+                    class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-700 underline hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+                  >
+                    {path.contactLabel}
+                  </a>
+                </div>
+              </article>
             ))}
-          </ul>
-          <div class="pt-2">
-            <a
-              href="#contact-nlrc-rab9"
-              class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 underline hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
-            >
-              View NLRC RAB IX Zamboanga City contact details
-            </a>
           </div>
+          <p class="text-xs text-slate-700 leading-relaxed border-t border-slate-200 pt-3">
+            {POST_SENA_JURISDICTION.prescriptiveNote}
+          </p>
         </div>
       </div>
     </section>
@@ -627,7 +685,7 @@ const sectionNav = [
           Sources, Provenance &amp; Verification Limits
         </h2>
         <p class="text-sm text-slate-700">
-          All official NWPC wage orders, RTWPB IX board details, and DOLE ARMS filing links on this page were checked on {RETRIEVED_DATE_LABEL}.
+          Primary NWPC/RTWPB IX wage orders, board details, and DOLE ARMS filing links were checked on {RETRIEVED_DATE_LABEL}, with BARMM-DW-01, Batas Kasambahay (RA No. 10361), and NWPC FAQ citations verified on 7 December 2026 (exact retrieval date shown per source below).
         </p>
       </div>
 

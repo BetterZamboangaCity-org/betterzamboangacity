@@ -18,6 +18,9 @@ try {
   assert.ok(Array.isArray(wageApiRows) && wageApiRows.length === 5, 'Minimum wage API returns 5 records');
   for (const row of wageApiRows) {
     assert.ok(row.id && row.orderNumber && row.effectiveDate && row.retrievedDate && row.officialOrderUrl);
+    assert.equal(row.psgcCode, '0900000000');
+    assert.equal(row.psgcCorrespondenceCode, '090000000');
+    assert.ok(Array.isArray(row.previousOrders) && row.previousOrders.length >= 1);
     assert.ok(typeof row.currentAmount === 'number' && row.currentAmount > 0);
   }
   const byId = new Map(wageApiRows.map((row) => [row.id, row]));
@@ -27,12 +30,21 @@ try {
   assert.equal(byId.get('rix-24-agriculture')?.appliesToZamboangaCity, true);
   assert.equal(byId.get('rix-dw-06-chartered-cities')?.currentAmount, 6000);
   assert.equal(byId.get('rix-dw-06-chartered-cities')?.appliesToZamboangaCity, true);
+  assert.equal(byId.get('rix-dw-06-sulu-first-class')?.previousOrders.length, 1);
+  assert.equal(byId.get('rix-dw-06-sulu-first-class')?.previousOrders[0].orderNumber, 'Wage Order No. BARMM-DW-01');
+  assert.equal(byId.get('rix-dw-06-sulu-first-class')?.previousOrders[0].effectiveDate, '2024-09-19');
+  assert.equal(
+    byId.get('rix-dw-06-sulu-first-class')?.previousOrders[0].officialOrderUrl,
+    'https://nwpc.dole.gov.ph/wp-content/uploads/2024/09/WO-No.-BARMM-DW-01.pdf',
+  );
+  assert.equal(byId.get('rix-dw-06-other-municipalities')?.previousOrders.length, 2);
 
   const metaApiRes = await fetch(`${baseURL}/api/v1/metadata.json`);
   assert.equal(metaApiRes.status, 200);
   const metaApi = await metaApiRes.json();
   assert.equal(metaApi.datasets?.['minimum-wage']?.url, '/api/v1/minimum-wage.json');
   assert.equal(metaApi.datasets?.['minimum-wage']?.recordCount, 5);
+  assert.equal(metaApi.datasets?.['minimum-wage']?.capturedAt, '2026-12-07');
 
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
@@ -74,13 +86,15 @@ try {
   assert.match(mainText, /This is not an official government website\./);
   await page.getByRole('heading', { name: /Zamboanga City Minimum Wage & Wage Complaints/ }).waitFor();
 
-  // 2. Provenance & Zamboanga City rates
+  // 2. Provenance, Zamboanga City rates, and distinct kasambahay predecessor citations
   for (const expected of [
     /Wage Order No\. RIX-24/,
     /RTWPB IX/,
     /1 June 2026/,
     /1 January 2026/,
     /5 December 2026/,
+    /7 December 2026/,
+    /normal 8-hour working day/,
     /₱464\.00/,
     /₱439\.00/,
     /₱414\.00/,
@@ -95,6 +109,8 @@ try {
     /₱5,500\.00/,
     /Wage Order No\. RIX-DW-05/,
     /3 April 2025/,
+    /Wage Order No\. BARMM-DW-01/,
+    /19 September 2024/,
   ]) {
     assert.match(mainText, expected, `Expected page text to match ${expected}`);
   }
@@ -104,22 +120,85 @@ try {
     'https://nwpc.dole.gov.ph/wp-content/uploads/2026/05/Wage-Order-No.-RIX-DW-06.pdf',
     'https://nwpc.dole.gov.ph/wp-content/uploads/2024/11/Wage-Order-No.-RIX-23.pdf',
     'https://nwpc.dole.gov.ph/wp-content/uploads/2025/03/Wage-Order-No.-RIX-DW-05.pdf',
+    'https://nwpc.dole.gov.ph/wp-content/uploads/2024/09/WO-No.-BARMM-DW-01.pdf',
     'https://nwpc.dole.gov.ph/region-ix/',
+    'https://nwpc.dole.gov.ph/faqs/',
+    'https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/51514',
+    'https://nwpc.dole.gov.ph/wp-content/uploads/2023/04/IRR-of-RA-10361-Batas-Kasambahay.pdf',
     'https://arms.dole.gov.ph/',
     '/api/v1/minimum-wage.json',
   ]) {
     assert.equal(await page.locator(`a[href="${href}"]`).count() > 0, true, `Missing link ${href}`);
   }
 
-  // 3. Complaint guidance: ordered steps, documents, NLRC escalation
-  const stepCount = await page.locator('#how-to-complain ol > li').count();
+  const suluRow = page.locator('tr[data-kasambahay-row="sulu-first-class"]');
+  const suluRowText = await suluRow.innerText();
+  assert.match(suluRowText, /Wage Order No\. BARMM-DW-01/);
+  assert.match(suluRowText, /19 September 2024/);
+  assert.equal(
+    await suluRow.locator('a[href="https://nwpc.dole.gov.ph/wp-content/uploads/2024/09/WO-No.-BARMM-DW-01.pdf"]').count(),
+    1,
+    'Sulu row links directly to BARMM-DW-01 PDF',
+  );
+  assert.equal(
+    await suluRow.locator('a[href*="Wage-Order-No.-RIX-DW-05.pdf"]').count(),
+    0,
+    'Sulu row must not link to RIX-DW-05 PDF',
+  );
+
+  const otherMunRow = page.locator('tr[data-kasambahay-row="other-municipalities"]');
+  const otherMunText = await otherMunRow.innerText();
+  assert.match(otherMunText, /Wage Order No\. RIX-DW-05/);
+  assert.match(otherMunText, /3 April 2025/);
+  assert.match(otherMunText, /Wage Order No\. BARMM-DW-01/);
+  assert.match(otherMunText, /19 September 2024/);
+  assert.equal(
+    await otherMunRow.locator('a[href="https://nwpc.dole.gov.ph/wp-content/uploads/2025/03/Wage-Order-No.-RIX-DW-05.pdf"]').count(),
+    1,
+  );
+  assert.equal(
+    await otherMunRow.locator('a[href="https://nwpc.dole.gov.ph/wp-content/uploads/2024/09/WO-No.-BARMM-DW-01.pdf"]').count(),
+    1,
+  );
+
+  // 3. Complaint guidance: ordered steps, documents, and worker/claim-specific post-SEnA jurisdiction
+  const stepItems = page.locator('#how-to-complain ol > li');
+  const stepCount = await stepItems.count();
   assert.ok(stepCount >= 6, `Expected at least 6 ordered SEnA steps, found ${stepCount}`);
+  const step6Text = await stepItems.nth(5).innerText();
+  assert.match(step6Text, /kasambahay.*DOLE Regional Office IX/i);
+  assert.match(step6Text, /RA No\. 10361 Sec\. 37/i);
+  assert.match(step6Text, /NLRC RAB IX/);
+
   assert.match(mainText, /payslips/i);
   assert.match(mainText, /Valid government-issued ID/);
   assert.match(mainText, /Employer details/);
   assert.match(mainText, /30 calendar days/);
-  assert.match(mainText, /SEnA Referral/);
-  assert.match(mainText, /NLRC Regional Arbitration Branch IX/);
+
+  const kasambahayPath = page.locator('[data-jurisdiction-path="kasambahay-dole"]');
+  const kasambahayPathText = await kasambahayPath.innerText();
+  assert.match(kasambahayPathText, /RA No\. 10361, Section 37 & IRR Rule XI/);
+  assert.match(kasambahayPathText, /DOLE Regional Office IX/);
+  assert.match(kasambahayPathText, /does not go to NLRC/);
+  assert.equal(await kasambahayPath.locator('a[href="#contact-dole-ro9"]').count(), 1);
+  assert.equal(await kasambahayPath.locator('a[href="#contact-nlrc-rab9"]').count(), 0);
+
+  const privateDolePath = page.locator('[data-jurisdiction-path="private-dole"]');
+  const privateDoleText = await privateDolePath.innerText();
+  assert.match(privateDoleText, /₱5,000\.00 or less/);
+  assert.match(privateDoleText, /without a claim for reinstatement/);
+  assert.match(privateDoleText, /Art\. 128/);
+  assert.match(privateDoleText, /Art\. 129/);
+  assert.equal(await privateDolePath.locator('a[href="#contact-dole-ro9"]').count(), 1);
+
+  const privateNlrcPath = page.locator('[data-jurisdiction-path="private-nlrc"]');
+  const privateNlrcText = await privateNlrcPath.innerText();
+  assert.match(privateNlrcText, /illegal dismissal/i);
+  assert.match(privateNlrcText, /reinstatement/i);
+  assert.match(privateNlrcText, /exceeding ₱5,000\.00/);
+  assert.match(privateNlrcText, /Article 224/);
+  assert.match(privateNlrcText, /NLRC Regional Arbitration Branch IX/);
+  assert.equal(await privateNlrcPath.locator('a[href="#contact-nlrc-rab9"]').count(), 1);
 
   // 4. Contact honesty & missing-data display
   assert.equal(await page.locator('a[href="tel:1530"]').count() > 0, true);
@@ -131,30 +210,94 @@ try {
   assert.match(mainText, /Missing — not confirmed in accessible DOLE directory\./);
   assert.match(mainText, /Missing — not listed on the NWPC Region IX page\./);
 
-  // 5. Interactive WageRateChecker via keyboard & pointer
+  // 5. Interactive WageRateChecker via keyboard & pointer (hours basis, known zero, invalid inputs, prorating, overtime)
   const checker = page.locator('#wage-checker');
-  const payInput = checker.locator('input[type="number"]');
+  const hoursInput = checker.getByLabel(/Hours worked for that daily pay/);
+  const payInput = checker.getByLabel(/Enter your basic .*pay received/);
   const statusBox = checker.getByRole('status');
 
-  await payInput.fill('400');
-  assert.match(await statusBox.innerText(), /Below minimum wage by ₱64\.00 per day/);
+  assert.equal(await hoursInput.inputValue(), '8');
+  assert.match(await statusBox.innerText(), /normal 8-hour working day/);
+  assert.match(await statusBox.innerText(), /blank input is not compared/);
+
+  // Negative & non-numeric pay rejection
+  await payInput.fill('-50');
+  assert.match(await statusBox.innerText(), /Enter ₱0\.00 or a positive pay amount\./);
+  assert.equal(await statusBox.getByRole('link', { name: 'See how to file a DOLE SEnA complaint' }).count(), 0);
+
+  await payInput.fill('abc');
+  assert.match(await statusBox.innerText(), /Enter ₱0\.00 or a positive pay amount\./);
+  assert.equal(await statusBox.getByRole('link', { name: 'See how to file a DOLE SEnA complaint' }).count(), 0);
+
+  // Known zero pay (unpaid work)
+  await payInput.fill('0');
+  assert.match(await statusBox.innerText(), /Unpaid work \(₱0\.00 received\): below minimum wage by ₱464\.00 per day/);
   assert.match(await statusBox.innerText(), /Wage Order No\. RIX-24 · Effective 1 June 2026 · Retrieved 5 December 2026/);
   assert.equal(await statusBox.getByRole('link', { name: 'See how to file a DOLE SEnA complaint' }).getAttribute('href'), '#how-to-complain');
 
+  // Positive shortfall (8-hour day) + contrast check in active alert state
+  await payInput.fill('400');
+  assert.match(await statusBox.innerText(), /Below minimum wage by ₱64\.00 per day/);
+  assert.match(await statusBox.innerText(), /normal 8-hour working day/);
+  assert.match(await statusBox.innerText(), /Wage Order No\. RIX-24 · Effective 1 June 2026 · Retrieved 5 December 2026/);
+  assert.equal(await statusBox.getByRole('link', { name: 'See how to file a DOLE SEnA complaint' }).getAttribute('href'), '#how-to-complain');
+  const shortfallContrast = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+  assert.deepEqual(
+    shortfallContrast.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })),
+    [],
+    'Shortfall state must pass color-contrast',
+  );
+
+  // Part-time prorated hours (4 hours => ₱232.00)
+  await hoursInput.fill('4');
+  await payInput.fill('232');
+  assert.match(await statusBox.innerText(), /Matches the prorated minimum wage \(₱232\.00 for 4 hours\)/);
+
+  await payInput.fill('200');
+  assert.match(await statusBox.innerText(), /Below prorated minimum wage by ₱32\.00 for 4 hours/);
+  assert.equal(await statusBox.getByRole('link', { name: 'See how to file a DOLE SEnA complaint' }).getAttribute('href'), '#how-to-complain');
+
+  await payInput.fill('0');
+  assert.match(await statusBox.innerText(), /Unpaid work \(₱0\.00 received\): below prorated minimum wage by ₱232\.00 for 4 hours/);
+  assert.equal(await statusBox.getByRole('link', { name: 'See how to file a DOLE SEnA complaint' }).getAttribute('href'), '#how-to-complain');
+
+  // Overtime hours (> 8 hours) + contrast check in amber warning state
+  await hoursInput.fill('10');
+  await payInput.fill('464');
+  assert.match(await statusBox.innerText(), /Meets the 8-hour basic daily minimum \(₱464\.00\), but overtime pay is still required/);
+  assert.equal(await statusBox.getByRole('link', { name: 'See how to file a DOLE SEnA complaint' }).getAttribute('href'), '#how-to-complain');
+  const overtimeContrast = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+  assert.deepEqual(
+    overtimeContrast.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })),
+    [],
+    'Overtime warning state must pass color-contrast',
+  );
+
+  // Invalid hours validation
+  for (const invalidHour of ['0', '-2', 'abc']) {
+    await hoursInput.fill(invalidHour);
+    assert.match(await statusBox.innerText(), /Enter valid hours worked \(more than 0 and up to 24 hours\)\./);
+  }
+
+  // Restore 8 hours, switch to Agriculture via keyboard
+  await hoursInput.fill('8');
   const firstRadio = checker.locator('input[type="radio"]').first();
   await firstRadio.focus();
   await page.keyboard.press('ArrowDown');
   await payInput.fill('451');
   assert.match(await statusBox.innerText(), /Matches the statutory minimum wage \(₱451\.00 per day\)/);
 
+  // Switch to Kasambahay via keyboard (hours input not shown for monthly rate)
   await checker.locator('input[type="radio"]').nth(1).focus();
   await page.keyboard.press('ArrowDown');
+  assert.equal(await hoursInput.count(), 0, 'Monthly kasambahay selection hides daily hours input');
   await payInput.fill('5000');
   assert.match(await statusBox.innerText(), /Below minimum wage by ₱1,000\.00 per month/);
   assert.match(await statusBox.innerText(), /Wage Order No\. RIX-DW-06 · Effective 20 May 2026 · Retrieved 5 December 2026/);
 
   await payInput.fill('0');
-  assert.match(await statusBox.innerText(), /Enter a pay amount greater than ₱0\.00\./);
+  assert.match(await statusBox.innerText(), /Unpaid work \(₱0\.00 received\): below minimum wage by ₱6,000\.00 per month/);
+  assert.equal(await statusBox.getByRole('link', { name: 'See how to file a DOLE SEnA complaint' }).getAttribute('href'), '#how-to-complain');
 
   await checker.getByRole('button', { name: 'Clear', exact: true }).click();
   await firstRadio.check();

@@ -53,9 +53,18 @@ export interface WageTranche {
   wageAmount: number;
 }
 
+export interface PreviousWageOrder {
+  orderNumber: string;
+  territory: string;
+  previousAmount: number;
+  effectiveDate: string;
+  officialOrderUrl: string;
+}
+
 export interface MinimumWageRate {
   id: string;
   psgcCode: string;
+  psgcCorrespondenceCode: string;
   region: string;
   category: 'private-sector' | 'domestic-workers';
   sector: string;
@@ -76,10 +85,8 @@ export interface MinimumWageRate {
   publishedDate: string;
   effectiveDate: string;
   firstTrancheEffectiveDate: string | null;
-  previousOrderNumber: string;
-  previousEffectiveDate: string;
   officialOrderUrl: string;
-  previousOrderUrl: string;
+  previousOrders: PreviousWageOrder[];
   regionalSummaryUrl: string;
   retrievedDate: string;
 }
