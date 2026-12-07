@@ -31,6 +31,10 @@ export const GET: APIRoute = async () => {
   return civicJsonResponse({
     apiVersion: 'v1',
     datasets: {
+      ordinances: {
+        ...metadata('ordinances', ordinances.data, ordinanceSource.capturedFrom, ordinanceRaw),
+        source: ordinanceSource.sourcePublisher,
+      },
       'regulatory-ordinances': {
         ...metadata('ordinances/regulatory', ordinances.data, ordinanceSource.capturedFrom, ordinanceRaw),
         source: ordinanceSource.sourcePublisher,

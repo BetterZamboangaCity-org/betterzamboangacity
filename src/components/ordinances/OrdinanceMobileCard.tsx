@@ -60,6 +60,22 @@ export const OrdinanceMobileCard: React.FC<Props> = ({
                 {enactedDate && <div><span className="font-bold text-slate-700">Enacted:</span> {enactedDate}</div>}
                 {approvedDate && <div><span className="font-bold text-slate-700">Approved:</span> {approvedDate}</div>}
                 {!enactedDate && !approvedDate && <div><span className="font-bold text-slate-700">Year:</span> {String(ord.ordinance_year || '')}</div>}
+                <div
+                  className={`font-bold ${
+                    ord.active_status === 'Repealed'
+                      ? 'text-rose-800'
+                      : ord.active_status === 'Amended'
+                        ? 'text-amber-900'
+                        : ord.active_status
+                          ? 'text-emerald-800'
+                          : 'text-slate-600'
+                  }`}
+                >
+                  {ord.active_status || 'Status unverified'}
+                </div>
+                {isCityWebsite && !ord.pdf_url && (
+                  <div className="font-semibold text-slate-600">PDF unavailable</div>
+                )}
               </div>
             </div>
 

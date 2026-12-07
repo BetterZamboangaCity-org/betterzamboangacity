@@ -64,11 +64,19 @@ export const OrdinancePreviewModal: React.FC<Props> = ({
                 Year {String(ordinance.ordinance_year)}
               </span>
             )}
-            {ordinance.active_status && (
-              <span className="bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-md text-xs font-bold">
-                {ordinance.active_status}
-              </span>
-            )}
+            <span
+              className={`px-2 py-0.5 rounded-md text-xs font-bold border ${
+                ordinance.active_status === 'Repealed'
+                  ? 'bg-rose-100 text-rose-800 border-rose-300'
+                  : ordinance.active_status === 'Amended'
+                    ? 'bg-amber-100 text-amber-900 border-amber-300'
+                    : ordinance.active_status
+                      ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                      : 'bg-slate-200/80 text-slate-700 border-slate-300'
+              }`}
+            >
+              {ordinance.active_status || 'Status unverified'}
+            </span>
           </div>
 
           {/* Modal Title */}
@@ -135,7 +143,9 @@ export const OrdinancePreviewModal: React.FC<Props> = ({
           <div className="bg-sky-50/70 border border-sky-200/80 rounded-xl p-4 text-center space-y-2.5 shadow-xs">
             <p className="text-slate-700 text-xs font-medium">
               {isCityWebsite
-                ? <>Access the official PDF document from the <strong>Zamboanga City Website</strong>:</>
+                ? (ordinance.pdf_url
+                    ? <>Access the official PDF document from the <strong>Zamboanga City Website</strong>:</>
+                    : <>No official PDF is published for this record. View the source inventory on the <strong>Zamboanga City Website</strong>:</>)
                 : <>Access official PDF gazette documents, full text, and search on <strong>Ley De Zamboanga</strong>:</>}
             </p>
             <a
@@ -144,7 +154,7 @@ export const OrdinancePreviewModal: React.FC<Props> = ({
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0032A0] hover:bg-[#002680] active:bg-[#001c60] text-white font-extrabold text-xs rounded-xl shadow-md transition-all border border-blue-900"
             >
-              <span>{isCityWebsite ? (ordinance.pdf_url ? 'Open Official Ordinance PDF' : 'View City Ordinance Inventory') : 'Open Full Ordinance on Ley De Zamboanga'}</span>
+              <span>{isCityWebsite ? (ordinance.pdf_url ? 'Open Official Ordinance PDF' : 'View Source Page') : 'Open Full Ordinance on Ley De Zamboanga'}</span>
               <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>

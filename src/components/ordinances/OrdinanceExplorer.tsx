@@ -31,6 +31,28 @@ function cleanOrdinanceNum(numStr: string): string {
   return numStr.replace(/^Ordinance\s*(?:No\.?)?\s*/i, '').trim();
 }
 
+function parseOrdinanceSortKey(numStr: string): [number, number, string] {
+  const cleaned = cleanOrdinanceNum(numStr);
+  const seriesSeq = cleaned.match(/^(\d{2,4})-(\d+)/);
+  if (seriesSeq) {
+    let series = parseInt(seriesSeq[1], 10);
+    if (seriesSeq[1].length === 2) {
+      series = series >= 50 ? 1900 + series : 2000 + series;
+    }
+    return [series, parseInt(seriesSeq[2], 10), cleaned];
+  }
+  const single = cleaned.match(/^(\d+)/);
+  return [0, single ? parseInt(single[1], 10) : 0, cleaned];
+}
+
+function compareOrdinanceNumberAsc(a: Ordinance, b: Ordinance): number {
+  const [serA, seqA, rawA] = parseOrdinanceSortKey(a.ordinance_number);
+  const [serB, seqB, rawB] = parseOrdinanceSortKey(b.ordinance_number);
+  if (serA !== serB) return serA - serB;
+  if (seqA !== seqB) return seqA - seqB;
+  return rawA.localeCompare(rawB, undefined, { numeric: true });
+}
+
 // Format string into formal Title Case
 function toFormalTitleCase(str: string): string {
   if (!str) return '';
@@ -219,22 +241,20 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
   // Sort ordinances
   const sortedOrdinances = useMemo(() => {
     return [...filteredOrdinances].sort((a, b) => {
-      const numA = parseInt(cleanOrdinanceNum(a.ordinance_number), 10) || 0;
-      const numB = parseInt(cleanOrdinanceNum(b.ordinance_number), 10) || 0;
       const yearA = parseInt(String(a.ordinance_year || 0), 10);
       const yearB = parseInt(String(b.ordinance_year || 0), 10);
 
       switch (sortBy) {
         case 'number-desc':
-          return numB - numA;
+          return compareOrdinanceNumberAsc(b, a);
         case 'number-asc':
-          return numA - numB;
+          return compareOrdinanceNumberAsc(a, b);
         case 'year-desc':
-          return yearB - yearA;
+          return (yearB - yearA) || compareOrdinanceNumberAsc(b, a);
         case 'year-asc':
-          return yearA - yearB;
+          return (yearA - yearB) || compareOrdinanceNumberAsc(a, b);
         default:
-          return numB - numA;
+          return compareOrdinanceNumberAsc(b, a);
       }
     });
   }, [filteredOrdinances, sortBy]);
@@ -496,6 +516,7 @@ export const OrdinanceExplorer: React.FC<Props> = ({ initialCategory = 'all' }) 
             setSearchQuery={setSearchQuery}
             setSelectedCategory={setSelectedCategory}
             setSelectedYear={setSelectedYear}
+            isCityWebsite={isCityWebsite}
           />
 
         </div>

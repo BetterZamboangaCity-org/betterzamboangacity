@@ -20,6 +20,7 @@ async function asset(name) {
 const metadata = JSON.parse(await asset('metadata'));
 assert.equal(metadata.apiVersion, 'v1');
 const datasets = [
+  ['ordinances', 'ordinances', 'ordinances', 862],
   ['regulatory-ordinances', 'ordinances/regulatory', 'ordinances', 862],
   ['revenue-ordinances', 'ordinances/revenue', 'revenue-ordinances', 272],
   ['appropriation-ordinances', 'ordinances/appropriation', 'appropriation-ordinances', 70],
@@ -39,7 +40,7 @@ for (const [key, assetPath, sourceFile, count] of datasets) {
   const source = await readFile(`src/data/${sourceFile}.json`);
   assert.equal(info.sourceRevision, `sha256:${createHash('sha256').update(source).digest('hex')}`, 'Source revision identifies raw file bytes');
   assert.ok(Number.isFinite(Date.parse(info.capturedAt)), 'Capture date is source metadata');
-  if (key === 'regulatory-ordinances') {
+  if (key === 'ordinances' || key === 'regulatory-ordinances') {
     assert.equal(new Set(records.map(record => record.id)).size, count);
     for (const record of records) assert.equal(canonicalHash(record), parity.ordinances.normalizedById[record.id], `Public legacy parity: ${record.id}`);
   } else if (key === 'revenue-ordinances' || key === 'appropriation-ordinances') {
