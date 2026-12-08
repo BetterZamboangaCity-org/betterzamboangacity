@@ -34,7 +34,8 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     descriptions.add(description);
     routes.push(route);
   }
-  assert.ok(routes.includes('/') && routes.includes('/services'));
+  assert.ok(routes.includes('/'));
+  assert.ok(!routes.includes('/services'), 'The service directory renders on request');
   const image = await readFile(path.join(output, 'images/og-image.png'));
   assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
   assert.equal(image.readUInt32BE(16), 1200);
@@ -45,9 +46,15 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
 
   const sitemap = await readFile(path.join(output, 'sitemap.xml'), 'utf8');
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => decode(url));
-  assert.deepEqual(locations.sort(), [...routes, '/government/barangays'].map((route) => origin + route).sort());
+  const { profiles } = JSON.parse(await readFile(new URL('./fixtures/barangay-profiles.json', import.meta.url), 'utf8'));
+  const profileSlugs = profiles.map(({ slug }) => slug).sort();
+  const publicBarangays = JSON.parse(await readFile(path.join(output, 'api/v1/barangays.json'), 'utf8'));
+  assert.equal(profileSlugs.length, 98);
+  assert.deepEqual(publicBarangays.map(({ slug }) => slug).sort(), profileSlugs);
+  const profileRoutes = profileSlugs.map((slug) => `/government/barangays?slug=${slug}`);
+  const sitemapRoutes = [...routes, '/government/barangays', '/services', ...profileRoutes];
+  assert.deepEqual(locations.sort(), sitemapRoutes.map((route) => origin + route).sort());
   assert.equal(new Set(locations).size, locations.length);
-  assert.ok(locations.every((url) => !new URL(url).search && !new URL(url).hash));
   const robots = await readFile(path.join(output, 'robots.txt'), 'utf8');
   assert.match(robots, /^User-agent: \*/m);
   assert.match(robots, /^Allow: \/$/m);

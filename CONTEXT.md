@@ -19,7 +19,7 @@ Better Zamboanga City is an independent, volunteer-maintained civic-information 
 
 - [package.json](package.json) defines the runtime and scripts. Node **>=22.23.4** and npm **>=9.6.5** are required. [package-lock.json](package-lock.json) pins npm dependencies.
 - [astro.config.mjs](astro.config.mjs) configures Astro, React islands, Tailwind CSS through Vite, the public site origin, and the Vercel adapter.
-- `src/pages/` defines routes. Most pages are prerendered. [government/barangays.astro](src/pages/government/barangays.astro) uses request rendering and the `slug` query parameter for detail pages.
+- `src/pages/` defines routes. Most pages are prerendered. [government/barangays.astro](src/pages/government/barangays.astro) uses request rendering and the `slug` query parameter for detail pages. The [service directory](src/pages/services/index.astro) uses request rendering to apply URL filters to the initial results. Individual service pages are prerendered.
 - [Layout.astro](src/layouts/Layout.astro) owns shared metadata, `ClientRouter`, analytics, header/footer, and the `main#main-content` landmark. Check both first load and client navigation when changing shared behavior.
 - `src/components/` contains Astro components and React islands. [ServicesDirectory.tsx](src/components/services/ServicesDirectory.tsx) contains the service catalog and filters. [ServiceSearch.tsx](src/components/ServiceSearch.tsx) handles the shared search entry.
 - [global.css](src/styles/global.css) holds shared styles. Tailwind is configured through the Vite plugin; inspect that configuration before relying on the older `tailwind.config.mjs` file.

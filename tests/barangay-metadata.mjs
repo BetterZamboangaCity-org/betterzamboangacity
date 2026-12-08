@@ -4,6 +4,8 @@ import { pathToFileURL } from 'node:url';
 import { attributes, checkMetadata } from './metadata.mjs';
 
 const canonical = 'https://www.betterzamboangacity.org/government/barangays';
+const liveFeedOrigins = ['https://api.open-meteo.com', 'https://open.er-api.com'];
+const originalFetch = globalThis.fetch;
 let close = async () => {};
 let render;
 try {
@@ -28,6 +30,11 @@ try {
     const { default: handler } = await import(pathToFileURL(`${process.cwd()}/${directory}/${config.handler}`));
     render = (request) => handler.fetch(request);
   }
+  globalThis.fetch = async (input, init) => {
+    const url = input instanceof Request ? input.url : String(input);
+    if (liveFeedOrigins.includes(new URL(url).origin)) return new Response(null, { status: 503 });
+    return originalFetch(input, init);
+  };
   for (const query of ['?slug=not-a-barangay', '?slug=', '?slug=%3Cscript%3E']) {
     const response = await render(new Request(`https://preview.example/government/barangays${query}`));
     assert.equal(response.status, 404, `${query}: missing record must return 404`);
@@ -51,13 +58,21 @@ try {
     assert.match(html, new RegExp(`<h1[^>]*>\\s*Barangay ${name}\\s*</h1>`));
     assert.equal(attributes(html, 'meta', 'name', 'robots').length, 0);
   }
+  const { profiles } = JSON.parse(await readFile(new URL('./fixtures/barangay-profiles.json', import.meta.url), 'utf8'));
+  for (const { slug } of profiles) {
+    const path = `/government/barangays?slug=${slug}`;
+    const response = await render(new Request(`https://preview.example${path}`));
+    assert.equal(response.status, 200, `${path}: profile must return 200`);
+    checkMetadata(await response.text(), `${canonical}?slug=${slug}`);
+  }
   const response = await render(new Request('https://preview.example/government/barangays?search=ayala&utm_source=test'));
   assert.equal(response.status, 200);
   const html = await response.text();
   checkMetadata(html, canonical);
   assert.match(html, /<title>Barangay Directory \| Better Zamboanga City<\/title>/);
   assert.equal(attributes(html, 'meta', 'name', 'robots').length, 0);
-  console.log(`PASS: ${process.argv.includes('--source') ? 'source' : 'built handler'} barangay metadata for directory, two records, missing records, duplicate slug, tracking, filters, and trailing slash`);
+  console.log(`PASS: ${process.argv.includes('--source') ? 'source' : 'built handler'} metadata for the barangay directory, ${profiles.length} profiles, missing records, duplicate slug, tracking, filters, and trailing slash`);
 } finally {
+  globalThis.fetch = originalFetch;
   await close();
 }

@@ -13,6 +13,7 @@ interface Props {
   canonicalURL?: string;
   noindex?: boolean;
   showTopBar?: boolean;
+  fetchTopBarDataOnServer?: boolean;
   showHeader?: boolean;
   showFooter?: boolean;
   mainClass?: string;
@@ -25,6 +26,7 @@ const {
   canonicalURL = Astro.url.pathname,
   noindex = false,
   showTopBar = true,
+  fetchTopBarDataOnServer = true,
   showHeader = true,
   showFooter = true,
   mainClass = 'grow flex flex-col focus:outline-none',
@@ -80,7 +82,7 @@ const socialImage = new URL(image, Astro.site).href;
       Skip to main content
     </a>
 
-    {showTopBar && <TopBar />}
+    {showTopBar && <TopBar fetchLiveInfoOnServer={fetchTopBarDataOnServer} />}
     {showHeader && <Header />}
 
     <main id="main-content" class={mainClass} tabindex="-1">

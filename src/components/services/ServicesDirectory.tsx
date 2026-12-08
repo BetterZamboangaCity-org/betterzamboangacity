@@ -15,9 +15,15 @@ const lifeEvents = [
 
 const normalizeCategory = (value: string) => value.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
 
-export const ServicesDirectory: React.FC<{ services: ServiceSummary[] }> = ({ services }) => {
-  const [search, setSearch] = useState('');
-  const [categoryQuery, setCategoryQuery] = useState('');
+interface Props {
+  services: ServiceSummary[];
+  initialSearch: string;
+  initialCategoryQuery: string;
+}
+
+export const ServicesDirectory: React.FC<Props> = ({ services, initialSearch, initialCategoryQuery }) => {
+  const [search, setSearch] = useState(initialSearch);
+  const [categoryQuery, setCategoryQuery] = useState(initialCategoryQuery);
   const searchInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const readLocation = () => {
