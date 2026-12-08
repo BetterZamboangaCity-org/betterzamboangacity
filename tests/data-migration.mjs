@@ -134,7 +134,9 @@ try {
   await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
   await page.screenshot({ path: `${evidence}/data-unavailable-desktop.png`, fullPage: true });
   await page.goto(`${base}/`, { waitUntil: 'domcontentloaded' });
-  await page.getByText('862 City Ordinances', { exact: true }).waitFor({ timeout: 8000 });
+  const ordinanceStat = page.getByRole('region', { name: 'City at a Glance' }).locator('dl > div')
+    .filter({ has: page.getByText('Indexed ordinances', { exact: true }) });
+  await ordinanceStat.getByText('862', { exact: true }).waitFor();
   await page.goto(`${base}/government/barangays`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !document.querySelector('astro-island[client="load"][ssr]'));
   await page.getByText(/of 98 barangays/).waitFor();

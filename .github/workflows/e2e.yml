@@ -43,6 +43,8 @@ jobs:
           node tests/service-coverage.mjs
       - name: Start test server
         id: server
+        env:
+          NODE_OPTIONS: --import=${{ github.workspace }}/tests/fixtures/unavailable-info-feeds.mjs
         run: |
           mkdir -p test-results
           npm run astro -- dev --background --host 127.0.0.1 --port 4321
