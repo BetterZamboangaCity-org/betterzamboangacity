@@ -23,6 +23,8 @@ const screenshot = async (page, name) => {
   await page.screenshot({
     path: `${evidence}/${name}.png`,
     animations: 'disabled',
+    // Caret hiding writes an inline style while React may still be hydrating.
+    caret: 'initial',
     style: 'astro-dev-toolbar { display: none !important; }',
   });
 };
@@ -236,6 +238,7 @@ try {
     await cityFactsPage.goto(baseURL);
     await cityFactsPage.getByRole('region', { name: 'City at a Glance' }).screenshot({
       path: `${evidence}/home-city-facts.png`,
+      caret: 'initial',
       style: 'astro-dev-toolbar { display: none !important; }',
     });
     await cityFactsPage.close();

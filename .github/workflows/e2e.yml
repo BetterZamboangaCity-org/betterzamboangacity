@@ -62,6 +62,8 @@ jobs:
         run: npm run test:e2e 2>&1 | tee test-results/e2e.log
       - name: Firefox and WebKit journeys
         env:
+          # Firefox requires a home directory owned by the container user.
+          HOME: /root
           BASE_URL: http://127.0.0.1:4321
           TEST_BASE_URL: http://127.0.0.1:4321
         run: |
