@@ -22,6 +22,16 @@ export interface SchoolOffers {
   senior_high: boolean;
 }
 
+// Per-record source attribution so each exported row is independently citable,
+// not only the dataset-level manifest. See src/data/schools.manifest.json.
+export interface SchoolSource {
+  dataset: string;
+  publisher: string;
+  name: string;
+  url: string;
+  retrievedAt: string;
+}
+
 export interface BasicEducationSchool {
   id: string;
   name: string;
@@ -35,6 +45,7 @@ export interface BasicEducationSchool {
   district: string | null;
   website: string | null;
   data_quality: string | null;
+  source: SchoolSource;
 }
 
 // CHED institution type. SUC/LUC/OGS are government; Private is non-government.
@@ -49,4 +60,5 @@ export interface HigherEducationInstitution {
   website: string | null;
   contact_numbers: string[] | null;
   data_quality: string | null;
+  source: SchoolSource;
 }

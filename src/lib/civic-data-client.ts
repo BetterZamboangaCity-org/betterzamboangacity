@@ -65,6 +65,11 @@ function nullableString(value: unknown): value is string | null {
   return value === null || typeof value === 'string';
 }
 
+function schoolSource(value: unknown): boolean {
+  return record(value) && typeof value.dataset === 'string' && typeof value.publisher === 'string' &&
+    typeof value.name === 'string' && typeof value.url === 'string' && typeof value.retrievedAt === 'string';
+}
+
 function basicEducationSchool(value: unknown): value is BasicEducationSchool {
   if (!record(value)) return false;
   const offers = value.offers;
@@ -74,7 +79,7 @@ function basicEducationSchool(value: unknown): value is BasicEducationSchool {
     nullableString(value.curricular_classification) &&
     record(offers) && ['kindergarten', 'elementary', 'junior_high', 'senior_high'].every(key => typeof offers[key] === 'boolean') &&
     nullableString(value.address) && nullableString(value.barangay) && nullableString(value.district) &&
-    nullableString(value.website) && nullableString(value.data_quality);
+    nullableString(value.website) && nullableString(value.data_quality) && schoolSource(value.source);
 }
 
 function higherEducationInstitution(value: unknown): value is HigherEducationInstitution {
@@ -84,7 +89,7 @@ function higherEducationInstitution(value: unknown): value is HigherEducationIns
     typeof value.municipality === 'string' && nullableString(value.province_as_listed) &&
     nullableString(value.website) &&
     (value.contact_numbers === null || (Array.isArray(value.contact_numbers) && value.contact_numbers.every(item => typeof item === 'string'))) &&
-    nullableString(value.data_quality);
+    nullableString(value.data_quality) && schoolSource(value.source);
 }
 
 export function fetchBasicEducationSchools(signal?: AbortSignal) {

@@ -36,10 +36,11 @@ const CHED_TYPES: { value: string; label: string }[] = [
 ];
 
 const SOURCE_NOTE =
-  'DepEd EBEIS masterlist and CHED Region IX list, retrieved 6 Dec 2026. DepEd School IDs, barangay, district, and websites are shown as missing where the source does not provide them — never guessed.';
+  'DepEd EBEIS masterlist and CHED Region IX list, retrieved 6 Dec 2026 (each record carries its source attribution via the API). DepEd School IDs are shown where verified against the DepEd ESC Participating Schools list; barangay, district, and most IDs are shown as missing where the source does not provide them — never guessed. Source websites that do not resolve to the named institution are shown as missing, with the raw value noted on the record.';
 
 function Missing() {
-  return <span className="text-slate-400 italic">Not listed</span>;
+  // slate-600 (#475569) clears WCAG AA (>=4.5:1) on white for 14px text.
+  return <span className="text-slate-600 italic">Not listed</span>;
 }
 
 function SelectField({
@@ -206,7 +207,14 @@ export const SchoolDirectory: React.FC = () => {
               onKeyDown={(event) => {
                 if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
                 event.preventDefault();
-                const next = tab.id === 'basic' ? 'higher' : 'basic';
+                const order: Dataset[] = ['basic', 'higher'];
+                const i = order.indexOf(tab.id);
+                const nextIndex =
+                  event.key === 'Home' ? 0 :
+                  event.key === 'End' ? order.length - 1 :
+                  event.key === 'ArrowLeft' ? (i - 1 + order.length) % order.length :
+                  (i + 1) % order.length;
+                const next = order[nextIndex];
                 setDataset(next);
                 document.getElementById(`school-tab-${next}`)?.focus();
               }}

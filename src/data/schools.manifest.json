@@ -3,7 +3,7 @@
   "builtBy": "Better Zamboanga City Volunteers",
   "builtWith": "src/content/schools/build-schools-data.py",
   "cleanedAt": "2026-12-06",
-  "missingDataPolicy": "Absent or unreadable source values become null (never guessed). 'Not listed', 'N/A', 'n/a', '-' and blanks are treated as missing. DepEd School ID, barangay, district and website are null because the provided extracts do not supply them.",
+  "missingDataPolicy": "Absent or unreadable source values become null (never guessed). 'Not listed', 'N/A', 'n/a', '-' and blanks are treated as missing. DepEd School IDs are absent from the EBEIS extract and are null except where verified against a second official source (DepEd ESC Participating Schools list); barangay and district are null because the extract does not supply them. CHED source websites that do not resolve to the named institution are corrected to a confirmed destination or published as null (unavailable), with the raw source value recorded on the record's data_quality. Each cleaned record also carries a resolvable per-record source attribution.",
   "datasets": [
     {
       "dataset": "basic-education",
@@ -23,10 +23,18 @@
         "sourceRows": 347,
         "sourceRowsBySector": { "Public": 235, "Private": 112 }
       },
+      "verifiedSchoolIds": {
+        "source": { "name": "DepEd ESC Participating Schools list", "url": "https://www.deped.gov.ph/wp-content/uploads/ESC-Participating-School.pdf" },
+        "note": "DepEd School IDs are absent from the EBEIS directory extract. Only exact-name, unambiguous matches are backfilled from the ESC list; the ESC 'Ateneo' ID (404925) is not applied because two source rows could match it.",
+        "applied": [
+          { "name": "Arturo Eustaquio Memorial Science High School", "deped_school_id": "404923" },
+          { "name": "Bethany Child Development Center", "deped_school_id": "404926" }
+        ]
+      },
       "cleaned": {
         "file": "schools-basic-education.json",
-        "sha256": "23f45c8fa90637971f0258e174dffe324b62c90dc6ae0054e013df9bec09cc54",
-        "byteLength": 170044,
+        "sha256": "11bac4b9f98f11f851699d43b210b61e86c12dfb8f2918fac8339a03c9172240",
+        "byteLength": 272355,
         "recordCount": 342,
         "recordsBySector": { "Public": 233, "Private": 109 },
         "curricularClassifications": {
@@ -53,7 +61,8 @@
       "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
       "source": {
         "name": "CHED List of Higher Education Institutions",
-        "file": "List of Higher Education Institutions_1252026.csv"
+        "file": "List of Higher Education Institutions_1252026.csv",
+        "url": "https://heida.ched.gov.ph/hei-directory"
       },
       "sourcePeriod": "List date not confirmed; filename encodes 1252026",
       "retrievedAt": "2026-12-06",
@@ -65,10 +74,14 @@
         "sha256": "33523946a8de014be15e505f60faad83848eea2173f00ba774340bae7b91891b",
         "sourceRows": 90
       },
+      "websiteCorrections": [
+        { "institution": "Immaculate Conception Archdiocesan School", "rawSourceValue": "http://www.icas.com", "correctedTo": null, "reason": "icas.com is the Institute of Chartered Accountants of Scotland, not this school; published as unavailable." },
+        { "institution": "Ferndale College – Zamboanga Peninsula", "rawSourceValue": "http://www.ferndale.colleges.com", "correctedTo": "https://ferndalecolleges.com", "reason": "Corrected to the destination listed in the CHED HEI directory." }
+      ],
       "cleaned": {
         "file": "schools-higher-education.json",
-        "sha256": "96c674ca8cd5efde41bc80fb060b83826620b045b976717593da0fd3b33f3010",
-        "byteLength": 7027,
+        "sha256": "1725dd197151ba4b6e52266e7630ba278f6c550432fb748698018db9d12ee5a8",
+        "byteLength": 13459,
         "recordCount": 20,
         "recordsByType": { "Private": 14, "SUC": 5, "LUC": 1, "OGS": 0 }
       }

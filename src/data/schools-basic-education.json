@@ -16,7 +16,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-achievers-international-college-of-culinary-arts-and-technology-inc",
@@ -35,7 +42,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-alliance-kindergarten-school-of-talon-talon-zamboanga-city-inc",
@@ -54,7 +68,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-ama-computer-college-zamboanga-city",
@@ -73,13 +94,20 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-arturo-eustaquio-memorial-science-high-school",
     "name": "Arturo Eustaquio Memorial Science High School",
     "sector": "Private",
-    "deped_school_id": null,
+    "deped_school_id": "404923",
     "levels_offered_raw": "Grades 7–12",
     "curricular_classification": "JHS with SHS",
     "offers": {
@@ -92,7 +120,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": "DepEd School ID 404923 verified from the DepEd ESC Participating Schools list (https://www.deped.gov.ph/wp-content/uploads/ESC-Participating-School.pdf); absent from the EBEIS directory extract.",
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-asia-academic-school",
@@ -111,7 +146,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-asia-s-latin-institute-inc",
@@ -130,7 +172,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-ateneo-de-zamboanga",
@@ -149,7 +198,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-ateneo-de-zamboanga-university",
@@ -168,7 +224,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-ayala-technical-vocational-school",
@@ -187,7 +250,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-bcf-bethel-kinder",
@@ -206,13 +276,20 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-bethany-child-development-center",
     "name": "Bethany Child Development Center",
     "sector": "Private",
-    "deped_school_id": null,
+    "deped_school_id": "404926",
     "levels_offered_raw": "Kinder–Grade 10",
     "curricular_classification": "ES and JHS (K to 10)",
     "offers": {
@@ -225,7 +302,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": "Merged duplicate source entries: 'Bethany Child Development Center'; 'Bethany Child Development'"
+    "data_quality": "Merged duplicate source entries: 'Bethany Child Development Center'; 'Bethany Child Development' DepEd School ID 404926 verified from the DepEd ESC Participating Schools list (https://www.deped.gov.ph/wp-content/uploads/ESC-Participating-School.pdf); absent from the EBEIS directory extract.",
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-brent-hospital-and-colleges-incorporated",
@@ -244,7 +328,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-brent-sunday-high-school-education-program",
@@ -263,7 +354,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-caddmax-college-inc",
@@ -282,7 +380,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-caldwell-adventist-academy",
@@ -301,7 +406,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-christian-kiddie-learning-center",
@@ -320,7 +432,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-claret-school-of-zamboanga-city",
@@ -339,7 +458,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-club-mujeres-dela-infancia-inc",
@@ -358,7 +484,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-computer-technologies-institute-of-zamboanga-city-comtech-inc",
@@ -377,7 +510,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-comtech-colleges-inc",
@@ -396,7 +536,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-creche-integrated-studies-centre",
@@ -415,7 +562,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": "Merged duplicate source entries: 'Creche Integrated Studies Centre'; 'Creche Integrated Study Centre'"
+    "data_quality": "Merged duplicate source entries: 'Creche Integrated Studies Centre'; 'Creche Integrated Study Centre'",
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-early-childhood-prep-learning-center-ecplc-inc",
@@ -434,7 +588,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-ebenezer-bible-college-and-seminary",
@@ -453,7 +614,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-ecumenical-center-pre-school",
@@ -472,7 +640,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-escuela-dominicana",
@@ -491,7 +666,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-ferndale-international-school",
@@ -510,7 +692,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-ferndale-international-school-mercedes-campus",
@@ -529,7 +718,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-global-technical-school-of-zamboanga-inc",
@@ -548,7 +744,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-good-shepherd-mission-school",
@@ -567,7 +770,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-good-shepherd-training-and-assessment-center-inc",
@@ -586,7 +796,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-green-valley-heights-academy-inc-senior-high-school",
@@ -605,7 +822,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-hmij-foundation-philippine-islamic-college-inc",
@@ -624,7 +848,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-icad-filipino-turkish-tolerance-school",
@@ -643,7 +874,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-icas-de-ayala-kindergarten-school",
@@ -662,7 +900,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-icas-de-mercedes",
@@ -681,7 +926,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-immaculate-concepcion-archdiocesan-school-night",
@@ -700,7 +952,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-immaculate-concepcion-archdiosean-school",
@@ -719,7 +978,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-immaculate-concepcion-archdiosean-school-sangali",
@@ -738,7 +1004,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-immaculate-concepcion-elementary-school-tetuan",
@@ -757,7 +1030,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-immaculate-conception-archdiocesan-school-de-calarian",
@@ -776,7 +1056,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-islamic-institute-of-the-philippines",
@@ -795,7 +1082,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-j-jireh-yellow-beach-school",
@@ -814,7 +1108,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-jesus-is-lord-christian-school-foundation-inc",
@@ -833,7 +1134,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-kids-builder-fun-learning-center",
@@ -852,7 +1160,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-la-ciudad-montessori-school",
@@ -871,7 +1186,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mahad-al-quran-wal-hadith-integrated-learning-center",
@@ -890,7 +1212,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-maranatha-christian-academy-of-zamboanga-city-inc",
@@ -909,7 +1238,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mercedarian-school-inc",
@@ -928,7 +1264,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-metanoia-learning-center",
@@ -947,7 +1290,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-montessori-de-zamboanga",
@@ -966,7 +1316,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-nene-at-nonoy-learning-center-inc",
@@ -985,7 +1342,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-nuevo-zamboanga-college-inc",
@@ -1004,7 +1368,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-our-lady-of-lourdes-academy-of-zamboanga-peninsula-inc",
@@ -1023,7 +1394,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-our-lady-of-peace-and-good-voyage",
@@ -1042,7 +1420,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-philippine-malaya-college-inc",
@@ -1061,7 +1446,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-pilar-college",
@@ -1080,7 +1472,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": "Source marks a tertiary institution attached."
+    "data_quality": "Source marks a tertiary institution attached.",
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-regional-ips-technical-institute-inc",
@@ -1099,7 +1498,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-salum-kindergarten-school",
@@ -1118,7 +1524,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sarang-bangon-high-school",
@@ -1137,7 +1550,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sarang-bangun-high-school",
@@ -1156,7 +1576,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sarang-bangun-learning-center",
@@ -1175,7 +1602,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-silsilah-elementary-school-baluno-campus",
@@ -1194,7 +1628,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-silsilah-elementary-school-mampang-campus",
@@ -1213,7 +1654,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-silsilah-elementary-school-paniran-campus",
@@ -1232,7 +1680,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-silsilah-elementary-school-sinunuc-campus",
@@ -1251,7 +1706,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-silsilah-elementary-school-sta-catalina-campus",
@@ -1270,7 +1732,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-silsilah-foundation-inc",
@@ -1289,7 +1758,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-silsilah-school-elementary-school",
@@ -1308,7 +1784,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-smartkids-learning-center-of-zamboangan-city-inc",
@@ -1327,7 +1810,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-south-east-learning-center",
@@ -1346,7 +1836,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-southern-city-colleges",
@@ -1365,7 +1862,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-southern-city-colleges-divisoria-campus",
@@ -1384,7 +1888,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-southern-city-colleges-night-high-school",
@@ -1403,7 +1914,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-southern-city-colleges-inc-west-campus",
@@ -1422,7 +1940,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-southern-city-colleges-inc-west-sunday-high-school",
@@ -1441,7 +1966,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-spinola-child-learning-center",
@@ -1460,7 +1992,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-st-joseph-school-foundation-inc",
@@ -1479,7 +2018,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sta-bambina-integrated-preschool-inc",
@@ -1498,7 +2044,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sti-college-zamboanga",
@@ -1517,7 +2070,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-storyland-learning-center",
@@ -1536,7 +2096,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sunnyvale-learning-center",
@@ -1555,7 +2122,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-talisayan-little-lamb-learning-center-inc",
@@ -1574,7 +2148,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": "Merged duplicate source entries: 'Talisayan Little Lamb Learning Center, Inc.'; 'Talisayan Little Lamb Learning Center'"
+    "data_quality": "Merged duplicate source entries: 'Talisayan Little Lamb Learning Center, Inc.'; 'Talisayan Little Lamb Learning Center'",
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tetuan-alliance-evangelical-kindergarten-school",
@@ -1593,7 +2174,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-unique-progress-academy-foundation-inc",
@@ -1612,7 +2200,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-universal-college-of-southeast-asia-and-the-pacific",
@@ -1631,7 +2226,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-universidad-de-zamboanga",
@@ -1650,7 +2252,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-universidad-de-zamboanga-technical-high-school",
@@ -1669,7 +2278,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-victorian-community-international-school-inc",
@@ -1688,7 +2304,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-victorian-community-international-school-inc-manicahan-campus",
@@ -1707,7 +2330,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-western-mindanao-cooperative-college",
@@ -1726,7 +2356,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-western-mindanao-foundation-college-inc",
@@ -1745,7 +2382,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-winzelle-international-college",
@@ -1764,7 +2408,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-yogi-learning-center-foundation-inc",
@@ -1783,7 +2434,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-z-c-skills-academy-inc",
@@ -1802,7 +2460,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-z-c-skills-academy-inc-sangali-campus",
@@ -1821,7 +2486,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-avalokitesvara-school",
@@ -1840,7 +2512,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-chong-hua-high-school",
@@ -1859,7 +2538,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-city-academy-training-institue-inc",
@@ -1878,7 +2564,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-city-little-shepherd-montessori",
@@ -1897,7 +2590,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-city-new-hope-academy",
@@ -1916,7 +2616,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-educational-park-kindergaden-school",
@@ -1935,7 +2642,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-hermosa-youth-academy-inc",
@@ -1954,7 +2668,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-institute-of-aviation-and-technology",
@@ -1973,7 +2694,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-maritime-training-center",
@@ -1992,7 +2720,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-puericulture-elementary-school",
@@ -2011,7 +2746,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-sto-nino-village-school",
@@ -2030,7 +2772,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-veritas-school",
@@ -2049,7 +2798,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zion-evangelical-school",
@@ -2068,7 +2824,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-antonio-a-angeles-hs",
@@ -2087,7 +2850,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-anuling-es",
@@ -2106,7 +2876,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-arena-blanco-east-es",
@@ -2125,7 +2902,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-arena-blanco-nhs",
@@ -2144,7 +2928,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-arena-blanco-west-es",
@@ -2163,7 +2954,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-ayala-cs",
@@ -2182,7 +2980,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-ayala-nhs",
@@ -2201,7 +3006,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-bagacay-es",
@@ -2220,7 +3032,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-baliwasan-cs",
@@ -2239,7 +3058,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-baliwasan-shs-stand-alone",
@@ -2258,7 +3084,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-baluno-es",
@@ -2277,7 +3110,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-balunu-es",
@@ -2296,7 +3136,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-bandera-es",
@@ -2315,7 +3162,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-bermuda-es",
@@ -2334,7 +3188,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-bihing-tahik-ps",
@@ -2353,7 +3214,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-bincul-es",
@@ -2372,7 +3240,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-boalan-es",
@@ -2391,7 +3266,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-bolong-es",
@@ -2410,7 +3292,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-bolong-nhs",
@@ -2429,7 +3318,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-buenakapok-es",
@@ -2448,7 +3344,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-buenavista-es",
@@ -2467,7 +3370,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-buenavista-integrated-school",
@@ -2486,7 +3396,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-bunguiao-es",
@@ -2505,7 +3422,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-bunguiao-nhs",
@@ -2524,7 +3448,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-busay-es",
@@ -2543,7 +3474,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-cabaluay-es",
@@ -2562,7 +3500,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-cabaluay-nhs",
@@ -2581,7 +3526,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-cabaluay-vida-vista-elementary-school",
@@ -2600,7 +3552,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-cabatangan-es",
@@ -2619,7 +3578,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-cabigan-es",
@@ -2638,7 +3604,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-cacao-es",
@@ -2657,7 +3630,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-cadalagan-es",
@@ -2676,7 +3656,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-calabasa-es",
@@ -2695,7 +3682,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-calabasa-national-high-school",
@@ -2714,7 +3708,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-camp-pilar-es",
@@ -2733,7 +3734,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-camp-socorro-es",
@@ -2752,7 +3760,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-camp-susana-integrated-school",
@@ -2771,7 +3786,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-campo-uno-ps",
@@ -2790,7 +3812,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-canelar-integrated-school",
@@ -2809,7 +3838,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-cansilayan-es",
@@ -2828,7 +3864,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-capisan-es",
@@ -2847,7 +3890,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-capisan-nhs",
@@ -2866,7 +3916,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-catalina-vda-de-jalon-ms",
@@ -2885,7 +3942,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-cawit-es",
@@ -2904,7 +3968,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-colegio-de-la-ciudad-de-zamboanga",
@@ -2923,7 +3994,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-cristino-paragas-mes",
@@ -2942,7 +4020,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-culianan-lc-e-impact",
@@ -2961,7 +4046,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-culianan-nhs",
@@ -2980,7 +4072,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-curuan-cs",
@@ -2999,7 +4098,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-curuan-nhs",
@@ -3018,7 +4124,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-datu-panguluhan-integrated-school",
@@ -3037,7 +4150,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-davuy-es",
@@ -3056,7 +4176,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-dita-es",
@@ -3075,7 +4202,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-divisoria-es",
@@ -3094,7 +4228,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-don-francisco-ong-c-seng-mes",
@@ -3113,7 +4254,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-don-gregorio-evangelista-ms",
@@ -3132,7 +4280,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-don-pablo-a-lorenzo-memorial-shs",
@@ -3151,7 +4306,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-don-pablo-a-lorenzo-mhs",
@@ -3170,7 +4332,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-dr-manuel-diaz-mes",
@@ -3189,7 +4358,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-dulian-es",
@@ -3208,7 +4384,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-dulian-integrated-school",
@@ -3227,7 +4410,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-edwin-andrews-air-base-es",
@@ -3246,7 +4436,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-eligna-es",
@@ -3265,7 +4462,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-enerdino-c-coronel-baluno-nhs",
@@ -3284,7 +4488,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-guisao-es",
@@ -3303,7 +4514,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-guiwan-es",
@@ -3322,7 +4540,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-imelda-es",
@@ -3341,7 +4566,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-islamia-es",
@@ -3360,7 +4592,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-john-spirig-s-mes",
@@ -3379,7 +4618,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-kasanyangan-national-high-school",
@@ -3398,7 +4644,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-labuan-cs",
@@ -3417,7 +4670,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lamisahan-national-high-school",
@@ -3436,7 +4696,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-landang-gua-es",
@@ -3455,7 +4722,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-landang-gua-integrated-school",
@@ -3474,7 +4748,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-landang-gua-nhs",
@@ -3493,7 +4774,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-landang-laum-es",
@@ -3512,7 +4800,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lanote-es",
@@ -3531,7 +4826,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lanzones-es",
@@ -3550,7 +4852,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lapakan-es",
@@ -3569,7 +4878,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-latap-es-lacumba",
@@ -3588,7 +4904,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-latap-es-cabonegro-annex",
@@ -3607,7 +4930,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-latap-integrated-school",
@@ -3626,7 +4956,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-latuan-es",
@@ -3645,7 +4982,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-latuan-national-high-school",
@@ -3664,7 +5008,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-licomo-integrated-school",
@@ -3683,7 +5034,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lima-es",
@@ -3702,7 +5060,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-limaong-es",
@@ -3721,7 +5086,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-limaong-nhs",
@@ -3740,7 +5112,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-limpapa-es",
@@ -3759,7 +5138,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-limpapa-nhs",
@@ -3778,7 +5164,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-linduman-es",
@@ -3797,7 +5190,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lubigan-es",
@@ -3816,7 +5216,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lubigan-nhs",
@@ -3835,7 +5242,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lugakit-es",
@@ -3854,7 +5268,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lumayang-es",
@@ -3873,7 +5294,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lumbangan-es",
@@ -3892,7 +5320,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lumbangan-integrated-school",
@@ -3911,7 +5346,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": "Merged duplicate source entries: 'Lumbangan Integrated School'; 'Lumbangan Ingtegrated School'"
+    "data_quality": "Merged duplicate source entries: 'Lumbangan Integrated School'; 'Lumbangan Ingtegrated School'",
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lumbayao-es",
@@ -3930,7 +5372,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-lunzuran-es",
@@ -3949,7 +5398,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-luyahan-es",
@@ -3968,7 +5424,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-maasin-integrated-school",
@@ -3987,7 +5450,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-magsaysay-es",
@@ -4006,7 +5476,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-malagutay-es",
@@ -4025,7 +5502,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-malanta-es",
@@ -4044,7 +5528,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mampang-es",
@@ -4063,7 +5554,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mampang-national-high-school",
@@ -4082,7 +5580,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-manalipa-integrated-school",
@@ -4101,7 +5606,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mangga-es",
@@ -4120,7 +5632,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mangusu-integrated-school",
@@ -4139,7 +5658,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-manicahan-cs",
@@ -4158,7 +5684,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-manicahan-nhs",
@@ -4177,7 +5710,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-manicahan-pob-es",
@@ -4196,7 +5736,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-marangan-es",
@@ -4215,7 +5762,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-maria-clara-l-lobregat-nhs",
@@ -4234,7 +5788,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mariki-es",
@@ -4253,7 +5814,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-matarling-es",
@@ -4272,7 +5840,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-matiti-es",
@@ -4291,7 +5866,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mercedes-cs",
@@ -4310,7 +5892,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mercedes-nhs",
@@ -4329,7 +5918,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-merloquet-es",
@@ -4348,7 +5944,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mina-es",
@@ -4367,7 +5970,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mt-view-es",
@@ -4386,7 +5996,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mulawin-es",
@@ -4405,7 +6022,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-mulu-muluan-es",
@@ -4424,7 +6048,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-muruk-elementary-school",
@@ -4443,7 +6074,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-muti-integrated-school",
@@ -4462,7 +6100,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-nangka-es",
@@ -4481,7 +6126,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-natividad-m-medalle-presa-es",
@@ -4500,7 +6152,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-niyog-niyog-es",
@@ -4519,7 +6178,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-pamucutan-es",
@@ -4538,7 +6204,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-panganak-es",
@@ -4557,7 +6230,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-pangapuyan-es",
@@ -4576,7 +6256,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-pangulayan-es",
@@ -4595,7 +6282,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-panubigan-es",
@@ -4614,7 +6308,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-pasilmanta-es",
@@ -4633,7 +6334,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-pasobolong-es",
@@ -4652,7 +6360,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-pasobolong-is",
@@ -4671,7 +6386,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-pasonanca-es",
@@ -4690,7 +6412,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-pasonanca-nhs",
@@ -4709,7 +6438,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-patalon-integrated-school",
@@ -4728,7 +6464,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-pole-diutay-es",
@@ -4747,7 +6490,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-pole-grande-es",
@@ -4766,7 +6516,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-poso-es",
@@ -4785,7 +6542,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-putik-cs",
@@ -4804,7 +6568,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-ramon-enriquez-hs",
@@ -4823,7 +6594,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-recodo-es",
@@ -4842,7 +6620,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-recodo-nhs",
@@ -4861,7 +6646,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-regional-science-hs",
@@ -4880,7 +6672,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-rio-hondo-integrated-school",
@@ -4899,7 +6698,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-salaan-es",
@@ -4918,7 +6724,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-salum-es",
@@ -4937,7 +6750,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-san-jose-gusu-es",
@@ -4956,7 +6776,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-san-ramon-es",
@@ -4975,7 +6802,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-san-roque-es",
@@ -4994,7 +6828,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-san-roque-nhs",
@@ -5013,7 +6854,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sangali-es",
@@ -5032,7 +6880,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sangali-nhs",
@@ -5051,7 +6906,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sapa-dulian-es",
@@ -5070,7 +6932,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sapa-manok-curuan-national-high-school",
@@ -5089,7 +6958,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sapa-manok-es",
@@ -5108,7 +6984,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sapa-moro-es",
@@ -5127,7 +7010,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sapa-seco-es",
@@ -5146,7 +7036,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-shigeru-es",
@@ -5165,7 +7062,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sibuktok-es",
@@ -5184,7 +7088,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sibuktok-national-high-school",
@@ -5203,7 +7114,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sibuktok-ps-annex",
@@ -5222,7 +7140,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sibulao-es",
@@ -5241,7 +7166,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sibutat-es",
@@ -5260,7 +7192,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-siguinan-es",
@@ -5279,7 +7218,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-simanta-es",
@@ -5298,7 +7244,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sinoropan-es",
@@ -5317,7 +7270,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sinoropan-nhs",
@@ -5336,7 +7296,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sinubong-es",
@@ -5355,7 +7322,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sinubong-nhs",
@@ -5374,7 +7348,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sinunuc-es",
@@ -5393,7 +7374,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sinunuc-nhs",
@@ -5412,7 +7400,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sinunuk-es",
@@ -5431,7 +7426,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-southcom-es",
@@ -5450,7 +7452,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-southcom-nhs",
@@ -5469,7 +7478,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-southern-support-command-integrated-school",
@@ -5488,7 +7504,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sta-barbara-cs",
@@ -5507,7 +7530,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sta-maria-cs",
@@ -5526,7 +7556,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-sto-nino-es",
@@ -5545,7 +7582,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tagasilay-es",
@@ -5564,7 +7608,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tagasilay-nhs",
@@ -5583,7 +7634,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tagpangi-es",
@@ -5602,7 +7660,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-taguiti-es",
@@ -5621,7 +7686,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-talabaan-es",
@@ -5640,7 +7712,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-talaga-es",
@@ -5659,7 +7738,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-talisayan-es",
@@ -5678,7 +7764,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-talisayan-nhs",
@@ -5697,7 +7790,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-talon-talon-es",
@@ -5716,7 +7816,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-talon-talon-nhs",
@@ -5735,7 +7842,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-taloptap-es",
@@ -5754,7 +7868,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-taluksangay-es",
@@ -5773,7 +7894,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tamion-es",
@@ -5792,7 +7920,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tarlago-es",
@@ -5811,7 +7946,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tetuan-cs",
@@ -5830,7 +7972,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tictapul-es",
@@ -5849,7 +7998,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tictapul-nhs",
@@ -5868,7 +8024,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tigbalabag-es",
@@ -5887,7 +8050,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tigtabon-es",
@@ -5906,7 +8076,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tigtabon-national-high-school",
@@ -5925,7 +8102,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tigui-es",
@@ -5944,7 +8128,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tindalo-es",
@@ -5963,7 +8154,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tolosa-es",
@@ -5982,7 +8180,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tolosa-nhs",
@@ -6001,7 +8206,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tuan-datu-hadji-abdullah-nuno-memorial-integrated-school",
@@ -6020,7 +8232,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": "Merged duplicate source entries: 'Tuan Datu Hadji Abdullah Nuño Memorial Integrated School'; 'Tuan Datu Hj. Abdulla Nuño Integrated School'"
+    "data_quality": "Merged duplicate source entries: 'Tuan Datu Hadji Abdullah Nuño Memorial Integrated School'; 'Tuan Datu Hj. Abdulla Nuño Integrated School'",
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tugbungan-es",
@@ -6039,7 +8258,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tulungatung-es",
@@ -6058,7 +8284,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tulungatung-nhs",
@@ -6077,7 +8310,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tumaga-national-high-school",
@@ -6096,7 +8336,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tumalutab-es",
@@ -6115,7 +8362,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tumitus-es",
@@ -6134,7 +8388,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-tumitus-national-high-school",
@@ -6153,7 +8414,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-udjung-es",
@@ -6172,7 +8440,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-upper-masaba-es",
@@ -6191,7 +8466,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-upper-pasonanca-es",
@@ -6210,7 +8492,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-victoria-integrated-school",
@@ -6229,7 +8518,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-vitali-cs",
@@ -6248,7 +8544,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-vitali-nhs",
@@ -6267,7 +8570,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-vitali-technical-vocational-school",
@@ -6286,7 +8596,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-western-mindanao-state-university",
@@ -6305,7 +8622,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zambame-es",
@@ -6324,7 +8648,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-city-hs-don-gems-nhs-annex",
@@ -6343,7 +8674,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-city-hs-main",
@@ -6362,7 +8700,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-city-state-polytechnic-college",
@@ -6381,7 +8726,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-cs",
@@ -6400,7 +8752,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-east-cs",
@@ -6419,7 +8778,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-nhs-west",
@@ -6438,7 +8804,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-state-college-of-marine-sciences-and-technology",
@@ -6457,7 +8830,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zamboanga-west-cs",
@@ -6476,7 +8856,14 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "deped-zambowood-es",
@@ -6495,6 +8882,13 @@
     "barangay": null,
     "district": null,
     "website": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "name": "DepEd EBEIS Masterlist of Schools",
+      "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+      "retrievedAt": "2026-12-06"
+    }
   }
 ]

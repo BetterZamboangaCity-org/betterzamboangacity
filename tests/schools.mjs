@@ -33,6 +33,13 @@ try {
     assert.equal(await higher.getAttribute('aria-selected'), 'true');
     assert.equal(await higher.evaluate(node => node === document.activeElement), true, 'focus follows tab');
     assert.equal(await count.innerText(), 'Showing 20 of 20');
+    // Home selects the first tab, End the last (not a blind toggle)
+    await page.keyboard.press('Home');
+    assert.equal(await basic.getAttribute('aria-selected'), 'true', 'Home selects first tab');
+    assert.equal(await basic.evaluate(node => node === document.activeElement), true, 'Home moves focus to first tab');
+    await page.keyboard.press('End');
+    assert.equal(await higher.getAttribute('aria-selected'), 'true', 'End selects last tab');
+    assert.equal(await higher.evaluate(node => node === document.activeElement), true, 'End moves focus to last tab');
     assert.equal(await page.getByRole('tabpanel').count(), 1);
     await page.getByLabel('CHED type').selectOption({ index: 1 });
     assert.notEqual(await count.innerText(), 'Showing 20 of 20', 'CHED type filter narrows results');

@@ -9,7 +9,14 @@
     "contact_numbers": [
       "62 991-0871"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-brent-hospital-and-colleges",
@@ -21,7 +28,14 @@
     "contact_numbers": [
       "(062) 992-447"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-colegio-de-la-ciudad-de-zamboanga",
@@ -33,7 +47,14 @@
     "contact_numbers": [
       "(062) 982-0862"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-computer-technologies-institute-of-zamboanga-city",
@@ -43,7 +64,14 @@
     "province_as_listed": "Zamboanga Del Sur",
     "website": null,
     "contact_numbers": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-ebenezer-bible-college-and-seminary",
@@ -55,7 +83,14 @@
     "contact_numbers": [
       "(062) 975-0401"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-emmauss-college-of-theology-foundation",
@@ -67,7 +102,14 @@
     "contact_numbers": [
       "062-983-0952"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-ferndale-college-zamboanga-peninsula",
@@ -75,12 +117,19 @@
     "institution_type": "Private",
     "municipality": "City of Zamboanga",
     "province_as_listed": "Zamboanga Del Sur",
-    "website": "http://www.ferndale.colleges.com",
+    "website": "https://ferndalecolleges.com",
     "contact_numbers": [
       "(062) 992-1113",
       "(062) 984-0882"
     ],
-    "data_quality": null
+    "data_quality": "Source website 'http://www.ferndale.colleges.com' corrected to 'https://ferndalecolleges.com' per the CHED HEI directory.",
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-hmij-foundation-philippine-islamic-college",
@@ -90,7 +139,14 @@
     "province_as_listed": "Zamboanga Del Sur",
     "website": null,
     "contact_numbers": null,
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-immaculate-conception-archdiocesan-school",
@@ -98,9 +154,16 @@
     "institution_type": "Private",
     "municipality": "City of Zamboanga",
     "province_as_listed": "Zamboanga Del Sur",
-    "website": "http://www.icas.com",
+    "website": null,
     "contact_numbers": null,
-    "data_quality": null
+    "data_quality": "Source website 'http://www.icas.com' does not resolve to this institution; shown as unavailable.",
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-metro-zampen-college",
@@ -112,7 +175,14 @@
     "contact_numbers": [
       "(062) 3082951"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-nuevo-zamboanga-college",
@@ -124,7 +194,14 @@
     "contact_numbers": [
       "630000000"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-pilar-colege-of-zamboanga-city",
@@ -137,7 +214,14 @@
       "(062) 991-5410",
       "(062) 991-1098"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-southern-city-colleges",
@@ -149,7 +233,14 @@
     "contact_numbers": [
       "(062) 975 6892"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-southern-city-colleges-west-campus",
@@ -161,7 +252,14 @@
     "contact_numbers": [
       "(62) 975-6892"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-universidad-de-zamboanga",
@@ -173,7 +271,14 @@
     "contact_numbers": [
       "(062) 991-1135"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-western-mindanao-state-university",
@@ -185,7 +290,14 @@
     "contact_numbers": [
       "062 991-1771"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-western-mindanao-state-university-curuan",
@@ -197,7 +309,14 @@
     "contact_numbers": [
       "062 991-1771"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-zamboanga-peninsula-polytechic-state-university-vitali",
@@ -209,7 +328,14 @@
     "contact_numbers": [
       "062 975-3137"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-zamboanga-peninsula-polytechnic-state-university",
@@ -221,7 +347,14 @@
     "contact_numbers": [
       "062 975-3137"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   },
   {
     "id": "ched-zamboanga-state-college-of-marine-sciences-and-technology",
@@ -233,6 +366,13 @@
     "contact_numbers": [
       "(062) 992-3092"
     ],
-    "data_quality": null
+    "data_quality": null,
+    "source": {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "name": "CHED List of Higher Education Institutions",
+      "url": "https://heida.ched.gov.ph/hei-directory",
+      "retrievedAt": "2026-12-06"
+    }
   }
 ]

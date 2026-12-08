@@ -28,6 +28,43 @@ DEPED_MERGES = {
     "Talisayan Little Lamb Learning Center": "Talisayan Little Lamb Learning Center, Inc.",
 }
 
+# Per-record source attribution (resolvable), carried through the API and UI so
+# each exported row is self-describing, not only the dataset-level manifest.
+DEPED_SOURCE = {
+    "dataset": "basic-education",
+    "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+    "name": "DepEd EBEIS Masterlist of Schools",
+    "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist",
+    "retrievedAt": "2026-12-06",
+}
+CHED_SOURCE = {
+    "dataset": "higher-education",
+    "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+    "name": "CHED List of Higher Education Institutions",
+    "url": "https://heida.ched.gov.ph/hei-directory",
+    "retrievedAt": "2026-12-06",
+}
+
+# DepEd School IDs are absent from the EBEIS directory extract. These few are
+# backfilled from a second official source — the DepEd ESC Participating Schools
+# list — matched by exact canonical name; every other record keeps a null ID.
+# The ESC list's "Ateneo" (ID 404925) is intentionally NOT applied: two source
+# rows could match it, so assigning it would be a guess (preserved as null).
+ESC_SOURCE_URL = "https://www.deped.gov.ph/wp-content/uploads/ESC-Participating-School.pdf"
+VERIFIED_DEPED_IDS = {
+    "Arturo Eustaquio Memorial Science High School": "404923",
+    "Bethany Child Development Center": "404926",
+}
+
+# Verified website corrections for the CHED source. The raw WEBSITE ADDRESS
+# column links to destinations that are not the named institution. A confirmed
+# corrected destination is used; otherwise the website is published as
+# unavailable (null). The raw source value is always recorded in data_quality.
+WEBSITE_CORRECTIONS = {
+    "http://www.icas.com": None,  # icas.com = Institute of Chartered Accountants of Scotland, not this school
+    "http://www.ferndale.colleges.com": "https://ferndalecolleges.com",  # CHED HEI directory lists ferndalecolleges.com
+}
+
 
 def clean_text(value):
     """Trim, collapse inner whitespace, strip a stray leading dash."""
@@ -99,6 +136,11 @@ def classify_levels(raw):
     return classification, offers
 
 
+def norm_levels(text):
+    """Normalized form for comparing two level strings (dashes/whitespace)."""
+    return re.sub(r"\s+", "", text.lower().replace("–", "-").replace("—", "-"))
+
+
 def build_deped(path):
     rows = []
     with open(path, newline="", encoding="utf-8") as handle:
@@ -111,16 +153,33 @@ def build_deped(path):
                 "sector": row["Sector"].strip(),
             })
 
+    by_name = {}
+    for row in rows:
+        by_name.setdefault(row["name"], row)
+
+    # Validate each configured alias pair before dropping the duplicate row:
+    # both names must exist in the source and share the same levels. An
+    # unvalidated pair is NOT merged (the source row is kept) so a real school
+    # is never silently lost to a stale or mistaken merge entry.
+    valid_merges = {}
+    for dup, canon in DEPED_MERGES.items():
+        dup_row, canon_row = by_name.get(dup), by_name.get(canon)
+        if dup_row and canon_row and norm_levels(dup_row["levels"]) == norm_levels(canon_row["levels"]):
+            valid_merges[dup] = canon
+        else:
+            why = "canonical missing" if not canon_row else ("duplicate missing" if not dup_row else "levels differ")
+            print(f"WARN: not merging '{dup}' -> '{canon}' ({why}); keeping the source row", file=sys.stderr)
+
     records = []
     for row in rows:
         name = row["name"]
-        if name in DEPED_MERGES:
-            # Skip; folded into its canonical record below.
+        if name in valid_merges:
+            # Skip; folded into its (validated) canonical record below.
             continue
         classification, offers = classify_levels(row["levels"])
         notes = []
-        # Was this the canonical target of a merge?
-        merged_from = [dup for dup, canon in DEPED_MERGES.items() if canon == name]
+        # Was this the canonical target of a validated merge?
+        merged_from = [dup for dup, canon in valid_merges.items() if canon == name]
         if merged_from:
             notes.append(
                 "Merged duplicate source entries: "
@@ -128,11 +187,18 @@ def build_deped(path):
             )
         if "tertiary" in row["levels"].lower():
             notes.append("Source marks a tertiary institution attached.")
+        deped_id = VERIFIED_DEPED_IDS.get(name)
+        if deped_id:
+            notes.append(
+                f"DepEd School ID {deped_id} verified from the DepEd ESC Participating "
+                f"Schools list ({ESC_SOURCE_URL}); absent from the EBEIS directory extract."
+            )
         records.append({
             "id": "deped-" + slugify(name),
             "name": name,
             "sector": row["sector"],
-            "deped_school_id": None,  # not present in the provided EBEIS extract
+            # Null unless verified from an official source; the EBEIS extract omits it.
+            "deped_school_id": deped_id,
             "levels_offered_raw": row["levels"],
             "curricular_classification": classification,
             "offers": offers,
@@ -141,6 +207,7 @@ def build_deped(path):
             "district": None,  # not provided by source
             "website": None,   # not provided by source
             "data_quality": " ".join(notes) or None,
+            "source": dict(DEPED_SOURCE),
         })
 
     records.sort(key=lambda r: (r["sector"], r["name"].lower()))
@@ -180,15 +247,33 @@ def build_ched(path):
             contact = raw[6] if len(raw) > 6 else ""
             if clean_text(city) != "City of Zamboanga":
                 continue  # issue #36 scope: Zamboanga City only
+            notes = []
+            raw_website = clean_text(website)
+            if raw_website in WEBSITE_CORRECTIONS:
+                corrected = WEBSITE_CORRECTIONS[raw_website]
+                if corrected is None:
+                    notes.append(
+                        f"Source website '{raw_website}' does not resolve to this "
+                        "institution; shown as unavailable."
+                    )
+                else:
+                    notes.append(
+                        f"Source website '{raw_website}' corrected to '{corrected}' "
+                        "per the CHED HEI directory."
+                    )
+                site = corrected
+            else:
+                site = normalize_website(website)
             records.append({
                 "id": "ched-" + slugify(name),
                 "name": name.strip(),
                 "institution_type": itype.strip(),  # SUC | LUC | OGS | Private
                 "municipality": "City of Zamboanga",
                 "province_as_listed": clean_optional(province),
-                "website": normalize_website(website),
+                "website": site,
                 "contact_numbers": normalize_contacts(contact),
-                "data_quality": None,
+                "data_quality": " ".join(notes) or None,
+                "source": dict(CHED_SOURCE),
             })
     records.sort(key=lambda r: r["name"].lower())
     return records

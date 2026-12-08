@@ -53,13 +53,20 @@ for (const [key, assetPath, sourceFile, count] of datasets) {
     assert.equal(new Set(records.map(record => record.id)).size, count);
     for (const record of records) {
       assert.ok(record.id && record.name && (record.sector === 'Public' || record.sector === 'Private') && record.curricular_classification, `Valid ${key} record: ${record.id}`);
+      assert.ok(record.source && record.source.name && record.source.url && record.source.retrievedAt, `Record attribution: ${record.id}`);
     }
+    const byId = Object.fromEntries(records.map(record => [record.id, record]));
+    assert.equal(byId['deped-arturo-eustaquio-memorial-science-high-school'].deped_school_id, '404923', 'Verified DepEd ID backfilled');
+    assert.equal(byId['deped-bethany-child-development-center'].deped_school_id, '404926', 'Verified DepEd ID backfilled');
   } else if (key === 'schools-higher-education') {
     assert.equal(info.redistribution, 'confirmed');
     assert.equal(new Set(records.map(record => record.id)).size, count);
     for (const record of records) {
       assert.ok(record.id && record.name && record.institution_type && record.municipality === 'City of Zamboanga', `Valid ${key} record: ${record.id}`);
+      assert.ok(record.source && record.source.name && record.source.url && record.source.retrievedAt, `Record attribution: ${record.id}`);
     }
+    const icas = records.find(record => record.id === 'ched-immaculate-conception-archdiocesan-school');
+    assert.equal(icas.website, null, 'Unverified source website published as unavailable');
   } else if (key === 'barangays') {
     const baseline = JSON.parse(await readFile('src/data/barangays.json', 'utf8'));
     assert.equal(canonicalHash(baseline), parity.datasets.barangays.canonicalSha256, 'Raw barangay capture remains unchanged');
