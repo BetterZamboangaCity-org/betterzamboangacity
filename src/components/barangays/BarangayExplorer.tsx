@@ -170,20 +170,9 @@ export const BarangayExplorer: React.FC<Props> = ({ initialBarangays = [] }) => 
                   </div>
 
                   <div className="p-5 space-y-4">
-                    {/* Top Badges: District & Category */}
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${
-                        b.district === 1 
-                          ? 'bg-amber-50 text-amber-900 border-amber-300' 
-                          : 'bg-blue-50 text-[#0032A0] border-blue-300'
-                      }`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${b.district === 1 ? 'bg-amber-600' : 'bg-blue-600'}`}></span>
-                        District {b.district}
-                      </span>
-
-                      <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
-                        {b.category}
-                      </span>
+                      <span className="text-xs font-semibold text-slate-700">District {b.district}</span>
+                      <span className="text-xs text-slate-600">{b.category}</span>
                     </div>
 
                     {/* Barangay Title */}

@@ -12,7 +12,7 @@ export const RepresentativeHeaderBanner: React.FC<RepresentativeHeaderBannerProp
 }) => {
   return (
     <div className="space-y-4 font-sans">
-      {/* Top Header: Back Button & Congress Badge */}
+      {/* Back button and Congress term */}
       <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-3">
         <button
           type="button"
@@ -24,7 +24,7 @@ export const RepresentativeHeaderBanner: React.FC<RepresentativeHeaderBannerProp
           </svg>
           <span>Back to Representative Profiles</span>
         </button>
-        <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-[2px] border border-slate-200">
+        <span className="text-xs text-slate-600">
           20th Congress (2025–Present)
         </span>
       </div>
@@ -50,7 +50,7 @@ export const RepresentativeHeaderBanner: React.FC<RepresentativeHeaderBannerProp
 
           <div className="space-y-3 text-center sm:text-left grow">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-[2px] border border-blue-200 inline-block mb-1.5">
+              <span className="mb-1.5 inline-block text-xs font-semibold text-blue-800">
                 {currentRep.profile.districtInfo}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">

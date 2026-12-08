@@ -19,31 +19,26 @@ const colorStyles = {
   red: {
     badge: 'bg-red-50 text-red-600 border-red-100',
     number: 'text-red-600 hover:text-red-700',
-    typeTag: 'bg-red-100/70 text-red-700',
     btn: 'bg-red-600 hover:bg-red-700 text-white shadow-xs hover:shadow-sm',
   },
   emerald: {
     badge: 'bg-emerald-50 text-emerald-600 border-emerald-100',
     number: 'text-emerald-700 hover:text-emerald-800',
-    typeTag: 'bg-emerald-100/70 text-emerald-700',
     btn: 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs hover:shadow-sm',
   },
   amber: {
     badge: 'bg-amber-50 text-amber-600 border-amber-100',
     number: 'text-amber-700 hover:text-amber-800',
-    typeTag: 'bg-amber-100/70 text-amber-800',
     btn: 'bg-amber-700 hover:bg-amber-800 text-white shadow-xs hover:shadow-sm',
   },
   blue: {
     badge: 'bg-blue-50 text-blue-600 border-blue-100',
     number: 'text-blue-700 hover:text-blue-800',
-    typeTag: 'bg-blue-100/70 text-blue-700',
     btn: 'bg-blue-600 hover:bg-blue-700 text-white shadow-xs hover:shadow-sm',
   },
   rose: {
     badge: 'bg-rose-50 text-rose-600 border-rose-100',
     number: 'text-rose-700 hover:text-rose-800',
-    typeTag: 'bg-rose-100/70 text-rose-700',
     btn: 'bg-rose-600 hover:bg-rose-700 text-white shadow-xs hover:shadow-sm',
   },
 };
@@ -69,8 +64,7 @@ if (!detectedType) {
 <div class="bg-white border border-slate-200/80 hover:border-slate-300 shadow-xs hover:shadow-md transition-all p-5 flex flex-col items-center text-center justify-between group h-full relative overflow-hidden rounded-[4px]">
   
   <div class="w-full flex flex-col items-center">
-    <!-- Network Type Badge -->
-    <span class={`px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase mb-3 border border-slate-200/60 rounded-[2px] ${style.typeTag}`}>
+    <span class="mb-3 text-xs font-medium text-slate-600">
       {detectedType}
     </span>
 

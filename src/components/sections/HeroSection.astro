@@ -9,86 +9,21 @@ const civicShortcuts = [
 ];
 ---
 
-<section class="relative overflow-hidden bg-slate-950 py-5 font-sans text-white sm:py-9">
-  
-  <!-- ========================================================================= -->
-  <!-- REALISTIC VINTA SAIL BACKGROUND WITH PASTEL COLORS & WIND MOTION -->
-  <!-- ========================================================================= -->
-  <div aria-hidden="true" class="absolute inset-0 z-0 flex flex-col pointer-events-none select-none overflow-hidden">
-    
-    <!-- 1. Top Band - Pastel Ocean Sky Blue (14% height) -->
-    <div class="h-[14%] w-full bg-gradient-to-r from-[#38bdf8] via-[#60a5fa] to-[#818cf8] relative">
-      <div class="absolute inset-0 bg-[radial-gradient(#ffffff20_1px,transparent_1px)] [background-size:16px_16px]"></div>
-      <!-- Sunlight Glare Beam -->
-      <div class="absolute top-0 right-1/4 w-96 h-full bg-gradient-to-b from-white/30 to-transparent blur-md"></div>
-    </div>
-
-    <!-- 2. Chevron / Sawtooth Band - Pastel Yellow & Peach Teeth (9% height) -->
-    <div class="h-[9%] w-full bg-[#fde047] relative overflow-hidden flex">
-      {Array.from({ length: 24 }).map((_) => (
-        <div class="grow h-full flex">
-          <div class="w-1/2 h-full bg-[#fb923c] [clip-path:polygon(0_0,100%_100%,0_100%)]"></div>
-          <div class="w-1/2 h-full bg-[#fde047] [clip-path:polygon(0_100%,100%_0,100%_100%)]"></div>
-        </div>
-      ))}
-    </div>
-
-    <!-- 3. Vertical Pastel Color Stripes (67% height) with Soft Sail Fabric Texture -->
-    <div class="h-[67%] w-full flex relative">
-      
-      <!-- Wind Ripple / Wave Texture Overlay for Realistic Sail Motion -->
-      <div class="absolute inset-0 z-10 opacity-35 bg-[linear-gradient(115deg,transparent_40%,rgba(255,255,255,0.4)_50%,transparent_60%)] bg-[size:200%_100%] motion-safe:animate-pulse"></div>
-
-      <!-- Stripe 1: Pastel Lavender Purple -->
-      <div class="w-[16.66%] h-full bg-[#c084fc] relative">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/30"></div>
-      </div>
-
-      <!-- Stripe 2: Pearl Silk White -->
-      <div class="w-[16.66%] h-full bg-[#f8fafc] relative">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/20"></div>
-      </div>
-
-      <!-- Stripe 3: Pastel Mint Green -->
-      <div class="w-[16.66%] h-full bg-[#4ade80] relative">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/30"></div>
-      </div>
-
-      <!-- Stripe 4: Muted Slate Blue -->
-      <div class="w-[16.66%] h-full bg-[#475569] relative">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/30"></div>
-      </div>
-
-      <!-- Stripe 5: Pastel Coral Rose -->
-      <div class="w-[16.66%] h-full bg-[#fca5a5] relative">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/30"></div>
-      </div>
-
-      <!-- Stripe 6: Soft Sand Cream -->
-      <div class="w-[16.66%] h-full bg-[#fef3c7] relative">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/20"></div>
-      </div>
-    </div>
-
-    <!-- 4. Bottom Sulu Sea Waves Layer (10% height) - Realistic Sailing Feel -->
-    <div class="h-[10%] w-full bg-gradient-to-t from-[#0284c7] via-[#0369a1] to-transparent relative">
-      <!-- Animated Sea Spray Wave Curves -->
-      <svg class="absolute -top-4 left-0 w-full h-8 text-[#0284c7]/80 opacity-90 fill-current motion-safe:animate-pulse" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M0,0 C150,90 350,-40 500,40 C650,120 900,-20 1200,40 L1200,120 L0,120 Z"></path>
-      </svg>
-      <svg class="absolute -top-2 left-0 w-full h-6 text-[#38bdf8]/60 opacity-80 fill-current" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M0,30 C200,-10 400,60 600,10 C800,-30 1000,50 1200,20 L1200,120 L0,120 Z"></path>
-      </svg>
-    </div>
+<section class="relative border-b border-sky-100 bg-sky-50 py-5 font-sans text-slate-900 sm:py-9">
+  <div aria-hidden="true" class="absolute inset-x-0 bottom-0 grid h-1 grid-cols-6">
+    <span class="bg-purple-300"></span>
+    <span class="bg-sky-300"></span>
+    <span class="bg-green-300"></span>
+    <span class="bg-slate-400"></span>
+    <span class="bg-rose-300"></span>
+    <span class="bg-amber-300"></span>
   </div>
-
-  <div class="absolute inset-0 bg-slate-950/85 pointer-events-none"></div>
 
   <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <h1 class="text-2xl font-black tracking-tight sm:text-4xl lg:text-5xl">
-      Better <span class="text-amber-200">Zamboanga</span> City
+      Better <span class="text-blue-800">Zamboanga</span> City
     </h1>
-    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-100 sm:text-base">
+    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
       An independent civic information portal maintained by volunteers.
     </p>
 
@@ -100,7 +35,7 @@ const civicShortcuts = [
       <nav aria-label="Resident shortcuts">
         <a
           href="/contact/disaster"
-          class="flex min-h-12 items-center justify-between gap-2 rounded-[4px] bg-red-700 px-4 py-2.5 font-bold text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          class="flex min-h-12 items-center justify-between gap-2 rounded-[4px] bg-red-700 px-4 py-2.5 font-bold text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
         >
           Emergency Contacts <span aria-hidden="true">&rarr;</span>
         </a>
@@ -109,7 +44,7 @@ const civicShortcuts = [
             <li>
               <a
                 href={href}
-                class="inline-flex min-h-11 items-center px-1 text-sm font-semibold text-white underline underline-offset-4 hover:text-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                class="inline-flex min-h-11 items-center px-1 text-sm font-semibold text-blue-800 underline underline-offset-4 hover:text-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
               >
                 {label}
               </a>
@@ -118,7 +53,7 @@ const civicShortcuts = [
         </ul>
         <a
           href="/about"
-          class="mt-1 inline-flex min-h-11 items-center rounded-[2px] px-1 text-sm font-semibold text-slate-100 underline underline-offset-4 hover:text-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          class="mt-1 inline-flex min-h-11 items-center rounded-[2px] px-1 text-sm font-semibold text-blue-800 underline underline-offset-4 hover:text-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
         >
           About this portal
         </a>

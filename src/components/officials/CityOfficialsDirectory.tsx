@@ -114,7 +114,6 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
       // Mayor -> Amber / Gold Vinta Theme
       return {
         avatarBg: 'bg-amber-50 text-amber-600 border-amber-100 group-hover:bg-amber-500 group-hover:text-white group-hover:border-amber-500',
-        badgeBg: 'bg-amber-50 text-amber-900 border-amber-200/80',
         posText: 'text-amber-700',
         hover: 'hover:border-amber-300 hover:shadow-amber-500/5',
       };
@@ -124,7 +123,6 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
       // Vice Mayor -> Blue / Sky Vinta Theme
       return {
         avatarBg: 'bg-blue-50 text-blue-600 border-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600',
-        badgeBg: 'bg-blue-50 text-blue-900 border-blue-200/80',
         posText: 'text-blue-700',
         hover: 'hover:border-blue-300 hover:shadow-blue-500/5',
       };
@@ -135,7 +133,6 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
       // District 1 (West Coast) -> Emerald Green Vinta Theme
       return {
         avatarBg: 'bg-emerald-50 text-emerald-600 border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600',
-        badgeBg: 'bg-emerald-50 text-emerald-900 border-emerald-200/80',
         posText: 'text-emerald-700',
         hover: 'hover:border-emerald-300 hover:shadow-emerald-500/5',
       };
@@ -145,7 +142,6 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
       // District 2 (East Coast) -> Purple / Indigo Vinta Theme
       return {
         avatarBg: 'bg-purple-50 text-purple-600 border-purple-100 group-hover:bg-purple-600 group-hover:text-white group-hover:border-purple-600',
-        badgeBg: 'bg-purple-50 text-purple-900 border-purple-200/80',
         posText: 'text-purple-700',
         hover: 'hover:border-purple-300 hover:shadow-purple-500/5',
       };
@@ -154,7 +150,6 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
     // Fallback -> Slate / Blue
     return {
       avatarBg: 'bg-slate-50 text-slate-600 border-slate-100 group-hover:bg-slate-700 group-hover:text-white group-hover:border-slate-700',
-      badgeBg: 'bg-slate-50 text-slate-800 border-slate-200',
       posText: 'text-slate-700',
       hover: 'hover:border-slate-300 hover:shadow-slate-500/5',
     };
@@ -186,7 +181,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
         {isCurrentTerm ? (
           /* CURRENT TERM CARD FORMAT (ServiceCard design with Vinta flag color themes) */
           <div>
-            {/* Top Row: Profile Photo Container & District Badge */}
+            {/* Top Row: Profile photo and district */}
             <div className="flex items-center justify-between gap-3 mb-4">
               <div className={`w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center border transition-colors duration-200 shrink-0 rounded-[4px] overflow-hidden ${theme.avatarBg}`}>
                 {official.photoUrl ? (
@@ -202,7 +197,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
                 )}
               </div>
 
-              <span className={`px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider border rounded-[2px] shrink-0 ${theme.badgeBg}`}>
+              <span className="text-right text-xs font-semibold text-slate-700">
                 {getDistrictLabel(official)}
               </span>
             </div>
@@ -224,7 +219,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
               <p className={`text-xs font-bold uppercase tracking-wider ${theme.posText}`}>
                 {formatPositionTitle(official.position)}
               </p>
-              <span className="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider border rounded-[2px] bg-slate-50 text-slate-700 border-slate-200">
+              <span className="text-xs font-medium text-slate-600">
                 {official.year} Election
               </span>
             </div>
@@ -423,7 +418,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
                     <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       Executive Leadership
                     </h3>
-                    <span className="text-xs font-extrabold text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-[2px] border border-amber-200/80 uppercase tracking-wider">
+                    <span className="text-xs font-medium text-slate-600">
                       City-wide
                     </span>
                   </div>
@@ -440,7 +435,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
                     <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       District 1 — West Coast
                     </h3>
-                    <span className="text-xs font-extrabold text-emerald-900 bg-emerald-50 px-2.5 py-0.5 rounded-[2px] border border-emerald-200/80 uppercase tracking-wider">
+                    <span className="text-xs font-medium text-slate-600">
                       {currentTermGroups.district1.length} Councilors
                     </span>
                   </div>
@@ -457,7 +452,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
                     <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       District 2 — East Coast
                     </h3>
-                    <span className="text-xs font-extrabold text-purple-900 bg-purple-50 px-2.5 py-0.5 rounded-[2px] border border-purple-200/80 uppercase tracking-wider">
+                    <span className="text-xs font-medium text-slate-600">
                       {currentTermGroups.district2.length} Councilors
                     </span>
                   </div>
