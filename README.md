@@ -96,7 +96,7 @@ npx playwright install --no-shell chromium
 BROWSER_CHANNEL=chromium PLAYWRIGHT_CHANNEL=chromium TEST_BASE_URL=http://127.0.0.1:4321 EMERGENCY_TEST_SKIP_CDN=1 npm run test:e2e
 ```
 
-[Checks and E2E](.github/workflows/e2e.yml) runs one Chromium job for pull requests and `master` pushes. It uses Node 22.23.4, a clean lockfile install, the pinned checker tools, build/output checks and the E2E command. CI sets all suite URLs to the owned local server, retains logs/screenshots under `test-results/`, and stops that server after test failure or success. Playwright installs the browser engines.
+[Checks and E2E](.github/workflows/e2e.yml) runs one Chromium job for pull requests and `master` pushes. It uses Node 22.23.4, a clean lockfile install, the pinned checker tools, build/output checks and the E2E command. CI sets all suite URLs to the owned local server, retains logs/screenshots under `test-results/`, and stops that server after test failure or success. The pinned Playwright container includes the browser engines and system packages.
 
 Browser suites use Astro dev rendering; separate tests inspect the built static assets and request handler. Production acceptance remains [#18](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/18). See the [dependency audit](docs/dependency-audit-2026-11-30.md) and [civic-data reconciliation](docs/data/reconciliation-2026-11-30.md) for source boundaries and remaining gaps.
 
