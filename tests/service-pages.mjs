@@ -346,12 +346,6 @@ try {
     await page.locator(`main a[href^="/services/${target}"]`).waitFor();
     if (event === 'Building/Home Improvement') assert.doesNotMatch((await page.locator('main a[href^="/services/"] h2').allTextContents()).join('\n'), /photo shoot|VIP parking/i);
   }
-  await page.goto(base + '/');
-  const healthCard = page.getByRole('link').filter({ has: page.getByRole('heading', { name: 'Health & Wellness', exact: true }) });
-  assert.doesNotMatch(await healthCard.innerText(), /sanitary permits/i, 'Home card does not promise a permit excluded by its destination');
-  await healthCard.click();
-  await page.waitForFunction(() => document.querySelector('#service-category')?.value === 'health-wellness');
-  assert.ok(await page.locator('main a[href^="/services/"]').count() > 0);
   for (const control of ['Clear search', 'Clear filters', 'Browse all services']) {
     await page.goto(base + '/services?search=no-match-review-probe');
     await directoryReady('no-match-review-probe');

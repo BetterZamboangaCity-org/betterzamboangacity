@@ -3,10 +3,81 @@ import { launchBrowser } from './browser.mjs';
 import { mkdir } from 'node:fs/promises';
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4321';
+const evidence = process.env.SCREENSHOT_DIR;
+const phoneViewport = { width: 375, height: 640 };
+const residentShortcuts = [
+  ['Emergency Contacts', '/contact/disaster'],
+  ['Barangay Directory', '/government/barangays'],
+  ['Ordinance Records', '/ordinances/regulatory-ordinances'],
+  ['Flood Control Projects', '/zamboanga-city/flood-control'],
+  ['Browse Services', '/services'],
+  ['About this portal', '/about'],
+];
+const homepageSearch = (page) => page.getByRole('textbox', { name: 'Search for city services', exact: true });
+const homeShortcut = (page, name) => page.getByRole('navigation', { name: 'Resident shortcuts' })
+  .getByRole('link', { name, exact: true });
+
+const screenshot = async (page, name) => {
+  if (!evidence) return;
+  await mkdir(evidence, { recursive: true });
+  await page.screenshot({
+    path: `${evidence}/${name}.png`,
+    animations: 'disabled',
+    style: 'astro-dev-toolbar { display: none !important; }',
+  });
+};
+
 const browser = await launchBrowser();
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  await page.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
+  const touch = await browser.newPage({
+    javaScriptEnabled: false,
+    hasTouch: true,
+    viewport: phoneViewport,
+  });
+  await touch.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
+  for (const viewport of [phoneViewport, { width: 320, height: 568 }, { width: 1280, height: 900 }]) {
+    const { width, height } = viewport;
+    await touch.setViewportSize(viewport);
+    await touch.goto(baseURL);
+    assert.equal(await touch.getByRole('main').count(), 1);
+    assert.equal(await touch.getByRole('heading', { level: 1 }).count(), 1);
+    assert.ok(await touch.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Homepage fits at ${width}px`);
+    if (width === 375) {
+      for (const control of [homepageSearch(touch), homeShortcut(touch, 'Emergency Contacts')]) {
+        const bounds = await control.boundingBox({ timeout: 3000 });
+        assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= width
+          && bounds.y >= 0 && bounds.y + bounds.height <= height, 'Search and emergency shortcut fit the initial phone viewport');
+      }
+    }
+  }
+  const home = touch.getByRole('main');
+  assert.equal(await home.getByRole('link', { name: 'Browse Services', exact: true }).count(), 1);
+  assert.equal(await home.locator('iframe').count(), 0, 'Home has no embedded map');
+  assert.equal(await home.getByText('Hourly Forecast', { exact: true }).count(), 0, 'Home has no embedded forecast');
+  const cityFacts = home.getByRole('region', { name: 'City at a Glance' });
+  assert.equal(await cityFacts.getByRole('link', { name: 'PSA 2024 Census of Population' }).count(), 1);
+  assert.equal(await cityFacts.getByRole('link', { name: /^Records captured \d{4}-\d{2}-\d{2}$/ }).getAttribute('href'),
+    '/ordinances/regulatory-ordinances');
+  assert.equal(await home.getByRole('link', { name: 'PAGASA weather forecast' }).getAttribute('href'),
+    'https://www.pagasa.dost.gov.ph/weather/weather-outlook-selected-philippine-cities');
+  assert.equal(await home.getByRole('link', { name: 'City Hall directions' }).getAttribute('href'),
+    'https://maps.google.com/?q=Zamboanga+City+Hall');
+  await touch.setViewportSize(phoneViewport);
+  for (const [name, path] of residentShortcuts) {
+    await touch.goto(baseURL);
+    const shortcut = homeShortcut(touch, name);
+    assert.equal(await shortcut.getAttribute('href'), path);
+    const destination = touch.waitForURL(url => url.pathname === path);
+    await shortcut.tap();
+    await destination;
+    assert.ok(await touch.getByRole('heading', { level: 1 }).first().isVisible(), `${name} opens its own page without JavaScript`);
+  }
+  assert.ok(await touch.getByRole('heading', { name: 'Report a correction' }).isVisible());
+  await touch.close();
+
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await context.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
+  const page = await context.newPage();
   const visit = async (url) => {
     // Hard-load cases must not inherit a hover-prefetch timer from the previous page.
     // WebKit can report that fetch as an access-control error during document replacement.
@@ -102,18 +173,6 @@ try {
   await page.waitForFunction(() => document.querySelector('input[aria-label="Search city services"]')?.value === 'health certificate');
   assert.ok((await resultCategories()).includes('Health & Wellness'));
 
-  const cards = [
-    ['Health & Wellness', 'health-wellness', 'Health & Wellness'],
-    ['Business Permits & Trade', 'business-trade', 'Business, Trade & Investment'],
-    ['Certificates & Vital Records', 'vital-records', 'Certificates & Vital Records'],
-  ];
-  for (const [name, category, title] of cards) {
-    await visit(baseURL);
-    await page.getByRole('link').filter({ has: page.getByRole('heading', { name, exact: true }) }).click();
-    await page.waitForURL(`**/services?category=${category}`, { waitUntil: 'commit' });
-    await page.getByRole('status').filter({ hasText: title }).waitFor();
-    assert.deepEqual(await resultCategories(), [title]);
-  }
   await visit(baseURL + '/services?search=Annual%20Business%20Permit%20Renewal');
   await page.waitForFunction(() => document.querySelector('#service-search')?.value === 'Annual Business Permit Renewal');
   const prefetch = page.waitForResponse(response => new URL(response.url()).pathname === '/services/renew-business-permit');
@@ -136,7 +195,6 @@ try {
   await visit(baseURL + '/services?search=health%20certificate');
   await page.waitForFunction(() => document.querySelector('input[aria-label="Search city services"]')?.value === 'health certificate');
   assert.ok((await resultCategories()).includes('Health & Wellness'));
-  const evidence = process.env.SCREENSHOT_DIR;
   if (evidence) {
     await mkdir(evidence, { recursive: true });
     await page.addStyleTag({ content: 'astro-dev-toolbar { display: none !important; }' });
@@ -150,8 +208,41 @@ try {
     await page.getByRole('heading', { name: 'No indexed services found' }).waitFor();
     await content.screenshot({ path: `${evidence}/services-empty-mobile.png` });
   }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await visit(baseURL);
+  await screenshot(page, 'home-desktop');
+  await page.setViewportSize(phoneViewport);
+  await visit(baseURL);
+  await screenshot(page, 'home-mobile');
+  await homepageSearch(page).focus();
+  const keyboardShortcuts = [];
+  const linkTab = browser.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab';
+  for (let step = 0; step < 20 && keyboardShortcuts.length < residentShortcuts.length; step++) {
+    await page.keyboard.press(linkTab);
+    const focused = await page.getByRole('navigation', { name: 'Resident shortcuts' })
+      .locator('a:focus').evaluateAll(links => links.map(link => link.getAttribute('href')));
+    keyboardShortcuts.push(...focused);
+    if (focused[0] === '/contact/disaster') {
+      await screenshot(page, 'home-keyboard-focus');
+    }
+  }
+  assert.deepEqual(keyboardShortcuts, residentShortcuts.map(([, path]) => path), 'Keyboard can reach each resident shortcut in order');
+  await page.keyboard.press('Enter');
+  await page.waitForURL(url => url.pathname === '/about');
+  await page.getByRole('heading', { name: 'Report a correction' }).waitFor();
+  if (evidence) {
+    const cityFactsPage = await context.newPage();
+    await cityFactsPage.setViewportSize({ width: 1280, height: 900 });
+    await cityFactsPage.goto(baseURL);
+    await cityFactsPage.getByRole('region', { name: 'City at a Glance' }).screenshot({
+      path: `${evidence}/home-city-facts.png`,
+      style: 'astro-dev-toolbar { display: none !important; }',
+    });
+    await cityFactsPage.close();
+  }
   assert.deepEqual(hydrationErrors, [], 'No hydration warnings or uncaught page errors');
-  console.log('PASS: service results preserve search/q precedence, 13 legacy category URLs, reload/clear/unknown, home submit/suggestion/popular/cards, Astro navigation/back/forward; no hydration warnings or page errors');
+  console.log('PASS: homepage layout and shortcuts at 320/375/1280px, no embeds, touch without JavaScript, and keyboard navigation');
+  console.log('PASS: service results preserve search/q precedence, 13 legacy category URLs, reload/clear/unknown, home submit/suggestion/examples, Astro navigation/back/forward; no hydration warnings or page errors');
 } finally {
   await browser.close();
 }
