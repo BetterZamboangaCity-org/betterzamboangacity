@@ -55,7 +55,7 @@ export const OrdinancePreviewModal: React.FC<Props> = ({
             </svg>
           </button>
 
-          <div className="flex items-center gap-2 mb-2 flex-wrap">
+          <div className="flex items-center gap-2 mb-2 flex-wrap pr-12">
             <span className="bg-amber-100 text-[#9B4817] border border-amber-300/80 px-2.5 py-0.5 rounded-md text-xs font-black uppercase">
               {ordinance.ordinance_number}
             </span>
