@@ -111,6 +111,10 @@ async function toHome(page) {
   await page.waitForFunction(() => !document.getElementById('disaster-directory'));
 }
 async function toContact(page) {
+  // Exercise directory navigation after the homepage's React search can respond.
+  await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+  await page.getByRole('textbox', { name: 'Search for city services', exact: true }).fill('birth');
+  await page.getByRole('button', { name: 'Clear search', exact: true }).waitFor();
   await page.locator('a[href="/contact/disaster"]').first().click();
   await page.waitForURL(`${base}/contact/disaster`, { waitUntil: 'commit' });
 }
