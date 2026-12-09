@@ -75,6 +75,13 @@ export const GET: APIRoute = async () => {
         source: { publisher: basicEducationSource.publisher, ...basicEducationSource.source },
         sourcePeriod: basicEducationSource.sourcePeriod,
         verification: basicEducationSource.verification,
+        reconciliation: {
+          reconciledAt: schoolSource.reconciledAt,
+          coverageStatus: schoolSource.reconciliation.coverageStatus,
+          verifiedSchoolIds: basicEducationSource.verifiedSchoolIds?.appliedCount ?? 0,
+          verifiedWebsites: basicEducationSource.reconciledFields?.verifiedWebsitesCount ?? 0,
+          reconciledBarangays: basicEducationSource.reconciledFields?.reconciledBarangayAndDistrictCount ?? 0,
+        },
         redistribution: schoolSource.redistribution.status,
       },
       'schools-higher-education': {
@@ -82,6 +89,11 @@ export const GET: APIRoute = async () => {
         source: { publisher: higherEducationSource.publisher, ...higherEducationSource.source },
         sourcePeriod: higherEducationSource.sourcePeriod,
         verification: higherEducationSource.verification,
+        reconciliation: {
+          reconciledAt: schoolSource.reconciledAt,
+          coverageStatus: schoolSource.reconciliation.coverageStatus,
+          websiteDispositions: higherEducationSource.websiteCorrections?.length ?? 0,
+        },
         redistribution: schoolSource.redistribution.status,
       },
     },

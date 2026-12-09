@@ -5,12 +5,15 @@ import schoolManifest from '../../data/schools.manifest.json';
 
 const basic = schoolManifest.datasets.find((dataset) => dataset.dataset === 'basic-education')!;
 const higher = schoolManifest.datasets.find((dataset) => dataset.dataset === 'higher-education')!;
-const retrieved = new Date(`${basic.retrievedAt}T00:00:00Z`).toLocaleDateString('en-PH', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-PH', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const retrieved = formatDate(basic.retrievedAt);
+const reconciled = formatDate(schoolManifest.reconciledAt);
 ---
 
 <Layout
   title="School Directory | Better Zamboanga City"
-  description="Browse Zamboanga City basic-education schools (DepEd) and higher-education institutions (CHED). Filter by level, public or private, curricular classification, and CHED type."
+  description="Browse retained DepEd basic-education and CHED higher-education source records for Zamboanga City, with per-record citations, verified fields, and roster conflict notes."
   mainClass="grow bg-slate-50 font-sans pb-16"
 >
   <div class="container mx-auto w-full max-w-6xl space-y-8 px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">
@@ -21,15 +24,15 @@ const retrieved = new Date(`${basic.retrievedAt}T00:00:00Z`).toLocaleDateString(
       <h1 class="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
         School Directory
       </h1>
-      <p class="max-w-3xl text-base leading-relaxed text-slate-600">
-        Schools and higher-education institutions in Zamboanga City, grouped by sector. Filter
-        basic-education schools by level, public or private, and curricular classification, and
-        filter higher-education institutions by CHED type. This is an independent, volunteer-run
-        civic portal, not an official government website.
+      <p class="max-w-3xl text-base leading-relaxed text-slate-700">
+        Retained basic-education (DepEd) and higher-education (CHED) directory snapshots for
+        Zamboanga City, grouped by sector. Filter basic-education schools by level, public or
+        private, and curricular classification, and filter higher-education institutions by CHED
+        type. This is an independent, volunteer-run civic portal, not an official government website.
       </p>
-      <dl class="flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-600">
+      <dl class="flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-700">
         <div class="flex items-center gap-2">
-          <dt class="font-semibold text-slate-500">Basic education source:</dt>
+          <dt class="font-semibold text-slate-600">Basic education source:</dt>
           <dd>
             <a href={basic.source.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900">
               {basic.source.name}
@@ -37,14 +40,25 @@ const retrieved = new Date(`${basic.retrievedAt}T00:00:00Z`).toLocaleDateString(
           </dd>
         </div>
         <div class="flex items-center gap-2">
-          <dt class="font-semibold text-slate-500">Higher education source:</dt>
-          <dd>{higher.source.name} (CHED Region IX)</dd>
+          <dt class="font-semibold text-slate-600">Higher education source:</dt>
+          <dd>
+            <a href={higher.source.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900">
+              {higher.source.name} (CHED Region IX)
+            </a>
+          </dd>
         </div>
         <div class="flex items-center gap-2">
-          <dt class="font-semibold text-slate-500">Retrieved:</dt>
+          <dt class="font-semibold text-slate-600">Retrieved:</dt>
           <dd>{retrieved}</dd>
         </div>
+        <div class="flex items-center gap-2">
+          <dt class="font-semibold text-slate-600">Reconciled:</dt>
+          <dd>{reconciled}</dd>
+        </div>
       </dl>
+      <div class="rounded-[2px] border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-950" role="note" aria-label="Source coverage and roster reconciliation notice">
+        <strong class="font-bold">Coverage &amp; roster reconciliation ({reconciled}):</strong> These datasets reflect retained agency snapshots and do not certify complete current operational coverage. Known cross-source conflicts are flagged on individual records rather than silently removed—including <strong>STI College - Zamboanga</strong> (2022 corporate disclosure records 2021 cessation while DepEd/CHED lists retain it) and <strong>AMA Computer College</strong> / <strong>Western Mindanao Foundation College</strong> (listed in DepEd Senior High and CHED’s online HEI directory under codes 9055 and 9069, but omitted from the retained 20-row CHED CSV snapshot).
+      </div>
     </header>
 
     <SchoolDirectory client:load />
