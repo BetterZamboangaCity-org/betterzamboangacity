@@ -25,7 +25,11 @@ try {
     if (width === 320) continue;
 
     if (engine === 'chromium') {
-      await page.addStyleTag({ content: 'astro-dev-toolbar { display:none !important; }' });
+      // Disable transitions so axe never samples a tab mid-animation between
+      // its inactive and active colors (e.g. right after a keyboard tab switch).
+      await page.addStyleTag({
+        content: 'astro-dev-toolbar { display:none !important; } *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }',
+      });
       await page.evaluate(() => document.fonts.ready);
       const basicContrast = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
       assert.deepEqual(basicContrast.violations, [], `Basic tab contrast at ${width}px`);
