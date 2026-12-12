@@ -9,6 +9,12 @@ const browser = await chromium.launch({ headless: true, channel: process.env.BRO
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.setDefaultTimeout(8000);
+  // Element assertions stay tight (8s) to catch UI regressions fast, but page
+  // navigations get a generous budget: this suite runs late in a long Chromium
+  // sequence with a catch-all plus many stacked route handlers evaluated per
+  // request, so domcontentloaded for heavier routes (e.g. "/") can exceed 8s
+  // under CI contention even though the pages load fine.
+  page.setDefaultNavigationTimeout(30000);
   async function assertOrdinanceCredit() {
     const source = page.getByRole('link', { name: 'Ley De Zamboanga', exact: true });
     assert.equal(await source.getAttribute('href'), 'https://zamboangacity-ordinance.vercel.app/');
