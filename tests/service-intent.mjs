@@ -103,14 +103,21 @@ try {
   await context.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
   const page = await context.newPage();
   // networkidle: a later navigation cancels in-flight module/feed requests, which WebKit reports as page errors.
-  const idle = () => page.waitForLoadState('networkidle');
+  // Also wait for hydration to finish: Astro drops [ssr] when it starts, and leaving mid-hydration makes React warn "early update".
+  const idle = async () => {
+    await page.waitForLoadState('networkidle');
+    await page.waitForFunction(() => [...document.querySelectorAll('astro-island')].every((island) => {
+      const key = Object.keys(island).find((name) => name.startsWith('__reactContainer'));
+      return key && !island[key].stateNode.current.memoizedState.isDehydrated;
+    }));
+  };
   const visit = async (url) => {
     await idle();
     // Hard-load cases must not inherit a hover-prefetch timer from the previous page.
     // WebKit can report that fetch as an access-control error during document replacement.
     await page.mouse.move(0, 0);
     await page.goto(url, { waitUntil: 'networkidle' });
-    await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+    await idle();
   };
   const traverse = async (direction) => {
     await idle();
