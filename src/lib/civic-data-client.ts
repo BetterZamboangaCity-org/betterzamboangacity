@@ -20,6 +20,7 @@ function ordinance(value: unknown): value is Ordinance {
     Number.isSafeInteger(Number(value.ordinance_year)) && Number(value.ordinance_year) > 0 &&
     (value.active_status === undefined || typeof value.active_status === 'string') &&
     [value.date_enacted, value.date_approved].every(date => date == null || typeof date === 'string') &&
+    (value.pdf_url == null || (typeof value.pdf_url === 'string' && value.pdf_url.startsWith('https://'))) &&
     typeof value.eli5_summary === 'string' && Array.isArray(value.authors) && value.authors.every(item => typeof item === 'string') &&
     Array.isArray(value.categories) && value.categories.every(item => typeof item === 'string') &&
     subjectLinks(value.ordinance_category_links) &&
@@ -37,7 +38,15 @@ async function readJSON<T>(name: string, valid: (value: unknown) => value is T, 
 }
 
 export function fetchOrdinances(signal?: AbortSignal) {
-  return readJSON('ordinances', ordinance, signal);
+  return readJSON('ordinances/regulatory', ordinance, signal);
+}
+
+export function fetchRevenueOrdinances(signal?: AbortSignal) {
+  return readJSON('ordinances/revenue', ordinance, signal);
+}
+
+export function fetchAppropriationOrdinances(signal?: AbortSignal) {
+  return readJSON('ordinances/appropriation', ordinance, signal);
 }
 
 function facility(value: unknown): value is EmergencyFacility {

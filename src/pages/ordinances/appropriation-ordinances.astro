@@ -1,20 +1,22 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import OrdinanceExplorer from '../../components/ordinances/OrdinanceExplorer';
 ---
 
-<Layout title="Appropriation Sources - Better Zamboanga City" description="Find the city’s published appropriation records. This directory does not yet contain verified appropriation classifications." mainClass="grow bg-slate-50 font-sans pb-16">
+<Layout title="Appropriation Ordinances - Better Zamboanga City" description="Browse Zamboanga City appropriation and budget ordinances with plain-language ELI5 summaries and links to official city PDFs." mainClass="grow bg-slate-50 font-sans pb-16">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen max-w-[1600px] w-full space-y-10">
     <!-- Page Header -->
     <div class="text-center max-w-3xl mx-auto space-y-4">
       <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-        Appropriation Sources
+        Appropriation Ordinances
       </h1>
       <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-        Appropriation records are not yet verified in this directory.
+        Browse Zamboanga City appropriation and budget ordinances scraped from the city’s official inventory, paired with plain-language ELI5 summaries and direct PDF links.
       </p>
     </div>
 
     <!-- Directory Table Component -->
-    <p class="text-slate-700">This is not evidence that no appropriation ordinances exist. <a class="text-blue-700 underline" href="https://zamboangacity.gov.ph/appropriation/" target="_blank" rel="noopener noreferrer">City appropriation records</a> include published budgets and related measures. Source checked 30 November 2026.</p>
+    <OrdinanceExplorer initialCategory="appropriation" client:load />
+    <p class="text-sm text-slate-700"><a class="text-blue-700 underline" href="https://zamboangacity.gov.ph/appropriation/" target="_blank" rel="noopener noreferrer">City appropriation records</a>. Plain-language summaries are generated for quick reading; verify legal details in the linked PDFs.</p>
   </div>
 </Layout>

@@ -55,7 +55,7 @@ try {
   await page.goto(`${base}/contact/disaster`, { waitUntil: 'domcontentloaded' });
   await page.getByText('Fixture-only Hospital', { exact: true }).waitFor({ timeout: 8000 });
   assert.equal(await page.locator('.facility-card').count(), 1);
-  await page.route('**/api/v1/ordinances.json', route => route.fulfill({ status: 503, contentType: 'application/json', body: '[]' }));
+  await page.route('**/api/v1/ordinances/regulatory.json', route => route.fulfill({ status: 503, contentType: 'application/json', body: '[]' }));
   await page.goto(`${base}/ordinances/regulatory-ordinances`, { waitUntil: 'domcontentloaded' });
   await page.getByText('Ordinance records are unavailable. Try again later.', { exact: true }).waitFor({ timeout: 8000 });
   await assertOrdinanceCredit();
@@ -66,7 +66,7 @@ try {
   await assertOrdinanceCredit();
   await page.screenshot({ path: `${evidence}/ordinance-error-mobile.png`, fullPage: true });
   await page.setViewportSize({ width: 1280, height: 900 });
-  const [ordinanceRecord] = await (await page.request.get(`${base}/api/v1/ordinances.json`)).json();
+  const [ordinanceRecord] = await (await page.request.get(`${base}/api/v1/ordinances/regulatory.json`)).json();
   for (const [field, value] of [
     ['ordinance_year', 'not-a-year'],
     ['ordinance_year', '2026e0'],
@@ -78,7 +78,7 @@ try {
     ['date_enacted', { unexpected: true }],
     ['date_approved', { unexpected: true }],
   ]) {
-    await page.route('**/api/v1/ordinances.json', route => route.fulfill({
+    await page.route('**/api/v1/ordinances/regulatory.json', route => route.fulfill({
       contentType: 'application/json', body: JSON.stringify([{ ...ordinanceRecord, [field]: value }]),
     }));
     await page.goto(`${base}/ordinances/regulatory-ordinances`, { waitUntil: 'domcontentloaded' });
@@ -87,7 +87,7 @@ try {
     assert.deepEqual(errors, [], `Malformed ${field} must not reach React`);
   }
   for (const year of [String(ordinanceRecord.ordinance_year), ` ${ordinanceRecord.ordinance_year} `]) {
-    await page.route('**/api/v1/ordinances.json', route => route.fulfill({
+    await page.route('**/api/v1/ordinances/regulatory.json', route => route.fulfill({
       contentType: 'application/json', body: JSON.stringify([{ ...ordinanceRecord, ordinance_year: year, date_approved: null }]),
     }));
     await page.goto(`${base}/ordinances/regulatory-ordinances`, { waitUntil: 'domcontentloaded' });
@@ -106,7 +106,7 @@ try {
     if (year.startsWith(' ')) await page.screenshot({ path: `${evidence}/ordinance-year-mobile.png`, fullPage: true });
     await page.setViewportSize({ width: 1280, height: 900 });
   }
-  await page.route('**/api/v1/ordinances.json', route => route.fulfill({ contentType: 'application/json', body: '[]' }));
+  await page.route('**/api/v1/ordinances/regulatory.json', route => route.fulfill({ contentType: 'application/json', body: '[]' }));
   await page.goto(`${base}/ordinances/regulatory-ordinances`, { waitUntil: 'domcontentloaded' });
   await page.getByText('No ordinance records are included in this snapshot.', { exact: true }).waitFor({ timeout: 8000 });
   await assertOrdinanceCredit();
@@ -117,7 +117,7 @@ try {
   await assertOrdinanceCredit();
   await page.screenshot({ path: `${evidence}/ordinance-empty-mobile.png`, fullPage: true });
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.route('**/api/v1/ordinances.json', route => route.fulfill({ contentType: 'application/json', body: '[{"official_title":null}]' }));
+  await page.route('**/api/v1/ordinances/regulatory.json', route => route.fulfill({ contentType: 'application/json', body: '[{"official_title":null}]' }));
   await page.goto(`${base}/ordinances/regulatory-ordinances`, { waitUntil: 'domcontentloaded' });
   await page.getByText('Ordinance records are unavailable. Try again later.', { exact: true }).waitFor({ timeout: 8000 });
   await page.route('**/api/v1/emergency-facilities.json', route => route.fulfill({ status: 503, contentType: 'application/json', body: '[]' }));
