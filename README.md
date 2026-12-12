@@ -85,7 +85,7 @@ With the background server running at `http://127.0.0.1:4321`, run the existing 
 TEST_BASE_URL=http://127.0.0.1:4321 npm run test:e2e
 ```
 
-The command covers navigation, service search, ordinance filters and states, all barangay profiles, dialogs, emergency behavior, JSON assets and native CORS. It stops at the first failure. It does not start or stop the app; use the background server commands above. Most scripts use `BASE_URL`; the accessibility and emergency suites retain their documented per-suite URL overrides below.
+The command covers navigation, service search, ordinance filters and states, all barangay profiles, dialogs, emergency behavior, JSON assets and native CORS. `swagger.mjs` covers the API explorer. It stops at the first failure. It does not start or stop the app; use the background server commands above. Most scripts use `BASE_URL`; the accessibility and emergency suites retain their documented per-suite URL overrides below.
 
 Set test URLs only for the test command. Leave `BASE_URL` unset when building or starting Astro; Astro also uses that name for its asset base.
 
@@ -100,7 +100,7 @@ BROWSER_CHANNEL=chromium PLAYWRIGHT_CHANNEL=chromium TEST_BASE_URL=http://127.0.
 
 Browser suites use Astro dev rendering; separate tests inspect the built static assets and request handler. Production acceptance remains [#18](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/18). See the [dependency audit](docs/dependency-audit-2026-11-30.md) and [civic-data reconciliation](docs/data/reconciliation-2026-11-30.md) for source boundaries and remaining gaps.
 
-The full 19-suite Chromium command also checks the shared page header on every route, House enactment, reconciled barangay fields, all 34 exported flood offices/districts, service source contacts and ordinance coverage. Run navigation, service and keyboard/dialog journeys in the other browser engines. The ten-suite command below also checks flood inspection and counts, mobile/desktop revenue filters and paging, hotline copying after repeated Astro client navigation, and flood map disposal, bounded library failure and keyboard sorting:
+The full 20-suite Chromium command also checks the shared page header on every route, House enactment, reconciled barangay fields, all 34 exported flood offices/districts, service source contacts and ordinance coverage. Run navigation, service and keyboard/dialog journeys in the other browser engines. The ten-suite command below also checks flood inspection and counts, mobile/desktop revenue filters and paging, hotline copying after repeated Astro client navigation, and flood map disposal, bounded library failure and keyboard sorting:
 
 ```sh
 npx playwright install --no-shell firefox webkit
@@ -122,6 +122,7 @@ On macOS, Firefox can fail with “Could not find profile folder” when its sha
 | Dialogs or focus behavior | `accessibility.mjs` with its local fixture configuration. |
 | Emergency directory or map | `emergency-directory.mjs` with its own fixture configuration. |
 | Flood records or map | `flood-records.mjs` checks CSV/table/dialog identity and rapid popup actions with a controlled Leaflet interface. Use `FLOOD_TEST_LIVE_MAP=1 node tests/flood-records.mjs` for the separate online library/marker check. |
+| Public API structure, reference or explorer | Update `src/lib/api-contract.ts`. Build, run `api-reference.mjs`, then `swagger.mjs` against a running app. |
 | Metadata or barangay routing | Build and both metadata tests. The barangay test also has a source mode. |
 | Civic data | Run `civic-data.mjs`, `data-assets.mjs`, `data-migration.mjs`, and `barangay-data.mjs`. Compare records and provenance; fixtures and parity do not verify real civic facts. |
 
@@ -196,7 +197,9 @@ It uses installed Google Chrome by default; `BROWSER_CHANNEL=chromium` selects t
 
 `src/data/ordinances.json` preserves the captured public records and category relationships. Its adjacent `ordinances.manifest.json` records the upstream source, UTC capture interval, page counts, status counts, checksum and public-read scope. `repository.manifest.json` identifies the pinned repository baselines for barangays and emergency facilities. Existing city/roster/population files retain their paths. A frozen capture is not an administrative backup or agency verification.
 
-The public, read-only API is generated at build time. The [API reference](https://www.betterzamboangacity.org/open-data/api) documents every route, field, source and reuse limit.
+The public, read-only API is generated at build time. The [API reference](https://www.betterzamboangacity.org/open-data/api) documents every route, field, source and reuse limit. The [OpenAPI 3.1 document](https://www.betterzamboangacity.org/openapi.json) describes the same routes for tools, and the [API explorer](https://www.betterzamboangacity.org/open-data/api/swagger) runs them in a browser.
+
+`src/lib/api-contract.ts` holds the field types, meanings, sources and reuse notes that the reference and `/openapi.json` share. Change it when a response structure changes. `tests/api-reference.mjs` validates the OpenAPI document, its examples and every built response against it.
 
 | URL | Response |
 | --- | --- |

@@ -1,0 +1,102 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+// Bundled locally and loaded by this page only. The reference page stays static.
+import 'swagger-ui-dist/swagger-ui.css';
+
+const link = 'font-semibold text-brand-blue underline underline-offset-4 hover:text-brand-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue';
+---
+
+<Layout title="API explorer | Better Zamboanga City" description="Try the public Civic Data API routes in your browser, from the OpenAPI 3.1 document.">
+  <PageHeader title="API explorer" description="Run the read-only API routes from your browser. No key or account is needed." />
+
+  <div class="container mx-auto w-full max-w-6xl px-4 py-8 leading-relaxed text-slate-700 sm:px-6 lg:px-8">
+    <p>This is not an official government API. Read the <a href="/open-data/api" class={link}>API reference</a> for sources, verification and reuse limits. Public access is not a licence. Other tools can use the <a href="/openapi.json" data-astro-reload class={link}>OpenAPI 3.1 document</a>.</p>
+    <p class="mt-2">Choose a route, then "Try it out" and "Execute". The request goes to this site. Some ordinance responses are several megabytes.</p>
+    <noscript><p class="mt-4 font-semibold text-ink">The explorer needs JavaScript. The API reference and the OpenAPI document work without it.</p></noscript>
+    <p id="explorer-status" role="status" class="mt-4 font-semibold text-ink"></p>
+    <h2 class="sr-only">Routes and schemas</h2>
+    <div id="swagger-ui" class="mt-4"></div>
+  </div>
+</Layout>
+
+<style is:global>
+  /* One server, and no links in the document. */
+  #swagger-ui .scheme-container, #swagger-ui .response-col_links { display: none; }
+  #swagger-ui .wrapper { padding: 0; }
+  #swagger-ui .markdown a { color: var(--color-brand-blue); text-decoration: underline; }
+  #swagger-ui .opblock-get .opblock-summary-method { background: var(--color-brand-blue); }
+  #swagger-ui .btn.execute { background: var(--color-brand-blue); border-color: var(--color-brand-blue); }
+  #swagger-ui .try-out__btn.cancel { color: var(--color-brand-red); border-color: var(--color-brand-red); }
+  #swagger-ui .download-contents { background: var(--color-vinta-slate); }
+  #swagger-ui .responses-inner { overflow-x: auto; }
+  #swagger-ui :is(button, select, pre, a, [tabindex]):focus-visible { outline: 2px solid var(--color-brand-blue); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    #swagger-ui .opblock-summary-control { flex-wrap: wrap; row-gap: 0.5rem; }
+    #swagger-ui .opblock-summary-path-description-wrapper { order: 1; flex-basis: 100%; padding: 0; }
+    #swagger-ui .opblock-summary-path { max-width: 100%; padding: 0; }
+    #swagger-ui .opblock-summary-control > .arrow { margin-left: auto; }
+    #swagger-ui .opblock-tag { font-size: 1.25rem; }
+    #swagger-ui .opblock-description-wrapper, #swagger-ui .responses-inner { padding-inline: 0.75rem; }
+  }
+</style>
+
+<script>
+  import type { ComponentType, createElement } from 'react';
+
+  // Layout.astro owns the main landmark and PageHeader owns the title.
+  function ExplorerLayout({ React, getComponent }: {
+    React: { createElement: typeof createElement };
+    getComponent: (name: string, connected?: boolean) => ComponentType;
+  }) {
+    const { createElement: h } = React;
+    return h('div', { className: 'swagger-ui' },
+      h(getComponent('SvgAssets')),
+      h(getComponent('errors', true)),
+      h('section', { id: 'operations', 'aria-label': 'API operations', tabIndex: -1 },
+        h(getComponent('operations', true)),
+        h(getComponent('Models', true)),
+      ),
+    );
+  }
+
+  async function startExplorer() {
+    const container = document.getElementById('swagger-ui');
+    const status = document.getElementById('explorer-status');
+    // Each visit swaps in a new container, so a revisit starts again.
+    if (!container || !status || container.dataset.started) return;
+    container.dataset.started = 'true';
+    // Make scrolling code blocks reachable by keyboard as responses arrive.
+    new MutationObserver(() => {
+      container.querySelectorAll('pre:not([tabindex])').forEach((block) => block.setAttribute('tabindex', '0'));
+    }).observe(container, { childList: true, subtree: true });
+    status.textContent = 'Loading the API explorer…';
+    try {
+      const [{ default: SwaggerUIBundle }, response] = await Promise.all([
+        import('swagger-ui-dist/swagger-ui-es-bundle.js'),
+        fetch('/openapi.json'),
+      ]);
+      if (!response.ok) throw new Error(`OpenAPI request failed: ${response.status}`);
+      const spec = await response.json();
+      if (!container.isConnected) return;
+      SwaggerUIBundle({
+        domNode: container,
+        layout: 'ExplorerLayout',
+        plugins: [() => ({ components: { ExplorerLayout } })],
+        // Requests go to the origin that serves this page, without cookies.
+        spec: { ...spec, servers: [{ url: window.location.origin }] },
+        requestInterceptor: (request: RequestInit) => Object.assign(request, { credentials: 'omit' }),
+        supportedSubmitMethods: ['get'],
+        validatorUrl: null,
+        queryConfigEnabled: false,
+        // Highlighting several megabytes of JSON stalls the page.
+        syntaxHighlight: false,
+        defaultModelsExpandDepth: 0,
+      });
+      status.textContent = '';
+    } catch {
+      status.textContent = 'The API explorer could not load. Reload the page, or use the API reference and the OpenAPI document linked above.';
+    }
+  }
+  document.addEventListener('astro:page-load', startExplorer);
+</script>
