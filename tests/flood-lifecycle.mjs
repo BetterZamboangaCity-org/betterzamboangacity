@@ -94,6 +94,7 @@ try {
   await unavailable.getByText('Map unavailable. Use the project table below.', { exact: true }).waitFor();
   assert.equal(await unavailable.locator('#fc-table-body tr').count(), 34, 'Library failure preserves the project directory');
   await activate(unavailable.getByRole('link', { name: 'Better Zamboanga City Homepage', exact: true }));
+  await unavailable.getByRole('link', { name: /Browse Services/ }).first().waitFor();
   await unavailable.evaluate(installMap);
   await unavailable.clock.runFor(1000);
   assert.equal(await unavailable.evaluate(() => window.__floodMaps.length), 0, 'Late library completion does not initialize an absent map');
