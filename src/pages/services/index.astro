@@ -6,6 +6,9 @@ import PageHeader from '../../components/PageHeader.astro';
 import ServicesDirectory from '../../components/services/ServicesDirectory';
 import { serviceIndex } from '../../lib/services';
 
+// The HTML depends only on static data and the URL, and each Vercel deployment has its own cache.
+Astro.response.headers.set('Vercel-CDN-Cache-Control', 'max-age=31536000');
+
 const params = Astro.url.searchParams;
 const initialSearch = params.get('search') ?? params.get('q') ?? '';
 const initialCategoryQuery = params.get('category') ?? '';
