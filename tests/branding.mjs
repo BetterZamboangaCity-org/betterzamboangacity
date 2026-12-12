@@ -40,7 +40,23 @@ try {
     const { scrollWidth, innerWidth } = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth }));
     assert.ok(scrollWidth <= innerWidth, `No horizontal overflow at ${width}: ${scrollWidth} > ${innerWidth}`);
   }
-  console.log('PASS /branding: one h1, stripe colours, swatch hex, footer link, no overflow at 320 and 375');
+  const dark = await browser.newContext({ colorScheme: 'dark' });
+  const darkPage = await dark.newPage();
+  await darkPage.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
+  for (const path of ['/', '/about', '/services', '/zamboanga-city/minimum-wage', '/branding']) {
+    // networkidle: a later navigation cancels in-flight feed/module requests, which WebKit reports as page errors.
+    await darkPage.goto(`${baseURL}${path}`, { waitUntil: 'networkidle' });
+    const { background, color, scheme } = await darkPage.evaluate(() => ({
+      background: getComputedStyle(document.body).backgroundColor,
+      color: getComputedStyle(document.body).color,
+      scheme: getComputedStyle(document.documentElement).colorScheme,
+    }));
+    assert.equal(background, 'rgb(255, 255, 255)', `${path} body is white in dark mode`);
+    assert.equal(color, 'rgb(23, 23, 23)', `${path} body text is dark in dark mode`);
+    assert.match(scheme, /^(only light|light only)$/, `${path} opts out of dark mode, got "${scheme}"`);
+  }
+  await dark.close();
+  console.log('PASS /branding: one h1, stripe colours, swatch hex, footer link, no overflow at 320 and 375, light in dark mode');
 } finally {
   await browser.close();
 }
