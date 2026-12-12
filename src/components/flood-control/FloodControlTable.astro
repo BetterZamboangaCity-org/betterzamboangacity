@@ -107,17 +107,13 @@ import { floodControlProjects, formatPHP } from '../../data/flood-control-data';
               </td>
 
               <!-- Year -->
-              <td class="py-3.5 px-2 text-center whitespace-nowrap font-mono">
-                <span class="inline-flex items-center px-2 py-0.5 bg-slate-100 text-slate-700 text-xs font-semibold rounded-[2px]">
-                  {p.infraYear}
-                </span>
+              <td class="whitespace-nowrap px-2 py-3.5 text-center font-mono text-xs text-slate-700">
+                {p.infraYear}
               </td>
 
               <!-- District -->
-              <td class="py-3.5 px-3 whitespace-nowrap">
-                <span class={`inline-flex items-center px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider rounded-[2px] ${isD1 ? 'bg-sky-50 text-sky-700 border border-sky-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}`}>
-                  {p.district}
-                </span>
+              <td class:list={['whitespace-nowrap px-3 py-3.5 text-xs font-semibold', isD1 ? 'text-sky-800' : 'text-rose-800']}>
+                {p.district}
               </td>
 
               <!-- Barangay -->

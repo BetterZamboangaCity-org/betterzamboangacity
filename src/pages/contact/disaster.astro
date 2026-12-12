@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import DisasterHeader from '../../components/disaster/DisasterHeader.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import DisasterHeroCards from '../../components/disaster/DisasterHeroCards.astro';
 import DisasterMapSection from '../../components/disaster/DisasterMapSection.astro';
 import EmergencyHotlinesGrid from '../../components/disaster/EmergencyHotlinesGrid.astro';
@@ -20,9 +20,9 @@ import { policeStations, fireStations } from '../../data/disaster-data';
     crossorigin=""
   />
     
-  <DisasterHeader />
+  <PageHeader title="Disaster Preparedness" description="Emergency hotlines, interactive facilities map, and step-by-step guidance for Zamboangueños." />
 
-  <div id="disaster-directory" class="container mx-auto px-4 max-w-6xl space-y-8">
+  <div id="disaster-directory" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl space-y-8 pt-8">
     <DisasterHeroCards />
     <DisasterMapSection />
     <EmergencyHotlinesGrid />

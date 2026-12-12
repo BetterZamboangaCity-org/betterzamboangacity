@@ -1,0 +1,13 @@
+---
+// Six Vinta colours. Accent only: keep it away from text and controls.
+const { class: className } = Astro.props;
+---
+
+<div aria-hidden="true" data-brand-stripe class:list={['grid grid-cols-6', className]}>
+  <span class="bg-vinta-lavender"></span>
+  <span class="bg-vinta-sky"></span>
+  <span class="bg-vinta-mint"></span>
+  <span class="bg-vinta-slate"></span>
+  <span class="bg-vinta-coral"></span>
+  <span class="bg-vinta-gold"></span>
+</div>

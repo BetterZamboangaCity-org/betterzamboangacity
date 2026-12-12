@@ -39,7 +39,8 @@ const ordinanceFixture = [{
     fines: [{ offense_level: 'First offense', penalty: 'Written notice' }],
 }];
 async function visit(path) {
-  await page.goto(`${baseURL}${path}`, { waitUntil: 'domcontentloaded' });
+  // networkidle: a later navigation cancels in-flight feed/module requests, which WebKit reports as page errors.
+  await page.goto(`${baseURL}${path}`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => !document.querySelector('astro-island[client="load"][ssr]'));
 }
 
@@ -157,7 +158,7 @@ try {
       console.log(`PASS ${path} at ${width}: named inputs, selects, clear button, one main`);
     }
   }
-  for (const path of ['/', '/zamboanga-city/history', '/zamboanga-city/flood-control', '/contact/disaster', '/ordinances/appropriation-ordinances', '/ordinances/revenue-ordinances']) {
+  for (const path of ['/', '/zamboanga-city/history', '/zamboanga-city/flood-control', '/contact/disaster', '/branding', '/ordinances/appropriation-ordinances', '/ordinances/revenue-ordinances']) {
     await visit(path);
     assert.equal(await page.getByRole('main').count(), 1, `${path} has one main landmark`);
     for (const role of ['textbox', 'combobox']) {
@@ -166,7 +167,7 @@ try {
     console.log(`PASS ${path}: one main`);
   }
   await visit('/zamboanga-city/history');
-  await page.getByRole('navigation', { name: 'Main Navigation', exact: true }).locator('summary').filter({ hasText: /^Ordinances/ }).click();
+  await page.getByRole('navigation', { name: 'Main Navigation', exact: true }).locator('summary').filter({ hasText: /^Public Records$/ }).click();
   await page.getByRole('link', { name: 'Regulatory Ordinances', exact: true }).click();
   await page.waitForURL('**/ordinances/regulatory-ordinances');
   await page.waitForFunction(() => !document.querySelector('astro-island[client="load"][ssr]'));

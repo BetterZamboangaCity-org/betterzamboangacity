@@ -1,0 +1,24 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import BarangayDetails from '../../../components/barangays/barangay-details.astro';
+import { fetchBarangays } from '../../../lib/civic-data';
+import type { Barangay } from '../../../types/civic-data';
+
+export async function getStaticPaths() {
+  const { data } = await fetchBarangays();
+  return data.map((barangay) => ({ params: { slug: barangay.slug }, props: { barangay } }));
+}
+
+interface Props { barangay: Barangay }
+const { barangay } = Astro.props;
+---
+
+<Layout title={`Barangay ${barangay.name} | Better Zamboanga City`} description={`View the barangay profile and listed officials for ${barangay.name}, Zamboanga City.`} mainClass="grow bg-slate-50 font-sans pb-16" fetchTopBarDataOnServer={false}>
+  <PageHeader title={`Barangay ${barangay.name}`} description={`Zamboanga City · District ${barangay.district} · Captured coast: ${barangay.coast} · ZIP ${barangay.zipCode}`} width="max-w-[1264px]">
+    <span class="inline-block rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">{barangay.category} Area</span>
+  </PageHeader>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen max-w-[1600px] w-full space-y-10">
+    <BarangayDetails barangay={barangay} />
+  </div>
+</Layout>

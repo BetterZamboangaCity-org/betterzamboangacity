@@ -12,7 +12,7 @@ export const RepresentativeHeaderBanner: React.FC<RepresentativeHeaderBannerProp
 }) => {
   return (
     <div className="space-y-4 font-sans">
-      {/* Top Header: Back Button & Congress Badge */}
+      {/* Back button and Congress term */}
       <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-3">
         <button
           type="button"
@@ -24,7 +24,7 @@ export const RepresentativeHeaderBanner: React.FC<RepresentativeHeaderBannerProp
           </svg>
           <span>Back to Representative Profiles</span>
         </button>
-        <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-[2px] border border-slate-200">
+        <span className="text-xs text-slate-600">
           20th Congress (2025–Present)
         </span>
       </div>
@@ -33,12 +33,12 @@ export const RepresentativeHeaderBanner: React.FC<RepresentativeHeaderBannerProp
       <div className="relative bg-white border border-slate-200 rounded-[4px] p-6 sm:p-7 shadow-xs overflow-hidden">
         {/* Top Solid Vinta Flag Multicolor Accent Stripe */}
         <div className="absolute top-0 left-0 right-0 h-1.5 flex overflow-hidden">
-          <div className="w-[16.66%] h-full bg-[#c084fc]" />
-          <div className="w-[16.66%] h-full bg-[#38bdf8]" />
-          <div className="w-[16.66%] h-full bg-[#4ade80]" />
-          <div className="w-[16.66%] h-full bg-[#e11d48]" />
-          <div className="w-[16.66%] h-full bg-[#fca5a5]" />
-          <div className="w-[16.66%] h-full bg-[#fbbf24]" />
+          <div className="w-1/6 h-full bg-vinta-lavender" />
+          <div className="w-1/6 h-full bg-vinta-sky" />
+          <div className="w-1/6 h-full bg-vinta-mint" />
+          <div className="w-1/6 h-full bg-vinta-slate" />
+          <div className="w-1/6 h-full bg-vinta-coral" />
+          <div className="w-1/6 h-full bg-vinta-gold" />
         </div>
 
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
@@ -50,7 +50,7 @@ export const RepresentativeHeaderBanner: React.FC<RepresentativeHeaderBannerProp
 
           <div className="space-y-3 text-center sm:text-left grow">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-[2px] border border-blue-200 inline-block mb-1.5">
+              <span className="mb-1.5 inline-block text-xs font-semibold text-blue-800">
                 {currentRep.profile.districtInfo}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">

@@ -15,8 +15,6 @@ export interface RepresentativeCardProps {
     coAuthoredCount: number;
   };
   vintaGradient: string;
-  badgeBg: string;
-  badgeText: string;
 }
 
 const representatives: RepresentativeCardProps[] = [
@@ -29,8 +27,6 @@ const representatives: RepresentativeCardProps[] = [
     photoUrl: '/images/representatives/L020.jpg',
     summary: l020Data.summary,
     vintaGradient: 'from-[#c084fc] via-[#38bdf8] to-[#4ade80]',
-    badgeBg: 'bg-blue-50 border-blue-200',
-    badgeText: 'text-blue-800',
   },
   {
     memberId: 'L095',
@@ -41,8 +37,6 @@ const representatives: RepresentativeCardProps[] = [
     photoUrl: '/images/representatives/L095.jpg',
     summary: l095Data.summary,
     vintaGradient: 'from-[#4ade80] via-[#38bdf8] to-[#fbbf24]',
-    badgeBg: 'bg-amber-50 border-amber-200',
-    badgeText: 'text-amber-900',
   },
 ];
 
@@ -59,16 +53,6 @@ export const RepresentativeProfileCards: React.FC<RepresentativeProfileCardsProp
 }) => {
   return (
     <div className="space-y-8 font-sans">
-      {/* Vinta Pastel Header Stripe Accent */}
-      <div className="w-full h-1.5 flex rounded-t-[4px] overflow-hidden shadow-xs">
-        <div className="w-[16.66%] h-full bg-[#c084fc]" />
-        <div className="w-[16.66%] h-full bg-[#38bdf8]" />
-        <div className="w-[16.66%] h-full bg-[#4ade80]" />
-        <div className="w-[16.66%] h-full bg-[#e11d48]" />
-        <div className="w-[16.66%] h-full bg-[#fca5a5]" />
-        <div className="w-[16.66%] h-full bg-[#fbbf24]" />
-      </div>
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         {representatives.map((rep) => {
           const isSelected = selectedMemberId === rep.memberId;
@@ -104,9 +88,9 @@ export const RepresentativeProfileCards: React.FC<RepresentativeProfileCardsProp
                     </div>
                   </div>
 
-                  {/* Badge underneath photo */}
+                  {/* Congress term */}
                   <div className="mt-2 text-center">
-                    <span className="text-[10px] font-bold tracking-wider uppercase bg-slate-100 text-slate-600 px-2 py-0.5 rounded-[2px] border border-slate-200 block">
+                    <span className="text-xs text-slate-600">
                       20th Congress
                     </span>
                   </div>
@@ -116,11 +100,11 @@ export const RepresentativeProfileCards: React.FC<RepresentativeProfileCardsProp
                 <div className="flex flex-col justify-between grow space-y-3.5 text-center sm:text-left w-full min-w-0">
                   <div>
                     <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
-                      <span className={`inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-[2px] border ${rep.badgeBg} ${rep.badgeText}`}>
+                      <span className="text-xs font-semibold text-slate-700">
                         {rep.districtTitle}
                       </span>
                       {isSelected && (
-                        <span className="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-[2px]">
+                        <span className="text-xs font-semibold text-emerald-800">
                           Active Representative
                         </span>
                       )}

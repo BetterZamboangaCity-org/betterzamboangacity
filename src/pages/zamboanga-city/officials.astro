@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import { fetchCityOfficials } from '../../lib/civic-data';
 import { CityOfficialsDirectory } from '../../components/officials/CityOfficialsDirectory';
 
@@ -10,17 +11,8 @@ const description = "Browse listed Zamboanga City mayors, vice mayors, and counc
 ---
 
 <Layout title={title} description={description} mainClass="grow bg-slate-50 font-sans pb-16">
+  <PageHeader title="Zamboanga City Elected Officials" description="Explore the directory of Mayors, Vice Mayors, and City Councilors serving Zamboanga City across Philippine National and Local Elections (2001–2025)." />
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen max-w-6xl w-full space-y-8">
-    <!-- Page Header -->
-    <div class="text-center max-w-3xl mx-auto space-y-3">
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-        <span class="text-[#0032A0]">Zamboanga</span> <span class="text-amber-500">City</span> <span class="text-emerald-600">Elected</span> <span class="text-purple-600">Officials</span>
-      </h1>
-      <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-        Explore the directory of Mayors, Vice Mayors, and City Councilors serving Zamboanga City across Philippine National and Local Elections (2001–2025).
-      </p>
-    </div>
-
     <!-- Directory Component -->
     <CityOfficialsDirectory client:load initialOfficials={officials} />
   </div>

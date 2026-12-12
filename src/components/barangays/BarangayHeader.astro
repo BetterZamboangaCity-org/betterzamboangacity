@@ -7,30 +7,9 @@ const total = barangays.length;
 ---
 
 <div class="space-y-10 font-sans">
-  <!-- Page Header (Light Theme with Ordinance Style) -->
-  <div class="text-center max-w-3xl mx-auto space-y-4">
-    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-50 text-[#0032A0] text-xs font-black uppercase tracking-wider border border-blue-200 shadow-xs">
-      Barangay Directory
-    </span>
-    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-      98 Barangays of Zamboanga City
-    </h1>
-    <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-      Explore 98 barangay profiles. Population and urban/rural category follow PSA 2024 records. District membership follows the city directory. These fields were checked on 30 November 2026. Other details come from retained captures and have not been re-verified.
-    </p>
-  </div>
-
-  <!-- Educational & Geographic Overview Card (Decorated with ZC.svg Seal & Vinta Ribbon) -->
+  <!-- Educational & Geographic Overview Card (Decorated with ZC.svg Seal) -->
   <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs space-y-6">
-    <!-- Vinta Flag 4-Color Top Ribbon -->
-    <div class="h-2.5 w-full flex">
-      <div class="flex-1 bg-[#0032A0]"></div>
-      <div class="flex-1 bg-[#1A9714]"></div>
-      <div class="flex-1 bg-[#F6CD18]"></div>
-      <div class="flex-1 bg-[#B32435]"></div>
-    </div>
-
-    <div class="p-6 sm:p-8 space-y-6 pt-2">
+    <div class="p-6 sm:p-8 space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-100 pb-5">
         <div class="flex items-center gap-4">
           <!-- Official Zamboanga City Seal -->
@@ -53,9 +32,6 @@ const total = barangays.length;
           </div>
         </div>
 
-        <span class="text-xs font-bold px-3.5 py-2 bg-amber-50 text-amber-800 rounded-xl border border-amber-200 shadow-2xs self-start md:self-auto shrink-0 flex items-center gap-2">
-          98 Total Barangays · 2 Districts
-        </span>
       </div>
 
       <p class="text-slate-700 text-sm leading-relaxed font-medium">
@@ -73,14 +49,14 @@ const total = barangays.length;
           <div class="p-6 space-y-4">
             <!-- Header Row -->
             <div class="flex items-center justify-between gap-3">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/90 text-amber-900 text-xs font-black uppercase tracking-wider border border-amber-300/80 shadow-2xs">
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-900">
                 <svg class="w-3.5 h-3.5 text-amber-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 </svg>
                 1st Legislative District
               </span>
 
-              <span class="text-xs font-extrabold text-amber-900 bg-amber-200/60 px-3 py-1 rounded-lg border border-amber-300/60">
+              <span class="shrink-0 text-sm text-slate-700">
                 {district1Count} Barangays
               </span>
             </div>
@@ -113,14 +89,14 @@ const total = barangays.length;
           <div class="p-6 space-y-4">
             <!-- Header Row -->
             <div class="flex items-center justify-between gap-3">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/90 text-[#0032A0] text-xs font-black uppercase tracking-wider border border-blue-300/80 shadow-2xs">
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-900">
                 <svg class="w-3.5 h-3.5 text-[#0032A0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 002 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a2.5 2.5 0 002.5-2.5V11.4" />
                 </svg>
                 2nd Legislative District
               </span>
 
-              <span class="text-xs font-extrabold text-[#0032A0] bg-blue-200/60 px-3 py-1 rounded-lg border border-blue-300/60">
+              <span class="shrink-0 text-sm text-slate-700">
                 {district2Count} Barangays
               </span>
             </div>

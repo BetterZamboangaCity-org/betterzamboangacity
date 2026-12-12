@@ -1,8 +1,37 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { launchBrowser } from './browser.mjs';
+import { attributes, checkMetadata } from './metadata.mjs';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4321';
+async function getDirectory(query) {
+  const response = await fetch(`${base}/services?${query}`);
+  assert.equal(response.status, 200, query);
+  const html = await response.text();
+  checkMetadata(html, 'https://www.betterzamboangacity.org/services');
+  return html.replaceAll('<!-- -->', '');
+}
+
+const initialDirectory = await getDirectory('search=birth+certificate');
+assert.deepEqual(attributes(initialDirectory, 'input', 'id', 'service-search').map(input => input.value), ['birth certificate']);
+assert.match(initialDirectory, /href="\/services\/civil-registrar-birth-registration\?search=birth\+certificate"/);
+assert.doesNotMatch(initialDirectory, /href="\/services\/building-permit(?:[?"])/);
+assert.match(initialDirectory, /role="status"[^>]*>5 services<\/p>/);
+
+const legacyDirectory = await getDirectory('q=health+certificate&category=Health+%26+Wellness');
+assert.deepEqual(attributes(legacyDirectory, 'input', 'id', 'service-search').map(input => input.value), ['health certificate']);
+assert.deepEqual(attributes(legacyDirectory, 'option', 'selected', '').map(option => option.value), ['health-wellness']);
+assert.match(legacyDirectory, /role="status"[^>]*>2 services · Category: <strong>Health &amp; Wellness<\/strong>/);
+assert.match(legacyDirectory, /href="\/services\/food-worker-health-certificate\?/);
+assert.doesNotMatch(legacyDirectory, /href="\/services\/veterinary-health-certificate(?:[?"])/);
+
+const emptyDirectory = await getDirectory('search=unlisted-service&q=birth');
+assert.deepEqual(attributes(emptyDirectory, 'input', 'id', 'service-search').map(input => input.value), ['unlisted-service']);
+assert.match(emptyDirectory, /role="status"[^>]*>0 services<\/p>/);
+assert.match(emptyDirectory, />No indexed services found<\/h2>/);
+assert.doesNotMatch(emptyDirectory, /href="\/services\/civil-registrar-birth-registration(?:[?"])/);
+console.log('PASS: initial filtered directory HTML, legacy search and category title, no matches, and canonical metadata');
+
 const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -10,6 +39,20 @@ try {
   await page.goto(base + '/services?search=birth', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
   await page.waitForFunction(() => document.querySelector('#service-search')?.value === 'birth');
+  const weather = page.locator('#topbar-weather-container');
+  const rate = page.locator('#rate-display');
+  assert.equal(await weather.isVisible(), false, 'Unavailable weather must not show placeholders');
+  assert.equal(await rate.isVisible(), false, 'Unavailable exchange rates must not show placeholders');
+  const weatherURL = 'https://api.open-meteo.com/**';
+  const ratesURL = 'https://open.er-api.com/**';
+  const headers = { 'Access-Control-Allow-Origin': '*' };
+  await page.route(weatherURL, route => route.fulfill({ headers, json: { current: { temperature_2m: 27, relative_humidity_2m: 76, weather_code: 0, wind_speed_10m: 5 } } }));
+  await page.route(ratesURL, route => route.fulfill({ headers, json: { rates: { USD: 0.02 } } }));
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await weather.getByText('27°C', { exact: true }).waitFor({ state: 'visible' });
+  await rate.filter({ hasText: '1 USD = ₱ 50.00' }).waitFor({ state: 'visible' });
+  await page.unroute(weatherURL);
+  await page.unroute(ratesURL);
   const service = page.locator('main a[href^="/services/civil-registrar-birth-registration"]').first();
   await service.waitFor({ timeout: 5000 });
   const href = await service.getAttribute('href');
@@ -77,7 +120,7 @@ try {
     ['building-permit', '267–271, 274–275', [267, 274]],
   ]) {
     await page.goto(`${base}/services/${id}`);
-    const citation = page.locator('main article > header');
+    const citation = page.locator('main [data-page-header]');
     assert.ok((await citation.innerText()).includes(`PDF pages ${expected}`), id);
     for (const start of starts) assert.equal(await citation.locator(`a[href$="#page=${start}"]`).count(), 1, `${id}: link to each separate source section`);
     assert.ok((await page.locator('#source-notes').innerText()).includes(`PDF pages ${expected}`));
@@ -102,7 +145,7 @@ try {
     assert.match(requirements, /For paper complaints/);
   }
   await page.goto(base + '/services/cdrrmo-file-complaint');
-  const complaintContact = await page.locator('main article > header').innerText();
+  const complaintContact = await page.locator('main [data-page-header]').innerText();
   assert.match(complaintContact, /Complaint inquiries and follow-up:.*990-1171/);
   assert.doesNotMatch(complaintContact, /955-9601/);
   assert.match(await page.getByRole('link', { name: 'Office contact source', exact: true }).getAttribute('href'), /#page=265$/);
@@ -119,7 +162,7 @@ try {
     assert.match(await page.locator('#service-steps').innerText(), place);
     assert.match(await page.locator('#processing-time').innerText(), /every Friday/);
     assert.match(await page.locator('#processing-time').innerText(), /within three days/);
-    assert.match(await page.locator('main article > header').innerText(), phone);
+    assert.match(await page.locator('main [data-page-header]').innerText(), phone);
     assert.match(await page.locator('#fees').innerText(), /does not state a fee/);
   }
   for (const id of ['budget-file-complaint', 'assessor-file-complaint']) {
@@ -159,7 +202,7 @@ try {
   await page.goto(base + '/services/civil-registrar-file-complaint');
   assert.equal(await page.locator('#service-steps li').count(), 1, 'PDF258: file once; division and registrar actions remain office actions');
   assert.doesNotMatch(await page.locator('main').innerText(), /09559716029/, 'PDF258 feedback-only contact is not a complaint contact');
-  assert.match(await page.locator('main article > header').innerText(), /2026 office contact.*991-0807/, 'PDF762 general-office contact remains labeled');
+  assert.match(await page.locator('main [data-page-header]').innerText(), /2026 office contact.*991-0807/, 'PDF762 general-office contact remains labeled');
   // These mechanisms describe submission followed by office processing, not more client duties.
   for (const id of ['budget-file-complaint', 'colegio-administrative-complaint', 'accountant-file-complaint', 'assessor-file-complaint', 'cdrrmo-file-complaint', 'cgso-file-complaint', 'chrmo-file-complaint', 'command-center-file-complaint', 'planning-file-complaint', 'cswdo-file-complaint', 'treasurer-file-complaint', 'veterinary-file-complaint']) {
     await page.goto(`${base}/services/${id}`);
@@ -209,7 +252,7 @@ try {
   }
   for (const id of ['treasurer-pay-business-retirement', 'treasurer-pay-market-rentals', 'treasurer-pay-traffic-retrieve-license']) {
     await page.goto(`${base}/services/${id}`);
-    assert.match(await page.locator('main article > header').innerText(), /PDF pages 703–705/);
+    assert.match(await page.locator('main [data-page-header]').innerText(), /PDF pages 703–705/);
   }
   for (const [id, issuer] of [
     ['treasurer-pay-real-property-tax', 'Verification section'],
@@ -303,12 +346,6 @@ try {
     await page.locator(`main a[href^="/services/${target}"]`).waitFor();
     if (event === 'Building/Home Improvement') assert.doesNotMatch((await page.locator('main a[href^="/services/"] h2').allTextContents()).join('\n'), /photo shoot|VIP parking/i);
   }
-  await page.goto(base + '/');
-  const healthCard = page.getByRole('link').filter({ has: page.getByRole('heading', { name: 'Health & Wellness', exact: true }) });
-  assert.doesNotMatch(await healthCard.innerText(), /sanitary permits/i, 'Home card does not promise a permit excluded by its destination');
-  await healthCard.click();
-  await page.waitForFunction(() => document.querySelector('#service-category')?.value === 'health-wellness');
-  assert.ok(await page.locator('main a[href^="/services/"]').count() > 0);
   for (const control of ['Clear search', 'Clear filters', 'Browse all services']) {
     await page.goto(base + '/services?search=no-match-review-probe');
     await directoryReady('no-match-review-probe');

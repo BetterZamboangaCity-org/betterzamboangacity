@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 import { checkMetadata } from './metadata.mjs';
 
 const output = '.vercel/output/static';
@@ -12,7 +13,27 @@ for (let page = 27; page <= 761; page++) assert.ok(covered.has(page), `Source pa
 
 const built = new Set((await readdir(`${output}/services`, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name));
 assert.deepEqual([...built].sort(), [...included].sort(), 'Every included transaction has exactly one built page; excluded routes are absent');
-const directory = await readFile(`${output}/services/index.html`, 'utf8');
+
+const functionOutput = '.vercel/output/functions/_render.func';
+const config = JSON.parse(await readFile(`${functionOutput}/.vc-config.json`, 'utf8'));
+const { default: handler } = await import(pathToFileURL(`${process.cwd()}/${functionOutput}/${config.handler}`));
+const originalFetch = globalThis.fetch;
+const serverFetches = [];
+let directory;
+try {
+  globalThis.fetch = async (input) => {
+    serverFetches.push(String(input));
+    throw new Error('The service directory can render without external feeds');
+  };
+  const response = await handler.fetch(new Request('https://preview.example/services'));
+  assert.equal(response.status, 200);
+  directory = await response.text();
+} finally {
+  globalThis.fetch = originalFetch;
+}
+assert.deepEqual(serverFetches, [], 'The service directory makes no server fetches');
+assert.match(directory, /id="topbar-clock"/, 'The live information strip stays visible');
+checkMetadata(directory, 'https://www.betterzamboangacity.org/services');
 const targets = [...directory.matchAll(/href="\/services\/([a-z0-9-]+)(?:\?[^\"]*)?"/g)].map(([, id]) => id);
 assert.deepEqual([...new Set(targets)].sort(), [...included].sort(), 'Every source record is discoverable through real server-rendered links');
 assert.doesNotMatch(directory, /&quot;requirements&quot;|&quot;agencyAction&quot;/, 'Full details are not serialized into directory hydration');

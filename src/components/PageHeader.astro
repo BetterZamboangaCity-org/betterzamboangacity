@@ -1,0 +1,21 @@
+---
+import BrandStripe from './BrandStripe.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Max-width class matching the page's content container. */
+  width?: string;
+}
+
+const { title, description, width = 'max-w-6xl' } = Astro.props;
+---
+
+<section data-page-header class="relative border-b border-sky-100 bg-paper-tint py-6 font-sans text-ink sm:py-9">
+  <div class:list={['mx-auto px-4 sm:px-6 lg:px-8', width]}>
+    <h1 class="text-3xl font-black tracking-tight text-ink sm:text-4xl">{title}</h1>
+    {description && <p class="mt-2 max-w-3xl text-slate-700">{description}</p>}
+    {Astro.slots.has('default') && <div class="mt-4"><slot /></div>}
+  </div>
+  <BrandStripe class="absolute inset-x-0 bottom-0 h-2 sm:h-3" />
+</section>

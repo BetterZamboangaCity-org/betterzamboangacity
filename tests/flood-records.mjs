@@ -168,7 +168,9 @@ try {
     console.log('SKIP: live CDN integration; use FLOOD_TEST_LIVE_MAP=1 for the separate online check');
   }
   await page.goto(base + '/');
-  await page.locator('header a[href="/zamboanga-city/flood-control"]').filter({ visible: true }).first().click();
+  const navigation = page.getByRole('navigation', { name: 'Main Navigation' });
+  await navigation.locator('summary').filter({ hasText: /^Public Records$/ }).click();
+  await navigation.getByRole('link', { name: 'Flood Control Projects', exact: true }).click();
   await page.waitForURL(base + '/zamboanga-city/flood-control');
   const returnedDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export Dataset (CSV)' }).click();

@@ -1,16 +1,27 @@
 ---
+export const prerender = false;
+
 import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import ServicesDirectory from '../../components/services/ServicesDirectory';
 import { serviceIndex } from '../../lib/services';
+
+// The HTML depends only on static data and the URL, and each Vercel deployment has its own cache.
+Astro.response.headers.set('Vercel-CDN-Cache-Control', 'max-age=31536000');
+
+const params = Astro.url.searchParams;
+const initialSearch = params.get('search') ?? params.get('q') ?? '';
+const initialCategoryQuery = params.get('category') ?? '';
 ---
 
 <Layout
   title="Municipal Services Directory | Better Zamboanga City"
   description="Browse listed Zamboanga City services for vital records, business permits, social assistance, health, property taxes, and emergency response."
+  fetchTopBarDataOnServer={false}
   mainClass="grow bg-slate-50 font-sans pb-16"
 >
-  <div class="container mx-auto px-4 sm:px-6 py-8 sm:py-12 min-h-screen max-w-[1600px] w-full space-y-10">
-    {/* Main Services Directory Interactive Component */}
-    <ServicesDirectory services={serviceIndex} client:load />
+  <PageHeader title="Municipal Services Directory" description="Open a service to read its requirements, steps, fees and source notes from the 2026 Citizen’s Charter." width="max-w-[1600px]" />
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen max-w-[1600px] w-full space-y-10">
+    <ServicesDirectory services={serviceIndex} initialSearch={initialSearch} initialCategoryQuery={initialCategoryQuery} client:load />
   </div>
 </Layout>

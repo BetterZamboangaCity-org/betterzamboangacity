@@ -1,16 +1,10 @@
 import React, { useState } from 'react';
 
-interface PopularSearch {
-  label: string;
-  query: string;
-  type: 'document' | 'heart' | 'briefcase' | 'medical';
-}
-
-const popularSearches: PopularSearch[] = [
-  { label: 'Birth Certificate', query: 'birth certificate', type: 'document' },
-  { label: 'Marriage Certificate', query: 'marriage certificate', type: 'heart' },
-  { label: 'Business Permit', query: 'business permit', type: 'briefcase' },
-  { label: 'Health Certificate', query: 'health certificate', type: 'medical' },
+const searchExamples = [
+  { label: 'Birth Certificate', query: 'birth certificate' },
+  { label: 'Marriage Certificate', query: 'marriage certificate' },
+  { label: 'Business Permit', query: 'business permit' },
+  { label: 'Health Certificate', query: 'health certificate' },
 ];
 
 const suggestedServices = [
@@ -32,47 +26,9 @@ export const ServiceSearch: React.FC = () => {
       )
     : [];
 
-  // Clean vector SVG icons for popular search items (No emojis!)
-  const renderIcon = (type: PopularSearch['type']) => {
-    switch (type) {
-      case 'document':
-        return (
-          <svg className="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-        );
-      case 'heart':
-        return (
-          <svg className="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-          </svg>
-        );
-      case 'briefcase':
-        return (
-          <svg className="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 7h-4V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v3H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM10 4h4v3h-4V4z" />
-          </svg>
-        );
-      case 'medical':
-        return (
-          <svg className="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" />
-          </svg>
-        );
-    }
-  };
-
   return (
-    <div className="bg-white p-6 sm:p-8 shadow-2xl shadow-blue-900/10 border border-slate-200 max-w-lg w-full font-sans rounded-[4px]">
-      {/* Search Box Title Header */}
-      <div className="flex items-center gap-2.5 mb-5 text-slate-800 font-bold text-lg sm:text-xl">
-        <div className="w-8 h-8 bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 rounded-[4px]">
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-        <span>Find a Service</span>
-      </div>
+    <div className="w-full max-w-lg rounded-[4px] border border-slate-200 bg-white p-4 font-sans sm:p-6">
+      <h2 className="mb-3 text-lg font-bold text-slate-900 sm:text-xl">Find a Service</h2>
 
       {/* Search Input Form */}
       <form
@@ -81,7 +37,7 @@ export const ServiceSearch: React.FC = () => {
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false);
         }}
-        className="relative mb-6"
+        className="relative mb-4"
       >
         <div className="relative flex items-center">
           <input
@@ -90,8 +46,8 @@ export const ServiceSearch: React.FC = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             onFocus={() => setIsFocused(true)}
-            placeholder="e.g., birth certificate, business permit..."
-            className="w-full pl-4 pr-12 py-3.5 sm:py-4 bg-slate-50 border border-slate-200 text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all rounded-[4px]"
+            placeholder="e.g. birth certificate"
+            className="w-full pl-4 pr-12 py-3.5 sm:py-4 bg-slate-50 border border-slate-300 text-slate-900 text-sm placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white rounded-[4px]"
             aria-label="Search for city services"
           />
           
@@ -110,10 +66,10 @@ export const ServiceSearch: React.FC = () => {
 
           <button
             type="submit"
-            className="absolute right-2 p-2.5 sm:p-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white transition-all focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[4px]"
+            className="absolute right-1 flex size-11 items-center justify-center rounded-[4px] bg-slate-900 text-white hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
             aria-label="Submit search"
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </button>
@@ -141,28 +97,19 @@ export const ServiceSearch: React.FC = () => {
         )}
       </form>
 
-      {/* Popular Searches Section */}
-      <div>
-        <div className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2.5">
-          Popular Searches
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {popularSearches.map((item) => (
+      <p className="text-sm text-slate-600">Search examples</p>
+      <ul className="grid grid-cols-2 gap-x-3">
+        {searchExamples.map(({ label, query }) => (
+          <li key={query}>
             <a
-              key={item.label}
-              href={`/services?search=${encodeURIComponent(item.query)}`}
-              className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold border transition-all rounded-[2px] ${
-                searchTerm.toLowerCase() === item.query.toLowerCase()
-                  ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-100'
-              }`}
+              href={`/services?search=${encodeURIComponent(query)}`}
+              className="inline-flex min-h-11 items-center text-sm text-blue-800 underline underline-offset-4 hover:text-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
             >
-              {renderIcon(item.type)}
-              <span>{item.label}</span>
+              {label}
             </a>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };

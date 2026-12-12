@@ -1,9 +1,11 @@
 ---
+import BrandStripe from './BrandStripe.astro';
 interface Props {
   className?: string;
+  fetchLiveInfoOnServer?: boolean;
 }
 
-const { className = "" } = Astro.props;
+const { className = "", fetchLiveInfoOnServer = true } = Astro.props;
 
 // 1. Server Date & Time (PHT - Asia/Manila)
 const now = new Date();
@@ -25,66 +27,59 @@ const serverTimeStr = new Intl.DateTimeFormat('en-PH', {
 let initialTemp = "--°C";
 let initialDesc = "Loading...";
 let initialDetails = "--% Hum";
-
-try {
-  const weatherRes = await fetch('https://api.open-meteo.com/v1/forecast?latitude=6.9214&longitude=122.0790&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');
-  if (weatherRes.ok) {
-    const data = await weatherRes.json();
-    if (data && data.current) {
-      initialTemp = `${Math.round(data.current.temperature_2m)}°C`;
-      const code = data.current.weather_code ?? 0;
-      if (code === 0 || code === 1) initialDesc = 'Clear';
-      else if (code === 2 || code === 3) initialDesc = 'Partly Cloudy';
-      else if (code === 45 || code === 48) initialDesc = 'Foggy';
-      else if (code >= 51 && code <= 82) initialDesc = 'Rain Showers';
-      else if (code >= 95) initialDesc = 'Thunderstorm';
-      else initialDesc = 'Fair';
-      
-      initialDetails = `${data.current.relative_humidity_2m}% Hum • ${Math.round(data.current.wind_speed_10m)} km/h`;
-    }
-  }
-} catch (err) {
-  initialTemp = "28°C";
-  initialDesc = "Clear";
-  initialDetails = "77% Hum";
-}
-
-// 3. Live Forex PHP Base Rates Fetch on Server (https://open.er-api.com/v6/latest/PHP)
 let initialRates: Record<string, string> = {};
 let initialLastUpdated = "Daily Feed Active";
 
-try {
-  const forexRes = await fetch('https://open.er-api.com/v6/latest/PHP', { cache: 'no-store' });
-  if (forexRes.ok) {
-    const data = await forexRes.json();
-    if (data && data.rates) {
-      Object.keys(data.rates).forEach(k => {
-        if (data.rates[k] && data.rates[k] > 0) {
-          const phpVal = 1 / data.rates[k];
-          initialRates[k] = phpVal < 0.1 ? phpVal.toFixed(4) : phpVal.toFixed(2);
-        }
-      });
-      if (data.time_last_update_utc) {
-        initialLastUpdated = `Updated: ${data.time_last_update_utc.slice(0, 16)}`;
+if (fetchLiveInfoOnServer) {
+  try {
+    const weatherRes = await fetch('https://api.open-meteo.com/v1/forecast?latitude=6.9214&longitude=122.0790&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');
+    if (weatherRes.ok) {
+      const data = await weatherRes.json();
+      if (data && data.current) {
+        initialTemp = `${Math.round(data.current.temperature_2m)}°C`;
+        const code = data.current.weather_code ?? 0;
+        if (code === 0 || code === 1) initialDesc = 'Clear';
+        else if (code === 2 || code === 3) initialDesc = 'Partly Cloudy';
+        else if (code === 45 || code === 48) initialDesc = 'Foggy';
+        else if (code >= 51 && code <= 82) initialDesc = 'Rain Showers';
+        else if (code >= 95) initialDesc = 'Thunderstorm';
+        else initialDesc = 'Fair';
+
+        initialDetails = `${data.current.relative_humidity_2m}% Hum • ${Math.round(data.current.wind_speed_10m)} km/h`;
       }
     }
+  } catch (err) {
+    initialTemp = "28°C";
+    initialDesc = "Clear";
+    initialDetails = "77% Hum";
   }
-} catch (err) {}
+
+  // 3. Live Forex PHP Base Rates Fetch on Server (https://open.er-api.com/v6/latest/PHP)
+  try {
+    const forexRes = await fetch('https://open.er-api.com/v6/latest/PHP', { cache: 'no-store' });
+    if (forexRes.ok) {
+      const data = await forexRes.json();
+      if (data && data.rates) {
+        Object.keys(data.rates).forEach(k => {
+          if (data.rates[k] && data.rates[k] > 0) {
+            const phpVal = 1 / data.rates[k];
+            initialRates[k] = phpVal < 0.1 ? phpVal.toFixed(4) : phpVal.toFixed(2);
+          }
+        });
+        if (data.time_last_update_utc) {
+          initialLastUpdated = `Updated: ${data.time_last_update_utc.slice(0, 16)}`;
+        }
+      }
+    }
+  } catch (err) {}
+}
 ---
 
 <aside 
   aria-label="Emergency Hotlines and City Live Information" 
   class={`relative bg-slate-50 border-b border-slate-200/80 text-slate-700 text-xs sm:text-[13px] font-sans shadow-xs z-50 ${className}`}
 >
-  <!-- Ultra-Thin Vinta Pastel Theme Accent Top Stripe -->
-  <div class="h-[3px] w-full flex">
-    <div class="w-[16.66%] h-full bg-[#c084fc]"></div>
-    <div class="w-[16.66%] h-full bg-[#38bdf8]"></div>
-    <div class="w-[16.66%] h-full bg-[#4ade80]"></div>
-    <div class="w-[16.66%] h-full bg-[#475569]"></div>
-    <div class="w-[16.66%] h-full bg-[#fca5a5]"></div>
-    <div class="w-[16.66%] h-full bg-[#fde047]"></div>
-  </div>
+  <BrandStripe class="h-[3px] w-full" />
 
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-y-2 gap-x-5 max-w-[1600px]">
     
@@ -116,6 +111,7 @@ try {
         id="topbar-weather-container" 
         class="flex items-center gap-1.5 text-slate-800 hover:text-slate-950 transition-colors cursor-default"
         title="Live Weather for Zamboanga City (Lat 6.92°, Lon 122.08°)"
+        hidden={!fetchLiveInfoOnServer}
       >
         <span id="topbar-weather-icon" class="inline-flex items-center text-amber-500">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -129,10 +125,10 @@ try {
         </span>
       </div>
 
-      <span class="h-4 w-px bg-slate-300"></span>
+      {fetchLiveInfoOnServer && <span class="h-4 w-px bg-slate-300"></span>}
 
       <!-- Live Rotating Exchange Rate (Read-only, text-only badge) -->
-      <div class="flex items-center gap-2 text-slate-800 cursor-default">
+      <div id="topbar-forex-container" class="flex items-center gap-2 text-slate-800 cursor-default" hidden={!fetchLiveInfoOnServer}>
         <div id="topbar-forex-rotator" class="flex items-center gap-1.5 font-mono text-xs sm:text-[13px] transition-opacity duration-300">
           <span id="rate-display" class="font-bold text-slate-900">{initialRates.USD ? `1 USD = ₱ ${initialRates.USD}` : '1 USD = ₱ --'}</span>
         </div>
@@ -182,6 +178,7 @@ try {
     setInterval(updateClock, 1000);
 
     // 2. Real-time Weather Fetch for Zamboanga City (Lat: 6.9214, Lon: 122.0790)
+    const weatherContainer = document.getElementById('topbar-weather-container');
     const tempEl = document.getElementById('topbar-weather-temp');
     const descEl = document.getElementById('topbar-weather-desc');
     const iconEl = document.getElementById('topbar-weather-icon');
@@ -218,7 +215,7 @@ try {
         const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=6.9214&longitude=122.0790&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');
         if (!res.ok) return;
         const data = await res.json();
-        if (data && data.current) {
+        if (Number.isFinite(data?.current?.temperature_2m) && Number.isFinite(data.current.relative_humidity_2m) && Number.isFinite(data.current.wind_speed_10m)) {
           const temp = Math.round(data.current.temperature_2m);
           const code = data.current.weather_code ?? 0;
           const humidity = data.current.relative_humidity_2m;
@@ -230,6 +227,7 @@ try {
           if (descEl) descEl.textContent = weatherInfo.desc;
           if (iconEl) iconEl.innerHTML = weatherInfo.iconSvg;
           if (detailsEl) detailsEl.textContent = `${humidity}% Hum • ${wind} km/h`;
+          if (weatherContainer) weatherContainer.hidden = false;
         }
       } catch (err) {
         console.warn('TopBar: Live weather fetch notice', err);
@@ -241,9 +239,10 @@ try {
     let allCalculatedRates: Record<string, string> = {};
     let rotateCurrencies: string[] = [];
     let rotateIdx = 0;
+    const forexContainer = document.getElementById('topbar-forex-container');
+    const displayEl = document.getElementById('rate-display');
 
     function startRotator() {
-      const displayEl = document.getElementById('rate-display');
       const rotatorContainer = document.getElementById('topbar-forex-rotator');
 
       if (!displayEl || !rotatorContainer) return;
@@ -281,9 +280,10 @@ try {
           allCalculatedRates = newCalculated;
           rotateCurrencies = Object.keys(newCalculated);
 
-          const displayEl = document.getElementById('rate-display');
-          if (displayEl && rotateIdx === 0 && allCalculatedRates.USD) {
-            displayEl.textContent = `1 USD = ₱ ${allCalculatedRates.USD}`;
+          const firstCurrency = newCalculated.USD ? 'USD' : rotateCurrencies[0];
+          if (displayEl && firstCurrency) {
+            displayEl.textContent = `1 ${firstCurrency} = ₱ ${newCalculated[firstCurrency]}`;
+            if (forexContainer) forexContainer.hidden = false;
           }
         }
       } catch (err) {

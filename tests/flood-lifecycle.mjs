@@ -28,6 +28,11 @@ const activate = async locator => {
   await locator.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await locator.click();
 };
+const openFloodProjects = async page => {
+  const navigation = page.getByRole('navigation', { name: 'Main Navigation' });
+  await activate(navigation.locator('summary').filter({ hasText: /^Public Records$/ }));
+  await activate(navigation.getByRole('link', { name: 'Flood Control Projects', exact: true }));
+};
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.clock.install();
@@ -56,7 +61,7 @@ try {
     });
     await page.clock.runFor(1000);
     assert.deepEqual(await page.evaluate(() => window.__floodMaps.map(map => map.calls)), calls, 'Detached maps ignore current events and pending timers');
-    await activate(page.locator('header a[href="/zamboanga-city/flood-control"]').filter({ visible: true }).first());
+    await openFloodProjects(page);
     await page.waitForFunction(count => window.__floodMaps.length === count, visit + 2);
     assert.equal(await page.evaluate(() => window.__floodDocument), documentIdentity, 'Exercise client navigation, not a reload');
     const filterBefore = await page.evaluate(() => window.__floodFilterEvents);
@@ -89,10 +94,11 @@ try {
   await unavailable.getByText('Map unavailable. Use the project table below.', { exact: true }).waitFor();
   assert.equal(await unavailable.locator('#fc-table-body tr').count(), 34, 'Library failure preserves the project directory');
   await activate(unavailable.getByRole('link', { name: 'Better Zamboanga City Homepage', exact: true }));
+  await unavailable.getByRole('link', { name: /Browse Services/ }).first().waitFor();
   await unavailable.evaluate(installMap);
   await unavailable.clock.runFor(1000);
   assert.equal(await unavailable.evaluate(() => window.__floodMaps.length), 0, 'Late library completion does not initialize an absent map');
-  await activate(unavailable.locator('header a[href="/zamboanga-city/flood-control"]').filter({ visible: true }).first());
+  await openFloodProjects(unavailable);
   await unavailable.waitForFunction(() => window.__floodMaps.length === 1);
   await unavailable.locator('#fc-map-status').waitFor({ state: 'hidden' });
   console.log('PASS: repeated client navigation disposes maps/listeners/timers; single filter/view actions; keyboard sorting; bounded library failure and late recovery');
