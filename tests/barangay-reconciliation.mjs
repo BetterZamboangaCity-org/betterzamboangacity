@@ -44,7 +44,7 @@ try {
   assert.equal(await officialLinks.locator('a[href="/government/barangays"]').count(), 0, 'Official sources do not imply that the volunteer directory is official');
   assert.equal(await page.locator('footer a[href="/government/barangays"]').count(), 1, 'The volunteer directory remains available in the footer');
   await page.getByRole('textbox', { name: 'Search barangays', exact: true }).fill('Kasanyangan');
-  const card = page.locator('a[href="/government/barangays/kasanyangan"]');
+  const card = page.locator('astro-island a[href="/government/barangays/kasanyangan"]');
   await card.waitFor();
   assert.equal(await card.getByText('District 2', { exact: true }).count(), 1);
   assert.equal(await card.getByText('Captured coast: West Coast', { exact: true }).count(), 1, 'List cards separate checked districts from retained coast labels');
