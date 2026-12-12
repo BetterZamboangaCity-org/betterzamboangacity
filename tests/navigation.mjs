@@ -187,6 +187,41 @@ try {
     await page.getByRole('link', { name: 'Better Zamboanga City Homepage' }).click();
     await page.waitForURL(baseURL + '/', { waitUntil: 'commit' });
   }
+  // Real pointer presses: the stacked list collapses between press and release.
+  const pointerClick = async (locator) => {
+    const box = await locator.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  };
+  await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
+  await toggle.click();
+  await pointerClick(publicRecords);
+  await ordinanceLink.waitFor();
+  // Let the toggle event for the first group settle, as a person would.
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await pointerClick(aboutCity);
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true', 'Switching groups must not close the mobile menu');
+  await officialsLink.waitFor();
+  await ordinanceLink.waitFor({ state: 'hidden' });
+  const join = page.getByRole('banner').getByRole('link', { name: 'Join the community' });
+  await join.evaluate(el => el.addEventListener('click', e => { window.joinClicked = true; e.preventDefault(); }, { once: true }));
+  await join.scrollIntoViewIfNeeded();
+  await pointerClick(join);
+  assert.equal(await page.evaluate(() => window.joinClicked), true, 'A click on Join the community must reach the link with a group open');
+  // The current-section underline must still thicken when keyboard focus lands on it.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(baseURL + '/zamboanga-city/history', { waitUntil: 'domcontentloaded' });
+  const thickness = el => el.evaluate(e => getComputedStyle(e).textDecorationThickness);
+  const before = await thickness(aboutCity);
+  await emergencyLink.focus();
+  for (let i = 0; i < 5 && !(await aboutCity.evaluate(e => e === document.activeElement)); i++) {
+    await page.keyboard.press(browser.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab');
+  }
+  assert.ok(await aboutCity.evaluate(e => e.matches(':focus-visible')), 'About the City must receive keyboard focus');
+  assert.notEqual(await thickness(aboutCity), before, 'Keyboard focus must thicken the current-section underline');
+  if (evidence) {
+    await page.addStyleTag({ content: 'astro-dev-toolbar { display: none !important; }' });
+    await page.screenshot({ path: `${evidence}/history-1280-about-focused.png` });
+  }
   await page.goto(baseURL + '/about', { waitUntil: 'domcontentloaded' });
   assert.equal(await page.getByRole('link', { name: 'Open an issue in the project repository' }).getAttribute('href'), 'https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues');
   console.log(`PASS: resident links at 320, 375, 768, 1280, 1440px; ${paths.length} internal destinations; grouped links; keyboard, Escape and resize; current pages and repeated navigation`);

@@ -39,7 +39,7 @@ const navigation: (NavLink | NavGroup)[] = [
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrentSection = (href: string) => currentPath === href || currentPath.startsWith(href + '/');
 const focusStyle = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue';
-const disclosureFocusStyle = 'focus-visible:bg-sky-50 focus-visible:underline focus-visible:decoration-2 focus-visible:decoration-brand-blue focus-visible:underline-offset-6 focus-visible:outline-hidden forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-solid';
+const disclosureFocusStyle = 'focus-visible:bg-sky-100 focus-visible:underline focus-visible:decoration-4 focus-visible:decoration-brand-blue focus-visible:underline-offset-6 focus-visible:outline-hidden forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-solid';
 const navItemStyle = 'flex min-h-11 items-center px-2 text-sm font-semibold xl:whitespace-nowrap xl:px-3';
 const currentStyle = 'underline decoration-2 underline-offset-6';
 ---
@@ -216,7 +216,7 @@ const currentStyle = 'underline decoration-2 underline-offset-6';
         return;
       }
       const disclosure = (event.target as HTMLElement).closest<HTMLDetailsElement>('details[data-header-disclosure][open]');
-      if (disclosure && !disclosure.contains(next)) disclosure.open = false;
+      if (desktopLayout && disclosure && !disclosure.contains(next)) disclosure.open = false;
     }, options);
     window.addEventListener('blur', () => closeMenu(), options);
     header.addEventListener('click', (event) => {
