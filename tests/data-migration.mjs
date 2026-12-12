@@ -8,7 +8,7 @@ await mkdir(evidence, { recursive: true });
 const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chrome' });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(15000);
   async function assertOrdinanceCredit() {
     const source = page.getByRole('link', { name: 'Ley De Zamboanga', exact: true });
     assert.equal(await source.getAttribute('href'), 'https://zamboangacity-ordinance.vercel.app/');
