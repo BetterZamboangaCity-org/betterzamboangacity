@@ -405,14 +405,14 @@ export const OFFICIAL_CHANNELS: OfficialChannel[] = [
   {
     id: 'dole-hotline-1530',
     name: 'DOLE Hotline 15/30 (1530)',
-    badge: '24/7 Helpline · Replaced 1349',
+    badge: '24/7 Helpline',
     summary:
       'Nationwide 24/7 DOLE assistance line for unpaid or underpaid minimum wages, labor standards inquiries, and referral to regional offices.',
     primaryLabel: 'Call 1530',
     primaryHref: 'tel:1530',
     copyValue: '1530',
     isExternal: false,
-    note: 'Confirmed on arms.dole.gov.ph on 5 December 2026 (DOLE launched Hotline 1530 in November 2026, replacing legacy hotline 1349; no test call was made).',
+    note: 'Confirmed on arms.dole.gov.ph on 5 December 2026 (24/7 hotline 1530; no test call was made).',
   },
 ];
 
