@@ -26,6 +26,7 @@ const datasets = [
   ['appropriation-ordinances', 'ordinances/appropriation', 'appropriation-ordinances', 70],
   ['barangays', 'barangays', 'barangays', 98],
   ['emergency-facilities', 'emergency-facilities', 'emergency-facilities', 22],
+  ['minimum-wage', 'minimum-wage', 'minimum-wage', 5],
   ['schools-basic-education', 'schools/basic-education', 'schools-basic-education', 342],
   ['schools-higher-education', 'schools/higher-education', 'schools-higher-education', 20],
 ];
@@ -89,6 +90,58 @@ for (const [key, assetPath, sourceFile, count] of datasets) {
     const corrections = await readFile('src/data/barangay-reconciliation.json');
     assert.equal(info.reconciliation.revision, `sha256:${createHash('sha256').update(corrections).digest('hex')}`);
     assert.equal(info.reconciliation.populationYear, 2024);
+  } else if (key === 'minimum-wage') {
+    assert.equal(new Set(records.map(record => record.id)).size, count);
+    for (const record of records) {
+      assert.ok(record.id && record.orderNumber && record.effectiveDate && record.retrievedDate && record.officialOrderUrl);
+      assert.equal(record.psgcCode, '0900000000', `${record.id}: current 10-digit Region IX PSGC code`);
+      assert.equal(record.psgcCorrespondenceCode, '090000000', `${record.id}: legacy 9-digit Region IX PSGC correspondence code`);
+      assert.equal(record.previousOrderNumber, undefined, `${record.id}: no collapsed scalar previousOrderNumber`);
+      assert.equal(record.previousEffectiveDate, undefined, `${record.id}: no collapsed scalar previousEffectiveDate`);
+      assert.equal(record.previousOrderUrl, undefined, `${record.id}: no collapsed scalar previousOrderUrl`);
+      assert.ok(Array.isArray(record.previousOrders) && record.previousOrders.length >= 1, `${record.id}: previousOrders array present`);
+      for (const prev of record.previousOrders) {
+        assert.ok(prev.orderNumber && prev.territory && prev.effectiveDate && prev.officialOrderUrl);
+        assert.ok(typeof prev.previousAmount === 'number' && prev.previousAmount > 0);
+      }
+      assert.ok(typeof record.currentAmount === 'number' && record.currentAmount > 0);
+    }
+    const byId = new Map(records.map(record => [record.id, record]));
+    assert.equal(byId.get('rix-24-non-agriculture')?.currentAmount, 464);
+    assert.equal(byId.get('rix-24-non-agriculture')?.appliesToZamboangaCity, true);
+    assert.equal(byId.get('rix-24-agriculture')?.currentAmount, 451);
+    assert.equal(byId.get('rix-24-agriculture')?.appliesToZamboangaCity, true);
+    assert.equal(byId.get('rix-dw-06-chartered-cities')?.currentAmount, 6000);
+    assert.equal(byId.get('rix-dw-06-chartered-cities')?.appliesToZamboangaCity, true);
+
+    const suluFirstClass = byId.get('rix-dw-06-sulu-first-class');
+    assert.equal(suluFirstClass?.previousOrders.length, 1);
+    assert.deepEqual(suluFirstClass?.previousOrders[0], {
+      orderNumber: 'Wage Order No. BARMM-DW-01',
+      territory: 'First-Class Municipalities in Sulu Province (prior to transfer under Executive Order No. 91)',
+      previousAmount: 5000,
+      effectiveDate: '2024-09-19',
+      officialOrderUrl: 'https://nwpc.dole.gov.ph/wp-content/uploads/2024/09/WO-No.-BARMM-DW-01.pdf',
+    });
+
+    const otherMunicipalities = byId.get('rix-dw-06-other-municipalities');
+    assert.equal(otherMunicipalities?.previousOrders.length, 2);
+    assert.deepEqual(otherMunicipalities?.previousOrders, [
+      {
+        orderNumber: 'Wage Order No. RIX-DW-05',
+        territory: 'Other Municipalities in Region IX',
+        previousAmount: 5000,
+        effectiveDate: '2025-04-03',
+        officialOrderUrl: 'https://nwpc.dole.gov.ph/wp-content/uploads/2025/03/Wage-Order-No.-RIX-DW-05.pdf',
+      },
+      {
+        orderNumber: 'Wage Order No. BARMM-DW-01',
+        territory: 'Other Municipalities in Sulu Province (prior to transfer under Executive Order No. 91)',
+        previousAmount: 5000,
+        effectiveDate: '2024-09-19',
+        officialOrderUrl: 'https://nwpc.dole.gov.ph/wp-content/uploads/2024/09/WO-No.-BARMM-DW-01.pdf',
+      },
+    ]);
   } else {
     assert.equal(canonicalHash(records), parity.datasets[key].canonicalSha256, `Complete public ${key} parity`);
   }

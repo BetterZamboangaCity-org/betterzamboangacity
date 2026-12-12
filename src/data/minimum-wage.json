@@ -1,0 +1,241 @@
+[
+  {
+    "id": "rix-24-non-agriculture",
+    "psgcCode": "0900000000",
+    "psgcCorrespondenceCode": "090000000",
+    "region": "Region IX (Zamboanga Peninsula)",
+    "category": "private-sector",
+    "sector": "Non-Agriculture",
+    "scopeNote": "Includes retail and service establishments employing 10 or more workers.",
+    "areaClassification": "Region IX (Zamboanga Peninsula)",
+    "appliesToZamboangaCity": true,
+    "wagePeriod": "Daily",
+    "currency": "PHP",
+    "currentAmount": 464,
+    "previousAmount": 414,
+    "increaseAmount": 50,
+    "tranches": [
+      {
+        "tranche": 1,
+        "effectiveDate": "2026-01-01",
+        "increaseAmount": 25,
+        "wageAmount": 439
+      },
+      {
+        "tranche": 2,
+        "effectiveDate": "2026-06-01",
+        "increaseAmount": 25,
+        "wageAmount": 464
+      }
+    ],
+    "orderNumber": "Wage Order No. RIX-24",
+    "status": "Active",
+    "issuingBoard": "Regional Tripartite Wages and Productivity Board – IX (RTWPB IX)",
+    "publisher": "National Wages and Productivity Commission (NWPC) – DOLE",
+    "issuedDate": "2025-11-24",
+    "publishedDate": "2025-12-16",
+    "effectiveDate": "2026-06-01",
+    "firstTrancheEffectiveDate": "2026-01-01",
+    "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2025/12/Wage-Order-No.-RIX-24.pdf",
+    "previousOrders": [
+      {
+        "orderNumber": "Wage Order No. RIX-23",
+        "territory": "Region IX (Zamboanga Peninsula)",
+        "previousAmount": 414,
+        "effectiveDate": "2024-12-12",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2024/11/Wage-Order-No.-RIX-23.pdf"
+      }
+    ],
+    "regionalSummaryUrl": "https://nwpc.dole.gov.ph/region-ix/",
+    "retrievedDate": "2026-12-05"
+  },
+  {
+    "id": "rix-24-agriculture",
+    "psgcCode": "0900000000",
+    "psgcCorrespondenceCode": "090000000",
+    "region": "Region IX (Zamboanga Peninsula)",
+    "category": "private-sector",
+    "sector": "Agriculture",
+    "scopeNote": "Includes retail and service establishments employing 1 to 9 workers.",
+    "areaClassification": "Region IX (Zamboanga Peninsula)",
+    "appliesToZamboangaCity": true,
+    "wagePeriod": "Daily",
+    "currency": "PHP",
+    "currentAmount": 451,
+    "previousAmount": 401,
+    "increaseAmount": 50,
+    "tranches": [
+      {
+        "tranche": 1,
+        "effectiveDate": "2026-01-01",
+        "increaseAmount": 25,
+        "wageAmount": 426
+      },
+      {
+        "tranche": 2,
+        "effectiveDate": "2026-06-01",
+        "increaseAmount": 25,
+        "wageAmount": 451
+      }
+    ],
+    "orderNumber": "Wage Order No. RIX-24",
+    "status": "Active",
+    "issuingBoard": "Regional Tripartite Wages and Productivity Board – IX (RTWPB IX)",
+    "publisher": "National Wages and Productivity Commission (NWPC) – DOLE",
+    "issuedDate": "2025-11-24",
+    "publishedDate": "2025-12-16",
+    "effectiveDate": "2026-06-01",
+    "firstTrancheEffectiveDate": "2026-01-01",
+    "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2025/12/Wage-Order-No.-RIX-24.pdf",
+    "previousOrders": [
+      {
+        "orderNumber": "Wage Order No. RIX-23",
+        "territory": "Region IX (Zamboanga Peninsula)",
+        "previousAmount": 401,
+        "effectiveDate": "2024-12-12",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2024/11/Wage-Order-No.-RIX-23.pdf"
+      }
+    ],
+    "regionalSummaryUrl": "https://nwpc.dole.gov.ph/region-ix/",
+    "retrievedDate": "2026-12-05"
+  },
+  {
+    "id": "rix-dw-06-chartered-cities",
+    "psgcCode": "0900000000",
+    "psgcCorrespondenceCode": "090000000",
+    "region": "Region IX (Zamboanga Peninsula)",
+    "category": "domestic-workers",
+    "sector": "Domestic Workers (Kasambahays)",
+    "scopeNote": "Applies to Zamboanga City (live-in or live-out general househelp, yaya/nanny, cook, gardener, or laundry person).",
+    "areaClassification": "Chartered Cities and First-Class Municipalities",
+    "appliesToZamboangaCity": true,
+    "wagePeriod": "Monthly",
+    "currency": "PHP",
+    "currentAmount": 6000,
+    "previousAmount": 5500,
+    "increaseAmount": 500,
+    "tranches": [
+      {
+        "tranche": 1,
+        "effectiveDate": "2026-05-20",
+        "increaseAmount": 500,
+        "wageAmount": 6000
+      }
+    ],
+    "orderNumber": "Wage Order No. RIX-DW-06",
+    "status": "Active",
+    "issuingBoard": "Regional Tripartite Wages and Productivity Board – IX (RTWPB IX)",
+    "publisher": "National Wages and Productivity Commission (NWPC) – DOLE",
+    "issuedDate": "2026-04-16",
+    "publishedDate": "2026-05-04",
+    "effectiveDate": "2026-05-20",
+    "firstTrancheEffectiveDate": null,
+    "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2026/05/Wage-Order-No.-RIX-DW-06.pdf",
+    "previousOrders": [
+      {
+        "orderNumber": "Wage Order No. RIX-DW-05",
+        "territory": "Chartered Cities and First-Class Municipalities in Region IX (including Zamboanga City)",
+        "previousAmount": 5500,
+        "effectiveDate": "2025-04-03",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2025/03/Wage-Order-No.-RIX-DW-05.pdf"
+      }
+    ],
+    "regionalSummaryUrl": "https://nwpc.dole.gov.ph/region-ix/",
+    "retrievedDate": "2026-12-05"
+  },
+  {
+    "id": "rix-dw-06-sulu-first-class",
+    "psgcCode": "0900000000",
+    "psgcCorrespondenceCode": "090000000",
+    "region": "Region IX (Zamboanga Peninsula)",
+    "category": "domestic-workers",
+    "sector": "Domestic Workers (Kasambahays)",
+    "scopeNote": "Indanan, Jolo, Parang, Patikul, Siasi, and Talipao (transferred to Region IX under Executive Order No. 91).",
+    "areaClassification": "First-Class Municipalities in Sulu Province",
+    "appliesToZamboangaCity": false,
+    "wagePeriod": "Monthly",
+    "currency": "PHP",
+    "currentAmount": 6000,
+    "previousAmount": 5000,
+    "increaseAmount": 1000,
+    "tranches": [
+      {
+        "tranche": 1,
+        "effectiveDate": "2026-05-20",
+        "increaseAmount": 1000,
+        "wageAmount": 6000
+      }
+    ],
+    "orderNumber": "Wage Order No. RIX-DW-06",
+    "status": "Active",
+    "issuingBoard": "Regional Tripartite Wages and Productivity Board – IX (RTWPB IX)",
+    "publisher": "National Wages and Productivity Commission (NWPC) – DOLE",
+    "issuedDate": "2026-04-16",
+    "publishedDate": "2026-05-04",
+    "effectiveDate": "2026-05-20",
+    "firstTrancheEffectiveDate": null,
+    "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2026/05/Wage-Order-No.-RIX-DW-06.pdf",
+    "previousOrders": [
+      {
+        "orderNumber": "Wage Order No. BARMM-DW-01",
+        "territory": "First-Class Municipalities in Sulu Province (prior to transfer under Executive Order No. 91)",
+        "previousAmount": 5000,
+        "effectiveDate": "2024-09-19",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2024/09/WO-No.-BARMM-DW-01.pdf"
+      }
+    ],
+    "regionalSummaryUrl": "https://nwpc.dole.gov.ph/region-ix/",
+    "retrievedDate": "2026-12-07"
+  },
+  {
+    "id": "rix-dw-06-other-municipalities",
+    "psgcCode": "0900000000",
+    "psgcCorrespondenceCode": "090000000",
+    "region": "Region IX (Zamboanga Peninsula)",
+    "category": "domestic-workers",
+    "sector": "Domestic Workers (Kasambahays)",
+    "scopeNote": "Includes the remaining municipalities in Region IX and Sulu Province.",
+    "areaClassification": "Other Municipalities",
+    "appliesToZamboangaCity": false,
+    "wagePeriod": "Monthly",
+    "currency": "PHP",
+    "currentAmount": 5500,
+    "previousAmount": 5000,
+    "increaseAmount": 500,
+    "tranches": [
+      {
+        "tranche": 1,
+        "effectiveDate": "2026-05-20",
+        "increaseAmount": 500,
+        "wageAmount": 5500
+      }
+    ],
+    "orderNumber": "Wage Order No. RIX-DW-06",
+    "status": "Active",
+    "issuingBoard": "Regional Tripartite Wages and Productivity Board – IX (RTWPB IX)",
+    "publisher": "National Wages and Productivity Commission (NWPC) – DOLE",
+    "issuedDate": "2026-04-16",
+    "publishedDate": "2026-05-04",
+    "effectiveDate": "2026-05-20",
+    "firstTrancheEffectiveDate": null,
+    "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2026/05/Wage-Order-No.-RIX-DW-06.pdf",
+    "previousOrders": [
+      {
+        "orderNumber": "Wage Order No. RIX-DW-05",
+        "territory": "Other Municipalities in Region IX",
+        "previousAmount": 5000,
+        "effectiveDate": "2025-04-03",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2025/03/Wage-Order-No.-RIX-DW-05.pdf"
+      },
+      {
+        "orderNumber": "Wage Order No. BARMM-DW-01",
+        "territory": "Other Municipalities in Sulu Province (prior to transfer under Executive Order No. 91)",
+        "previousAmount": 5000,
+        "effectiveDate": "2024-09-19",
+        "officialOrderUrl": "https://nwpc.dole.gov.ph/wp-content/uploads/2024/09/WO-No.-BARMM-DW-01.pdf"
+      }
+    ],
+    "regionalSummaryUrl": "https://nwpc.dole.gov.ph/region-ix/",
+    "retrievedDate": "2026-12-07"
+  }
+]
