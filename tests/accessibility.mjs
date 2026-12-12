@@ -39,7 +39,8 @@ const ordinanceFixture = [{
     fines: [{ offense_level: 'First offense', penalty: 'Written notice' }],
 }];
 async function visit(path) {
-  await page.goto(`${baseURL}${path}`, { waitUntil: 'domcontentloaded' });
+  // networkidle: a later navigation cancels in-flight feed/module requests, which WebKit reports as page errors.
+  await page.goto(`${baseURL}${path}`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => !document.querySelector('astro-island[client="load"][ssr]'));
 }
 
