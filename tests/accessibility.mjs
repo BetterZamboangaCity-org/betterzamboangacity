@@ -157,7 +157,7 @@ try {
       console.log(`PASS ${path} at ${width}: named inputs, selects, clear button, one main`);
     }
   }
-  for (const path of ['/', '/zamboanga-city/history', '/zamboanga-city/flood-control', '/contact/disaster', '/ordinances/appropriation-ordinances', '/ordinances/revenue-ordinances']) {
+  for (const path of ['/', '/zamboanga-city/history', '/zamboanga-city/flood-control', '/contact/disaster', '/branding', '/ordinances/appropriation-ordinances', '/ordinances/revenue-ordinances']) {
     await visit(path);
     assert.equal(await page.getByRole('main').count(), 1, `${path} has one main landmark`);
     for (const role of ['textbox', 'combobox']) {

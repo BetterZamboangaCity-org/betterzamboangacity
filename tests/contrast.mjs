@@ -15,7 +15,7 @@ try {
   await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
   for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/services', '/services/command-center-emergency-911', '/ordinances/regulatory-ordinances', '/contact/disaster', '/ordinances/revenue-ordinances', '/zamboanga-city/flood-control']) {
+    for (const path of ['/', '/services', '/services/command-center-emergency-911', '/ordinances/regulatory-ordinances', '/contact/disaster', '/branding', '/ordinances/revenue-ordinances', '/zamboanga-city/flood-control']) {
       await page.goto(base + path, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
       if (path === '/services') await page.locator('main a[href^="/services/"]').first().waitFor();

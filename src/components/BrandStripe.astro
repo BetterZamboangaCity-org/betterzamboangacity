@@ -1,0 +1,11 @@
+---
+// Logo colours (public/images/ZC.svg). Accent only: keep it away from text and controls.
+const { class: className } = Astro.props;
+---
+
+<div aria-hidden="true" data-brand-stripe class:list={['grid grid-cols-4', className]}>
+  <span class="bg-brand-blue"></span>
+  <span class="bg-brand-green"></span>
+  <span class="bg-brand-yellow"></span>
+  <span class="bg-brand-red"></span>
+</div>

@@ -1,24 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
+/* Brand tokens, documented at /branding. Blue = interactive, red = urgency, green/yellow = decoration. */
+@theme {
+  --color-brand-blue: #0032a0;
+  --color-brand-blue-dark: #00266f;
+  --color-brand-green: #1a9714;
+  --color-brand-yellow: #f6cd18;
+  --color-brand-red: #b32435;
+  --color-ink: #0f172a;
+  --color-paper: #ffffff;
+  --color-paper-tint: #f0f9ff;
+  /* Logo flag colours: illustration only. */
+  --color-flag-purple: #773d63;
+  --color-flag-white: #d9d9d9;
+}
+
 @layer base {
   :root {
     --background: #ffffff;
     --foreground: #171717;
     --font-kapwa-sans: 'Inter', system-ui, -apple-system, sans-serif;
     --font-kapwa-mono: 'Roboto Mono', monospace;
-
-    /* Primary Brand Palette */
-    --color-primary-50: #e6f0fd;
-    --color-primary-100: #cce0fb;
-    --color-primary-200: #99c2f7;
-    --color-primary-300: #66a3f3;
-    --color-primary-400: #3385ef;
-    --color-primary-500: #0066eb;
-    --color-primary-600: #0052bc;
-    --color-primary-700: #003d8d;
-    --color-primary-800: #00295e;
-    --color-primary-900: #00142f;
   }
 
   @media (prefers-color-scheme: dark) {
