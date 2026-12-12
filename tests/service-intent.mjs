@@ -135,6 +135,9 @@ try {
     assert.equal(await queryInput().inputValue(), search);
     assert.ok((await resultCategories()).includes(expected), `Search has results in ${expected}`);
   };
+  const cdnResponse = await fetch(baseURL + '/services?search=birth%20certificate');
+  assert.equal(cdnResponse.status, 200);
+  assert.equal(cdnResponse.headers.get('vercel-cdn-cache-control'), 'max-age=31536000', '/services is cached by the CDN');
   await checkSearch('/services?search=birth%20certificate', 'birth certificate', 'Certificates & Vital Records');
   await checkSearch('/services?q=business%20permit', 'business permit', 'Business, Trade & Investment');
   await page.mouse.move(0, 0);
@@ -153,11 +156,16 @@ try {
     ['education-scholarship', 'Education & Scholarship'],
     ['public-safety', 'Public Safety & Security'],
     ['environment-resources', 'Environment & Natural Resources'],
+    ['general-government', 'Government Records & Assistance'],
+    ['culture-tourism', 'Culture, Libraries & Tourism'],
+    ['veterinary-services', 'Veterinary & Animal Services'],
+  ];
+  const categoryAliases = [
     ['Business, Trade and Investment', 'Business, Trade & Investment'],
     ['Certificates and Vital Records', 'Certificates & Vital Records'],
     ['Health and Wellness', 'Health & Wellness'],
   ];
-  for (const [category, title] of categories) {
+  for (const [category, title] of [...categories, ...categoryAliases]) {
     await visit(`${baseURL}/services?category=${encodeURIComponent(category)}`);
     await page.getByRole('status').filter({ hasText: title }).waitFor();
     assert.deepEqual(await resultCategories(), [title]);
@@ -243,9 +251,13 @@ try {
   assert.ok((await resultCategories()).includes('Business, Trade & Investment'));
 
   await visit(baseURL);
-  const serviceLinks = await page.getByRole('navigation', { name: 'Main Navigation' })
-    .locator('a[href*="/services?category="]').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
-  assert.deepEqual(serviceLinks, categories.slice(0, 10).map(([id]) => `/services?category=${id}`));
+  await page.getByRole('navigation', { name: 'Main Navigation' })
+    .getByRole('link', { name: 'Services', exact: true }).click();
+  await page.waitForURL('**/services');
+  const categoryFilter = page.getByRole('combobox', { name: 'Service category' });
+  const categoryOptions = await categoryFilter.getByRole('option').evaluateAll(options =>
+    options.filter(option => option.value).map(option => [option.value, option.textContent]));
+  assert.deepEqual(categoryOptions, categories);
   await visit(baseURL + '/services?search=health%20certificate');
   await page.waitForFunction(() => document.querySelector('input[aria-label="Search city services"]')?.value === 'health certificate');
   assert.ok((await resultCategories()).includes('Health & Wellness'));
@@ -298,7 +310,7 @@ try {
   }
   assert.deepEqual(hydrationErrors, [], 'No hydration warnings or uncaught page errors');
   console.log('PASS: homepage layout and shortcuts at 320/375/1024/1280/1440px, no embeds, touch without JavaScript, and keyboard navigation');
-  console.log('PASS: service results preserve search/q precedence, 13 legacy category URLs, reload/clear/unknown, home submit/suggestion/examples, Astro navigation/back/forward; no hydration warnings or page errors');
+  console.log('PASS: 13 directory categories and three legacy aliases, search/q precedence, reload/clear/unknown, homepage search and shortcuts, Astro navigation/back/forward; no hydration warnings or page errors');
 } finally {
   await browser.close();
 }

@@ -1,235 +1,146 @@
 ---
-interface SubItem {
+import BrandStripe from './BrandStripe.astro';
+
+interface NavLink {
   name: string;
   href: string;
+  emergency?: boolean;
 }
 
-interface NavItem {
+interface NavGroup {
   name: string;
-  href: string;
-  dropdown?: SubItem[];
+  links: NavLink[];
 }
 
-const navigation: NavItem[] = [
+const navigation: (NavLink | NavGroup)[] = [
+  { name: 'Services', href: '/services' },
+  { name: 'Barangay Directory', href: '/government/barangays' },
+  { name: 'Emergency Contacts', href: '/contact/disaster', emergency: true },
   {
-    name: 'Zamboanga City',
-    href: '/zamboanga-city/history',
-    dropdown: [
-      { name: 'History & Culture', href: '/zamboanga-city/history' },
-      { name: 'City Officials', href: '/zamboanga-city/officials' },
-      { name: 'House of Representatives', href: '/zamboanga-city/house-of-representatives' },
-      { name: 'Barangay Directory', href: '/government/barangays' },
-      { name: 'School Directory', href: '/zamboanga-city/schools' },
-    ],
-  },
-  {
-    name: 'Services',
-    href: '/services',
-    dropdown: [
-      { name: 'Certificates & Vital Records', href: '/services?category=vital-records' },
-      { name: 'Business, Trade & Investment', href: '/services?category=business-trade' },
-      { name: 'Social Services & Assistance', href: '/services?category=social-services' },
-      { name: 'Health & Wellness', href: '/services?category=health-wellness' },
-      { name: 'Taxation & Payments', href: '/services?category=taxation-payments' },
-      { name: 'Agriculture & Economic Development', href: '/services?category=agriculture-economic' },
-      { name: 'Infrastructure & Public Works', href: '/services?category=infrastructure-public-works' },
-      { name: 'Education & Scholarship', href: '/services?category=education-scholarship' },
-      { name: 'Public Safety & Security', href: '/services?category=public-safety' },
-      { name: 'Environment & Natural Resources', href: '/services?category=environment-resources' },
-    ],
-  },
-  {
-    name: 'Ordinances',
-    href: '/ordinances/regulatory-ordinances',
-    dropdown: [
+    name: 'Public Records',
+    links: [
       { name: 'Regulatory Ordinances', href: '/ordinances/regulatory-ordinances' },
       { name: 'Revenue Ordinances', href: '/ordinances/revenue-ordinances' },
       { name: 'Appropriation Ordinances', href: '/ordinances/appropriation-ordinances' },
+      { name: 'Flood Control Projects', href: '/zamboanga-city/flood-control' },
     ],
   },
   {
-    name: 'Transparency',
-    href: '/zamboanga-city/flood-control',
-  },
-  {
-    name: 'Emergency Contacts',
-    href: '/contact/disaster',
+    name: 'About the City',
+    links: [
+      { name: 'History & Culture', href: '/zamboanga-city/history' },
+      { name: 'City Officials', href: '/zamboanga-city/officials' },
+      { name: 'House of Representatives', href: '/zamboanga-city/house-of-representatives' },
+      { name: 'School Directory', href: '/zamboanga-city/schools' },
+    ],
   },
 ];
 
-const currentPath = Astro.url.pathname;
-
-function isItemActive(item: NavItem): boolean {
-  if (item.href !== '#' && item.href !== '/' && currentPath.startsWith(item.href)) {
-    return true;
-  }
-  if (item.href === '/' && currentPath === '/') {
-    return true;
-  }
-  if (item.dropdown) {
-    return item.dropdown.some(
-      (sub) => sub.href !== '#' && currentPath.startsWith(sub.href)
-    );
-  }
-  return false;
-}
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrentSection = (href: string) => currentPath === href || currentPath.startsWith(href + '/');
+const focusStyle = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue';
+const disclosureFocusStyle = 'focus-visible:bg-sky-50 focus-visible:underline focus-visible:decoration-2 focus-visible:decoration-brand-blue focus-visible:underline-offset-6 focus-visible:outline-hidden forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-solid';
+const navItemStyle = 'flex min-h-11 items-center px-2 text-sm font-semibold xl:whitespace-nowrap xl:px-3';
+const currentStyle = 'underline decoration-2 underline-offset-6';
 ---
 
-<header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 font-sans shadow-xs">
-  <div id="header-color-bar" class="absolute top-0 left-0 h-[3px] w-full flex opacity-0 transition-opacity duration-300" aria-hidden="true">
-    {['#c084fc', '#38bdf8', '#4ade80', '#475569', '#fca5a5', '#fde047'].map((color) => (
-      <div class="flex-1" style={{ backgroundColor: color }} />
-    ))}
+<header id="site-header" class="sticky top-0 z-40 w-full border-b border-slate-200 bg-white font-sans shadow-xs">
+  <div id="header-color-bar" class="absolute top-0 left-0 flex h-[3px] w-full opacity-0 transition-opacity duration-300" aria-hidden="true">
+    <BrandStripe class="h-full w-full" />
   </div>
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px] w-full">
-    <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
-      <a
-        href="/"
-        class="min-w-0 flex items-center gap-2 p-1 focus:outline-none focus:ring-2 focus:ring-blue-600"
-        aria-label="Better Zamboanga City Homepage">
-        <img src="/images/ZC.svg" alt="" class="w-8 h-8 sm:w-13 sm:h-13 shrink-0 object-contain" />
-        <div class="min-w-0 leading-tight">
-          <span class="block text-sm sm:text-xl font-black text-slate-900 tracking-tight">Better<span class="text-blue-600">Zamboanga</span><span class="text-amber-700 font-extrabold">City</span></span>
-          <span class="text-[11px] text-slate-500 hidden sm:block font-medium">A community-run portal for Zamboangueños</span>
-        </div>
-      </a>
-
-      <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-1">
-        {navigation.map((item) => (
-          item.dropdown ? (
-            <details class="relative" data-header-disclosure>
-              <summary
-                class={`flex items-center gap-1 text-sm font-semibold px-3 py-2 cursor-pointer list-none focus:outline-none focus:ring-2 focus:ring-blue-600 ${isItemActive(item) ? 'text-blue-600' : 'text-slate-700 hover:text-blue-600'}`}>
-                {item.name}<span aria-hidden="true">⌄</span>
-              </summary>
-              <ul
-                class="absolute top-full left-0 w-80 bg-white border border-slate-200 shadow-2xl rounded-[4px] z-50 p-2 space-y-0.5"
-                aria-label={`${item.name} links`}>
-                {item.name === 'Services' && (
-                  <li>
-                    <a
-                      href="/services"
-                      class="block px-3 py-2 text-sm font-semibold rounded-[2px] hover:bg-blue-50 focus:bg-blue-50"
-                    >
-                      All Services
-                    </a>
-                  </li>
-                )}
-                {item.dropdown.map((subItem) => (
-                  <li>
-                    <a
-                      href={subItem.href}
-                      class={`block px-3 py-2 text-sm font-semibold rounded-[2px] hover:bg-blue-50 focus:bg-blue-50 ${currentPath === subItem.href ? 'text-blue-700' : 'text-slate-700'}`}
-                    >
-                      {subItem.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          ) : (
-            <a
-              href={item.href}
-              aria-current={currentPath === item.href ? 'page' : undefined}
-              class={`text-sm font-semibold px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600 ${isItemActive(item) ? 'text-blue-600' : 'text-slate-700 hover:text-blue-600'}`}>
-              {item.name}
-            </a>
-          )
-        ))}
-      </nav>
-
-      <div class="shrink-0 flex items-center gap-3">
-        <a
-          href="https://discord.gg/HC43M83js"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden xl:inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-blue-600 bg-white hover:bg-slate-50 border border-slate-200 rounded-[4px] focus:outline-none focus:ring-2 focus:ring-blue-600">
-          Join Now
-        </a>
-        <button
-          id="hdr-mobile-menu-btn"
-          type="button"
-          class="xl:hidden p-2.5 bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 rounded-[4px] focus:outline-none focus:ring-2 focus:ring-blue-600"
-          aria-expanded="false"
-          aria-controls="hdr-mobile-menu"
-          aria-label="Toggle navigation menu">
-          <svg
-            id="hdr-menu-icon"
-            class="w-5 h-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg
-            id="hdr-close-icon"
-            class="w-5 h-5 hidden"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <div class="container mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:h-18">
+    <a
+      href="/"
+      class:list={['flex min-h-11 min-w-0 items-center gap-2', focusStyle]}
+      aria-label="Better Zamboanga City Homepage">
+      <img src="/images/ZC.svg" alt="" class="h-8 w-8 shrink-0 object-contain sm:h-11 sm:w-11" />
+      <div class="min-w-0 leading-tight">
+        <span class="block text-sm font-black tracking-tight text-slate-900 sm:text-xl">Better<span class="text-blue-600">Zamboanga</span><span class="font-extrabold text-amber-700">City</span></span>
+        <span class="hidden text-[11px] font-medium text-slate-600 sm:block">A community-run portal for Zamboangueños</span>
       </div>
-    </div>
-  </div>
+    </a>
 
-  <nav
-    id="hdr-mobile-menu"
-    aria-label="Mobile Navigation"
-    class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-2xl xl:hidden overflow-y-auto">
-    <div class="p-4 space-y-2">
-      {navigation.map((item) => (
-        item.dropdown ? (
-          <details data-header-disclosure>
-            <summary
-              class={`flex items-center justify-between py-2.5 px-2 text-sm font-bold cursor-pointer list-none rounded-[4px] hover:bg-slate-50 focus:ring-2 focus:ring-blue-600 ${isItemActive(item) ? 'text-blue-600' : 'text-slate-800'}`}
-            >
-              {item.name}<span aria-hidden="true">⌄</span>
-            </summary>
-            <ul class="pl-3 py-1 space-y-1 border-l-2 border-blue-400 bg-slate-50 rounded-[4px] my-1">
-              {item.name === 'Services' && (
-                <li>
-                  <a
-                    href="/services"
-                    class="block py-2 px-3 text-xs font-semibold text-slate-700 hover:text-blue-600 focus:bg-blue-50"
-                  >
-                    All Services
-                  </a>
-                </li>
-              )}
-              {item.dropdown.map((subItem) => (
-                <li>
-                  <a
-                    href={subItem.href}
-                    class="block py-2 px-3 text-xs font-semibold text-slate-700 hover:text-blue-600 focus:bg-blue-50"
-                  >
-                    {subItem.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ) : (
+    <button
+      id="hdr-mobile-menu-btn"
+      type="button"
+      class:list={['flex min-h-11 shrink-0 items-center gap-1.5 px-2 text-sm font-semibold text-slate-800 hover:text-brand-blue-dark xl:hidden', focusStyle]}
+      aria-expanded="false"
+      aria-controls="hdr-mobile-menu"
+      aria-label="Toggle navigation menu">
+      <svg id="hdr-menu-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="hdr-close-icon" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+      Menu
+    </button>
+
+    <nav
+      id="hdr-mobile-menu"
+      aria-label="Main Navigation"
+      class="absolute inset-x-0 top-full hidden overflow-y-auto overscroll-contain border-b border-slate-200 bg-white px-4 py-2 shadow-md sm:px-6 xl:static xl:block xl:overflow-visible xl:border-0 xl:p-0 xl:shadow-none">
+      <ul class="divide-y divide-slate-100 xl:flex xl:items-center xl:divide-y-0">
+        {navigation.map((item) => (
+          <li>
+            {'links' in item ? (
+              <details class="group relative" data-header-disclosure>
+                <summary
+                  class:list={[
+                    navItemStyle, disclosureFocusStyle,
+                    'list-none cursor-pointer justify-between gap-1.5 text-slate-800 hover:text-brand-blue-dark [&::-webkit-details-marker]:hidden',
+                    item.links.some((link) => isCurrentSection(link.href)) && currentStyle,
+                  ]}>
+                  {item.name}
+                  <svg class="h-4 w-4 shrink-0 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <ul
+                  class="mb-2 ml-2 border-l border-slate-200 pl-2 xl:absolute xl:top-full xl:right-0 xl:z-50 xl:m-0 xl:w-64 xl:border xl:bg-white xl:p-2 xl:shadow-lg"
+                  aria-label={`${item.name} links`}>
+                  {item.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        aria-current={currentPath === link.href ? 'page' : undefined}
+                        class:list={[
+                          'flex min-h-11 items-center px-2 text-sm text-slate-800 hover:bg-slate-50 hover:text-brand-blue-dark',
+                          focusStyle,
+                          currentPath === link.href && currentStyle,
+                        ]}>
+                        {link.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <a
+                href={item.href}
+                aria-current={currentPath === item.href ? 'page' : undefined}
+                class:list={[
+                  navItemStyle, focusStyle,
+                  item.emergency ? 'text-brand-red hover:text-red-900' : 'text-slate-800 hover:text-brand-blue-dark',
+                  isCurrentSection(item.href) && currentStyle,
+                ]}>
+                {item.name}
+              </a>
+            )}
+          </li>
+        ))}
+        <li class="xl:ml-3 xl:border-l xl:border-slate-200 xl:pl-3">
           <a
-            href={item.href}
-            class="block py-2.5 px-2 text-sm font-bold text-slate-800 hover:text-blue-600 focus:bg-blue-50"
-          >
-            {item.name}
+            href="https://discord.gg/HC43M83js"
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={['flex min-h-11 items-center px-2 text-sm text-slate-600 hover:text-brand-blue-dark xl:whitespace-nowrap', focusStyle]}>
+            Join the community
           </a>
-        )
-      ))}
-      <a
-        href="https://discord.gg/HC43M83js"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="block px-3 py-3 text-center text-sm font-bold text-blue-600 border border-slate-200 rounded-[4px]">
-        Join Now
-      </a>
-    </div>
-  </nav>
+        </li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
 <script>
@@ -237,7 +148,7 @@ function isItemActive(item: NavItem): boolean {
 
   function initHeader() {
     cleanupHeader?.();
-    const header = document.querySelector('header');
+    const header = document.getElementById('site-header');
     const button = document.getElementById('hdr-mobile-menu-btn');
     const menu = document.getElementById('hdr-mobile-menu');
     const menuIcon = document.getElementById('hdr-menu-icon');
@@ -247,19 +158,26 @@ function isItemActive(item: NavItem): boolean {
 
     const controller = new AbortController();
     const options = { signal: controller.signal };
+    const desktop = window.matchMedia('(min-width: 80rem)');
+    let desktopLayout = desktop.matches;
+    let focusHiddenByResize = false;
     let previousOverflow: string | undefined;
-    const closeMenu = (restoreFocus = false) => {
+    const resetMobileMenu = () => {
       button.setAttribute('aria-expanded', 'false');
       menu.classList.add('hidden');
+      menu.style.removeProperty('max-height');
       menuIcon?.classList.remove('hidden');
       closeIcon?.classList.add('hidden');
-      menu.querySelectorAll('details').forEach((details) => {
-        details.open = false;
-      });
       if (previousOverflow !== undefined) {
         document.body.style.overflow = previousOverflow;
         previousOverflow = undefined;
       }
+    };
+    const closeMenu = (restoreFocus = false) => {
+      resetMobileMenu();
+      menu.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((details) => {
+        details.open = false;
+      });
       if (restoreFocus) button.focus();
     };
     const updateScroll = () => colorBar?.classList.toggle('opacity-0', window.scrollY <= 20);
@@ -284,13 +202,21 @@ function isItemActive(item: NavItem): boolean {
       } else if (button.getAttribute('aria-expanded') === 'true') closeMenu(true);
     }, options);
     header.addEventListener('focusout', (event) => {
-      // WebKit reports no next focus target on pointer activation of a link.
-      if (event.relatedTarget && !header.contains(event.relatedTarget as Node)) {
-        closeMenu();
-        header.querySelectorAll('details').forEach((details) => {
-        details.open = false;
-      });
+      const next = event.relatedTarget;
+      if (!(next instanceof Node)) {
+        // CSS can hide the focused control before the resize handler runs.
+        if (desktopLayout !== desktop.matches) {
+          focusHiddenByResize = desktopLayout ? menu.contains(event.target as Node) : event.target === button;
+        }
+        // WebKit also reports no next focus target on pointer activation.
+        return;
       }
+      if (!header.contains(next)) {
+        closeMenu();
+        return;
+      }
+      const disclosure = (event.target as HTMLElement).closest<HTMLDetailsElement>('details[data-header-disclosure][open]');
+      if (disclosure && !disclosure.contains(next)) disclosure.open = false;
     }, options);
     window.addEventListener('blur', () => closeMenu(), options);
     header.addEventListener('click', (event) => {
@@ -299,9 +225,6 @@ function isItemActive(item: NavItem): boolean {
     document.addEventListener('click', (event) => {
       if (!header.contains(event.target as Node)) {
         closeMenu();
-        header.querySelectorAll('details').forEach((details) => {
-        details.open = false;
-      });
       }
     }, options);
     header.addEventListener('toggle', (event) => {
@@ -311,9 +234,21 @@ function isItemActive(item: NavItem): boolean {
         if (details !== target) details.open = false;
       });
     }, { ...options, capture: true });
+    desktop.addEventListener('change', (event) => {
+      desktopLayout = event.matches;
+      const focused = document.activeElement;
+      if (desktopLayout) {
+        resetMobileMenu();
+        if (focusHiddenByResize || focused === button) menu.querySelector('a')?.focus();
+      } else {
+        closeMenu(focusHiddenByResize || menu.contains(focused));
+      }
+      focusHiddenByResize = false;
+    }, options);
     window.addEventListener('resize', () => {
-      if (window.innerWidth >= 1280) closeMenu();
-      else if (button.getAttribute('aria-expanded') === 'true') menu.style.maxHeight = `${Math.max(0, window.innerHeight - menu.getBoundingClientRect().top)}px`;
+      if (!desktop.matches && button.getAttribute('aria-expanded') === 'true') {
+        menu.style.maxHeight = `${Math.max(0, window.innerHeight - menu.getBoundingClientRect().top)}px`;
+      }
     }, options);
     document.addEventListener('astro:before-swap', () => closeMenu(), options);
     cleanupHeader = () => {

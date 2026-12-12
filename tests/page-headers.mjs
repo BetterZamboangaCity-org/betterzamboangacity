@@ -46,10 +46,10 @@ try {
       assert.equal(await header.count(), 1, `${label} has one page header`);
       assert.equal(await header.locator('h1').count(), 1, `${label} h1 is inside the page header`);
       const stripes = await page.locator('[data-brand-stripe]').evaluateAll(stripes => stripes.map(stripe => ({
-        place: stripe.closest('main') ? 'header' : stripe.closest('footer') ? 'footer' : 'top',
+        place: stripe.closest('#site-header') ? 'nav' : stripe.closest('main') ? 'header' : stripe.closest('footer') ? 'footer' : 'top',
         colours: [...stripe.children].map(span => getComputedStyle(span).backgroundColor),
       })));
-      assert.deepEqual(stripes.map(stripe => stripe.place), [...noTopBar ? [] : ['top'], 'header', 'footer'], `${label} has the stripe in the top bar, header and footer`);
+      assert.deepEqual(stripes.map(stripe => stripe.place), [...noTopBar ? [] : ['top'], 'nav', 'header', 'footer'], `${label} has the stripe in the top bar, site header nav, page header and footer`);
       for (const stripe of stripes) assert.deepEqual(stripe.colours, stripeColours, `${label} ${stripe.place} stripe uses the Vinta colours`);
       if (width === 375) { assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label} has no horizontal overflow`); continue; }
       const text = await header.locator('h1 + p').allTextContents();

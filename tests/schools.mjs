@@ -99,8 +99,10 @@ try {
   // Missing data is labelled, never guessed; header nav link exists
   await page.goto(base + '/zamboanga-city/schools', { waitUntil: 'domcontentloaded' });
   await page.getByText('Not listed').first().waitFor();
-  const link = page.locator('header a[href="/zamboanga-city/schools"]').first();
-  await link.waitFor({ state: 'attached' });
+  await page.locator('#site-header summary').filter({ hasText: /^About the City$/ }).click();
+  const link = page.locator('#site-header').getByRole('link', { name: 'School Directory', exact: true });
+  await link.waitFor();
+  assert.equal(await link.getAttribute('aria-current'), 'page');
   assert.match(await link.textContent(), /School Directory/);
   assert.equal(await link.getAttribute('href'), '/zamboanga-city/schools');
 

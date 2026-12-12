@@ -27,6 +27,20 @@ try {
   const emergencyLink = page.getByRole('banner').getByRole('link', { name: 'Emergency Contacts', exact: true });
   assert.equal(await emergencyLink.count(), 1, 'The open mobile menu must name the emergency directory');
   assert.equal(await emergencyLink.getAttribute('href'), '/contact/disaster');
+  const residentLinks = [
+    ['Services', '/services'],
+    ['Barangay Directory', '/government/barangays'],
+    ['Emergency Contacts', '/contact/disaster'],
+  ];
+  const mainNavigation = page.getByRole('navigation', { name: 'Main Navigation', exact: true });
+  const checkResidentLinks = async () => {
+    for (const [name, href] of residentLinks) {
+      const link = mainNavigation.getByRole('link', { name, exact: true });
+      assert.ok(await link.isVisible(), `${name} is a direct link in the open navigation`);
+      assert.equal(await link.getAttribute('href'), href);
+    }
+  };
+  await checkResidentLinks();
   await page.keyboard.press('Escape');
   assert.equal(await earlyToggle.getAttribute('aria-expanded'), 'false');
   const evidence = process.env.SCREENSHOT_DIR;
@@ -47,10 +61,10 @@ try {
       await toggle.click();
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
     }
-    const menu = page.getByRole('navigation', { name: geometry.buttonVisible ? 'Mobile Navigation' : 'Main Navigation', exact: true });
-    const menuBounds = await menu.boundingBox();
+    await checkResidentLinks();
+    const menuBounds = await mainNavigation.boundingBox();
     assert.ok(menuBounds && menuBounds.x >= 0 && menuBounds.x + menuBounds.width <= width, `${width}px: open navigation fits the viewport`);
-    const labelFits = await menu.getByRole('link', { name: 'Emergency Contacts', exact: true }).evaluate(link => {
+    const labelFits = await emergencyLink.evaluate(link => {
       const label = document.createRange();
       label.selectNodeContents(link);
       const bounds = label.getBoundingClientRect();
@@ -74,19 +88,56 @@ try {
     const response = await page.request.get(`${baseURL}${path}`);
     assert.ok(response.ok(), `${path}: returned ${response.status()}`);
   }
-  const desktopMenu = page.getByRole('navigation', { name: 'Main Navigation', exact: true });
-  const cityMenu = desktopMenu.locator('summary').first();
-  await cityMenu.focus();
+  const publicRecords = mainNavigation.locator('summary').filter({ hasText: /^Public Records$/ });
+  const aboutCity = mainNavigation.locator('summary').filter({ hasText: /^About the City$/ });
+  const ordinanceLink = mainNavigation.getByRole('link', { name: 'Regulatory Ordinances', exact: true });
+  const projectsLink = mainNavigation.getByRole('link', { name: 'Flood Control Projects', exact: true });
+  const groupLinks = (group) => group.locator('xpath=ancestor::details[1]').locator('a').evaluateAll((links) => links.map((link) => [link.textContent.trim(), link.getAttribute('href')]));
+  assert.deepEqual(await groupLinks(publicRecords), [
+    ['Regulatory Ordinances', '/ordinances/regulatory-ordinances'],
+    ['Revenue Ordinances', '/ordinances/revenue-ordinances'],
+    ['Appropriation Ordinances', '/ordinances/appropriation-ordinances'],
+    ['Flood Control Projects', '/zamboanga-city/flood-control'],
+  ]);
+  assert.deepEqual(await groupLinks(aboutCity), [
+    ['History & Culture', '/zamboanga-city/history'],
+    ['City Officials', '/zamboanga-city/officials'],
+    ['House of Representatives', '/zamboanga-city/house-of-representatives'],
+    ['School Directory', '/zamboanga-city/schools'],
+  ]);
+  await publicRecords.focus();
   await page.keyboard.press('Enter');
-  assert.equal(await cityMenu.evaluate((el) => el.parentElement.open), true);
+  assert.ok(await ordinanceLink.isVisible());
+  assert.equal(await ordinanceLink.getAttribute('href'), '/ordinances/regulatory-ordinances');
+  assert.equal(await projectsLink.getAttribute('href'), '/zamboanga-city/flood-control');
+  if (evidence) {
+    await page.addStyleTag({ content: 'astro-dev-toolbar { display: none !important; }' });
+    await page.screenshot({ path: `${evidence}/navigation-public-records-desktop.png` });
+  }
+  await ordinanceLink.focus();
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.ok(await ordinanceLink.isVisible(), 'A desktop resize keeps the open disclosure');
+  assert.equal(await ordinanceLink.evaluate(el => document.activeElement === el), true);
   await page.keyboard.press('Escape');
-  assert.equal(await cityMenu.evaluate((el) => el.parentElement.open), false);
-  assert.equal(await cityMenu.evaluate((el) => el === document.activeElement), true);
+  assert.equal(await ordinanceLink.isVisible(), false);
+  assert.equal(await publicRecords.evaluate((el) => el === document.activeElement), true);
+  await page.keyboard.press('Enter');
+  await ordinanceLink.waitFor();
+  await page.keyboard.press(browser.browserType().name() === 'webkit' ? 'Alt+Shift+Tab' : 'Shift+Tab');
+  assert.equal(await emergencyLink.evaluate((el) => el === document.activeElement), true);
+  assert.equal(await ordinanceLink.isVisible(), false, 'Leaving a disclosure by keyboard closes its links');
+  await aboutCity.click();
+  const officialsLink = mainNavigation.getByRole('link', { name: 'City Officials', exact: true });
+  assert.equal(await officialsLink.getAttribute('href'), '/zamboanga-city/officials');
+  await publicRecords.click();
+  await officialsLink.waitFor({ state: 'hidden' });
+  await page.keyboard.press('Escape');
   if (evidence) {
     await page.addStyleTag({ content: 'astro-dev-toolbar { display: none !important; }' });
     await page.screenshot({ path: `${evidence}/navigation-desktop.png`, fullPage: true });
   }
-  await desktopMenu.getByRole('link', { name: 'Transparency', exact: true }).focus();
+  await mainNavigation.getByRole('link', { name: 'Barangay Directory', exact: true }).focus();
   // WebKit uses Option-Tab to include links in keyboard navigation.
   await page.keyboard.press(browser.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab');
   assert.ok(await emergencyLink.evaluate(link => link.matches(':focus-visible')), 'The emergency link must receive visible keyboard focus');
@@ -95,24 +146,50 @@ try {
   await page.waitForURL(`${baseURL}/contact/disaster`, { waitUntil: 'commit' });
   await emergencyLink.and(page.locator('[aria-current="page"]')).waitFor();
   await page.getByRole('heading', { name: 'Disaster Preparedness', level: 1 }).waitFor();
+  await publicRecords.click();
+  await ordinanceLink.focus();
   await page.setViewportSize({ width: 375, height: 900 });
-  await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
   const toggle = page.getByRole('button', { name: 'Toggle navigation menu' });
+  await toggle.and(page.locator(':focus')).waitFor();
+  assert.equal(await mainNavigation.isVisible(), false, 'Switching to mobile keeps the menu closed and moves focus to its toggle');
+  await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
+  await toggle.click();
+  await publicRecords.click();
+  await ordinanceLink.focus();
+  if (evidence) {
+    await page.addStyleTag({ content: 'astro-dev-toolbar { display: none !important; }' });
+    await page.screenshot({ path: `${evidence}/navigation-public-records-mobile.png` });
+  }
+  await page.keyboard.press('Escape');
+  assert.equal(await ordinanceLink.isVisible(), false);
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+  assert.equal(await publicRecords.evaluate((el) => el === document.activeElement), true);
+  await page.keyboard.press('Escape');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  await toggle.click();
+  await toggle.focus();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.waitForFunction(() => document.body.style.overflow !== 'hidden');
+  assert.ok(await mainNavigation.isVisible(), 'The desktop links remain available after resizing');
+  await mainNavigation.getByRole('link', { name: 'Services', exact: true }).and(page.locator(':focus')).waitFor();
+  await page.setViewportSize({ width: 375, height: 900 });
+  await mainNavigation.waitFor({ state: 'hidden' });
   for (let visit = 0; visit < 2; visit++) {
     await toggle.click();
-    const mobile = page.getByRole('navigation', { name: 'Mobile Navigation' });
-    await mobile.locator('summary').filter({ hasText: /^Services/ }).click();
     if (evidence && visit === 0) await page.screenshot({ path: `${evidence}/navigation-mobile.png`, fullPage: false });
-    await mobile.getByRole('link', { name: 'All Services', exact: true }).click();
+    const services = mainNavigation.getByRole('link', { name: 'Services', exact: true });
+    await services.click();
     await page.waitForURL('**/services', { waitUntil: 'commit' });
     assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
     assert.notEqual(await page.locator('body').evaluate((el) => el.style.overflow), 'hidden');
+    await toggle.click();
+    await services.and(page.locator('[aria-current="page"]')).waitFor();
     await page.getByRole('link', { name: 'Better Zamboanga City Homepage' }).click();
     await page.waitForURL(baseURL + '/', { waitUntil: 'commit' });
   }
   await page.goto(baseURL + '/about', { waitUntil: 'domcontentloaded' });
   assert.equal(await page.getByRole('link', { name: 'Open an issue in the project repository' }).getAttribute('href'), 'https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues');
-  console.log(`PASS: navigation at 320, 375, 768, 1280, 1440px; ${paths.length} internal destinations; keyboard/Escape; Emergency Contacts focus and current page; repeated navigation; correction path`);
+  console.log(`PASS: resident links at 320, 375, 768, 1280, 1440px; ${paths.length} internal destinations; grouped links; keyboard, Escape and resize; current pages and repeated navigation`);
 } finally {
   await browser.close();
 }
