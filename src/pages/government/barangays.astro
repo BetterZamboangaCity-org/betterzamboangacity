@@ -5,39 +5,26 @@ import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import BarangayHeader from '../../components/barangays/BarangayHeader.astro';
 import BarangayExplorer from '../../components/barangays/BarangayExplorer';
-import BarangayDetails from '../../components/barangays/barangay-details.astro';
 import { fetchBarangays } from '../../lib/civic-data';
 
 const { data: allBarangays } = await fetchBarangays();
 
-// Check if viewing a specific barangay detail
+// Profiles live at /government/barangays/<slug>; redirect old ?slug= addresses.
 const slug = Astro.url.searchParams.get('slug');
 const barangay = slug ? (allBarangays.find((b) => b.slug === slug) || null) : null;
-const missingBarangay = slug !== null && !barangay;
+if (barangay) return Astro.redirect(`/government/barangays/${barangay.slug}`, 301);
+const missingBarangay = slug !== null;
 if (missingBarangay) Astro.response.status = 404;
 
-const title = missingBarangay
-  ? 'Barangay not found | Better Zamboanga City'
-  : barangay
-    ? `Barangay ${barangay.name} | Better Zamboanga City`
-    : 'Barangay Directory | Better Zamboanga City';
+const title = missingBarangay ? 'Barangay not found | Better Zamboanga City' : 'Barangay Directory | Better Zamboanga City';
 const description = missingBarangay
   ? 'The requested barangay record is unavailable. Browse the Zamboanga City barangay directory to find a listed record.'
-  : barangay
-    ? `View the barangay profile and listed officials for ${barangay.name}, Zamboanga City.`
-    : 'Browse the Zamboanga City barangay directory by name and district, with links to barangay profiles and listed officials.';
-const canonicalURL = barangay
-  ? `/government/barangays?${new URLSearchParams({ slug: barangay.slug })}`
-  : '/government/barangays';
+  : 'Browse the Zamboanga City barangay directory by name and district, with links to barangay profiles and listed officials.';
 ---
 
-<Layout title={title} description={description} canonicalURL={canonicalURL} noindex={missingBarangay} mainClass="grow bg-slate-50 font-sans pb-16">
+<Layout title={title} description={description} noindex={missingBarangay} mainClass="grow bg-slate-50 font-sans pb-16">
   {missingBarangay ? (
     <PageHeader title="Barangay not found" description="The requested barangay record is unavailable." width="max-w-[1600px]" />
-  ) : barangay ? (
-    <PageHeader title={`Barangay ${barangay.name}`} description={`Zamboanga City · District ${barangay.district} · Captured coast: ${barangay.coast} · ZIP ${barangay.zipCode}`} width="max-w-[1264px]">
-      <span class="inline-block rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">{barangay.category} Area</span>
-    </PageHeader>
   ) : (
     <PageHeader title="98 Barangays of Zamboanga City" description="Explore 98 barangay profiles. Population and urban/rural category follow PSA 2024 records. District membership follows the city directory. These fields were checked on 30 November 2026. Other details come from retained captures and have not been re-verified." width="max-w-[1600px]" />
   )}
@@ -46,8 +33,6 @@ const canonicalURL = barangay
       <section class="max-w-2xl space-y-4 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
         <a class="inline-block text-blue-700 underline focus:outline-none focus:ring-2 focus:ring-blue-600" href="/government/barangays">Browse the barangay directory</a>
       </section>
-    ) : barangay ? (
-      <BarangayDetails barangay={barangay} />
     ) : (
       <Fragment>
         <BarangayHeader />

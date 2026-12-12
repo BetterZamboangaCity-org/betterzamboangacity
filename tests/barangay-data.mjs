@@ -15,7 +15,7 @@ try {
     return ['localhost', '127.0.0.1'].includes(url.hostname) ? route.continue() : route.abort();
   });
   for (const profile of expected.profiles) {
-    const response = await page.goto(`${base}/government/barangays?slug=${encodeURIComponent(profile.slug)}`, { waitUntil: 'domcontentloaded' });
+    const response = await page.goto(`${base}/government/barangays/${encodeURIComponent(profile.slug)}`, { waitUntil: 'domcontentloaded' });
     assert.equal(response.status(), 200);
     const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ').trim();
     const current = publicRecords.find(record => record.id === profile.id);
@@ -35,6 +35,10 @@ try {
       assert.ok(text.includes('SK Chairperson Roster Pending'));
     }
   }
+  await page.goto(`${base}/government/barangays?slug=ayala&utm_source=test`);
+  assert.equal(new URL(page.url()).pathname + new URL(page.url()).search, '/government/barangays/ayala', 'Old profile address lands on the new one');
+  const unknownPath = await page.goto(`${base}/government/barangays/nope`, { waitUntil: 'domcontentloaded' });
+  assert.equal(unknownPath.status(), 404);
   const missing = await page.goto(`${base}/government/barangays?slug=unknown-migration-record`, { waitUntil: 'domcontentloaded' });
   assert.equal(missing.status(), 404);
   assert.ok((await page.locator('main').innerText()).includes('Barangay not found'));

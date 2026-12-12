@@ -44,21 +44,21 @@ try {
   assert.equal(await officialLinks.locator('a[href="/government/barangays"]').count(), 0, 'Official sources do not imply that the volunteer directory is official');
   assert.equal(await page.locator('footer a[href="/government/barangays"]').count(), 1, 'The volunteer directory remains available in the footer');
   await page.getByRole('textbox', { name: 'Search barangays', exact: true }).fill('Kasanyangan');
-  const card = page.locator('a[href="/government/barangays?slug=kasanyangan"]');
+  const card = page.locator('a[href="/government/barangays/kasanyangan"]');
   await card.waitFor();
   assert.equal(await card.getByText('District 2', { exact: true }).count(), 1);
   assert.equal(await card.getByText('Captured coast: West Coast', { exact: true }).count(), 1, 'List cards separate checked districts from retained coast labels');
-  await page.goto(base + '/government/barangays?slug=ayala');
+  await page.goto(base + '/government/barangays/ayala');
   assert.match(await page.locator('main').innerText(), /27,119/);
   assert.doesNotMatch(await page.locator('main').innerText(), /Term 2023[–-]2026/, 'The retained roster does not establish an officeholder term');
   assert.match(await page.locator('main').innerText(), /Retained roster/);
-  await page.goto(base + '/government/barangays?slug=camino-nuevo');
+  await page.goto(base + '/government/barangays/camino-nuevo');
   assert.match(await page.locator('main').innerText(), /Punong Barangay Roster Pending/);
   assert.doesNotMatch(await page.locator('main').innerText(), /0 Members/);
   assert.match(await page.locator('main').innerText(), /Member count unavailable/);
-  await page.goto(base + '/government/barangays?slug=kasanyangan');
+  await page.goto(base + '/government/barangays/kasanyangan');
   assert.match(await page.locator('main').innerText(), /District 2.*Captured coast: West Coast/);
-  await page.goto(base + '/government/barangays?slug=zone-i-poblacion');
+  await page.goto(base + '/government/barangays/zone-i-poblacion');
   assert.doesNotMatch(await page.locator('main').innerText(), /Punong Barangay Roster Pending/);
   for (const [name, capturedCaptain] of [
     ['Dulian (Pasonanca)', 'MA.SOCORRO ALEJANDRO PAYAT'],
@@ -66,7 +66,7 @@ try {
     ['Sinunuc', 'PILARICA KINTANAR LEDESMA'],
   ]) {
     const record = records.find(record => record.name === name);
-    await page.goto(`${base}/government/barangays?slug=${record.slug}`);
+    await page.goto(`${base}/government/barangays/${record.slug}`);
     assert.ok((await page.locator('main').innerText()).includes(capturedCaptain), `${name}: join the correct retained roster, without certifying current tenure`);
   }
   console.log('PASS: 98 stable public barangay identities, primary population/category/link parity, district corrections and honest roster states');

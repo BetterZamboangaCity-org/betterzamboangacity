@@ -51,8 +51,13 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const publicBarangays = JSON.parse(await readFile(path.join(output, 'api/v1/barangays.json'), 'utf8'));
   assert.equal(profileSlugs.length, 98);
   assert.deepEqual(publicBarangays.map(({ slug }) => slug).sort(), profileSlugs);
-  const profileRoutes = profileSlugs.map((slug) => `/government/barangays?slug=${slug}`);
-  const sitemapRoutes = [...routes, '/government/barangays', '/services', ...profileRoutes];
+  const profileRoutes = profileSlugs.map((slug) => `/government/barangays/${slug}`);
+  for (const route of profileRoutes) {
+    assert.equal(routes.filter((item) => item === route).length, 1, `${route} has one static page`);
+    assert.equal(locations.filter((url) => url === origin + route).length, 1, `${route} has one sitemap entry`);
+  }
+  assert.ok(locations.every((url) => !url.includes('slug=')), 'No sitemap URL uses a slug query');
+  const sitemapRoutes = [...routes, '/government/barangays', '/services'];
   assert.deepEqual(locations.sort(), sitemapRoutes.map((route) => origin + route).sort());
   assert.equal(new Set(locations).size, locations.length);
   const robots = await readFile(path.join(output, 'robots.txt'), 'utf8');
