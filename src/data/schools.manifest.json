@@ -1,0 +1,178 @@
+{
+  "captureKind": "Cleaned derived datasets for the Zamboanga City school directory (issue #36). Each cleaned JSON is produced from a retained raw source snapshot with dated primary-source field and roster reconciliation; it is not a live database export and does not certify complete current operational coverage.",
+  "builtBy": "Better Zamboanga City Volunteers",
+  "builtWith": "src/content/schools/build-schools-data.py",
+  "cleanedAt": "2026-12-06",
+  "reconciledAt": "2026-12-08",
+  "reconciliationDoc": "docs/data/schools-reconciliation-2026-12-08.md",
+  "missingDataPolicy": "Absent, ambiguous, or unresolvable source values become null (never guessed). 'Not listed', 'N/A', 'n/a', '-' and blanks are treated as missing. DepEd School IDs are absent from the EBEIS extract and are null except where verified by exact or sole-campus unambiguous match against DepEd's official ESC Participating Schools list (14 records). Basic-education official websites are null except where verified against official PHNet .edu.ph domains or CHED's HEI directory (17 records). Barangay and city district are null except where the raw address names a single unambiguous Zamboanga City barangay in src/data/barangay-reconciliation.json (56 records). CHED source websites that resolve to another organization or fail TLS/HTTP verification are corrected to a verified destination or published as null, retaining raw values in data_quality. Every record carries resolvable primary and secondary source citations and an explicit roster_status.",
+  "reconciliation": {
+    "reconciledAt": "2026-12-08",
+    "coverageStatus": "retained_snapshots_unverified_currency",
+    "summary": "Retained DepEd EBEIS (342 cleaned rows from 347 raw rows) and CHED Region IX CSV (20 Zamboanga City rows from 90 regional rows) snapshots reconciled on 2026-12-08 against DepEd's ESC Participating Schools PDF (p. 60), CHED's online HEI directory (Region IX), PSA/City barangay-district tables (2026-11-30), and official institution disclosures/websites. Conflicting operational or inter-directory records remain retained with explicit dispositions rather than silently dropped or guessed; full current school census reconciliation remains tracked under issue #16.",
+    "dispositions": [
+      {
+        "institution": "STI College - Zamboanga",
+        "recordIds": ["deped-sti-college-zamboanga"],
+        "status": "conflicting_closure_evidence",
+        "detail": "STI Education Services Group, Inc.'s Definitive Information Statement (21 Nov 2022, p. 57) records cessation of operations of STI Zamboanga in 2021 and sti.edu/campuses.asp omits Zamboanga, whereas the undated DepEd EBEIS SHS extract and CHED's online HEI directory (code 9039) still list it. Retained in the DepEd snapshot with an explicit closure-conflict warning; not added as an active CHED HEI.",
+        "sources": [
+          "https://www.sti.edu/ASM2022/STI%20Education%20Services%20Group%2C%20Inc._Definitive%20Information%20Statement_21November2022.pdf#page=57",
+          "https://www.sti.edu/campuses.asp",
+          "https://heida.ched.gov.ph/hei-directory/9?page=8"
+        ]
+      },
+      {
+        "institution": "AMA Computer College-Zamboanga City",
+        "recordIds": ["deped-ama-computer-college-zamboanga-city"],
+        "status": "source_omission_conflict",
+        "detail": "Present in the DepEd SHS extract, AMA's live campus directory (AMACC - Zamboanga), and CHED's online HEI directory (code 9055), but omitted from the retained 20-row CHED Region IX CSV snapshot. Retained in basic education with verified website https://www.ama.edu.ph and documented as an upstream CHED CSV omission rather than altering the fixed CSV baseline without a full CHED re-capture.",
+        "sources": [
+          "https://www.ama.edu.ph/contact-us.html",
+          "https://heida.ched.gov.ph/hei-directory/9?page=1"
+        ]
+      },
+      {
+        "institution": "Western Mindanao Foundation College / Western Mindanao Cooperative College",
+        "recordIds": ["deped-western-mindanao-cooperative-college", "deped-western-mindanao-foundation-college-inc"],
+        "status": "renamed_institution / source_omission_conflict",
+        "detail": "CHED's online HEI directory (code 9069) lists 'Western Mindanao Foundation College formerly Western Mindanao Cooperative College' in Zamboanga City, whereas the retained 20-row CHED CSV omits it and the DepEd extract lists separate JHS (Grades 7–10, Cooperative) and SHS (Grades 11–12, Foundation) rows. Both DepEd rows are preserved pending primary DepEd School ID confirmation, with cross-referenced rename and CHED CSV omission notes.",
+        "sources": [
+          "https://heida.ched.gov.ph/hei-directory/9?page=9"
+        ]
+      },
+      {
+        "institution": "Zamboanga City State Polytechnic College / Zamboanga Peninsula Polytechnic State University",
+        "recordIds": ["deped-zamboanga-city-state-polytechnic-college", "ched-zamboanga-peninsula-polytechnic-state-university"],
+        "status": "renamed_institution",
+        "detail": "Zamboanga City State Polytechnic College was converted to Zamboanga Peninsula Polytechnic State University (ZPPSU) under RA 11321. Retained under the DepEd snapshot's listed name with cross-reference to ZPPSU and verified website https://zppsu.edu.ph.",
+        "sources": [
+          "https://heida.ched.gov.ph/hei-directory/9?page=11",
+          "https://zppsu.edu.ph"
+        ]
+      },
+      {
+        "institution": "Southern City Colleges-West Campus",
+        "recordIds": ["ched-southern-city-colleges-west-campus"],
+        "status": "renamed_institution",
+        "detail": "CHED's online HEI directory (code 9094) records this campus as formerly MEIN College Inc.",
+        "sources": [
+          "https://heida.ched.gov.ph/hei-directory/9?page=7"
+        ]
+      },
+      {
+        "institution": "Western Mindanao State University-Molave",
+        "recordIds": [],
+        "status": "upstream_locality_mismatch_excluded",
+        "detail": "CHED's online HEI directory (code 09030h, page 10) prints 'Zamboanga City, Zamboanga del Sur' on the Molave external studies unit, whereas Molave is a municipality in Zamboanga del Sur and the retained CSV lists satellite campuses under their actual municipalities. Excluded from Zamboanga City scope.",
+        "sources": [
+          "https://heida.ched.gov.ph/hei-directory/9?page=10"
+        ]
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "basic-education",
+      "publisher": "Department of Education (DepEd), Division of Zamboanga City",
+      "source": {
+        "name": "DepEd EBEIS Masterlist of Schools",
+        "url": "https://ebeis.deped.gov.ph/beis/reports_info/masterlist"
+      },
+      "sourcePeriod": null,
+      "sourcePeriodNote": "School year not provided by the source extract. Maintainer confirmed (2026-12-06) it is acceptable to publish without it; do not infer a year.",
+      "retrievedAt": "2026-12-06",
+      "reconciledAt": "2026-12-08",
+      "verification": "As-of snapshot (retrieved 2026-12-06, reconciled 2026-12-08). Normalization, validated merges, 14 DepEd ESC School IDs, 17 official institution websites, and 56 strict barangay/district crosswalks are verified; current operational status across all 342 rows is not certified and remains open under issue #16.",
+      "coverage": "Retained DepEd EBEIS snapshot of basic-education schools listed for Zamboanga City (public and private); unverified for post-capture closures or openings.",
+      "rawSnapshot": {
+        "file": "src/content/schools/deped-basic-education.tsv",
+        "sha256": "84ae126b6aa10a83c40a4a9e76c6de20ac7f0c4f6fbb01142f2c8ad8f9e3a41a",
+        "sourceRows": 347,
+        "sourceRowsBySector": { "Public": 235, "Private": 112 }
+      },
+      "verifiedSchoolIds": {
+        "source": {
+          "name": "DepEd ESC Participating Schools List (Region IX, p. 60)",
+          "url": "https://www.deped.gov.ph/wp-content/uploads/ESC-Participating-School.pdf#page=60",
+          "verifiedAt": "2026-12-08"
+        },
+        "note": "14 of the 18 Zamboanga City ESC rows match a single JHS-offering row unambiguously (including exact match 'Ateneo de Zamboanga University' -> 404925 on the Grades 7–10 row). The remaining 4 ESC IDs are documented below and left null rather than guessed across multiple campus rows or distinct corporate/historical names.",
+        "appliedCount": 14,
+        "unassignedEscRows": [
+          { "deped_school_id": "404924", "escName": "A.B. Simpson Alliance School, Inc.", "reason": "Corporate name differs from EBEIS row 'A.B.Simpson High School'; left null pending primary ID confirmation." },
+          { "deped_school_id": "404934", "escName": "Filipino-Turkish Tolerance School", "reason": "Name differs from EBEIS row 'ICAD Filipino Turkish Tolerance School'; left null pending primary ID confirmation." },
+          { "deped_school_id": "404939", "escName": "Immaculate Conception Archdiocesan School", "reason": "Two Fr. Barua St. JHS-offering rows exist in EBEIS (K–12 day and Night Grades 7–10); left null on both to avoid guessing." },
+          { "deped_school_id": "404962", "escName": "Zamboanga A.E. Colleges Technical High School", "reason": "Historical corporate name prior to Universidad de Zamboanga rename; left null pending primary ID confirmation." }
+        ]
+      },
+      "reconciledFields": {
+        "verifiedWebsitesCount": 17,
+        "reconciledBarangayAndDistrictCount": 56,
+        "localitySource": "src/data/barangay-reconciliation.json (PSA PSGC & City District Directory, verified 2026-11-30)"
+      },
+      "cleaned": {
+        "file": "schools-basic-education.json",
+        "sha256": "0a85ef84046d36b8d825a4326a468c55e64783dd9f478375634ea61230c6a1f3",
+        "byteLength": 333845,
+        "recordCount": 342,
+        "recordsBySector": { "Public": 233, "Private": 109 },
+        "curricularClassifications": {
+          "Purely ES": 185,
+          "JHS with SHS": 44,
+          "Purely SHS": 30,
+          "All Offering (K to 12)": 24,
+          "Purely Kindergarten": 23,
+          "Purely JHS": 20,
+          "ES and JHS": 16
+        }
+      },
+      "classificationScheme": "DepEd Modified Curricular Offering Classification ('ES and JHS' does not assume Kindergarten so Grades 1–10 rows without Kinder remain accurate). 'Purely Kindergarten' is a documented extension for kinder-only private centers and is not an official DepEd class.",
+      "merges": [
+        { "canonical": "Lumbangan Integrated School", "folded": "Lumbangan Ingtegrated School", "reason": "typo variant, identical sector, level and address" },
+        { "canonical": "Tuan Datu Hadji Abdullah Nuño Memorial Integrated School", "folded": "Tuan Datu Hj. Abdulla Nuño Integrated School", "reason": "abbreviation variant, identical sector, level and address" },
+        { "canonical": "Bethany Child Development Center", "folded": "Bethany Child Development", "reason": "name variant, identical sector, level and address" },
+        { "canonical": "Creche Integrated Studies Centre", "folded": "Creche Integrated Study Centre", "reason": "typo variant, identical sector, level and address" },
+        { "canonical": "Talisayan Little Lamb Learning Center, Inc.", "folded": "Talisayan Little Lamb Learning Center", "reason": "name variant, same private kindergarten center" }
+      ]
+    },
+    {
+      "dataset": "higher-education",
+      "publisher": "Commission on Higher Education (CHED), Regional Office IX (Zamboanga Peninsula)",
+      "source": {
+        "name": "CHED List of Higher Education Institutions",
+        "file": "List of Higher Education Institutions_1252026.csv",
+        "url": "https://heida.ched.gov.ph/hei-directory"
+      },
+      "sourcePeriod": "List date not confirmed; filename encodes 1252026",
+      "retrievedAt": "2026-12-06",
+      "reconciledAt": "2026-12-08",
+      "verification": "As-of snapshot (retrieved 2026-12-06, reconciled 2026-12-08 against CHED's online HEI directory and live website ownership checks). All 12 published websites resolve to verified institutional domains; non-institution or unreachable links are null. Omissions relative to CHED's online table (AMA 9055, WMFC 9069, STI 9039) are documented in reconciliation.dispositions; full census reconciliation remains under issue #16.",
+      "coverage": "Retained 20-institution Zamboanga City subset of the CHED Region IX CSV snapshot (70 regional rows outside the City of Zamboanga are retained in the raw CSV). Does not certify complete active HEI coverage; see reconciliation.dispositions.",
+      "note": "The source CSV lists the City of Zamboanga under province 'Zamboanga Del Sur'. Zamboanga City is a highly urbanized city independent of that province; the source value is preserved verbatim in `province_as_listed`.",
+      "rawSnapshot": {
+        "file": "src/content/schools/ched-region9-higher-education.csv",
+        "sha256": "33523946a8de014be15e505f60faad83848eea2173f00ba774340bae7b91891b",
+        "sourceRows": 90
+      },
+      "websiteCorrections": [
+        { "institution": "Immaculate Conception Archdiocesan School", "rawSourceValue": "http://www.icas.com", "correctedTo": null, "reason": "icas.com resolves to the Institute of Chartered Accountants of Scotland, not this school; published as unavailable." },
+        { "institution": "Ferndale College – Zamboanga Peninsula", "rawSourceValue": "http://www.ferndale.colleges.com", "correctedTo": "https://ferndalecolleges.com", "reason": "Corrected to the destination listed in the CHED HEI directory (code 9100) and verified live." },
+        { "institution": "Ebenezer Bible College and Seminary", "rawSourceValue": "https://ebcs.edu.ph", "correctedTo": null, "reason": "Both raw https://ebcs.edu.ph and CHED HEI directory http://www.myebenezerschool.org failed TLS/HTTP verification on 2026-12-08; published as unavailable." }
+      ],
+      "cleaned": {
+        "file": "schools-higher-education.json",
+        "sha256": "a180ba6db88d5751fdb5239873303e7af28b8bd84fdf4959e9c1e16a3b55c381",
+        "byteLength": 15677,
+        "recordCount": 20,
+        "recordsByType": { "Private": 14, "SUC": 5, "LUC": 1, "OGS": 0 }
+      }
+    }
+  ],
+  "redistribution": {
+    "status": "confirmed",
+    "confirmedAt": "2026-12-06",
+    "authority": "Maintainer confirmed (Q2, 2026-12-06) that these cleaned DepEd and CHED public-education directory lists may be redistributed on the public site.",
+    "scope": "These cleaned lists and their source attribution; no broader upstream license is inferred."
+  }
+}

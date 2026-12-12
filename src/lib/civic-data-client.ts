@@ -1,5 +1,11 @@
 import type { Ordinance } from '../types/ordinance';
 import type { EmergencyFacility } from '../types/civic-data';
+import type {
+  BasicEducationSchool,
+  CurricularClassification,
+  HigherEducationInstitution,
+  SchoolRosterStatus,
+} from '../types/school';
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -58,4 +64,71 @@ function facility(value: unknown): value is EmergencyFacility {
 
 export function fetchEmergencyFacilities(signal?: AbortSignal) {
   return readJSON('emergency-facilities', facility, signal);
+}
+
+function nullableString(value: unknown): value is string | null {
+  return value === null || typeof value === 'string';
+}
+
+const VALID_CLASSIFICATIONS: readonly CurricularClassification[] = [
+  'Purely Kindergarten',
+  'Purely ES',
+  'ES and JHS',
+  'JHS with SHS',
+  'Purely JHS',
+  'Purely SHS',
+  'All Offering (K to 12)',
+];
+
+const VALID_ROSTER_STATUSES: readonly SchoolRosterStatus[] = [
+  'retained_snapshot',
+  'conflicting_closure_evidence',
+  'renamed_institution',
+  'source_omission_conflict',
+];
+
+function schoolSource(value: unknown): boolean {
+  return record(value) && typeof value.dataset === 'string' && typeof value.publisher === 'string' &&
+    typeof value.name === 'string' && typeof value.url === 'string' && typeof value.retrievedAt === 'string';
+}
+
+function additionalSources(value: unknown): boolean {
+  return Array.isArray(value) && value.every(item =>
+    record(item) && typeof item.field === 'string' && typeof item.name === 'string' &&
+    typeof item.url === 'string' && typeof item.verifiedAt === 'string'
+  );
+}
+
+function basicEducationSchool(value: unknown): value is BasicEducationSchool {
+  if (!record(value)) return false;
+  const offers = value.offers;
+  return typeof value.id === 'string' && typeof value.name === 'string' &&
+    (value.sector === 'Public' || value.sector === 'Private') &&
+    nullableString(value.deped_school_id) && typeof value.levels_offered_raw === 'string' &&
+    (value.curricular_classification === null ||
+      VALID_CLASSIFICATIONS.includes(value.curricular_classification as CurricularClassification)) &&
+    record(offers) && ['kindergarten', 'elementary', 'junior_high', 'senior_high'].every(key => typeof offers[key] === 'boolean') &&
+    nullableString(value.address) && nullableString(value.barangay) && nullableString(value.district) &&
+    nullableString(value.website) &&
+    VALID_ROSTER_STATUSES.includes(value.roster_status as SchoolRosterStatus) &&
+    nullableString(value.data_quality) && schoolSource(value.source) && additionalSources(value.additional_sources);
+}
+
+function higherEducationInstitution(value: unknown): value is HigherEducationInstitution {
+  if (!record(value)) return false;
+  return typeof value.id === 'string' && typeof value.name === 'string' &&
+    ['SUC', 'LUC', 'OGS', 'Private'].includes(value.institution_type as string) &&
+    typeof value.municipality === 'string' && nullableString(value.province_as_listed) &&
+    nullableString(value.website) &&
+    (value.contact_numbers === null || (Array.isArray(value.contact_numbers) && value.contact_numbers.every(item => typeof item === 'string'))) &&
+    VALID_ROSTER_STATUSES.includes(value.roster_status as SchoolRosterStatus) &&
+    nullableString(value.data_quality) && schoolSource(value.source) && additionalSources(value.additional_sources);
+}
+
+export function fetchBasicEducationSchools(signal?: AbortSignal) {
+  return readJSON('schools/basic-education', basicEducationSchool, signal);
+}
+
+export function fetchHigherEducationInstitutions(signal?: AbortSignal) {
+  return readJSON('schools/higher-education', higherEducationInstitution, signal);
 }
