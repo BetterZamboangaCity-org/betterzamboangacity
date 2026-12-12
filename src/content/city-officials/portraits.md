@@ -1,0 +1,10 @@
+# City official portraits
+
+Checked on 13 December 2026 for the 2025 election records. The directory matches the election year, position and full name in [portraits.json](portraits.json). The election snapshot stays unchanged. The dates below refer to the photographs.
+
+- **Khymer Olaso, mayor.** The City Government of Zamboanga [Mayor’s Desk](https://zamboangacity.gov.ph/mayors-desk/) identifies Khymer Adan T. Olaso. Its [portrait](https://zamboangacity.gov.ph/wp-content/uploads/2025/07/olaso-k.jpg) matches the [2023 House portrait, 19th Congress](https://commons.wikimedia.org/w/index.php?title=File:Rep._Khymer_Adan_T._Olaso_(19th_Congress).jpg&oldid=1245411207) byte for byte.
+- **Beng Climaco, vice mayor.** The [City Council](https://zamboangacity.gov.ph/city-council/) lists Maria Isabelle G. Climaco. Her [archived House profile](https://web.archive.org/web/20130518232412/http://www.congress.gov.ph/members/search.php?congress=15&id=climaco) gives the name Maria Isabelle “Beng” G. Climaco and Zamboanga City’s first district. Its [portrait](https://web.archive.org/web/20130518232412im_/http://www.congress.gov.ph/members/images/15th/climaco.jpg) matches the [2010 House portrait, 15th Congress](https://commons.wikimedia.org/w/index.php?title=File:Rep._Maria_Isabelle_Climaco_(15th_Congress).jpg&oldid=1220043840) byte for byte.
+
+Both file records credit the House of Representatives of the Philippines and mark the works as public domain in the Philippines. This volunteer directory uses the original JPEGs for noncommercial civic information. [Republic Act 8293, sections 171.11 and 176](https://lawphil.net/statutes/repacts/ra1997/ra_8293_1997.html) require prior agency approval for use for profit. This review covers these two files only. The [browser check](../../../tests/officials.mjs) compares their SHA-256 digests with the served files.
+
+The councilor cards retain the default icon. The City Council page displays labeled photographs, but we could not verify redistribution rights for those files.

@@ -535,6 +535,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
           <p className="text-slate-500">
             Compiled and standardized via the OpenHalalan Project by Robert R. Leung.
           </p>
+          <p>House of Representatives portraits of Khymer Olaso (2023) and Beng Climaco (2010).</p>
         </div>
         <a
           href="https://robertrleung.github.io/OpenHalalan"
