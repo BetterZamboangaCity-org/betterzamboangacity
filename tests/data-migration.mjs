@@ -8,7 +8,13 @@ await mkdir(evidence, { recursive: true });
 const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chrome' });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(15000);
+  // Navigations get an even more generous budget than element assertions: this
+  // suite runs late in a long Chromium sequence with a catch-all plus many
+  // stacked route handlers evaluated per request, so domcontentloaded for
+  // heavier routes (e.g. "/") can exceed the element budget under CI
+  // contention even though the pages load fine (navigation.mjs loads "/" ok).
+  page.setDefaultNavigationTimeout(30000);
   async function assertOrdinanceCredit() {
     const source = page.getByRole('link', { name: 'Ley De Zamboanga', exact: true });
     assert.equal(await source.getAttribute('href'), 'https://zamboangacity-ordinance.vercel.app/');

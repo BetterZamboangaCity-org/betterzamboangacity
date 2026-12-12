@@ -12,7 +12,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro-check --minimumSeverity error && node tests/civic-data.mjs",
-    "test:e2e": "node tests/navigation.mjs && node tests/service-intent.mjs && node tests/service-pages.mjs && node tests/page-headers.mjs && node tests/branding.mjs && node tests/data-migration.mjs && node tests/barangay-data.mjs && node tests/accessibility.mjs && node tests/emergency-directory.mjs && node tests/data-assets.mjs && node tests/api-cors.mjs && node tests/house-records.mjs && node tests/barangay-reconciliation.mjs && node tests/flood-records.mjs && node tests/service-sources.mjs && node tests/ordinance-coverage.mjs && node tests/flood-lifecycle.mjs",
+    "test:e2e": "node tests/navigation.mjs && node tests/service-intent.mjs && node tests/service-pages.mjs && node tests/page-headers.mjs && node tests/branding.mjs && node tests/data-migration.mjs && node tests/barangay-data.mjs && node tests/accessibility.mjs && node tests/emergency-directory.mjs && node tests/data-assets.mjs && node tests/api-cors.mjs && node tests/house-records.mjs && node tests/barangay-reconciliation.mjs && node tests/flood-records.mjs && node tests/service-sources.mjs && node tests/ordinance-coverage.mjs && node tests/schools.mjs && node tests/flood-lifecycle.mjs",
     "test:browsers": "node tests/navigation.mjs && node tests/service-intent.mjs && node tests/service-pages.mjs && node tests/page-headers.mjs && node tests/branding.mjs && node tests/accessibility.mjs && node tests/flood-records.mjs && node tests/ordinance-coverage.mjs && node tests/service-sources.mjs && node tests/flood-lifecycle.mjs",
     "test:contrast": "node tests/contrast.mjs"
   },
