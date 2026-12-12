@@ -92,7 +92,7 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
     return filteredBills.slice(start, start + pageSize);
   }, [filteredBills, currentPage]);
 
-  // If no representative is selected, show ONLY the 2 profile cards view with header
+  // If no representative is selected, show ONLY the 2 profile cards view
   if (!selectedRepId || !currentRep) {
     return (
       <div className="space-y-8 font-sans">

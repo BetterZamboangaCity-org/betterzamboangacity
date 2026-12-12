@@ -297,7 +297,7 @@ try {
     await cityFactsPage.close();
   }
   assert.deepEqual(hydrationErrors, [], 'No hydration warnings or uncaught page errors');
-  console.log('PASS: homepage layout and shortcuts at 320/375/1280px, no embeds, touch without JavaScript, and keyboard navigation');
+  console.log('PASS: homepage layout and shortcuts at 320/375/1024/1280/1440px, no embeds, touch without JavaScript, and keyboard navigation');
   console.log('PASS: service results preserve search/q precedence, 13 legacy category URLs, reload/clear/unknown, home submit/suggestion/examples, Astro navigation/back/forward; no hydration warnings or page errors');
 } finally {
   await browser.close();

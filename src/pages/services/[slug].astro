@@ -25,8 +25,8 @@ for (const page of service.sourcePages) {
 <Layout title={`${service.title} | Better Zamboanga City`} description={`${service.title}: ${service.summary} Read the 2026 charter requirements, fees, steps and source notes.`} mainClass="grow bg-slate-50 pb-16" showTopBar={false}>
   <PageHeader title={service.title} description={service.summary} width="max-w-5xl">
     <div class="space-y-2">
-      <p class="text-sm font-bold text-blue-700">{category?.title || 'City services'}</p>
       {isEmergencyHotline && <p class="border-l-4 border-red-600 bg-red-50 p-4 font-bold text-slate-900">For an emergency, <a href="tel:911" class="text-red-700 underline">call 911</a>. The charter’s processing times below are not a waiting period before calling.</p>}
+      <p class="text-sm font-bold text-blue-700">{category?.title || 'City services'}</p>
       <p class="text-sm text-slate-600"><strong class="text-slate-900">Office:</strong> {service.office}</p>
       {contact ? <p class="text-sm text-slate-600"><strong class="text-slate-900">{service.contact?.label || '2026 office contact'}:</strong> {contact.text}. <a href={`${charter.url}#page=${contact.page}`} target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">Office contact source</a></p> : <p class="text-sm"><a href={`${charter.url}#page=762`} target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">See the charter’s office contact directory</a></p>}
       {!isEmergencyHotline && <p class="text-sm text-slate-600">Based on the 2026 Citizen’s Charter. Check the conditions and source notes before using this service. Confirm current arrangements with the office.</p>}
