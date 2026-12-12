@@ -26,6 +26,8 @@ const datasets = [
   ['appropriation-ordinances', 'ordinances/appropriation', 'appropriation-ordinances', 70],
   ['barangays', 'barangays', 'barangays', 98],
   ['emergency-facilities', 'emergency-facilities', 'emergency-facilities', 22],
+  ['schools-basic-education', 'schools/basic-education', 'schools-basic-education', 342],
+  ['schools-higher-education', 'schools/higher-education', 'schools-higher-education', 20],
 ];
 assert.deepEqual(Object.keys(metadata.datasets).sort(), datasets.map(([key]) => key).sort());
 for (const [key, assetPath, sourceFile, count] of datasets) {
@@ -46,6 +48,38 @@ for (const [key, assetPath, sourceFile, count] of datasets) {
   } else if (key === 'revenue-ordinances' || key === 'appropriation-ordinances') {
     assert.equal(new Set(records.map(record => record.id)).size, count);
     for (const record of records) assert.ok(record.id && record.ordinance_number && record.official_title, `Valid ${key} record: ${record.id}`);
+  } else if (key === 'schools-basic-education') {
+    assert.equal(info.redistribution, 'confirmed');
+    assert.equal(info.reconciliation?.reconciledAt, '2026-12-08');
+    assert.equal(new Set(records.map(record => record.id)).size, count);
+    for (const record of records) {
+      assert.ok(record.id && record.name && (record.sector === 'Public' || record.sector === 'Private') && record.curricular_classification, `Valid ${key} record: ${record.id}`);
+      assert.ok(record.source && record.source.name && record.source.url && record.source.retrievedAt, `Record attribution: ${record.id}`);
+      assert.ok(Array.isArray(record.additional_sources), `Additional sources array: ${record.id}`);
+    }
+    const byId = Object.fromEntries(records.map(record => [record.id, record]));
+    assert.equal(byId['deped-arturo-eustaquio-memorial-science-high-school'].deped_school_id, '404923', 'Verified DepEd ID backfilled');
+    assert.equal(byId['deped-ateneo-de-zamboanga-university'].deped_school_id, '404925', 'Exact-match JHS ESC ID backfilled');
+    assert.equal(byId['deped-ateneo-de-zamboanga-university'].website, 'https://adzu.edu.ph/academics/junior-high-school/');
+    assert.equal(byId['deped-bethany-child-development-center'].deped_school_id, '404926', 'Verified DepEd ID backfilled');
+    assert.equal(byId['deped-zamboanga-veritas-school'].offers.kindergarten, false);
+    assert.equal(byId['deped-zamboanga-veritas-school'].curricular_classification, 'ES and JHS', 'Grades 1-10 row must not claim Kindergarten');
+    assert.equal(byId['deped-ateneo-de-zamboanga'].barangay, 'Tumaga');
+    assert.equal(byId['deped-ateneo-de-zamboanga'].district, 'District 1');
+    assert.equal(byId['deped-sti-college-zamboanga'].roster_status, 'conflicting_closure_evidence');
+  } else if (key === 'schools-higher-education') {
+    assert.equal(info.redistribution, 'confirmed');
+    assert.equal(info.reconciliation?.reconciledAt, '2026-12-08');
+    assert.equal(new Set(records.map(record => record.id)).size, count);
+    for (const record of records) {
+      assert.ok(record.id && record.name && record.institution_type && record.municipality === 'City of Zamboanga', `Valid ${key} record: ${record.id}`);
+      assert.ok(record.source && record.source.name && record.source.url && record.source.retrievedAt, `Record attribution: ${record.id}`);
+      assert.ok(Array.isArray(record.additional_sources), `Additional sources array: ${record.id}`);
+    }
+    const byId = Object.fromEntries(records.map(record => [record.id, record]));
+    assert.equal(byId['ched-immaculate-conception-archdiocesan-school'].website, null, 'Non-institution website published as unavailable');
+    assert.equal(byId['ched-ferndale-college-zamboanga-peninsula'].website, 'https://ferndalecolleges.com', 'Verified CHED HEI directory website applied');
+    assert.equal(byId['ched-ebenezer-bible-college-and-seminary'].website, null, 'Unreachable source website published as unavailable');
   } else if (key === 'barangays') {
     const baseline = JSON.parse(await readFile('src/data/barangays.json', 'utf8'));
     assert.equal(canonicalHash(baseline), parity.datasets.barangays.canonicalSha256, 'Raw barangay capture remains unchanged');
