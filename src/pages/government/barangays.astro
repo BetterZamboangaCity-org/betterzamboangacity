@@ -8,6 +8,10 @@ import BarangayExplorer from '../../components/barangays/BarangayExplorer';
 import { fetchBarangays } from '../../lib/civic-data';
 
 const { data: allBarangays } = await fetchBarangays();
+const districtIndex = [1, 2].map((district) => ({
+  district,
+  barangays: allBarangays.filter((b) => b.district === district).sort((a, b) => a.name.localeCompare(b.name)),
+}));
 
 // Profiles live at /government/barangays/<slug>; redirect old ?slug= addresses.
 const slug = Astro.url.searchParams.get('slug');
@@ -37,6 +41,23 @@ const description = missingBarangay
       <Fragment>
         <BarangayHeader />
         <BarangayExplorer initialBarangays={allBarangays} client:load />
+
+        <!-- Server-rendered so every profile has a link without JavaScript. The explorer above only renders one page of cards. -->
+        <section aria-labelledby="barangay-index" class="rounded-2xl border border-slate-200 bg-paper p-5 sm:p-6">
+          <h2 id="barangay-index" class="text-xl font-black tracking-tight text-ink sm:text-2xl">All barangays A–Z</h2>
+          {districtIndex.map(({ district, barangays }) => (
+            <Fragment>
+              <h3 class="mt-5 font-bold text-ink">District {district}</h3>
+              <ul class="mt-2 columns-2 gap-x-4 text-sm sm:columns-3 lg:columns-4 xl:columns-6">
+                {barangays.map(({ slug, name }) => (
+                  <li class="break-inside-avoid">
+                    <a href={`/government/barangays/${slug}`} class="block scroll-mt-24 py-1.5 text-brand-blue underline underline-offset-4 hover:text-brand-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">{name}</a>
+                  </li>
+                ))}
+              </ul>
+            </Fragment>
+          ))}
+        </section>
         
         <!-- Data Sources Credits -->
         <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-medium text-slate-500 bg-white/50 p-6 border border-slate-200 shadow-xs">
