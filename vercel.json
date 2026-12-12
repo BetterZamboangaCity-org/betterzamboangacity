@@ -1,5 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/zamboanga-city/house-of-representatives",
+      "has": [{ "type": "host", "value": { "eq": "betterzamboangacity.vercel.app" } }],
+      "destination": "https://www.betterzamboangacity.org/zamboanga-city/house-of-representatives",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/api/v1/(.*)",

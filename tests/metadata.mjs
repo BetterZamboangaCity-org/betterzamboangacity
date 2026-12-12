@@ -34,6 +34,16 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     descriptions.add(description);
     routes.push(route);
   }
+  const house = '/zamboanga-city/house-of-representatives';
+  assert.ok(routes.includes(house), 'The House redirect target must have a static page');
+  const { redirects = [] } = JSON.parse(await readFile('vercel.json', 'utf8'));
+  assert.deepEqual(redirects.filter(({ source }) => source === house), [{
+    source: house,
+    has: [{ type: 'host', value: { eq: 'betterzamboangacity.vercel.app' } }],
+    destination: origin + house,
+    permanent: true,
+  }], 'Only the duplicate Vercel host should redirect the House page to its canonical URL');
+
   assert.ok(routes.includes('/'));
   assert.ok(!routes.includes('/services'), 'The service directory renders on request');
   const image = await readFile(path.join(output, 'images/og-image.png'));
