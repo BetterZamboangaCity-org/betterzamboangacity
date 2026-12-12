@@ -26,6 +26,7 @@ const routes = [
   ['/zamboanga-city/house-of-representatives?district=district-2', null],
   ['/zamboanga-city/officials', 'Explore the directory of Mayors, Vice Mayors, and City Councilors serving Zamboanga City across Philippine National and Local Elections (2001–2025).'],
   ['/zamboanga-city/schools', 'Retained basic-education (DepEd) and higher-education (CHED) directory snapshots for Zamboanga City, grouped by sector. Filter basic-education schools by level, public or private, and curricular classification, and filter higher-education institutions by CHED type. This is an independent, volunteer-run civic portal, not an official government website.'],
+  ['/zamboanga-city/minimum-wage', 'Check current statutory minimum wage rates for private-sector and domestic workers in Zamboanga City, verify official RTWPB IX wage orders, and follow the steps to file a wage complaint with DOLE.'],
 ];
 // Six Vinta colours: lavender, sky, mint, slate, coral, gold.
 const stripeColours = ['rgb(192, 132, 252)', 'rgb(56, 189, 248)', 'rgb(74, 222, 128)', 'rgb(71, 85, 105)', 'rgb(252, 165, 165)', 'rgb(253, 224, 71)'];

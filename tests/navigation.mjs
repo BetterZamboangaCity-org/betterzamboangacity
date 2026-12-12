@@ -104,6 +104,7 @@ try {
     ['City Officials', '/zamboanga-city/officials'],
     ['House of Representatives', '/zamboanga-city/house-of-representatives'],
     ['School Directory', '/zamboanga-city/schools'],
+    ['Minimum Wage', '/zamboanga-city/minimum-wage'],
   ]);
   await publicRecords.focus();
   await page.keyboard.press('Enter');

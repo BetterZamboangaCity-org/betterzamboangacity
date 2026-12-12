@@ -346,7 +346,7 @@ try {
   const docId = await page.evaluate(() => window.__wageDocId);
 
   const openMinimumWageFromHeader = async () => {
-    const citySummary = page.getByRole('navigation', { name: 'Main Navigation' }).locator('summary').filter({ hasText: /^Zamboanga City/ });
+    const citySummary = page.getByRole('navigation', { name: 'Main Navigation' }).locator('summary').filter({ hasText: /^About the City/ });
     await citySummary.click();
     await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('link', { name: 'Minimum Wage', exact: true }).click();
     await page.waitForURL('**/zamboanga-city/minimum-wage', { waitUntil: 'commit' });

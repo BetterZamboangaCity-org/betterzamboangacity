@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import WageRateChecker from '../../components/wage/WageRateChecker';
 import {
   AGENCY_CONTACTS,
@@ -36,21 +37,10 @@ const sectionNav = [
   description="Check current Region IX minimum wage rates for Zamboanga City private-sector and domestic workers, cite official RTWPB IX wage orders, and follow DOLE SEnA complaint steps."
   mainClass="grow bg-slate-50 font-sans pb-16"
 >
+  <PageHeader title="Zamboanga City Minimum Wage & Wage Complaints" description="Check current statutory minimum wage rates for private-sector and domestic workers in Zamboanga City, verify official RTWPB IX wage orders, and follow the steps to file a wage complaint with DOLE." />
   <div id="regional-wage-page" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl space-y-10 pt-8 sm:pt-10">
-    <!-- Page Header & Independent-Portal Notice -->
+    <!-- Independent-Portal Notice -->
     <header class="space-y-5">
-      <div class="space-y-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-900 text-xs font-extrabold uppercase tracking-wider border border-blue-200 rounded-[2px]">
-          Region IX (Zamboanga Peninsula) · RTWPB IX
-        </span>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          Zamboanga City Minimum Wage &amp; Wage Complaints
-        </h1>
-        <p class="text-base sm:text-lg text-slate-700 font-medium leading-relaxed max-w-3xl">
-          Check current statutory minimum wage rates for private-sector and domestic workers in Zamboanga City, verify official RTWPB IX wage orders, and follow the steps to file a wage complaint with DOLE.
-        </p>
-      </div>
-
       <div class="p-4 bg-amber-50 border border-amber-300 rounded-[4px] text-sm text-amber-950 leading-relaxed">
         <strong>This is not an official government website.</strong> Better Zamboanga City is an independent, volunteer-maintained civic portal. Confirm current wage orders, exemptions, and filing instructions directly with NWPC, RTWPB IX, or DOLE before acting.
       </div>
