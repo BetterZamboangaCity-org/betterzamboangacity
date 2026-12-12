@@ -68,7 +68,10 @@ try {
   checkMetadata(html, canonical);
   assert.match(html, /<title>Barangay Directory \| Better Zamboanga City<\/title>/);
   assert.equal(attributes(html, 'meta', 'name', 'robots').length, 0);
-  console.log(`PASS: ${source ? 'source' : 'built handler and static profiles'} metadata for the barangay directory, ${profiles.length} profile redirects, missing records, duplicate slug, tracking, filters, and trailing slash`);
+  // Crawlers and visitors without JavaScript reach every profile through real anchors in the initial HTML.
+  const linked = [...html.matchAll(/<a\b[^>]*?\shref="(\/government\/barangays\/[^"]*)"/g)].map(([, href]) => href);
+  assert.deepEqual([...new Set(linked)].sort(), profiles.map(({ slug }) => `/government/barangays/${slug}`).sort(), 'Initial HTML links every barangay profile and no other');
+  console.log(`PASS: ${source ? 'source' : 'built handler and static profiles'} metadata for the barangay directory, ${profiles.length} profile links and redirects, missing records, duplicate slug, tracking, filters, and trailing slash`);
 } finally {
   globalThis.fetch = originalFetch;
   await close();
