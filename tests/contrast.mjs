@@ -27,7 +27,7 @@ try {
         : path === '/services' ? ['page', 'detail'] : path.includes('ordinances') || path.includes('flood-control') ? ['page', 'dialog'] : ['page'];
       for (const state of states) {
         if (state === 'filtered') {
-          const subject = page.getByRole('button', { name: /^Business & Trade/ }).filter({ visible: true });
+          const subject = page.getByRole('button', { name: /^Taxation & Revenue/ }).filter({ visible: true });
           await subject.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
           await subject.click();
           await page.getByRole('button', { name: /^Overall/ }).filter({ visible: true }).evaluate(node => node.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));

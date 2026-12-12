@@ -47,7 +47,7 @@ npm ci
 
 For an existing checkout, inspect its status and use its root directory. Skip the clone steps.
 
-Database credentials are not required. Server and build readers import repository JSON. The ordinance and emergency islands read the generated `/api/v1/ordinances.json` and `/api/v1/emergency-facilities.json` assets. See [project context](CONTEXT.md) for data boundaries.
+Database credentials are not required. Server and build readers import repository JSON. The ordinance and emergency islands read the generated `/api/v1/ordinances/{regulatory,revenue,appropriation}.json` (with `/api/v1/ordinances.json` retained for v1 compatibility) and `/api/v1/emergency-facilities.json` assets. See [project context](CONTEXT.md) for data boundaries.
 
 [.env.example](.env.example) lists the optional public Carto setting. Preserve existing local environment files and keep credentials out of Git. Public configuration is browser-visible.
 
@@ -173,7 +173,7 @@ These use `BASE_URL` when the local server URL differs from `http://127.0.0.1:43
 
 ### Accessibility fixtures
 
-Run against the same background server. The suite replaces only `/api/v1/ordinances.json` in its browser. Components, keyboard behavior and Astro navigation remain real. External browser requests are blocked.
+Run against the same background server. The suite replaces only `/api/v1/ordinances/regulatory.json` in its browser. Components, keyboard behavior and Astro navigation remain real. External browser requests are blocked.
 
 ```sh
 TEST_BASE_URL=http://127.0.0.1:4321 TEST_EVIDENCE_DIR=.agents/handoffs/local-check/accessibility node tests/accessibility.mjs
@@ -199,14 +199,20 @@ The public, read-only API is generated at build time:
 
 | URL | Response |
 | --- | --- |
-| `/api/v1/ordinances.json` | All 862 normalized ordinance records, as an array. |
+| `/api/v1/ordinances.json` | v1 compatibility alias returning all 862 normalized regulatory ordinance records, as an array. |
+| `/api/v1/ordinances/regulatory.json` | All 862 normalized regulatory ordinance records from Ley de Zamboanga, as an array. |
+| `/api/v1/ordinances/revenue.json` | All 272 city revenue ordinance records with ELI5 summaries and official PDF links, as an array. |
+| `/api/v1/ordinances/appropriation.json` | All 70 city appropriation ordinance records with ELI5 summaries and official PDF links, as an array. |
 | `/api/v1/barangays.json` | All 98 existing public barangay records, as an array. |
 | `/api/v1/emergency-facilities.json` | All 22 emergency facilities, as an array. |
-| `/api/v1/metadata.json` | API version, dataset URLs, record counts, capture dates, source details and revisions. |
+| `/api/v1/metadata.json` | API version, dataset URLs (`ordinances`, `regulatory-ordinances`, `revenue-ordinances`, `appropriation-ordinances`, `barangays`, `emergency-facilities`), record counts, capture dates, source details and revisions. |
 
 ```sh
 curl http://127.0.0.1:4321/api/v1/metadata.json
 curl http://127.0.0.1:4321/api/v1/ordinances.json
+curl http://127.0.0.1:4321/api/v1/ordinances/regulatory.json
+curl http://127.0.0.1:4321/api/v1/ordinances/revenue.json
+curl http://127.0.0.1:4321/api/v1/ordinances/appropriation.json
 ```
 
 `v1` identifies the API structure. Correcting or adding records keeps `v1`; an incompatible response structure requires a new major API version. Each dataset's `revision` is `sha256:<digest>` of the exact UTF-8 JSON response body. `sourceRevision` identifies the raw source file instead. The two digests can differ because the ordinance response retains the existing normalization and deterministic ordering. Capture dates identify the source capture, not a new agency verification.

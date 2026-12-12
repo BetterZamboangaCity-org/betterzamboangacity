@@ -8,6 +8,7 @@ interface Props {
   formatDateStr: (dateStr?: string | null) => string | null;
   toFormalTitleCase: (str: string) => string;
   setActiveModalOrdinance: (ord: Ordinance) => void;
+  isCityWebsite?: boolean;
 }
 
 export const OrdinanceMobileCard: React.FC<Props> = ({
@@ -17,6 +18,7 @@ export const OrdinanceMobileCard: React.FC<Props> = ({
   formatDateStr,
   toFormalTitleCase,
   setActiveModalOrdinance,
+  isCityWebsite = false,
 }) => {
   if (ordinances.length === 0) {
     return (
@@ -58,6 +60,22 @@ export const OrdinanceMobileCard: React.FC<Props> = ({
                 {enactedDate && <div><span className="font-bold text-slate-700">Enacted:</span> {enactedDate}</div>}
                 {approvedDate && <div><span className="font-bold text-slate-700">Approved:</span> {approvedDate}</div>}
                 {!enactedDate && !approvedDate && <div><span className="font-bold text-slate-700">Year:</span> {String(ord.ordinance_year || '')}</div>}
+                <div
+                  className={`font-bold ${
+                    ord.active_status === 'Repealed'
+                      ? 'text-rose-800'
+                      : ord.active_status === 'Amended'
+                        ? 'text-amber-900'
+                        : ord.active_status
+                          ? 'text-emerald-800'
+                          : 'text-slate-600'
+                  }`}
+                >
+                  {ord.active_status || 'Status unverified'}
+                </div>
+                {isCityWebsite && !ord.pdf_url && (
+                  <div className="font-semibold text-slate-600">PDF unavailable</div>
+                )}
               </div>
             </div>
 
@@ -85,7 +103,7 @@ export const OrdinanceMobileCard: React.FC<Props> = ({
                 rel="noopener noreferrer"
                 className="text-[#0032A0] font-bold hover:underline inline-flex items-center gap-1"
               >
-                <span>View on Ley De Zamboanga</span>
+                <span>{isCityWebsite ? (ord.pdf_url ? 'View Official PDF' : 'View Source Page') : 'View on Ley De Zamboanga'}</span>
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>

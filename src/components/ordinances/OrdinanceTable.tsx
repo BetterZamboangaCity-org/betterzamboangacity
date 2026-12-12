@@ -14,6 +14,7 @@ interface Props {
   setSearchQuery: (q: string) => void;
   setSelectedCategory: (cat: string) => void;
   setSelectedYear: (yr: string) => void;
+  isCityWebsite?: boolean;
 }
 
 export const OrdinanceTable: React.FC<Props> = ({
@@ -29,6 +30,7 @@ export const OrdinanceTable: React.FC<Props> = ({
   setSearchQuery,
   setSelectedCategory,
   setSelectedYear,
+  isCityWebsite = false,
 }) => {
   if (isLoading) {
     return (
@@ -140,9 +142,24 @@ export const OrdinanceTable: React.FC<Props> = ({
                       <span className="font-semibold text-slate-800">Year:</span> {String(ord.ordinance_year || '')}
                     </div>
                   )}
-                  <div className="text-[11px] font-bold text-emerald-700 mt-0.5">
-                    {ord.active_status || 'Active'}
+                  <div
+                    className={`text-[11px] font-bold mt-0.5 ${
+                      ord.active_status === 'Repealed'
+                        ? 'text-rose-800'
+                        : ord.active_status === 'Amended'
+                          ? 'text-amber-900'
+                          : ord.active_status
+                            ? 'text-emerald-800'
+                            : 'text-slate-600'
+                    }`}
+                  >
+                    {ord.active_status || 'Status unverified'}
                   </div>
+                  {isCityWebsite && !ord.pdf_url && (
+                    <div className="text-[11px] font-semibold text-slate-600">
+                      PDF unavailable
+                    </div>
+                  )}
                 </td>
 
                 {/* Links */}
@@ -160,7 +177,7 @@ export const OrdinanceTable: React.FC<Props> = ({
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-[#0032A0] hover:bg-[#002680] text-white font-bold text-xs transition-all shadow-xs"
                   >
-                    <span>Read Full</span>
+                    <span>{isCityWebsite && !ord.pdf_url ? 'View Source Page' : 'Read Full'}</span>
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
