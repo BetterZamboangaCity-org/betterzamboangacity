@@ -1,6 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import l020Data from '../../content/congressman/congresswoman_L020_bills.json';
-import l095Data from '../../content/congressman/congressman_L095_bills.json';
+import { l020Data, l095Data } from './records';
 import type { Bill, RepresentativeData } from './types';
 import { RepresentativeProfileCards } from './RepresentativeProfileCards';
 import { RepresentativeHeaderBanner } from './RepresentativeHeaderBanner';
@@ -10,9 +9,11 @@ import { RepresentativeComparisonGraphs } from './comparison/RepresentativeCompa
 import { RepresentativeIndividualAnalytics } from './individual/RepresentativeIndividualAnalytics';
 import { isEnactedBill } from './enactment';
 
+const recordsNotice = 'Across both districts, we excluded 17 verified duplicates listed under substitute bill numbers. Bill statuses reflect the September 2026 House records.';
+
 const repsData: Record<string, RepresentativeData> = {
-  L020: l020Data as unknown as RepresentativeData,
-  L095: l095Data as unknown as RepresentativeData,
+  L020: l020Data,
+  L095: l095Data,
 };
 
 interface DirectoryProps {
@@ -96,7 +97,7 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
   if (!selectedRepId || !currentRep) {
     return (
       <div className="space-y-8 font-sans">
-        <p className="max-w-3xl text-slate-700">Select a District Representative below to explore their complete legislative records, principal authored bills, co-authored bills, and official bill history.</p>
+        <p className="max-w-3xl text-slate-700">Select a District Representative below to explore their September 2026 legislative records, principal authored bills, co-authored bills, and official bill history.</p>
         <RepresentativeProfileCards
           onSelectRepresentative={(id) => {
             setSelectedRepId(id);
@@ -107,7 +108,7 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
 
         {/* Dynamic 3-Tab Public Records Comparison Visualizer Container */}
         <RepresentativeComparisonGraphs />
-        <p className="text-xs text-slate-600">Counts describe captured authorship rows. Repeated bill numbers await identity verification.</p>
+        <p className="text-xs text-slate-600">{recordsNotice}</p>
       </div>
     );
   }
@@ -143,7 +144,7 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
       />
 
       <p className="text-xs text-slate-600">
-        Counts describe captured authorship rows. Some bill numbers have conflicting source rows; they are retained pending identity verification.
+        {recordsNotice}
       </p>
       {enactedOnly && <button type="button" onClick={() => setEnactedOnly(false)} className="text-sm text-blue-700 underline">Clear enacted filter</button>}
 

@@ -4,8 +4,7 @@ import { AuthorshipWeightGraph } from './AuthorshipWeightGraph';
 import { CommitteeFocusGraph } from './CommitteeFocusGraph';
 import { isEnactedBill } from '../enactment';
 
-import l020Data from '../../../content/congressman/congresswoman_L020_bills.json';
-import l095Data from '../../../content/congressman/congressman_L095_bills.json';
+import { l020Data, l095Data } from '../records';
 
 export const RepresentativeComparisonGraphs: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'pipeline' | 'authorship' | 'committees'>('pipeline');
@@ -76,7 +75,7 @@ export const RepresentativeComparisonGraphs: React.FC = () => {
 
     return {
       d1: calcSummary(l020Data),
-      d2: calcSummary(l095Data as any),
+      d2: calcSummary(l095Data),
     };
   }, []);
 
@@ -296,7 +295,7 @@ export const RepresentativeComparisonGraphs: React.FC = () => {
           <div className="space-y-0.5">
             <strong className="text-slate-900 block font-bold">Volume Normalization:</strong>
             <p className="text-slate-600 text-[11px] leading-normal">
-              To prevent distortion between disparate filing totals (e.g. 447 vs 29), metrics emphasize percentage conversion rates and authorship share rather than raw counts.
+              We use percentages to compare {l020Data.summary.totalBills} bills in District 1 with {l095Data.summary.totalBills} in District 2.
             </p>
           </div>
           <div className="space-y-0.5">
@@ -346,7 +345,7 @@ export const RepresentativeComparisonGraphs: React.FC = () => {
               <div>
                 <h5 className="font-black text-slate-900 border-b border-slate-100 pb-1">2. Why Metrics Are Percentage-Normalized</h5>
                 <p className="mt-1">
-                  Direct numerical comparisons between representatives with substantial disparities in total measures filed (e.g., 447 measures versus 29 measures) inherently distort visual assessments. A high volume of filings does not inherently denote productivity, nor does a lower volume denote inactivity.
+                  The records list {l020Data.summary.totalBills} bills for District 1 and {l095Data.summary.totalBills} for District 2. Bill counts alone cannot show how productive each representative was.
                 </p>
                 <p className="mt-1">
                   To eliminate raw volume bias, this platform uses percentage conversion rates to assess pipeline progression relative to each member's own legislative portfolio, and authorship weight distributions (Lead vs. Supporting) to distinguish individually drafted priorities from co-sponsored consensus measures.

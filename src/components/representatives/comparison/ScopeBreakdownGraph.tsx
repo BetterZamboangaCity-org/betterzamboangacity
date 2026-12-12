@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import l020Data from '../../../content/congressman/congresswoman_L020_bills.json';
-import l095Data from '../../../content/congressman/congressman_L095_bills.json';
+import { l020Data, l095Data } from '../records';
 
 export const ScopeBreakdownGraph: React.FC = () => {
   const [activeNode, setActiveNode] = useState<string | null>(null);
@@ -40,7 +39,7 @@ export const ScopeBreakdownGraph: React.FC = () => {
       d2: {
         name: 'Rep. Jerry Evangelista Perez',
         district: 'District 2 (East)',
-        ...calcRep(l095Data as any),
+        ...calcRep(l095Data),
       },
     };
   }, []);

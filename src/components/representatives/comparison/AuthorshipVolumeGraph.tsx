@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import l020Data from '../../../content/congressman/congresswoman_L020_bills.json';
-import l095Data from '../../../content/congressman/congressman_L095_bills.json';
+import { l020Data, l095Data } from '../records';
 
 export const AuthorshipVolumeGraph: React.FC = () => {
   const [hoveredMetric, setHoveredMetric] = useState<string | null>(null);
