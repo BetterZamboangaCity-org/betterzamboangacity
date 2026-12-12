@@ -479,6 +479,7 @@ export const datasets = [
     title: 'Region IX minimum wage',
     schema: 'MinimumWageRate',
     routes: [{ path: '/api/v1/minimum-wage.json', operationId: 'getMinimumWageRates', description: 'Region IX private-sector and domestic worker minimum wage rates.' }],
+    note: 'The example shows only the first tranche. The full response lists all tranches, including the one that sets currentAmount.',
     sources: [
       ['NWPC Region IX', 'https://nwpc.dole.gov.ph/region-ix/'],
       ['Minimum wage page and source notes', '/zamboanga-city/minimum-wage'],
