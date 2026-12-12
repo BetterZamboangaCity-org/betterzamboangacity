@@ -135,7 +135,7 @@ try {
   await page.screenshot({ path: `${evidence}/data-unavailable-desktop.png`, fullPage: true });
   await page.goto(`${base}/`, { waitUntil: 'domcontentloaded' });
   const ordinanceStat = page.getByRole('region', { name: 'City at a Glance' }).locator('dl > div')
-    .filter({ has: page.getByText('Indexed ordinances', { exact: true }) });
+    .filter({ has: page.getByText('Regulatory ordinances', { exact: true }) });
   await ordinanceStat.getByText('862', { exact: true }).waitFor();
   await page.goto(`${base}/government/barangays`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !document.querySelector('astro-island[client="load"][ssr]'));
