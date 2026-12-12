@@ -1,0 +1,507 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { GET as getMetadata } from '../api/v1/metadata.json';
+import {
+  fetchAppropriationOrdinances, fetchBarangays, fetchBasicEducationSchools, fetchEmergencyFacilities,
+  fetchHigherEducationInstitutions, fetchMinimumWageRates, fetchOrdinances, fetchRevenueOrdinances,
+} from '../../lib/civic-data';
+
+// Examples and field lists come from the same loaders as the API, at build time.
+// Only the meanings below are written by hand. tests/api-reference.mjs compares the result with the built JSON.
+
+type Json = Record<string, unknown>;
+type Meanings = Record<string, string>;
+
+const origin = 'https://www.betterzamboangacity.org';
+const repository = 'https://github.com/BetterZamboangaCity-org/betterzamboangacity/blob/master';
+
+const kind = (value: unknown) => value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
+
+function fields(objects: Json[], prefix = ''): { path: string; type: string; optional: boolean }[] {
+  return [...new Set(objects.flatMap(Object.keys))].flatMap((key) => {
+    const values = objects.filter((object) => key in object).map((object) => object[key]);
+    const items = [...new Set(values.filter(Array.isArray).flat().map(kind))].sort();
+    const type = [...new Set(values.map(kind))]
+      .map((name) => name === 'array' && items.length ? `array of ${items.join(' or ')}` : name)
+      .sort((a, b) => Number(a === 'null') - Number(b === 'null') || a.localeCompare(b))
+      .join(' or ');
+    const children = values.flat().filter((value) => kind(value) === 'object') as Json[];
+    const nested = !children.length ? []
+      : key === 'datasets' ? fields(children.flatMap(Object.values) as Json[], `${prefix}${key}.*.`)
+        : fields(children, `${prefix}${key}.`);
+    return [{ path: prefix + key, type, optional: values.length < objects.length }, ...nested];
+  });
+}
+
+const trim = (value: unknown): unknown => Array.isArray(value) ? value.slice(0, 1).map(trim)
+  : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, trim(item)]))
+    : value;
+const smallest = (records: object[]) => records.map(trim)
+  .reduce((best, record) => JSON.stringify(record).length < JSON.stringify(best).length ? record : best);
+const filled = (record: object, ...keys: string[]) => keys.every((key) => (record as Record<string, unknown[]>)[key]?.length);
+
+const [regulatory, revenue, appropriation, barangays, facilities, wages, basic, higher, metadata] = await Promise.all([
+  fetchOrdinances(), fetchRevenueOrdinances(), fetchAppropriationOrdinances(), fetchBarangays(), fetchEmergencyFacilities(),
+  fetchMinimumWageRates(), fetchBasicEducationSchools(), fetchHigherEducationInstitutions(),
+  (getMetadata({} as Parameters<typeof getMetadata>[0]) as Promise<Response>).then((response) => response.json()),
+]);
+
+const ordinanceMeanings: Meanings = {
+  id: 'Stable record identifier. Treat it as an opaque string.',
+  ordinance_number: 'Ordinance number as text. Do not parse it as a number.',
+  ordinance_year: 'Series year (a calendar year).',
+  official_title: 'Official title as captured.',
+  authors: 'Author names as captured. Spelling and capitals vary. An empty array means none was captured.',
+  co_authors: 'Co-author names as captured. An empty array means none was captured.',
+  presiding_officer: 'Presiding officer as captured. null means not captured.',
+  mayor: 'Mayor named in the captured record. null means not captured.',
+  eli5_summary: 'Plain-language summary. It is not the legal text.',
+  articles_and_sections: 'Section summaries. An empty array means none were captured.',
+  'articles_and_sections.title': 'Article or section heading.',
+  'articles_and_sections.eli5_explanation': 'Plain-language explanation of that section.',
+  fines: 'Listed penalties. An empty array does not prove that the measure has no penalty.',
+  'fines.offense_level': 'Offence or offence level, as text.',
+  'fines.penalty': 'Penalty as text. It can hold money, percentages, or other sanctions.',
+  target_audience: 'Descriptive tags for who the measure affects.',
+  search_keywords: 'Descriptive search terms.',
+  categories: 'Subject labels assigned to this collection.',
+  ordinance_category_links: 'Subject relationships. An empty array means no subject was linked.',
+  'ordinance_category_links.ordinance_categories': 'Linked subject.',
+  'ordinance_category_links.ordinance_categories.name': 'Subject name.',
+  governing_agency: 'Agency associated with the measure. null means not captured.',
+  pdf_url: 'Link to the PDF. null means no PDF is recorded.',
+};
+
+const cityMeanings: Meanings = {
+  ...ordinanceMeanings,
+  date_enacted: 'Enactment date as free text. Formats are mixed. null means not captured.',
+  date_approved: 'Approval text from the inventory. Formats are mixed, and some values say the measure lapsed into effect instead of giving a date. null means not captured.',
+  eli5_summary: 'AI-generated plain-language summary. It has not had line-by-line legal review.',
+  active_status: '"Amended" or "Repealed", present only where another measure in the city inventory expressly says so. A missing field means the status is unverified, not active.',
+};
+
+const sourceMeanings: Meanings = {
+  source: 'Primary source for this row.',
+  'source.dataset': 'Source dataset name.',
+  'source.publisher': 'Agency that published the source.',
+  'source.name': 'Source title.',
+  'source.url': 'Source address.',
+  'source.retrievedAt': 'Date the source was retrieved (YYYY-MM-DD).',
+  additional_sources: 'Citations for backfilled or reconciled fields. An empty array means none were added.',
+  'additional_sources.field': 'Field that the citation supports.',
+  'additional_sources.name': 'Citation title.',
+  'additional_sources.url': 'Citation address.',
+  'additional_sources.verifiedAt': 'Date that citation was checked (YYYY-MM-DD).',
+  roster_status: '"retained_snapshot" (kept from the source; current operation is not certified), "conflicting_closure_evidence", "renamed_institution", or "source_omission_conflict".',
+  data_quality: 'Note on a conflict or correction. null means no note, not that the row is verified.',
+  website: 'Verified official website. null means none was verified, not that none exists.',
+};
+
+const datasets = [
+  {
+    id: 'regulatory',
+    title: 'Regulatory ordinances',
+    routes: ['/api/v1/ordinances/regulatory.json', '/api/v1/ordinances.json'],
+    records: regulatory.data,
+    example: smallest(regulatory.data.filter((record) => filled(record, 'authors', 'articles_and_sections', 'fines'))),
+    meanings: {
+      ...ordinanceMeanings,
+      date_enacted: 'Enactment date (YYYY-MM-DD). null means not captured.',
+      date_approved: 'Approval date (YYYY-MM-DD). null means not captured.',
+      date_attested: 'Attestation date (YYYY-MM-DD). null means not captured.',
+      attested_by: 'Attesting officer as captured. null means not captured.',
+      active_status: '"Active", "Amended", "Repealed" or "Reenacted", as captured from the source. It is not a legal certification.',
+      categories: 'Legacy-compatible subject labels. A few untagged records carry a label inferred from the title. Use ordinance_category_links for source subjects.',
+      confidence_score: 'Score carried from the upstream capture. Its method and scale are not documented here. Do not treat it as verification.',
+      created_at: 'Database row timestamp from the upstream capture (ISO 8601). It is not an enactment date.',
+      updated_at: 'Database row update timestamp from the upstream capture (ISO 8601). It is not an amendment date.',
+      amendment_details: 'Changes this ordinance makes to other ordinances. null or an empty array means none were recorded.',
+      'amendment_details.action': '"Amended" or "Repealed".',
+      'amendment_details.changes': 'Plain-language description of the change.',
+      'amendment_details.target_ordinance': 'Ordinance that was changed.',
+      amended_by_details: 'Changes other ordinances make to this one. null or an empty array means none were recorded.',
+      'amended_by_details.action': '"Amended" or "Repealed".',
+      'amended_by_details.changes': 'Plain-language description of the change.',
+      'amended_by_details.amended_by': 'Ordinance that made the change.',
+    } as Meanings,
+    sources: [
+      ['Ley de Zamboanga', 'https://zamboangacity-ordinance.vercel.app/'],
+      ['Capture manifest', `${repository}/src/data/ordinances.manifest.json`],
+      ['Ordinance reconciliation record', `${repository}/docs/data/ordinance-reconciliation-2026-12-07.md`],
+    ],
+    verification: 'Capture integrity and migration parity are checked. Legal accuracy is not certified.',
+    reuse: 'Permission is recorded to publish this snapshot, with its source attribution, in the public repository. No broader upstream licence is inferred.',
+  },
+  {
+    id: 'revenue',
+    title: 'Revenue ordinances',
+    routes: ['/api/v1/ordinances/revenue.json'],
+    records: revenue.data,
+    example: smallest(revenue.data.filter((record) => filled(record, 'authors', 'articles_and_sections', 'fines'))),
+    meanings: cityMeanings,
+    sources: [
+      ['City revenue inventory', 'https://zamboangacity.gov.ph/revenue/'],
+      ['Ordinance reconciliation record', `${repository}/docs/data/ordinance-reconciliation-2026-12-07.md`],
+    ],
+    verification: 'Summaries, authors and fines were AI-generated from PDF text. The linked PDFs and city records are authoritative.',
+    reuse: 'No reuse licence or redistribution grant is recorded for this dataset. Ask the City Government before you republish it.',
+  },
+  {
+    id: 'appropriation',
+    title: 'Appropriation ordinances',
+    routes: ['/api/v1/ordinances/appropriation.json'],
+    records: appropriation.data,
+    example: smallest(appropriation.data.filter((record) => filled(record, 'authors', 'articles_and_sections'))),
+    meanings: cityMeanings,
+    sources: [
+      ['City appropriation inventory', 'https://zamboangacity.gov.ph/appropriation/'],
+      ['Ordinance reconciliation record', `${repository}/docs/data/ordinance-reconciliation-2026-12-07.md`],
+    ],
+    verification: 'Summaries, authors and fines were AI-generated from PDF text. The linked PDFs and city records are authoritative.',
+    reuse: 'No reuse licence or redistribution grant is recorded for this dataset. Ask the City Government before you republish it.',
+  },
+  {
+    id: 'barangays',
+    title: 'Barangays',
+    routes: ['/api/v1/barangays.json'],
+    records: barangays.data,
+    example: trim(barangays.data[0]),
+    meanings: {
+      id: 'Stable identifier. Its prefix does not always match the reconciled district.',
+      slug: 'URL name. The profile is at /government/barangays/{slug}.',
+      name: 'Barangay name.',
+      district: 'City district, 1 or 2.',
+      coast: '"East Coast" or "West Coast", from the retained capture.',
+      category: '"Urban" or "Rural", from the PSA 2024 record.',
+      zipCode: 'Postal code, as text.',
+      population: 'People counted in the 2024 census, as text with thousands separators. Remove the commas before you calculate.',
+      hallAddress: 'Barangay hall address from the retained capture. Not re-verified.',
+      sourceName: 'Name used to join the retained roster.',
+      psgcUrl: 'PSA geographic code page.',
+      populationYear: 'Census year of the population figure.',
+    } as Meanings,
+    note: 'The data type also allows barangayCaptain and phone. This snapshot omits them. A missing field does not mean that a barangay has no captain or phone.',
+    sources: [
+      ['PSA barangay table', 'https://psa.gov.ph/classification/psgc/barangays/0931700000'],
+      ['City district directory', 'https://zamboangacity.gov.ph/by-district/'],
+      ['Barangay reconciliation record', `${repository}/docs/data/reconciliation-2026-11-30.md`],
+    ],
+    verification: 'Population, category and district were checked on 30 November 2026. Other fields come from retained captures.',
+    reuse: 'PSA states CC BY 4.0 unless otherwise stated. District facts are attributed to the City Government. No licence is recorded for the other retained fields.',
+  },
+  {
+    id: 'emergency-facilities',
+    title: 'Emergency facilities',
+    routes: ['/api/v1/emergency-facilities.json'],
+    records: facilities.data,
+    example: trim(facilities.data[0]),
+    meanings: {
+      id: 'Identifier in this dataset.',
+      name: 'Facility name.',
+      category: 'Machine-readable facility type, such as "hospital" or "police".',
+      catLabel: 'Facility type label for display.',
+      lat: 'Latitude in decimal degrees. Not re-verified.',
+      lng: 'Longitude in decimal degrees. Not re-verified.',
+      phone: 'Phone number as display text. Not re-verified.',
+      address: 'Short address as captured. Not re-verified.',
+    } as Meanings,
+    note: 'This list is not complete emergency coverage. In an emergency, use the current channels on the emergency contacts page.',
+    sources: [
+      ['Emergency contacts page', '/contact/disaster'],
+      ['Repository capture manifest', `${repository}/src/data/repository.manifest.json`],
+      ['Reconciliation record', `${repository}/docs/data/reconciliation-2026-11-30.md`],
+    ],
+    verification: 'Retained repository capture. Contacts and coordinates have not been re-verified against current primary sources.',
+    reuse: 'No reuse licence is recorded for this dataset.',
+  },
+  {
+    id: 'minimum-wage',
+    title: 'Region IX minimum wage',
+    routes: ['/api/v1/minimum-wage.json'],
+    records: wages.data,
+    example: trim(wages.data[0]),
+    meanings: {
+      id: 'Stable record identifier.',
+      psgcCode: '10-digit PSA geographic code for Region IX.',
+      psgcCorrespondenceCode: 'Older 9-digit geographic code.',
+      region: 'Region name.',
+      category: '"private-sector" or "domestic-workers".',
+      sector: 'Worker sector.',
+      scopeNote: 'Who the rate covers.',
+      areaClassification: 'Area that the rate covers.',
+      appliesToZamboangaCity: 'true when the rate applies in Zamboanga City. Filter on this before you show a rate.',
+      wagePeriod: 'Unit of every amount in the record: "Daily" or "Monthly".',
+      currency: 'ISO 4217 currency code.',
+      currentAmount: 'Minimum wage in pesos per wage period.',
+      previousAmount: 'Minimum wage before this order, in pesos per wage period.',
+      increaseAmount: 'Total increase in pesos per wage period.',
+      tranches: 'Staged increases under the order.',
+      'tranches.tranche': 'Tranche number.',
+      'tranches.effectiveDate': 'Date this tranche starts (YYYY-MM-DD).',
+      'tranches.increaseAmount': 'Increase in this tranche, in pesos per wage period.',
+      'tranches.wageAmount': 'Wage after this tranche, in pesos per wage period.',
+      orderNumber: 'Wage order.',
+      status: 'Status of the order when it was retrieved.',
+      issuingBoard: 'Board that issued the order.',
+      publisher: 'Source publisher.',
+      issuedDate: 'Date the order was issued (YYYY-MM-DD).',
+      publishedDate: 'Date the order was published (YYYY-MM-DD).',
+      effectiveDate: 'Date the current amount takes effect (YYYY-MM-DD).',
+      firstTrancheEffectiveDate: 'Start of the first of several tranches. null means the order has a single tranche.',
+      officialOrderUrl: 'Official wage order PDF.',
+      previousOrders: 'Orders that this record replaces.',
+      'previousOrders.orderNumber': 'Replaced wage order.',
+      'previousOrders.territory': 'Area that the replaced order covered.',
+      'previousOrders.previousAmount': 'Rate under that order, in pesos per wage period.',
+      'previousOrders.effectiveDate': 'Date that order took effect (YYYY-MM-DD).',
+      'previousOrders.officialOrderUrl': 'Official PDF of the replaced order.',
+      regionalSummaryUrl: 'Publisher page for the region.',
+      retrievedDate: 'Date the record was retrieved (YYYY-MM-DD).',
+    } as Meanings,
+    sources: [
+      ['NWPC Region IX', 'https://nwpc.dole.gov.ph/region-ix/'],
+      ['Minimum wage page and source notes', '/zamboanga-city/minimum-wage'],
+    ],
+    verification: 'Retrieved on the date in retrievedDate. Confirm the current rate with the wage board before you act.',
+    reuse: 'No reuse licence is recorded for this dataset. Credit the publisher and link the official order.',
+  },
+  {
+    id: 'schools-basic-education',
+    title: 'Basic education schools',
+    routes: ['/api/v1/schools/basic-education.json'],
+    records: basic.data,
+    example: trim(basic.data.find((school) => school.website && school.deped_school_id) ?? basic.data[0]),
+    meanings: {
+      ...sourceMeanings,
+      id: 'Stable record identifier.',
+      name: 'School name.',
+      sector: '"Public" or "Private".',
+      deped_school_id: 'DepEd School ID as text. null means no verified ID.',
+      levels_offered_raw: 'Grade levels as the source wrote them.',
+      curricular_classification: 'DepEd curricular offering class. "Purely Kindergarten" is a project extension.',
+      offers: 'Levels that the school offers.',
+      'offers.kindergarten': 'Offers Kindergarten.',
+      'offers.elementary': 'Offers elementary grades.',
+      'offers.junior_high': 'Offers junior high school.',
+      'offers.senior_high': 'Offers senior high school.',
+      address: 'Address as listed. null means the source gave none.',
+      barangay: 'Barangay, set only when the address names exactly one. null means not determined.',
+      district: 'City district as text ("District 1" or "District 2"). null means not determined.',
+    } as Meanings,
+    sources: [
+      ['DepEd EBEIS masterlist', 'https://ebeis.deped.gov.ph/beis/reports_info/masterlist'],
+      ['School data manifest', `${repository}/src/data/schools.manifest.json`],
+      ['School reconciliation record', `${repository}/docs/data/schools-reconciliation-2026-12-08.md`],
+    ],
+    verification: 'As-of snapshot. Current operation is not certified, and the source gives no school year.',
+    reuse: 'The maintainer confirmed that this cleaned list and its attribution may be redistributed on the public site. No broader upstream licence is inferred.',
+  },
+  {
+    id: 'schools-higher-education',
+    title: 'Higher education institutions',
+    routes: ['/api/v1/schools/higher-education.json'],
+    records: higher.data,
+    example: trim(higher.data[0]),
+    meanings: {
+      ...sourceMeanings,
+      id: 'Stable record identifier.',
+      name: 'Institution name.',
+      institution_type: '"SUC" (state university or college), "LUC" (local), "OGS" (other government school) or "Private".',
+      municipality: 'City as listed by the source.',
+      province_as_listed: 'Province exactly as the source lists it. Zamboanga City is administratively independent of that province.',
+      contact_numbers: 'Phone numbers as display text in mixed formats. null means the source listed none.',
+    } as Meanings,
+    sources: [
+      ['CHED HEI directory', 'https://heida.ched.gov.ph/hei-directory'],
+      ['School data manifest', `${repository}/src/data/schools.manifest.json`],
+      ['School reconciliation record', `${repository}/docs/data/schools-reconciliation-2026-12-08.md`],
+    ],
+    verification: 'As-of snapshot. It does not certify complete or current coverage.',
+    reuse: 'The maintainer confirmed that this cleaned list and its attribution may be redistributed on the public site. No broader upstream licence is inferred.',
+  },
+  {
+    id: 'metadata',
+    title: 'Dataset metadata',
+    routes: ['/api/v1/metadata.json'],
+    records: [metadata],
+    example: { apiVersion: metadata.apiVersion, datasets: { barangays: metadata.datasets.barangays } },
+    meanings: {
+      apiVersion: 'Response structure version.',
+      datasets: 'One entry per dataset, keyed by dataset name. Below, * stands for that name.',
+      'datasets.*.url': 'Dataset path from the site root. Add the origin before you request it.',
+      'datasets.*.recordCount': 'Number of records in the response.',
+      'datasets.*.capturedAt': 'When the source was captured: a date (YYYY-MM-DD) or an ISO 8601 time. It is not a verification date.',
+      'datasets.*.revision': '"sha256:" plus the digest of the exact response body.',
+      'datasets.*.sourceRevision': '"sha256:" plus the digest of the raw source file in the repository.',
+      'datasets.*.source': 'Where the data came from. Its keys differ by dataset.',
+      'datasets.*.source.name': 'Source title.',
+      'datasets.*.source.url': 'Source address.',
+      'datasets.*.source.publisher': 'Source publisher.',
+      'datasets.*.source.kind': '"repository" for values kept from an earlier version of this repository.',
+      'datasets.*.source.baseCommit': 'Git commit that held those values.',
+      'datasets.*.source.file': 'Source file name.',
+      'datasets.*.source.wageOrders': 'Wage orders covered.',
+      'datasets.*.sourcePeriod': 'Period that the source covers, as text. null means not stated.',
+      'datasets.*.verification': 'Plain-language limit on what was verified.',
+      'datasets.*.redistribution': 'Recorded redistribution status for the cleaned school lists. Read the dataset section for its scope.',
+      'datasets.*.reconciliation': 'Later corrections or checks. Its keys differ by dataset.',
+      'datasets.*.reconciliation.verifiedAt': 'Date the barangay corrections were checked.',
+      'datasets.*.reconciliation.populationYear': 'Census year.',
+      'datasets.*.reconciliation.populationSource': 'Population source address.',
+      'datasets.*.reconciliation.districtSource': 'District source address.',
+      'datasets.*.reconciliation.revision': '"sha256:" digest of the barangay correction file.',
+      'datasets.*.reconciliation.reconciledAt': 'Date the school lists were reconciled.',
+      'datasets.*.reconciliation.coverageStatus': 'Coverage and currency state of the school list.',
+      'datasets.*.reconciliation.verifiedSchoolIds': 'Count of verified DepEd School IDs.',
+      'datasets.*.reconciliation.verifiedWebsites': 'Count of verified websites.',
+      'datasets.*.reconciliation.reconciledBarangays': 'Count of rows matched to a barangay.',
+      'datasets.*.reconciliation.websiteDispositions': 'Count of source website corrections or removals.',
+    } as Meanings,
+    sources: [['Metadata route source', `${repository}/src/pages/api/v1/metadata.json.ts`]],
+    verification: 'Built from the dataset manifests and records.',
+    reuse: 'Reuse terms follow each dataset that it describes.',
+  },
+].map((dataset) => ({ ...dataset, fields: fields(dataset.records as unknown as Json[]) }));
+
+const descriptions: Meanings = {
+  '/api/v1/metadata.json': 'Dataset addresses, record counts, sources, dates and revisions.',
+  '/api/v1/ordinances/regulatory.json': 'Regulatory ordinance records captured from Ley de Zamboanga.',
+  '/api/v1/ordinances.json': 'Compatibility alias. It returns the same bytes as the regulatory route.',
+  '/api/v1/ordinances/revenue.json': 'Revenue ordinance records from the city inventory.',
+  '/api/v1/ordinances/appropriation.json': 'Appropriation and budget ordinance records from the city inventory.',
+  '/api/v1/barangays.json': 'Barangay directory records with reconciled population and district.',
+  '/api/v1/emergency-facilities.json': 'Mapped emergency facilities with contacts and coordinates.',
+  '/api/v1/minimum-wage.json': 'Region IX private-sector and domestic worker minimum wage rates.',
+  '/api/v1/schools/basic-education.json': 'Public and private basic education schools listed by DepEd.',
+  '/api/v1/schools/higher-education.json': 'Higher education institutions listed by CHED.',
+};
+const routes = Object.entries(descriptions).map(([route, description]) => {
+  const dataset = datasets.find(({ routes }) => routes.includes(route))!;
+  const array = route !== '/api/v1/metadata.json';
+  return { route, description, id: dataset.id, shape: array ? 'array' : 'object', count: dataset.records.length };
+});
+
+const curlExample = `curl -sS --compressed ${origin}/api/v1/metadata.json
+curl -sS --compressed -o barangays.json ${origin}/api/v1/barangays.json
+shasum -a 256 barangays.json`;
+
+const fetchExample = `const origin = '${origin}';
+
+async function getJson(path) {
+  const response = await fetch(origin + path);
+  if (!response.ok) throw new Error('Request failed: ' + response.status);
+  return response.json();
+}
+
+const { datasets } = await getJson('/api/v1/metadata.json');
+const barangays = await getJson(datasets.barangays.url);
+console.log(barangays.filter((barangay) => barangay.district === 1).length);`;
+
+const link = 'break-words font-semibold text-brand-blue underline underline-offset-4 hover:text-brand-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue';
+const mono = 'font-[family-name:var(--font-kapwa-mono)] text-sm break-words';
+const code = 'mt-2 whitespace-pre-wrap break-words border border-slate-300 bg-paper-tint p-4 text-sm leading-relaxed text-ink';
+const h2 = 'text-2xl font-black tracking-tight text-ink';
+const h3 = 'mt-6 text-lg font-bold text-ink';
+---
+
+<Layout title="API reference | Better Zamboanga City" description="Developer reference for the public Civic Data API: routes, fields, examples, sources, revisions and reuse limits.">
+  <PageHeader title="API reference" description="Public, read-only JSON from the portal's civic datasets. No key or account is needed." width="max-w-3xl" />
+
+  <div class="container mx-auto w-full max-w-3xl space-y-12 px-4 py-12 leading-relaxed text-slate-700 sm:px-6 lg:px-8">
+    <section aria-labelledby="routes-heading">
+      <h2 id="routes-heading" class={h2}>Routes</h2>
+      <p class="mt-3">All routes answer <code class={mono}>GET</code> and return JSON. Request them from <code class={mono}>{origin}</code>.</p>
+      <ul class="mt-4 divide-y divide-slate-300 border-y border-slate-300">
+        {routes.map(({ route, description, id, shape, count }) => (
+          <li data-route={route} data-shape={shape} class="py-4">
+            <p><span class={`${mono} font-bold text-ink`}>GET</span> <a href={route} data-astro-reload class={`${link} ${mono}`}>{route}</a></p>
+            <p data-description>{description}</p>
+            <p class="text-sm">
+              {shape === 'array' ? `Array of ${count} objects.` : 'One object.'} <a href={`#${id}`} class={link}>Fields and source</a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="requests-heading">
+      <h2 id="requests-heading" class={h2}>Make a request</h2>
+      <h3 class={h3}>curl</h3>
+      <pre data-script="curl" class={code}><code>{curlExample}</code></pre>
+      <h3 class={h3}>Browser fetch</h3>
+      <p>Run this in a JavaScript module or the browser console.</p>
+      <pre data-script="fetch" class={code}><code>{fetchExample}</code></pre>
+    </section>
+
+    <section aria-labelledby="behaviour-heading">
+      <h2 id="behaviour-heading" class={h2}>How the API behaves</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li>Each response is a snapshot made when the site is built. It changes only after a new deployment. It is not a live feed.</li>
+        <li>There is no authentication, API key or write method.</li>
+        <li>Field types and "optional" marks describe the current snapshot. A later snapshot can hold null in another field or omit it, so check values before you use them.</li>
+        <li>Each route returns its complete dataset. There is no server-side filtering, sorting option or pagination. Query parameters do not change the response. Filter in your own code.</li>
+        <li>The largest ordinance response is a few megabytes before compression. Ask for compression and cache what you download.</li>
+      </ul>
+      <h3 class={h3}>Caching</h3>
+      <p>Observed on the public site on 12 December 2026: <code class={mono}>Cache-Control: public, max-age=0, must-revalidate</code> with an <code class={mono}>ETag</code>. A request with a matching <code class={mono}>If-None-Match</code> returned <code class={mono}>304</code> with no body. Browsers do this check for you. The URLs do not change between revisions.</p>
+      <h3 class={h3}>Cross-origin requests</h3>
+      <ul class="mt-2 list-disc space-y-2 pl-5">
+        <li>Responses send <code class={mono}>Access-Control-Allow-Origin: *</code> and do not allow credentials. A plain <code class={mono}>fetch</code> works from any origin.</li>
+        <li>Do not add custom request headers in the browser. The observed preflight response did not list allowed headers, so the browser can block the request.</li>
+        <li>Use the <code class={mono}>www</code> host. The address without <code class={mono}>www</code> redirects, and that redirect has no cross-origin header.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="versions-heading">
+      <h2 id="versions-heading" class={h2}>Metadata, dates and revisions</h2>
+      <p class="mt-3">Start with <a href="/api/v1/metadata.json" data-astro-reload class={`${link} ${mono}`}>/api/v1/metadata.json</a>. Under <code class={mono}>datasets</code>, each entry gives the dataset <code class={mono}>url</code>, <code class={mono}>recordCount</code>, <code class={mono}>capturedAt</code>, <code class={mono}>source</code> and revisions. Some entries add verification or reconciliation dates.</p>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li><strong class="text-ink"><code class={mono}>apiVersion</code> (v1)</strong> names the response structure. Data corrections keep v1. An incompatible structure needs a new major version.</li>
+        <li><strong class="text-ink"><code class={mono}>revision</code></strong> identifies the exact response body. It changes when any byte of the body changes. It is not the <code class={mono}>ETag</code>.</li>
+        <li><strong class="text-ink"><code class={mono}>sourceRevision</code></strong> identifies the raw source file before the API reshapes it. It usually differs from <code class={mono}>revision</code>.</li>
+        <li><strong class="text-ink">Dates</strong> mean different things. Capture or retrieval dates say when the data was copied. Verification and reconciliation dates say when someone checked named fields. Enactment, issue and effective dates belong to the record itself.</li>
+      </ul>
+      <p class="mt-3">The alias <code class={mono}>/api/v1/ordinances.json</code> remains for existing v1 clients. It is the same as the regulatory route, not a list of all three ordinance categories. Use the regulatory route in new code.</p>
+    </section>
+
+    <section aria-labelledby="reuse-heading">
+      <h2 id="reuse-heading" class={h2}>Reuse</h2>
+      <p class="mt-3">Public access is not a licence. The repository has no licence file, and this page grants no reuse rights. Read the reuse note for each dataset, keep the source credit, and do not present the data as official or complete. Report errors in the <a href="https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues" class={link}>project issue tracker</a>.</p>
+    </section>
+
+    {datasets.map((dataset) => (
+      <section id={dataset.id} data-dataset aria-labelledby={`${dataset.id}-heading`} class="scroll-mt-24 border-t border-slate-300 pt-8">
+        <h2 id={`${dataset.id}-heading`} class={h2}>{dataset.title}</h2>
+        <p class="mt-2">{dataset.routes.map((route) => <span class="block"><a href={route} data-astro-reload class={`${link} ${mono}`}>{route}</a></span>)}</p>
+        {dataset.note && <p class="mt-3">{dataset.note}</p>}
+
+        <h3 class={h3}>Example</h3>
+        <p class="text-sm">{dataset.id === 'metadata' ? 'One dataset entry is shown.' : 'One record. Arrays are cut to one item.'}</p>
+        <pre data-example class={code}><code>{JSON.stringify(dataset.id === 'metadata' ? dataset.example : [dataset.example], null, 2)}</code></pre>
+
+        <details class="mt-4">
+          <summary class="cursor-pointer py-2 font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+            Fields ({dataset.fields.length}) for {dataset.title.toLowerCase()}
+          </summary>
+          <p class="text-sm">"Optional" means that some records omit the field. It is different from a value of null.</p>
+          <dl class="mt-2 divide-y divide-slate-200">
+            {dataset.fields.map(({ path, type, optional }) => (
+              <div data-field={path} data-type={type} data-optional={String(optional)} class="py-2">
+                <dt><code class={`${mono} font-bold text-ink`}>{path}</code> <span class="text-sm">{type}{optional && ', optional'}</span></dt>
+                <dd data-meaning>{dataset.meanings[path]}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+
+        <h3 class={h3}>Source and verification</h3>
+        <p>{dataset.verification}</p>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          {dataset.sources.map(([label, href]) => <li><a href={href} class={link}>{label}</a></li>)}
+        </ul>
+        <p class="mt-3"><strong class="text-ink">Reuse:</strong> {dataset.reuse}</p>
+      </section>
+    ))}
+  </div>
+</Layout>

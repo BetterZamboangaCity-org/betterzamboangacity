@@ -133,6 +133,7 @@ node tests/data-assets.mjs --built
 node tests/metadata.mjs
 node tests/barangay-metadata.mjs
 node tests/service-coverage.mjs
+node tests/api-reference.mjs
 ```
 
 The metadata tests inspect `.vercel/output/static` and the built request handler under `.vercel/output/functions/_render.func`. Build the candidate first. For a source-only barangay routing check without a listening HTTP server:
@@ -195,7 +196,7 @@ It uses installed Google Chrome by default; `BROWSER_CHANNEL=chromium` selects t
 
 `src/data/ordinances.json` preserves the captured public records and category relationships. Its adjacent `ordinances.manifest.json` records the upstream source, UTC capture interval, page counts, status counts, checksum and public-read scope. `repository.manifest.json` identifies the pinned repository baselines for barangays and emergency facilities. Existing city/roster/population files retain their paths. A frozen capture is not an administrative backup or agency verification.
 
-The public, read-only API is generated at build time:
+The public, read-only API is generated at build time. The [API reference](https://www.betterzamboangacity.org/open-data/api) documents every route, field, source and reuse limit.
 
 | URL | Response |
 | --- | --- |
@@ -205,7 +206,10 @@ The public, read-only API is generated at build time:
 | `/api/v1/ordinances/appropriation.json` | All 70 city appropriation ordinance records with ELI5 summaries and official PDF links, as an array. |
 | `/api/v1/barangays.json` | All 98 existing public barangay records, as an array. |
 | `/api/v1/emergency-facilities.json` | All 22 emergency facilities, as an array. |
-| `/api/v1/metadata.json` | API version, dataset URLs (`ordinances`, `regulatory-ordinances`, `revenue-ordinances`, `appropriation-ordinances`, `barangays`, `emergency-facilities`), record counts, capture dates, source details and revisions. |
+| `/api/v1/minimum-wage.json` | Region IX private-sector and domestic worker minimum wage records, as an array. |
+| `/api/v1/schools/basic-education.json` | DepEd-listed basic education school records, as an array. |
+| `/api/v1/schools/higher-education.json` | CHED-listed higher education institution records, as an array. |
+| `/api/v1/metadata.json` | API version, dataset URLs, record counts, capture dates, source details and revisions. |
 
 ```sh
 curl http://127.0.0.1:4321/api/v1/metadata.json

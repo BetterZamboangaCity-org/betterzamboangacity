@@ -43,6 +43,7 @@ jobs:
           node tests/metadata.mjs
           node tests/barangay-metadata.mjs
           node tests/service-coverage.mjs
+          node tests/api-reference.mjs
       - name: Start test server
         id: server
         run: |
