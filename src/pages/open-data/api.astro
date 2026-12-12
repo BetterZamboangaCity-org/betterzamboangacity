@@ -37,7 +37,7 @@ const h2 = 'mt-6 text-lg font-bold text-ink';
   <div class="container mx-auto w-full max-w-6xl px-4 py-8 leading-relaxed text-slate-700 sm:px-6 lg:px-8">
     <p>Each GET returns a complete build-time snapshot. Revalidate cached responses and filter locally. There is no server-side filtering or pagination.</p>
     <p class="mt-2">Credit the original publisher and check each route’s reuse terms. Public access does not grant a licence. This is an independent portal.</p>
-    <p class="mt-2">Choose a route, then “Try it out” and “Execute”. Some responses are several megabytes. <a href="/openapi.json" data-astro-reload class={link}>OpenAPI 3.1 document</a></p>
+    <p class="mt-2">Choose a route, then “Try it out” and “Execute”. The explorer previews large responses. Download the full JSON to get all records. <a href="/openapi.json" data-astro-reload class={link}>OpenAPI 3.1 document</a></p>
 
     <noscript><p class="mt-4 font-semibold text-ink">The explorer needs JavaScript. Open Direct JSON links to read the datasets.</p></noscript>
     <details class="mt-4 border-y border-slate-300">
@@ -86,6 +86,8 @@ const h2 = 'mt-6 text-lg font-bold text-ink';
   #swagger-ui .btn.execute { background: var(--color-brand-blue); border-color: var(--color-brand-blue); }
   #swagger-ui .try-out__btn.cancel { color: var(--color-brand-red); border-color: var(--color-brand-red); }
   #swagger-ui .download-contents { background: var(--color-vinta-slate); }
+  #swagger-ui .response-preview a { display: inline-block; margin-bottom: 0.5rem; color: var(--color-brand-blue); font-weight: 600; text-decoration: underline; }
+  #swagger-ui .response-preview pre { max-height: 20rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
   #swagger-ui .responses-inner { overflow-x: auto; }
   #swagger-ui :is(button, select, pre, a, [tabindex]):focus-visible { outline: 2px solid var(--color-brand-blue); outline-offset: 2px; }
   @media (max-width: 640px) {
@@ -117,6 +119,40 @@ const h2 = 'mt-6 text-lg font-bold text-ink';
     );
   }
 
+  // Swagger stores text and parsed JSON twice each. Limit all four before it builds immutable state.
+  function previewLargeResponse(response: { ok: boolean; text: unknown; body: unknown }) {
+    if (!response.ok || typeof response.text !== 'string' || response.text.length <= 65_536) return response;
+    const records = Array.isArray(response.body) ? response.body : [];
+    const body = records.slice(0, 1);
+    const text = JSON.stringify(body, null, 2);
+    if (!body.length || text.length > 16_384) {
+      return { ...response, body: null, obj: null, text: 'null', data: 'null', preview: 'This response is too large to preview.' };
+    }
+    return { ...response, body, obj: body, text, data: text, preview: `Showing the first of ${records.length} records.` };
+  }
+
+  type BodyProps = { content: string; url: string };
+
+  // Keep Swagger's copy and download controls only for complete responses.
+  function wrapResponseBody(Original: ComponentType<BodyProps>, { React, specSelectors }: {
+    React: { createElement: typeof createElement };
+    specSelectors: { responseFor(path: string, method: string): { get(key: string): unknown } };
+  }) {
+    return function ResponseBody(props: BodyProps) {
+      const { createElement: h } = React;
+      const path = new URL(props.url, window.location.origin).pathname;
+      const response = specSelectors.responseFor(path, 'get');
+      const preview = response?.get('preview');
+      if (typeof preview !== 'string') return h(Original, props);
+      return h('div', { className: 'response-preview' },
+        h('h5', null, 'Response preview'),
+        h('p', null, preview, ' ',
+          h('a', { href: path, download: '', 'data-astro-reload': '', 'data-astro-prefetch': 'false' }, 'Download full JSON')),
+        response.get('body') ? h('pre', { className: 'microlight' }, props.content) : null,
+      );
+    };
+  }
+
   async function startExplorer() {
     const container = document.getElementById('swagger-ui');
     const status = document.getElementById('explorer-status');
@@ -139,7 +175,11 @@ const h2 = 'mt-6 text-lg font-bold text-ink';
       SwaggerUIBundle({
         domNode: container,
         layout: 'ExplorerLayout',
-        plugins: [() => ({ components: { ExplorerLayout } })],
+        plugins: [() => ({
+          components: { ExplorerLayout },
+          wrapComponents: { responseBody: wrapResponseBody },
+        })],
+        responseInterceptor: previewLargeResponse,
         // Requests go to the origin that serves this page, without cookies.
         spec: { ...spec, servers: [{ url: window.location.origin }] },
         requestInterceptor: (request: RequestInit) => Object.assign(request, { credentials: 'omit' }),

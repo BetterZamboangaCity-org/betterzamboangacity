@@ -1,6 +1,6 @@
 // The API explorer against a running app: client navigation, live GET, keyboard, narrow screens and failures.
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { launchBrowser } from './browser.mjs';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4321';
@@ -74,7 +74,9 @@ try {
     assert.equal(request.url(), `${base}/api/v1/barangays.json`, 'Try it out stays on this origin');
     assert.equal((await request.allHeaders()).cookie, undefined, 'No cookie is sent');
     await barangays(page).locator('.live-responses-table tbody .response-col_status').filter({ hasText: '200' }).waitFor();
-    assert.match(await barangays(page).locator('.live-responses-table .response-col_description pre').first().textContent(), /"slug": "ayala"/);
+    const result = await barangays(page).locator('.live-responses-table .response-col_description pre').first().textContent();
+    assert.match(result, /"slug": "ayala"/);
+    assert.deepEqual(JSON.parse(result), await (await request.response()).json(), 'Small responses stay complete');
 
     if (visit === 1) {
       if (shots) await page.screenshot({ path: `${shots}/explorer-desktop.png` });
@@ -91,6 +93,52 @@ try {
   assert.equal(await operations(page).count(), 10, 'The local document stays in use');
   assert.ok(!external.some((url) => url.startsWith('https://example.com')), 'No remote document is requested');
 
+  // The GET and the download return the full dataset. Only the inline result is limited.
+  for (const [path, width] of [['/api/v1/ordinances/regulatory.json', 1280], ['/api/v1/ordinances.json', 320]]) {
+    await page.setViewportSize({ width, height: 800 });
+    const block = operations(page).filter({ has: page.locator(`[data-path="${path}"]`) });
+    await block.locator('.opblock-summary-control').press('Enter');
+    await block.getByRole('button', { name: 'Try it out' }).press('Enter');
+    const execute = block.getByRole('button', { name: 'Execute' });
+    const [response] = await Promise.all([page.waitForResponse(base + path), execute.press('Enter')]);
+    assert.equal(response.request().method(), 'GET');
+    const records = await response.json();
+    assert.ok(records.length > 800);
+    const live = block.locator('.live-responses-table');
+    const body = live.locator('pre').first();
+    await body.waitFor();
+    const excerpt = await body.textContent();
+    assert.ok(excerpt.length <= 16384, `Bounded preview for ${path}, got ${excerpt.length} characters`);
+    assert.deepEqual(JSON.parse(excerpt), records.slice(0, 1));
+    assert.match(await live.innerText(), /preview/i);
+    assert.equal(await live.locator('button, .download-contents').count(), 0);
+    const link = live.getByRole('link', { name: 'Download full JSON' });
+    await link.focus();
+    await link.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (shots) await page.screenshot({ path: `${shots}/preview-${width}.png` });
+    const [download] = await Promise.all([page.waitForEvent('download'), page.keyboard.press('Enter')]);
+    assert.equal(download.url(), base + path);
+    assert.ok((await readFile(await download.path())).equals(await response.body()));
+    // A rerun can return a single oversized record, then a server error.
+    if (width === 1280) {
+      await page.route(base + path, (route) => route.fulfill({ json: [{ ...records[0], official_title: 'x'.repeat(100000) }] }), { times: 1 });
+      await execute.press('Enter');
+      await live.getByText(/too large/i).waitFor({ timeout: 5000 });
+      assert.ok((await live.innerText()).length < 16384);
+      assert.ok(await link.isVisible());
+
+      await page.route(base + path, (route) => route.fulfill({ status: 503, json: { message: 'Service unavailable' } }), { times: 1 });
+      await execute.press('Enter');
+      await live.locator('.response-col_status').filter({ hasText: '503' }).waitFor();
+      assert.match(await live.innerText(), /Service unavailable/);
+      assert.doesNotMatch(await live.innerText(), /preview|download full JSON/i);
+    }
+    await block.getByRole('button', { name: 'Clear' }).press('Enter');
+    await live.waitFor({ state: 'detached' });
+    await block.locator('.opblock-summary-control').press('Enter');
+  }
+
   // Narrow screen, with a response open.
   await page.setViewportSize({ width: 320, height: 800 });
   if (shots) await page.screenshot({ path: `${shots}/mobile.png`, fullPage: true });
@@ -103,6 +151,8 @@ try {
     await barangays(page).scrollIntoViewIfNeeded();
     await page.screenshot({ path: `${shots}/explorer-mobile.png` });
   }
+
+  assert.deepEqual(errors, [], 'No page errors after reruns');
 
   // The document or the bundle does not load: say so and keep the way out.
   for (const pattern of ['**/openapi.json', /swagger-ui-es-bundle/]) {
