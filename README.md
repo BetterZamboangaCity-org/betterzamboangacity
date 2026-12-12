@@ -197,7 +197,7 @@ It uses installed Google Chrome by default; `BROWSER_CHANNEL=chromium` selects t
 
 `src/data/ordinances.json` preserves the captured public records and category relationships. Its adjacent `ordinances.manifest.json` records the upstream source, UTC capture interval, page counts, status counts, checksum and public-read scope. `repository.manifest.json` identifies the pinned repository baselines for barangays and emergency facilities. Existing city/roster/population files retain their paths. A frozen capture is not an administrative backup or agency verification.
 
-The public, read-only API is generated at build time. The [API reference](https://www.betterzamboangacity.org/open-data/api) documents every route, field, source and reuse limit. The [OpenAPI 3.1 document](https://www.betterzamboangacity.org/openapi.json) describes the same routes for tools, and the [API explorer](https://www.betterzamboangacity.org/open-data/api/swagger) runs them in a browser.
+The public, read-only API is generated at build time. The [API reference](https://www.betterzamboangacity.org/open-data/api) lets you run each route in a browser and inspect fields, sources and reuse limits. The [OpenAPI 3.1 document](https://www.betterzamboangacity.org/openapi.json) describes the same routes for tools.
 
 `src/lib/api-contract.ts` holds the field types, meanings, sources and reuse notes that the reference and `/openapi.json` share. Change it when a response structure changes. `tests/api-reference.mjs` validates the OpenAPI document, its examples and every built response against it.
 

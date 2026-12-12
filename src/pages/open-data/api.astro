@@ -1,79 +1,17 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { datasets as contract, describeFields, schemas, type Dataset } from '../../lib/api-contract';
-import { loadSnapshot } from '../../lib/api-snapshot';
-
-// Types, meanings, sources and reuse notes come from the contract that /openapi.json publishes.
-// Examples, observed types and counts come from the API loaders at build time.
-// tests/api-reference.mjs compares both with the built JSON.
-
-type Json = Record<string, unknown>;
-
-const origin = 'https://www.betterzamboangacity.org';
-
-const kind = (value: unknown) => value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
-
-// What this snapshot holds, field by field.
-function fields(objects: Json[], prefix = ''): { path: string; type: string; optional: boolean }[] {
-  return [...new Set(objects.flatMap(Object.keys))].flatMap((key) => {
-    const values = objects.filter((object) => key in object).map((object) => object[key]);
-    const items = [...new Set(values.filter(Array.isArray).flat().map(kind))].sort();
-    const type = [...new Set(values.map(kind))]
-      .map((name) => name === 'array' && items.length ? `array of ${items.join(' or ')}` : name)
-      .sort((a, b) => Number(a === 'null') - Number(b === 'null') || a.localeCompare(b))
-      .join(' or ');
-    const children = values.flat().filter((value) => kind(value) === 'object') as Json[];
-    const nested = !children.length ? []
-      : key === 'datasets' ? fields(children.flatMap(Object.values) as Json[], `${prefix}${key}.*.`)
-        : fields(children, `${prefix}${key}.`);
-    return [{ path: prefix + key, type, optional: values.length < objects.length }, ...nested];
-  });
-}
-
-// A note for a snapshot that uses less than the contract allows.
-function snapshotNote(allowed: string, observed: string) {
-  if (allowed.replaceAll('integer', 'number') === observed) return '';
-  if (observed === 'null') return 'This snapshot holds only null.';
-  if (observed === 'array' && allowed.startsWith('array of')) return 'Every array in this snapshot is empty.';
-  return `This snapshot holds: ${observed}.`;
-}
-
-const snapshot = await loadSnapshot();
-const datasets = contract.map((dataset: Dataset) => {
-  const { records, example } = snapshot[dataset.id as keyof typeof snapshot];
-  const declared = describeFields([schemas[dataset.schema]]);
-  const published = fields(records as Json[]);
-  const absent = [...declared.keys()].filter((path) => !published.some((field) => field.path === path)
-    // Fields under an array that is empty everywhere are covered by the note on that array.
-    && published.every((field) => !(path.startsWith(`${field.path}.`) && field.type === 'array')));
-  return {
-    ...dataset, records, example, absent,
-    fields: published.map(({ path, type, optional }) => {
-      const contract = declared.get(path)!;
-      // Under `datasets.*` the "records" are the dataset entries.
-      const omitted = path.startsWith('datasets.*.') ? 'Only some dataset entries have it.' : 'Some records in this snapshot omit it.';
-      const note = [snapshotNote(contract.type, type), optional && omitted].filter(Boolean).join(' ');
-      return { path, observed: type, optional, allowed: contract.type, required: contract.required, meaning: contract.meaning, note };
-    }),
-  };
-});
+import { datasets, type Dataset } from '../../lib/api-contract';
+import 'swagger-ui-dist/swagger-ui.css';
 
 const routes = [...datasets]
-  // Metadata first: it is where a client starts.
   .sort((a, b) => Number(b.id === 'metadata') - Number(a.id === 'metadata'))
-  .flatMap((dataset) => dataset.routes.map(({ path, description }) => ({
-    route: path, description, id: dataset.id,
-    shape: dataset.schema === 'Metadata' ? 'object' : 'array', count: dataset.records.length,
+  .flatMap((dataset: Dataset) => dataset.routes.map(({ path, description }) => ({
+    path, description, shape: dataset.schema === 'Metadata' ? 'object' : 'array',
   })));
 
-const { apiVersion, datasets: entries } = snapshot.metadata.example;
-const shortMetadata = { apiVersion, datasets: { barangays: entries.barangays } };
-
-const curlExample = `curl -sS --compressed ${origin}/api/v1/metadata.json
-curl -sS --compressed -o barangays.json ${origin}/api/v1/barangays.json
-shasum -a 256 barangays.json`;
-
+const origin = 'https://www.betterzamboangacity.org';
+const curlExample = `curl -sS --compressed ${origin}/api/v1/metadata.json`;
 const fetchExample = `const origin = '${origin}';
 
 async function getJson(path) {
@@ -89,62 +27,42 @@ console.log(barangays.filter((barangay) => barangay.district === 1).length);`;
 const link = 'break-words font-semibold text-brand-blue underline underline-offset-4 hover:text-brand-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue';
 const mono = 'font-[family-name:var(--font-kapwa-mono)] text-sm break-words';
 const code = 'mt-2 whitespace-pre-wrap break-words border border-slate-300 bg-paper-tint p-4 text-sm leading-relaxed text-ink';
-const h2 = 'text-2xl font-black tracking-tight text-ink';
-const h3 = 'mt-6 text-lg font-bold text-ink';
+const summary = 'cursor-pointer py-2 font-semibold text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2';
+const h2 = 'mt-6 text-lg font-bold text-ink';
 ---
 
 <Layout title="API reference | Better Zamboanga City" description="Developer reference for the public Civic Data API: routes, fields, examples, sources, revisions and reuse limits.">
-  <PageHeader title="API reference" description="Public, read-only JSON from the portal's civic datasets. No key or account is needed." width="max-w-3xl" />
+  <PageHeader title="API reference" description="Public, read-only JSON from the portal's civic datasets. No authentication is required." />
 
-  <div class="container mx-auto w-full max-w-3xl space-y-12 px-4 py-12 leading-relaxed text-slate-700 sm:px-6 lg:px-8">
-    <section aria-labelledby="routes-heading">
-      <h2 id="routes-heading" class={h2}>Routes</h2>
-      <p class="mt-3">All routes answer <code class={mono}>GET</code> and return JSON. Request them from <code class={mono}>{origin}</code>.</p>
-      <p class="mt-3"><a href="/open-data/api/swagger" class={link}>Try the routes in the API explorer</a> or download the <a href="/openapi.json" data-astro-reload class={link}>OpenAPI 3.1 document</a> for your own tools.</p>
-      <ul class="mt-4 divide-y divide-slate-300 border-y border-slate-300">
-        {routes.map(({ route, description, id, shape, count }) => (
-          <li data-route={route} data-shape={shape} class="py-4">
-            <p><span class={`${mono} font-bold text-ink`}>GET</span> <a href={route} data-astro-reload class={`${link} ${mono}`}>{route}</a></p>
-            <p data-description>{description}</p>
-            <p class="text-sm">
-              {shape === 'array' ? `Array of ${count} objects.` : 'One object.'} <a href={`#${id}`} class={link}>Fields and source</a>
-            </p>
+  <div class="container mx-auto w-full max-w-6xl px-4 py-8 leading-relaxed text-slate-700 sm:px-6 lg:px-8">
+    <p>Each GET returns a complete build-time snapshot. Revalidate cached responses and filter locally. There is no server-side filtering or pagination.</p>
+    <p class="mt-2">Credit the original publisher and check each route’s reuse terms. Public access does not grant a licence. This is an independent portal.</p>
+    <p class="mt-2">Choose a route, then “Try it out” and “Execute”. Some responses are several megabytes. <a href="/openapi.json" data-astro-reload class={link}>OpenAPI 3.1 document</a></p>
+
+    <noscript><p class="mt-4 font-semibold text-ink">The explorer needs JavaScript. Open Direct JSON links to read the datasets.</p></noscript>
+    <details class="mt-4 border-y border-slate-300">
+      <summary class={summary}>Direct JSON links</summary>
+      <ul class="grid gap-x-6 divide-y divide-slate-200 sm:grid-cols-2">
+        {routes.map(({ path, description, shape }) => (
+          <li data-route={path} data-shape={shape} class="min-w-0 py-3">
+            <p><span class={mono}>GET</span> <a href={path} data-astro-reload class={`${link} ${mono}`}>{path}</a></p>
+            <p data-description>{description} {shape === 'array' ? 'Array of objects.' : 'One object.'}</p>
           </li>
         ))}
       </ul>
-    </section>
-
-    <section aria-labelledby="requests-heading">
-      <h2 id="requests-heading" class={h2}>Make a request</h2>
-      <h3 class={h3}>curl</h3>
+    </details>
+    <details class="border-b border-slate-300 open:pb-4">
+      <summary class={summary}>Request examples, caching and revisions</summary>
+      <h2 class={h2}>curl</h2>
       <pre data-script="curl" class={code}><code>{curlExample}</code></pre>
-      <h3 class={h3}>Browser fetch</h3>
+      <h2 class={h2}>Browser fetch</h2>
       <p>Run this in a JavaScript module or the browser console.</p>
       <pre data-script="fetch" class={code}><code>{fetchExample}</code></pre>
-    </section>
-
-    <section aria-labelledby="behaviour-heading">
-      <h2 id="behaviour-heading" class={h2}>How the API behaves</h2>
-      <ul class="mt-3 list-disc space-y-2 pl-5">
-        <li>Each response is a snapshot made when the site is built. It changes only after a new deployment. It is not a live feed.</li>
-        <li>There is no authentication, API key or write method.</li>
-        <li>Field types and "optional" marks describe what the v1 contract allows. A snapshot can use less: the field list says where this one does. Check values before you use them.</li>
-        <li>Each route returns its complete dataset. There is no server-side filtering, sorting option or pagination. Query parameters do not change the response. Filter in your own code.</li>
-        <li>The largest ordinance response is a few megabytes before compression. Ask for compression and cache what you download.</li>
-      </ul>
-      <h3 class={h3}>Caching</h3>
-      <p>Observed on the public site on 12 December 2026: <code class={mono}>Cache-Control: public, max-age=0, must-revalidate</code> with an <code class={mono}>ETag</code>. A request with a matching <code class={mono}>If-None-Match</code> returned <code class={mono}>304</code> with no body. Browsers do this check for you. The URLs do not change between revisions.</p>
-      <h3 class={h3}>Cross-origin requests</h3>
-      <ul class="mt-2 list-disc space-y-2 pl-5">
-        <li>Responses send <code class={mono}>Access-Control-Allow-Origin: *</code> and do not allow credentials. A plain <code class={mono}>fetch</code> works from any origin.</li>
-        <li>Do not add custom request headers in the browser. The observed preflight response did not list allowed headers, so the browser can block the request.</li>
-        <li>Use the <code class={mono}>www</code> host. The address without <code class={mono}>www</code> redirects, and that redirect has no cross-origin header.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="versions-heading">
-      <h2 id="versions-heading" class={h2}>Metadata, dates and revisions</h2>
-      <p class="mt-3">Start with <a href="/api/v1/metadata.json" data-astro-reload class={`${link} ${mono}`}>/api/v1/metadata.json</a>. Under <code class={mono}>datasets</code>, each entry gives the dataset <code class={mono}>url</code>, <code class={mono}>recordCount</code>, <code class={mono}>capturedAt</code>, <code class={mono}>source</code> and revisions. Some entries add verification or reconciliation dates.</p>
+      <h2 class={h2}>Caching and cross-origin requests</h2>
+      <p>On 12 December 2026 the public site returned <code>Cache-Control: public, max-age=0, must-revalidate</code> and an <code>ETag</code>. A matching <code>If-None-Match</code> returned 304 with no body.</p>
+      <p class="mt-2">Use the www host for browser requests. It returned <code>Access-Control-Allow-Origin: *</code> without credentials. The redirect from the bare domain lacked this header. Avoid custom headers because the preflight did not list allowed headers.</p>
+      <h2 class={h2}>Metadata, dates and revisions</h2>
+      <p class="mt-3">Start with <code class={mono}>/api/v1/metadata.json</code>. Under <code class={mono}>datasets</code>, each entry gives the dataset <code class={mono}>url</code>, <code class={mono}>recordCount</code>, <code class={mono}>capturedAt</code>, <code class={mono}>source</code> and revisions. Some entries add verification or reconciliation dates.</p>
       <ul class="mt-3 list-disc space-y-2 pl-5">
         <li><strong class="text-ink"><code class={mono}>apiVersion</code> (v1)</strong> names the response structure. Data corrections keep v1. An incompatible structure needs a new major version.</li>
         <li><strong class="text-ink"><code class={mono}>revision</code></strong> identifies the exact response body. It changes when any byte of the body changes. It is not the <code class={mono}>ETag</code>.</li>
@@ -152,48 +70,90 @@ const h3 = 'mt-6 text-lg font-bold text-ink';
         <li><strong class="text-ink">Dates</strong> mean different things. Capture or retrieval dates say when the data was copied. Verification and reconciliation dates say when someone checked named fields. Enactment, issue and effective dates belong to the record itself.</li>
       </ul>
       <p class="mt-3">The alias <code class={mono}>/api/v1/ordinances.json</code> remains for existing v1 clients. It is the same as the regulatory route, not a list of all three ordinance categories. Use the regulatory route in new code.</p>
-    </section>
-
-    <section aria-labelledby="reuse-heading">
-      <h2 id="reuse-heading" class={h2}>Reuse</h2>
-      <p class="mt-3">Public access is not a licence. The repository has no licence file, and this page grants no reuse rights. Read the reuse note for each dataset, keep the source credit, and do not present the data as official or complete. Report errors in the <a href="https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues" class={link}>project issue tracker</a>.</p>
-    </section>
-
-    {datasets.map((dataset) => (
-      <section id={dataset.id} data-dataset aria-labelledby={`${dataset.id}-heading`} class="scroll-mt-24 border-t border-slate-300 pt-8">
-        <h2 id={`${dataset.id}-heading`} class={h2}>{dataset.title}</h2>
-        <p class="mt-2">{dataset.routes.map(({ path }) => <span class="block"><a href={path} data-astro-reload class={`${link} ${mono}`}>{path}</a></span>)}</p>
-        {dataset.note && <p class="mt-3">{dataset.note}</p>}
-
-        <h3 class={h3}>Example</h3>
-        <p class="text-sm">{dataset.id === 'metadata' ? 'One dataset entry is shown.' : 'One record. Arrays are cut to one item.'}</p>
-        <pre data-example class={code}><code>{JSON.stringify(dataset.id === 'metadata' ? shortMetadata : [dataset.example], null, 2)}</code></pre>
-
-        <details class="mt-4">
-          <summary class="cursor-pointer py-2 font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
-            Fields ({dataset.fields.length}) for {dataset.title.toLowerCase()}
-          </summary>
-          <p class="text-sm">Types are what the v1 contract allows. "Optional" means that a record may omit the field. It is different from a value of null.</p>
-          <dl class="mt-2 divide-y divide-slate-200">
-            {dataset.fields.map(({ path, observed, optional, allowed, required, meaning, note }) => (
-              <div data-field={path} data-type={observed} data-optional={String(optional)} data-allowed={allowed} class="py-2">
-                <dt><code class={`${mono} font-bold text-ink`}>{path}</code> <span class="text-sm">{allowed}{!required && ', optional'}</span></dt>
-                <dd><span data-meaning>{meaning}</span>{note && <span class="block text-sm">{note}</span>}</dd>
-              </div>
-            ))}
-          </dl>
-          {dataset.absent.length > 0 && (
-            <p class="mt-3 text-sm">The contract also allows these fields, which this snapshot does not hold: {dataset.absent.map((path, index) => <>{index > 0 && ', '}<code class={mono}>{path}</code></>)}.</p>
-          )}
-        </details>
-
-        <h3 class={h3}>Source and verification</h3>
-        <p>{dataset.verification}</p>
-        <ul class="mt-2 list-disc space-y-1 pl-5">
-          {dataset.sources.map(([label, href]) => <li><a href={href} class={link}>{label}</a></li>)}
-        </ul>
-        <p class="mt-3"><strong class="text-ink">Reuse:</strong> {dataset.reuse}</p>
-      </section>
-    ))}
+    </details>
+    <p id="explorer-status" role="status" class="mt-4 font-semibold text-ink"></p>
+    <h2 class="sr-only">Routes and schemas</h2>
+    <div id="swagger-ui" class="mt-4"></div>
   </div>
 </Layout>
+
+<style is:global>
+  /* One server, and no links in the document. */
+  #swagger-ui .scheme-container, #swagger-ui .response-col_links { display: none; }
+  #swagger-ui .wrapper { padding: 0; }
+  #swagger-ui :is(.markdown, .renderedMarkdown) a { color: var(--color-brand-blue); text-decoration: underline; }
+  #swagger-ui .opblock-get .opblock-summary-method { background: var(--color-brand-blue); }
+  #swagger-ui .btn.execute { background: var(--color-brand-blue); border-color: var(--color-brand-blue); }
+  #swagger-ui .try-out__btn.cancel { color: var(--color-brand-red); border-color: var(--color-brand-red); }
+  #swagger-ui .download-contents { background: var(--color-vinta-slate); }
+  #swagger-ui .responses-inner { overflow-x: auto; }
+  #swagger-ui :is(button, select, pre, a, [tabindex]):focus-visible { outline: 2px solid var(--color-brand-blue); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    #swagger-ui .opblock-summary-control { flex-wrap: wrap; row-gap: 0.5rem; }
+    #swagger-ui .opblock-summary-path-description-wrapper { order: 1; flex-basis: 100%; padding: 0; }
+    #swagger-ui .opblock-summary-path { max-width: 100%; padding: 0; }
+    #swagger-ui .opblock-summary-control > .arrow { margin-left: auto; }
+    #swagger-ui .opblock-tag { font-size: 1.25rem; }
+    #swagger-ui .opblock-description-wrapper, #swagger-ui .responses-inner { padding-inline: 0.75rem; }
+  }
+</style>
+
+<script>
+  import type { ComponentType, createElement } from 'react';
+
+  // Layout.astro owns the main landmark and PageHeader owns the title.
+  function ExplorerLayout({ React, getComponent }: {
+    React: { createElement: typeof createElement };
+    getComponent: (name: string, connected?: boolean) => ComponentType;
+  }) {
+    const { createElement: h } = React;
+    return h('div', { className: 'swagger-ui' },
+      h(getComponent('SvgAssets')),
+      h(getComponent('errors', true)),
+      h('section', { id: 'operations', 'aria-label': 'API operations', tabIndex: -1 },
+        h(getComponent('operations', true)),
+        h(getComponent('Models', true)),
+      ),
+    );
+  }
+
+  async function startExplorer() {
+    const container = document.getElementById('swagger-ui');
+    const status = document.getElementById('explorer-status');
+    // Each visit swaps in a new container, so a revisit starts again.
+    if (!container || !status || container.dataset.started) return;
+    container.dataset.started = 'true';
+    // Make scrolling code blocks reachable by keyboard as responses arrive.
+    new MutationObserver(() => {
+      container.querySelectorAll('pre:not([tabindex])').forEach((block) => block.setAttribute('tabindex', '0'));
+    }).observe(container, { childList: true, subtree: true });
+    status.textContent = 'Loading the API explorer…';
+    try {
+      const [{ default: SwaggerUIBundle }, response] = await Promise.all([
+        import('swagger-ui-dist/swagger-ui-es-bundle.js'),
+        fetch('/openapi.json'),
+      ]);
+      if (!response.ok) throw new Error(`OpenAPI request failed: ${response.status}`);
+      const spec = await response.json();
+      if (!container.isConnected) return;
+      SwaggerUIBundle({
+        domNode: container,
+        layout: 'ExplorerLayout',
+        plugins: [() => ({ components: { ExplorerLayout } })],
+        // Requests go to the origin that serves this page, without cookies.
+        spec: { ...spec, servers: [{ url: window.location.origin }] },
+        requestInterceptor: (request: RequestInit) => Object.assign(request, { credentials: 'omit' }),
+        supportedSubmitMethods: ['get'],
+        validatorUrl: null,
+        queryConfigEnabled: false,
+        // Highlighting several megabytes of JSON stalls the page.
+        syntaxHighlight: false,
+        defaultModelsExpandDepth: 0,
+      });
+      status.textContent = '';
+    } catch {
+      status.textContent = 'The API explorer could not load. Reload the page, or use Direct JSON links above.';
+    }
+  }
+  document.addEventListener('astro:page-load', startExplorer);
+</script>

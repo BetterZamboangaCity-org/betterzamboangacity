@@ -31,26 +31,8 @@ assert.equal([...html.matchAll(/<h1\b/g)].length, 1, 'Reference has one h1');
 const listed = blocks(html, 'li', 'data-route');
 assert.deepEqual(listed.map(({ open }) => attribute(open, 'data-route')).sort(), routes, 'Every published API route is listed once');
 
-const sections = new Map(blocks(html, 'section', 'data-dataset').map(({ open, inner }) => [attribute(open, 'id'), inner]));
-
 const kind = (value) => value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
 const isObject = (value) => kind(value) === 'object';
-
-// Every field path in a response, with its observed types and whether any parent omits it.
-function fields(objects, prefix = '', found = new Map()) {
-  for (const key of new Set(objects.flatMap(Object.keys))) {
-    const values = objects.filter((object) => Object.hasOwn(object, key)).map((object) => object[key]);
-    const items = new Set(values.filter(Array.isArray).flat().map(kind));
-    const types = [...new Set(values.map(kind))]
-      .map((type) => type === 'array' && items.size ? `array of ${[...items].sort().join(' or ')}` : type)
-      .sort((a, b) => (a === 'null') - (b === 'null') || a.localeCompare(b));
-    found.set(prefix + key, { type: types.join(' or '), optional: values.length < objects.length });
-    const children = values.flat().filter(isObject);
-    if (key === 'datasets') fields(children.flatMap(Object.values), `${prefix}${key}.*.`, found);
-    else if (children.length) fields(children, `${prefix}${key}.`, found);
-  }
-  return found;
-}
 
 // An example keeps every key of a real value. Only arrays and the datasets map may be shortened.
 function matches(example, actual, key) {
@@ -99,18 +81,22 @@ const counterexamples = {
 assert.deepEqual(Object.keys(counterexamples).sort(), routes, 'Every route has counterexamples');
 
 const deref = (schema) => schema.$ref ? spec.components.schemas[schema.$ref.split('/').at(-1)] : schema;
-// Every property path the contract declares, with its meaning. The dataset entries merge under `*`.
-function declared(schema, prefix = '', found = new Map()) {
+// Check even optional fields and empty arrays. A permissive schema can accept undeclared fields.
+function checkFields(schema, values, path) {
   const node = deref(schema);
-  if (node.items) return declared(node.items, prefix, found);
-  for (const [key, child] of Object.entries(node.properties ?? {})) {
-    found.set(prefix + key, deref(child).description ?? '');
-    if (key === 'datasets') for (const entry of Object.values(child.properties)) declared(entry, `${prefix}${key}.*.`, found);
-    else declared(child, `${prefix}${key}.`, found);
+  if (node.items) return checkFields(node.items, values.flat(), path);
+  const records = values.filter(isObject);
+  for (const key of new Set(records.flatMap(Object.keys))) {
+    assert.ok(Object.hasOwn(node.properties ?? {}, key), `${path}.${key}: published field is declared`);
   }
-  return found;
+  for (const [key, child] of Object.entries(node.properties ?? {})) {
+    const field = `${path}.${key}`;
+    assert.ok(deref(child).description?.length > 5, `${field}: contract states a meaning`);
+    checkFields(child, records.map((record) => record[key]), field);
+  }
 }
 
+const sourceLinks = new Set();
 for (const route of routes) {
   const body = await json(route);
   const operations = spec.paths[route];
@@ -134,11 +120,13 @@ for (const route of routes) {
     assert.ok(!validate(broken), `${route}: counterexample ${index + 1} must fail`);
   }
 
-  const contract = declared(media.schema);
-  for (const path of fields(Array.isArray(body) ? body : [body]).keys()) {
-    assert.ok(contract.has(path), `${route} ${path}: published field is declared in the contract`);
+  const { description, summary } = operations.get;
+  assert.ok(summary.length > 20, route);
+  for (const label of ['Verification', 'Reuse', 'Sources']) {
+    assert.ok(description.includes(`**${label}:**`), `${route}: ${label}`);
   }
-  for (const [path, meaning] of contract) assert.ok(meaning.length > 5, `${route} ${path}: contract states a meaning`);
+  for (const [, href] of description.matchAll(/\]\(([^)]+)\)/g)) sourceLinks.add(href);
+  checkFields(media.schema, [body], route);
 }
 
 for (const { open, inner } of listed) {
@@ -148,58 +136,15 @@ for (const { open, inner } of listed) {
   assert.ok(inner.includes(`href="${route}"`), `${route}: direct JSON link`);
   assert.equal(attribute(open, 'data-shape'), kind(body), `${route}: response shape`);
   assert.ok(text(blocks(inner, 'p', 'data-description')[0]?.inner ?? '').length > 20, `${route}: description`);
-
-  const anchor = inner.match(/href="#([^"]+)"/)?.[1];
-  const section = sections.get(anchor);
-  assert.ok(section, `${route}: links to its dataset section`);
-
-  const example = blocks(section, 'pre', 'data-example')[0];
-  assert.ok(example, `${route}: has an example`);
-  const sample = JSON.parse(text(example.inner));
-  if (Array.isArray(body)) {
-    assert.ok(Array.isArray(sample) && sample.length, `${route}: example shows the array shape`);
-    for (const record of sample) assert.ok(body.some((actual) => matches(record, actual)), `${route}: example matches a published record`);
-  } else {
-    assert.ok(matches(sample, body), `${route}: example matches the published document`);
-  }
-
-  const documented = new Map(blocks(section, 'div', 'data-field').map(({ open, inner }) => [attribute(open, 'data-field'), {
-    type: attribute(open, 'data-type'),
-    optional: attribute(open, 'data-optional') === 'true',
-    meaning: text(blocks(inner, 'span', 'data-meaning')[0]?.inner ?? ''),
-  }]));
-  const actual = fields(Array.isArray(body) ? body : [body]);
-  assert.deepEqual([...documented.keys()].sort(), [...actual.keys()].sort(), `${route}: documents exactly the published fields`);
-  for (const [path, { type, optional }] of actual) {
-    const entry = documented.get(path);
-    assert.equal(entry.type, type, `${route} ${path}: type`);
-    assert.equal(entry.optional, optional, `${route} ${path}: optional`);
-    assert.ok(entry.meaning.length > 5, `${route} ${path}: meaning`);
-  }
 }
 
-// The reference shows the contract beside what this snapshot holds.
-const fieldRow = (id, name) => {
-  const [row] = blocks(sections.get(id), 'div', 'data-field').filter(({ open }) => attribute(open, 'data-field') === name);
-  return { allowed: attribute(row.open, 'data-allowed'), observed: attribute(row.open, 'data-type') };
-};
-assert.deepEqual(fieldRow('schools-higher-education', 'province_as_listed'), { allowed: 'string or null', observed: 'string' });
-assert.deepEqual(fieldRow('appropriation', 'fines'), { allowed: 'array of object', observed: 'array' });
-assert.deepEqual(fieldRow('emergency-facilities', 'lat'), { allowed: 'number', observed: 'number' });
-for (const name of ['barangayCaptain', 'phone']) {
-  assert.ok(text(sections.get('barangays')).includes(name), `The reference names the allowed but absent field ${name}`);
-}
-for (const href of ['/openapi.json', '/open-data/api/swagger']) assert.ok(html.includes(`href="${href}"`), `Reference links to ${href}`);
-
-// Swagger UI stays on its own page, with a usable page without JavaScript.
-const explorer = await page('/open-data/api/swagger');
-assert.match(explorer, /<noscript>/, 'Explorer explains itself without JavaScript');
-for (const href of [referencePath, '/openapi.json']) assert.ok(explorer.includes(`href="${href}"`), `Explorer links to ${href}`);
+assert.ok(html.includes('href="/openapi.json"'));
+assert.match(html, /<noscript>/);
+assert.ok(!existsSync(`${output}${referencePath}/swagger/index.html`), 'One API page');
 const styles = async (markup) => (await Promise.all([...markup.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)]
   .map(([tag]) => attribute(tag, 'href')).filter((href) => href.startsWith('/'))
   .map((href) => readFile(`${output}${href}`, 'utf8')))).join('') + markup;
-assert.ok((await styles(explorer)).includes('.swagger-ui'), 'Explorer loads the local Swagger UI styles');
-assert.ok(!(await styles(html)).includes('.swagger-ui'), 'The static reference loads no Swagger UI styles');
+assert.ok((await styles(html)).includes('.swagger-ui'), 'Explorer loads the local Swagger UI styles');
 assert.ok((await readFile('README.md', 'utf8')).includes(`${origin}/openapi.json`), 'README links to the OpenAPI document');
 
 assert.equal(
@@ -225,7 +170,8 @@ assert.ok(logged.length && logged.flat().every((value) => value !== undefined), 
 // Internal links, anchors and repository links resolve.
 const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
 const links = [...main.matchAll(/<a\b[^>]*>/g)].map(([tag]) => attribute(tag, 'href'));
-for (const href of links) {
+assert.ok(sourceLinks.size);
+for (const href of [...links, ...sourceLinks]) {
   if (href.startsWith('#')) assert.ok(html.includes(` id="${href.slice(1)}"`), `Anchor resolves: ${href}`);
   else if (href.startsWith('/')) {
     const file = `${output}${href}`;

@@ -360,32 +360,6 @@ export const schemas = {
   Metadata: metadata,
 };
 
-// Field paths the contract declares, merged across `list` in the same way the response fields are read.
-export type ContractField = { type: string; required: boolean; meaning: string };
-
-const typeLabel = (list: Schema[]) => {
-  const items = [...new Set(list.flatMap((schema) => [schema.items?.type ?? []].flat()))].sort();
-  return [...new Set(list.flatMap((schema) => [schema.type ?? []].flat()))]
-    .map((type) => type === 'array' && items.length ? `array of ${items.join(' or ')}` : type)
-    .sort((a, b) => Number(a === 'null') - Number(b === 'null') || a.localeCompare(b))
-    .join(' or ');
-};
-
-export function describeFields(list: Schema[], prefix = '', found = new Map<string, ContractField>()) {
-  const objects = list.map((schema) => schema.items ?? schema).filter((schema) => schema.properties);
-  for (const key of new Set(objects.flatMap((schema) => Object.keys(schema.properties!)))) {
-    const declared = objects.flatMap((schema) => schema.properties![key] ?? []);
-    found.set(prefix + key, {
-      type: typeLabel(declared),
-      required: objects.every((schema) => schema.required?.includes(key)),
-      meaning: declared[0].description ?? '',
-    });
-    if (key === 'datasets') describeFields(declared.flatMap((schema) => Object.values(schema.properties!)), `${prefix}${key}.*.`, found);
-    else describeFields(declared, `${prefix}${key}.`, found);
-  }
-  return found;
-}
-
 // Datasets, their sources and their limits
 
 const repository = 'https://github.com/BetterZamboangaCity-org/betterzamboangacity/blob/master';

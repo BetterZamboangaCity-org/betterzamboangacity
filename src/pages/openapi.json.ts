@@ -9,7 +9,7 @@ export const GET: APIRoute = async () => {
   const operations = datasets.flatMap((dataset: Dataset) => dataset.routes.map(({ path, operationId, description }) => {
     const array = dataset.schema !== 'Metadata';
     const item = { $ref: `#/components/schemas/${dataset.schema}` };
-    const { example } = snapshot[dataset.id as keyof typeof snapshot];
+    const example = snapshot[dataset.id as keyof typeof snapshot];
     return [path, {
       get: {
         operationId,
