@@ -1,4 +1,6 @@
 ---
+import BrandStripe from './BrandStripe.astro';
+
 interface FooterLink {
   label: string;
   href: string;
@@ -48,15 +50,7 @@ const columns: FooterColumn[] = [
 
 <footer class="bg-slate-950 text-white font-sans mt-auto relative">
   
-  <!-- 🎨 Zamboanga Vinta Heritage Ribbon (Top Accent Stripe) -->
-  <div class="h-1.5 w-full flex">
-    <div class="flex-1 bg-[#c084fc]" title="Lavender Purple"></div>
-    <div class="flex-1 bg-[#38bdf8]" title="Sky Blue"></div>
-    <div class="flex-1 bg-[#4ade80]" title="Mint Green"></div>
-    <div class="flex-1 bg-[#475569]" title="Slate Navy"></div>
-    <div class="flex-1 bg-[#fca5a5]" title="Coral Pink"></div>
-    <div class="flex-1 bg-[#fde047]" title="Golden Sand"></div>
-  </div>
+  <BrandStripe class="h-1.5 w-full" />
 
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px] w-full py-12 md:py-16">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 md:gap-10">

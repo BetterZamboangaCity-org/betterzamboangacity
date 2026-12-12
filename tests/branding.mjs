@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { launchBrowser } from './browser.mjs';
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4321';
-const stripe = ['rgb(0, 50, 160)', 'rgb(26, 151, 20)', 'rgb(246, 205, 24)', 'rgb(179, 36, 53)'];
+const stripe = ['rgb(192, 132, 252)', 'rgb(56, 189, 248)', 'rgb(74, 222, 128)', 'rgb(71, 85, 105)', 'rgb(252, 165, 165)', 'rgb(253, 224, 71)'];
 const expected = {
-  'Brand blue': '#0032A0', 'Brand blue dark': '#00266F', 'Brand red': '#B32435', 'Brand green': '#1A9714', 'Brand yellow': '#F6CD18',
-  'Ink': '#0F172A', 'Paper': '#FFFFFF', 'Paper tint': '#F0F9FF', 'Flag purple': '#773D63', 'Flag white': '#D9D9D9',
+  'Brand blue': '#0032A0', 'Brand blue dark': '#00266F', 'Brand red': '#B32435',
+  'Ink': '#0F172A', 'Paper': '#FFFFFF', 'Paper tint': '#F0F9FF', 'Vinta lavender': '#C084FC', 'Vinta sky': '#38BDF8', 'Vinta mint': '#4ADE80',
+  'Vinta slate': '#475569', 'Vinta coral': '#FCA5A5', 'Vinta gold': '#FDE047',
 };
 const rgb = hex => `rgb(${[1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
 const browser = await launchBrowser();

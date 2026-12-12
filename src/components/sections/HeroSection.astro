@@ -1,5 +1,6 @@
 ---
 import ServiceSearch from '../ServiceSearch';
+import BrandStripe from '../BrandStripe.astro';
 
 const civicShortcuts = [
   { label: 'Barangay Directory', href: '/government/barangays' },
@@ -10,17 +11,23 @@ const civicShortcuts = [
 ---
 
 <section class="relative border-b border-sky-100 bg-sky-50 py-5 font-sans text-slate-900 sm:py-9">
-  <div aria-hidden="true" class="absolute inset-x-0 bottom-0 grid h-1 grid-cols-6">
-    <span class="bg-purple-300"></span>
-    <span class="bg-sky-300"></span>
-    <span class="bg-green-300"></span>
-    <span class="bg-slate-400"></span>
-    <span class="bg-rose-300"></span>
-    <span class="bg-amber-300"></span>
-  </div>
+  <BrandStripe class="absolute inset-x-0 bottom-0 h-2 sm:h-3" />
 
   <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <h1 class="text-2xl font-black tracking-tight sm:text-4xl lg:text-5xl">
+    <svg data-vinta-sail aria-hidden="true" focusable="false" viewBox="0 0 112 80" class="absolute right-8 top-0 hidden h-20 w-28 lg:block">
+      <clipPath id="vinta-sail-clip"><path d="M10 22 102 6v54H10z" /></clipPath>
+      <g clip-path="url(#vinta-sail-clip)">
+        <rect x="10" y="0" width="15.34" height="60" class="fill-vinta-lavender" />
+        <rect x="25.33" y="0" width="15.34" height="60" class="fill-vinta-sky" />
+        <rect x="40.67" y="0" width="15.34" height="60" class="fill-vinta-mint" />
+        <rect x="56" y="0" width="15.34" height="60" class="fill-vinta-slate" />
+        <rect x="71.33" y="0" width="15.34" height="60" class="fill-vinta-coral" />
+        <rect x="86.67" y="0" width="15.34" height="60" class="fill-vinta-gold" />
+      </g>
+      <path d="M54 2h3v62h-3zM10 60h92v3H10z" class="fill-slate-600" />
+      <path d="M4 66h104l-12 10H16z" class="fill-slate-600" />
+    </svg>
+    <h1 class="w-fit text-2xl font-black tracking-tight sm:text-4xl lg:text-5xl">
       Better <span class="text-blue-800">Zamboanga</span> City
     </h1>
     <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">

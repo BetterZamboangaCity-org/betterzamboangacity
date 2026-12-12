@@ -1,4 +1,5 @@
 ---
+import BrandStripe from './BrandStripe.astro';
 interface Props {
   className?: string;
   fetchLiveInfoOnServer?: boolean;
@@ -78,15 +79,7 @@ if (fetchLiveInfoOnServer) {
   aria-label="Emergency Hotlines and City Live Information" 
   class={`relative bg-slate-50 border-b border-slate-200/80 text-slate-700 text-xs sm:text-[13px] font-sans shadow-xs z-50 ${className}`}
 >
-  <!-- Ultra-Thin Vinta Pastel Theme Accent Top Stripe -->
-  <div class="h-[3px] w-full flex">
-    <div class="w-[16.66%] h-full bg-[#c084fc]"></div>
-    <div class="w-[16.66%] h-full bg-[#38bdf8]"></div>
-    <div class="w-[16.66%] h-full bg-[#4ade80]"></div>
-    <div class="w-[16.66%] h-full bg-[#475569]"></div>
-    <div class="w-[16.66%] h-full bg-[#fca5a5]"></div>
-    <div class="w-[16.66%] h-full bg-[#fde047]"></div>
-  </div>
+  <BrandStripe class="h-[3px] w-full" />
 
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-y-2 gap-x-5 max-w-[1600px]">
     

@@ -20,13 +20,15 @@ const swatches = [
   { name: 'Brand blue', hex: '#0032A0', token: '--color-brand-blue', utility: 'bg-brand-blue', bg: 'bg-brand-blue text-white', role: 'The one interactive colour: links, buttons, active states, focus.', contrast: '10.69:1 with white.' },
   { name: 'Brand blue dark', hex: '#00266F', token: '--color-brand-blue-dark', utility: 'bg-brand-blue-dark', bg: 'bg-brand-blue-dark text-white', role: 'Hover and pressed state for brand blue.', contrast: '13.94:1 with white.' },
   { name: 'Brand red', hex: '#B32435', token: '--color-brand-red', utility: 'bg-brand-red', bg: 'bg-brand-red text-white', role: 'Emergencies and urgency only.', contrast: '6.52:1 on white.' },
-  { name: 'Brand green', hex: '#1A9714', token: '--color-brand-green', utility: 'bg-brand-green', bg: 'bg-brand-green text-ink', role: 'Decoration only. Never text.', contrast: '3.83:1 on white. Fails AA for body text.' },
-  { name: 'Brand yellow', hex: '#F6CD18', token: '--color-brand-yellow', utility: 'bg-brand-yellow', bg: 'bg-brand-yellow text-ink', role: 'Decoration only. Never text.', contrast: '1.54:1 on white. Use ink on yellow (11.62:1).' },
   { name: 'Ink', hex: '#0F172A', token: '--color-ink', utility: 'text-ink', bg: 'bg-ink text-white', role: 'Titles and body text.', contrast: '17.85:1 on white.' },
   { name: 'Paper', hex: '#FFFFFF', token: '--color-paper', utility: 'bg-paper', bg: 'bg-paper text-ink', role: 'Page ground. Most of every page.', contrast: '17.85:1 with ink.' },
   { name: 'Paper tint', hex: '#F0F9FF', token: '--color-paper-tint', utility: 'bg-paper-tint', bg: 'bg-paper-tint text-ink', role: 'Page header band, as on the homepage hero.', contrast: '16.75:1 with ink.' },
-  { name: 'Flag purple', hex: '#773D63', token: '--color-flag-purple', utility: 'bg-flag-purple', bg: 'bg-flag-purple text-white', role: 'Illustration only. From the logo flag.', contrast: '7.98:1 with white.' },
-  { name: 'Flag white', hex: '#D9D9D9', token: '--color-flag-white', utility: 'bg-flag-white', bg: 'bg-flag-white text-ink', role: 'Illustration only. From the logo flag.', contrast: '12.65:1 with ink.' },
+  { name: 'Vinta lavender', hex: '#C084FC', token: '--color-vinta-lavender', utility: 'bg-vinta-lavender', bg: 'bg-vinta-lavender text-ink', role: 'Stripe, sail and service-card accent. Decoration only. Never text.', contrast: '6.76:1 with ink. 2.64:1 on white.' },
+  { name: 'Vinta sky', hex: '#38BDF8', token: '--color-vinta-sky', utility: 'bg-vinta-sky', bg: 'bg-vinta-sky text-ink', role: 'Stripe, sail and service-card accent. Decoration only. Never text.', contrast: '8.33:1 with ink. 2.14:1 on white.' },
+  { name: 'Vinta mint', hex: '#4ADE80', token: '--color-vinta-mint', utility: 'bg-vinta-mint', bg: 'bg-vinta-mint text-ink', role: 'Stripe, sail and service-card accent. Decoration only. Never text.', contrast: '10.25:1 with ink. 1.74:1 on white.' },
+  { name: 'Vinta slate', hex: '#475569', token: '--color-vinta-slate', utility: 'bg-vinta-slate', bg: 'bg-vinta-slate text-white', role: 'Stripe, sail and service-card accent. Decoration only. Never text.', contrast: '7.58:1 with white.' },
+  { name: 'Vinta coral', hex: '#FCA5A5', token: '--color-vinta-coral', utility: 'bg-vinta-coral', bg: 'bg-vinta-coral text-ink', role: 'Stripe, sail and service-card accent. Decoration only. Never text.', contrast: '9.41:1 with ink. 1.90:1 on white.' },
+  { name: 'Vinta gold', hex: '#FDE047', token: '--color-vinta-gold', utility: 'bg-vinta-gold', bg: 'bg-vinta-gold text-ink', role: 'Stripe, sail and service-card accent. Decoration only. Never text.', contrast: '13.54:1 with ink. 1.32:1 on white.' },
 ];
 
 const proportion = [
@@ -34,8 +36,7 @@ const proportion = [
   { label: 'Paper tint', share: '12%', bar: 'w-[12%] bg-paper-tint' },
   { label: 'Ink', share: '8%', bar: 'w-[8%] bg-ink' },
   { label: 'Blue', share: '5%', bar: 'w-[5%] bg-brand-blue' },
-  { label: 'Green', share: '2%', bar: 'w-[2%] bg-brand-green' },
-  { label: 'Yellow', share: '2%', bar: 'w-[2%] bg-brand-yellow' },
+  { label: 'Vinta', share: '4%', bar: 'w-[4%]', stripe: true },
   { label: 'Red', share: '1%', bar: 'w-[1%] bg-brand-red' },
 ];
 
@@ -101,7 +102,7 @@ const terms = ['Barangay', 'District', 'Ordinance', 'House bill', 'Emergency fac
 
     <section id="colour" class="scroll-mt-24 space-y-4">
       <h2 class="text-2xl font-black tracking-tight text-ink"><span class={`${mono} mr-1 text-base text-slate-600`}>03</span> Colour</h2>
-      <p class="max-w-3xl">The four brand colours come from the logo. Blue is the one interactive colour. Red is for emergencies only. Green and yellow are decoration and never carry text. Contrast figures use WCAG 2.x.</p>
+      <p class="max-w-3xl">Blue and red come from the logo. Blue is the one interactive colour. Red is for emergencies only. The six Vinta colours make the stripe, the sail and the service-card accents. They are decoration only: never text, and never the only way something is identified. Contrast figures use WCAG 2.x.</p>
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {swatches.map((swatch) => (
           <li data-swatch class="min-w-0 border border-slate-300 bg-paper">
@@ -120,7 +121,7 @@ const terms = ['Barangay', 'District', 'Ordinance', 'House bill', 'Emergency fac
       </ul>
       <h3 class="pt-4 text-lg font-bold text-ink">Most pages are paper</h3>
       <div aria-hidden="true" class="flex h-8 w-full border border-slate-300">
-        {proportion.map((part) => <span class={part.bar}></span>)}
+        {proportion.map((part) => part.stripe ? <BrandStripe class={part.bar} /> : <span class={part.bar}></span>)}
       </div>
       <ul class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
         {proportion.map((part) => <li>{part.label} <span class="font-semibold text-ink">{part.share}</span></li>)}
@@ -198,11 +199,12 @@ const terms = ['Barangay', 'District', 'Ordinance', 'House bill', 'Emergency fac
           <p><a href="/contact/disaster" class={`inline-flex min-h-11 items-center rounded-[4px] bg-brand-red px-4 py-2 font-bold text-white hover:underline ${focus}`}>Emergency Contacts <span aria-hidden="true" class="ml-2">&rarr;</span></a></p>
         </div>
         <div class="min-w-0 space-y-2">
-          <h3 class="font-bold text-ink">Card with accent edge <code class={`${mono} text-sm font-normal`}>border-t-4 border-brand-blue</code></h3>
-          <div class="border border-t-4 border-slate-300 border-t-brand-blue bg-paper p-4">
+          <h3 class="font-bold text-ink">Card with accent edge <code class={`${mono} text-sm font-normal`}>border-t-4 border-vinta-sky</code></h3>
+          <div class="border border-t-4 border-slate-300 border-t-vinta-sky bg-paper p-4">
             <p class="font-bold text-ink">Barangay Directory</p>
             <p class="text-sm">Find a barangay by name or district.</p>
           </div>
+          <p class="text-sm">Service cards cycle the six Vinta colours. Colours repeat, so the label names the category.</p>
         </div>
         <div class="min-w-0 space-y-2">
           <h3 class="font-bold text-ink">Keyboard focus <code class={`${mono} text-sm font-normal`}>focus-visible:outline-brand-blue</code></h3>

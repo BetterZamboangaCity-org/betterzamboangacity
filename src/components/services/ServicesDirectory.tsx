@@ -75,13 +75,7 @@ export const ServicesDirectory: React.FC<Props> = ({ services, initialSearch, in
 
   return <div className="space-y-8 text-slate-900">
     <div className="bg-white border border-slate-200 shadow-xs rounded-[4px] overflow-hidden">
-      <div aria-hidden="true" className="h-2 grid grid-cols-4"><span className="bg-[#0032A0]" /><span className="bg-[#1A9714]" /><span className="bg-[#F6CD18]" /><span className="bg-[#B32435]" /></div>
       <div className="p-6 sm:p-10 space-y-6">
-        <div className="space-y-3 max-w-3xl">
-          <p className="text-sm font-bold text-blue-700">Find a city service</p>
-          <h1 className="text-3xl sm:text-4xl font-black leading-tight">Municipal Services Directory</h1>
-          <p className="text-slate-600 leading-relaxed">Open a service to read its requirements, steps, fees and source notes from the 2026 Citizen’s Charter.</p>
-        </div>
         <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
           <div className="space-y-2">
             <label htmlFor="service-search" className="block text-sm font-bold">Search city services</label>
@@ -113,13 +107,13 @@ export const ServicesDirectory: React.FC<Props> = ({ services, initialSearch, in
     </div>
 
     {results.length ? <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-      {results.map((service) => <a key={service.id} href={serviceHref(service.id)} className="group flex flex-col bg-white border border-slate-200 rounded-[4px] p-6 shadow-xs hover:border-blue-500 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-600">
-        <p className="text-xs font-bold text-blue-700 mb-3">{serviceCategories.find((item) => item.id === service.categoryId)?.title}</p>
+      {results.map((service) => { const cardCategory = serviceCategories.find((item) => item.id === service.categoryId); return <a key={service.id} href={serviceHref(service.id)} className={`group flex flex-col bg-white border border-slate-200 border-t-4 ${cardCategory?.accent ?? ''} rounded-[4px] p-6 shadow-xs hover:border-x-blue-500 hover:border-b-blue-500 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-600`}>
+        <p className="text-xs font-bold text-blue-700 mb-3">{cardCategory?.title}</p>
         <h2 className="text-lg font-black leading-snug group-hover:text-blue-700">{service.title}</h2>
         <p className="text-sm text-slate-600 mt-3 leading-relaxed">{service.summary}</p>
         <p className="text-xs text-slate-600 mt-4">{service.office}</p>
         <span className="mt-5 pt-4 border-t border-slate-100 text-sm font-bold text-blue-700">View requirements and steps <span aria-hidden="true">→</span></span>
-      </a>)}
+      </a>; })}
     </div> : <div className="bg-white border border-slate-200 rounded-[4px] p-8 space-y-4">
       <h2 className="text-xl font-black">No indexed services found</h2>
       <p className="text-slate-600">Try a different service name or clear the filters to browse the directory.</p>

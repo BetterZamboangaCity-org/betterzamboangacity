@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
 const pages = [
   ['Home', '/'],
   ['Services', '/services'],
@@ -18,8 +19,8 @@ const pages = [
 ];
 ---
 <Layout title="Site map | Better Zamboanga City" description="Browse the directories and information pages on Better Zamboanga City.">
+  <PageHeader title="Site map" width="max-w-3xl" />
   <section class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-3xl w-full space-y-6">
-    <h1 class="text-3xl sm:text-4xl font-black text-slate-900">Site map</h1>
     <ul class="space-y-3">
       {pages.map(([label, href]) => <li><a href={href} class="text-blue-700 underline">{label}</a></li>)}
     </ul>

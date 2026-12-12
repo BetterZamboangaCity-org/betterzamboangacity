@@ -120,7 +120,7 @@ try {
     ['building-permit', '267–271, 274–275', [267, 274]],
   ]) {
     await page.goto(`${base}/services/${id}`);
-    const citation = page.locator('main article > header');
+    const citation = page.locator('main [data-page-header]');
     assert.ok((await citation.innerText()).includes(`PDF pages ${expected}`), id);
     for (const start of starts) assert.equal(await citation.locator(`a[href$="#page=${start}"]`).count(), 1, `${id}: link to each separate source section`);
     assert.ok((await page.locator('#source-notes').innerText()).includes(`PDF pages ${expected}`));
@@ -145,7 +145,7 @@ try {
     assert.match(requirements, /For paper complaints/);
   }
   await page.goto(base + '/services/cdrrmo-file-complaint');
-  const complaintContact = await page.locator('main article > header').innerText();
+  const complaintContact = await page.locator('main [data-page-header]').innerText();
   assert.match(complaintContact, /Complaint inquiries and follow-up:.*990-1171/);
   assert.doesNotMatch(complaintContact, /955-9601/);
   assert.match(await page.getByRole('link', { name: 'Office contact source', exact: true }).getAttribute('href'), /#page=265$/);
@@ -162,7 +162,7 @@ try {
     assert.match(await page.locator('#service-steps').innerText(), place);
     assert.match(await page.locator('#processing-time').innerText(), /every Friday/);
     assert.match(await page.locator('#processing-time').innerText(), /within three days/);
-    assert.match(await page.locator('main article > header').innerText(), phone);
+    assert.match(await page.locator('main [data-page-header]').innerText(), phone);
     assert.match(await page.locator('#fees').innerText(), /does not state a fee/);
   }
   for (const id of ['budget-file-complaint', 'assessor-file-complaint']) {
@@ -202,7 +202,7 @@ try {
   await page.goto(base + '/services/civil-registrar-file-complaint');
   assert.equal(await page.locator('#service-steps li').count(), 1, 'PDF258: file once; division and registrar actions remain office actions');
   assert.doesNotMatch(await page.locator('main').innerText(), /09559716029/, 'PDF258 feedback-only contact is not a complaint contact');
-  assert.match(await page.locator('main article > header').innerText(), /2026 office contact.*991-0807/, 'PDF762 general-office contact remains labeled');
+  assert.match(await page.locator('main [data-page-header]').innerText(), /2026 office contact.*991-0807/, 'PDF762 general-office contact remains labeled');
   // These mechanisms describe submission followed by office processing, not more client duties.
   for (const id of ['budget-file-complaint', 'colegio-administrative-complaint', 'accountant-file-complaint', 'assessor-file-complaint', 'cdrrmo-file-complaint', 'cgso-file-complaint', 'chrmo-file-complaint', 'command-center-file-complaint', 'planning-file-complaint', 'cswdo-file-complaint', 'treasurer-file-complaint', 'veterinary-file-complaint']) {
     await page.goto(`${base}/services/${id}`);
@@ -252,7 +252,7 @@ try {
   }
   for (const id of ['treasurer-pay-business-retirement', 'treasurer-pay-market-rentals', 'treasurer-pay-traffic-retrieve-license']) {
     await page.goto(`${base}/services/${id}`);
-    assert.match(await page.locator('main article > header').innerText(), /PDF pages 703–705/);
+    assert.match(await page.locator('main [data-page-header]').innerText(), /PDF pages 703–705/);
   }
   for (const [id, issuer] of [
     ['treasurer-pay-real-property-tax', 'Verification section'],

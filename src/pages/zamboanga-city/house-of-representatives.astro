@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import { HouseOfRepresentativesDirectory } from '../../components/representatives/HouseOfRepresentativesDirectory';
 
 const title = "House of Representatives Directory | Zamboanga City | Better Zamboanga City";
@@ -7,6 +8,7 @@ const description = "Explore profile cards, photo portraits, and legislative rec
 ---
 
 <Layout title={title} description={description} mainClass="grow bg-slate-50 font-sans pb-16">
+  <PageHeader title="House of Representatives" />
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen max-w-6xl w-full">
     <HouseOfRepresentativesDirectory client:load />
   </div>

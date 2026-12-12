@@ -1,12 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import OrdinanceHeader from '../../components/ordinances/OrdinanceHeader.astro';
 import OrdinanceExplorer from '../../components/ordinances/OrdinanceExplorer';
 ---
 
 <Layout title="Regulatory Ordinances - Better Zamboanga City" description="Browse all Zamboanga City regulatory ordinance records captured from Ley de Zamboanga by title, number, year, and subject tag." mainClass="grow bg-slate-50 font-sans pb-16">
-  <div class="container mx-auto px-4 sm:px-6 py-8 sm:py-12 min-h-screen max-w-[1600px] w-full space-y-10">
-    <!-- Header & What is a Regulatory Ordinance? Educational Banner -->
+  <PageHeader title="Regulatory Ordinances" description="Browse all regulatory ordinance records captured from Ley de Zamboanga by title, number, year, and subject tag." width="max-w-[1600px]" />
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen max-w-[1600px] w-full space-y-10">
+    <!-- What is a Regulatory Ordinance? Educational Banner -->
     <OrdinanceHeader />
 
     <!-- Category Browser Table & Directory Component -->

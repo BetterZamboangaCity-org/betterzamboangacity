@@ -1,11 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getFloodControlStats } from '../../data/flood-control-data';
 import FloodControlHeader from '../../components/flood-control/FloodControlHeader.astro';
 import FloodControlSidebar from '../../components/flood-control/FloodControlSidebar.astro';
 import FloodControlMap from '../../components/flood-control/FloodControlMap.astro';
 import FloodControlTable from '../../components/flood-control/FloodControlTable.astro';
 import FloodControlCharts from '../../components/flood-control/FloodControlCharts.astro';
 import FloodControlModal from '../../components/flood-control/FloodControlModal.astro';
+const { totalProjects } = getFloodControlStats();
 ---
 
 <Layout title="Flood Control Infrastructure Command Center | Better Zamboanga City" description="Explore listed flood control projects in Zamboanga City through a map, project table, contractor information, and contract costs." mainClass="grow bg-slate-50 font-sans pb-16">
@@ -18,6 +21,32 @@ import FloodControlModal from '../../components/flood-control/FloodControlModal.
   />
 
   <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <PageHeader title="Flood Control Infrastructure Command Center" description={`Interactive civic transparency directory for ${totalProjects} DPWH flood control structure contracts in Zamboanga City.`} width="max-w-[1600px]">
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+      <a
+        href="https://sumbongsapangulo.ph/flood-control-map/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-sky-800 underline underline-offset-4 hover:text-sky-950"
+      >
+        Sumbong sa Pangulo Open Data
+      </a>
+      <span class="text-slate-600 font-mono font-medium">• Zamboanga City (Districts 1 &amp; 2)</span>
+    </div>
+    <p class="mt-2 max-w-3xl text-xs text-slate-600">Project districts follow the captured project source. They can differ from barangay directory districts. Implementing offices are separate. Costs are recorded contract values, not verified current expenditure.</p>
+    <!-- Action Buttons (Export CSV) -->
+    <button
+      id="fc-export-btn"
+      type="button"
+      class="mt-4 inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:text-slate-900 rounded-lg shadow-2xs transition-colors cursor-pointer"
+    >
+      <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+      </svg>
+      <span>Export Dataset (CSV)</span>
+    </button>
+  </PageHeader>
 
   <div id="fc-command-center" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px] pt-6">
     <!-- Header with Search, Executive KPIs & View Mode Controller -->

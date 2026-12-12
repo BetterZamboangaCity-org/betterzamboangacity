@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
 ---
 <Layout title="Data sources | Better Zamboanga City" description="Find public record directories, source credits, and the correction path for Better Zamboanga City.">
+  <PageHeader title="Data sources" width="max-w-3xl" />
   <section class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-3xl w-full space-y-6 text-slate-700 leading-relaxed">
-    <h1 class="text-3xl sm:text-4xl font-black text-slate-900">Data sources</h1>
     <p>This portal presents public information in searchable directories. Source credits appear on the relevant pages.</p>
     <ul class="list-disc pl-6 space-y-3">
       <li><a href="/government/barangays" class="text-blue-700 underline">Barangay directory</a> — barangay profiles, officials, and population records.</li>

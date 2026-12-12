@@ -33,12 +33,12 @@ export const RepresentativeHeaderBanner: React.FC<RepresentativeHeaderBannerProp
       <div className="relative bg-white border border-slate-200 rounded-[4px] p-6 sm:p-7 shadow-xs overflow-hidden">
         {/* Top Solid Vinta Flag Multicolor Accent Stripe */}
         <div className="absolute top-0 left-0 right-0 h-1.5 flex overflow-hidden">
-          <div className="w-[16.66%] h-full bg-[#c084fc]" />
-          <div className="w-[16.66%] h-full bg-[#38bdf8]" />
-          <div className="w-[16.66%] h-full bg-[#4ade80]" />
-          <div className="w-[16.66%] h-full bg-[#e11d48]" />
-          <div className="w-[16.66%] h-full bg-[#fca5a5]" />
-          <div className="w-[16.66%] h-full bg-[#fbbf24]" />
+          <div className="w-1/6 h-full bg-vinta-lavender" />
+          <div className="w-1/6 h-full bg-vinta-sky" />
+          <div className="w-1/6 h-full bg-vinta-mint" />
+          <div className="w-1/6 h-full bg-vinta-slate" />
+          <div className="w-1/6 h-full bg-vinta-coral" />
+          <div className="w-1/6 h-full bg-vinta-gold" />
         </div>
 
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">

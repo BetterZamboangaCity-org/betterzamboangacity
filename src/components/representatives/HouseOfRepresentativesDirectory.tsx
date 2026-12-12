@@ -96,16 +96,7 @@ export const HouseOfRepresentativesDirectory: React.FC<DirectoryProps> = ({
   if (!selectedRepId || !currentRep) {
     return (
       <div className="space-y-8 font-sans">
-        {/* Page Header (rendered ONLY when viewing the 2 profile cards) */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-            <span className="text-[#0032A0]">House of</span> <span className="text-amber-500">Representatives</span>
-          </h1>
-          <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-            Select a District Representative below to explore their complete legislative records, principal authored bills, co-authored bills, and official bill history.
-          </p>
-        </div>
-
+        <p className="max-w-3xl text-slate-700">Select a District Representative below to explore their complete legislative records, principal authored bills, co-authored bills, and official bill history.</p>
         <RepresentativeProfileCards
           onSelectRepresentative={(id) => {
             setSelectedRepId(id);

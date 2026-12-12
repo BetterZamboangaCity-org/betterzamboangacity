@@ -53,16 +53,6 @@ export const RepresentativeProfileCards: React.FC<RepresentativeProfileCardsProp
 }) => {
   return (
     <div className="space-y-8 font-sans">
-      {/* Vinta Pastel Header Stripe Accent */}
-      <div className="w-full h-1.5 flex rounded-t-[4px] overflow-hidden shadow-xs">
-        <div className="w-[16.66%] h-full bg-[#c084fc]" />
-        <div className="w-[16.66%] h-full bg-[#38bdf8]" />
-        <div className="w-[16.66%] h-full bg-[#4ade80]" />
-        <div className="w-[16.66%] h-full bg-[#e11d48]" />
-        <div className="w-[16.66%] h-full bg-[#fca5a5]" />
-        <div className="w-[16.66%] h-full bg-[#fbbf24]" />
-      </div>
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         {representatives.map((rep) => {
           const isSelected = selectedMemberId === rep.memberId;
