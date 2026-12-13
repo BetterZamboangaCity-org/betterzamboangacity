@@ -32,9 +32,9 @@ The City Government of Zamboanga publishes the [City Council gallery](https://za
 
 The city URLs use September 2025 upload paths except for Edding (October 2025). The upload paths do not establish when the photographer took the photos. Redistribution rights for these 17 photographs remain unconfirmed. Confirm permission to publish cropped copies before distributing them.
 
-## Local WebP candidate
+## Local WebP portraits
 
-Each record in [portraits.json](portraits.json) pairs the city JPEG (`sourceUrl`, `sourceSha256`) with the local WebP (`photoUrl`, `sha256`). The election record receives only the local path. The original JPEGs stay outside the public directory.
+Each record in [portraits.json](portraits.json) pairs the city JPEG (`sourceUrl`, `sourceSha256`) with the local WebP (`photoUrl`, `sha256`). The election record receives only the local path. The portal keeps the original mayor JPEG at `/images/officials/khymer-olaso.jpg` for saved links. The 17 original City Council JPEGs stay outside the public directory.
 
 To reproduce the card framing, use Sharp 0.35.6. Extract a square from the original JPEG using these pixel offsets from the top left. Resize to 256 × 256 and encode as WebP with quality 84 and effort 6. The process applies no retouching.
 
