@@ -1,5 +1,5 @@
-import l020 from '../../content/congressman/congresswoman_L020_bills.json' with { type: 'json' };
-import l095 from '../../content/congressman/congressman_L095_bills.json' with { type: 'json' };
+import districtOneSnapshot from '../../content/congressman/congresswoman_L020_bills.json' with { type: 'json' };
+import districtTwoSnapshot from '../../content/congressman/congressman_L095_bills.json' with { type: 'json' };
 import type { Bill, RepresentativeData } from './types';
 
 const principal = 'Principal Authored Bills';
@@ -39,7 +39,7 @@ function reviewedRecords(data: RepresentativeData, member: string, pairs: Copy[]
   return { ...data, bills, summary };
 }
 
-export const l020Data = reviewedRecords(l020, 'L020', [
+export const districtOneRepresentative = reviewedRecords(districtOneSnapshot, 'L020', [
   [principal, 'HB06762', 'HB04934'],
   [principal, 'HB09048', 'HB06670'],
   [coauthor, 'HB06276', 'HB00484'],
@@ -58,6 +58,6 @@ export const l020Data = reviewedRecords(l020, 'L020', [
   [coauthor, 'HB10923', 'HB06832'],
 ]);
 
-export const l095Data = reviewedRecords(l095, 'L095', [
+export const districtTwoRepresentative = reviewedRecords(districtTwoSnapshot, 'L095', [
   [coauthor, 'HB08389', 'HB06771'],
 ]);

@@ -4,14 +4,14 @@ import { AuthorshipWeightGraph } from './AuthorshipWeightGraph';
 import { CommitteeFocusGraph } from './CommitteeFocusGraph';
 import { isEnactedBill } from '../enactment';
 
-import { l020Data, l095Data } from '../records';
+import { districtOneRepresentative, districtTwoRepresentative } from '../records';
 
 export const RepresentativeComparisonGraphs: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'pipeline' | 'authorship' | 'committees'>('pipeline');
   const [showMethodology, setShowMethodology] = useState<boolean>(false);
 
   const tableMetrics = useMemo(() => {
-    const calcSummary = (data: typeof l020Data) => {
+    const calcSummary = (data: typeof districtOneRepresentative) => {
       const total = data.bills.length || 1;
       const principal = data.bills.filter((b) =>
         (b.authorshipType || '').toLowerCase().includes('principal')
@@ -74,8 +74,8 @@ export const RepresentativeComparisonGraphs: React.FC = () => {
     };
 
     return {
-      d1: calcSummary(l020Data),
-      d2: calcSummary(l095Data),
+      d1: calcSummary(districtOneRepresentative),
+      d2: calcSummary(districtTwoRepresentative),
     };
   }, []);
 
@@ -295,7 +295,7 @@ export const RepresentativeComparisonGraphs: React.FC = () => {
           <div className="space-y-0.5">
             <strong className="text-slate-900 block font-bold">Volume Normalization:</strong>
             <p className="text-slate-600 text-[11px] leading-normal">
-              We use percentages to compare {l020Data.summary.totalBills} bills in District 1 with {l095Data.summary.totalBills} in District 2.
+              We use percentages to compare {districtOneRepresentative.summary.totalBills} bills in District 1 with {districtTwoRepresentative.summary.totalBills} in District 2.
             </p>
           </div>
           <div className="space-y-0.5">
@@ -345,7 +345,7 @@ export const RepresentativeComparisonGraphs: React.FC = () => {
               <div>
                 <h5 className="font-black text-slate-900 border-b border-slate-100 pb-1">2. Why Metrics Are Percentage-Normalized</h5>
                 <p className="mt-1">
-                  The records list {l020Data.summary.totalBills} bills for District 1 and {l095Data.summary.totalBills} for District 2. Bill counts alone cannot show how productive each representative was.
+                  The records list {districtOneRepresentative.summary.totalBills} bills for District 1 and {districtTwoRepresentative.summary.totalBills} for District 2. Bill counts alone cannot show how productive each representative was.
                 </p>
                 <p className="mt-1">
                   To eliminate raw volume bias, this platform uses percentage conversion rates to assess pipeline progression relative to each member's own legislative portfolio, and authorship weight distributions (Lead vs. Supporting) to distinguish individually drafted priorities from co-sponsored consensus measures.

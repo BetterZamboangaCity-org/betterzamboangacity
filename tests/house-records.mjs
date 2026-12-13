@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { launchBrowser } from './browser.mjs';
 import { readFileSync } from 'node:fs';
-import { l020Data, l095Data } from '../src/components/representatives/records.ts';
+import { districtOneRepresentative, districtTwoRepresentative } from '../src/components/representatives/records.ts';
 import { isEnactedBill } from '../src/components/representatives/enactment.ts';
 
 for (const [view, file, totalBills, principalAuthoredCount, coAuthoredCount] of [
-  [l020Data, 'congresswoman_L020_bills.json', 431, 148, 283],
-  [l095Data, 'congressman_L095_bills.json', 28, 16, 12],
+  [districtOneRepresentative, 'congresswoman_L020_bills.json', 431, 148, 283],
+  [districtTwoRepresentative, 'congressman_L095_bills.json', 28, 16, 12],
 ]) {
   const raw = JSON.parse(readFileSync(new URL('../src/content/congressman/' + file, import.meta.url)));
   // Independent oracle for these fixed captures only. Keep all other rows, including real substitutes.
@@ -16,12 +16,12 @@ for (const [view, file, totalBills, principalAuthoredCount, coAuthoredCount] of 
   assert.deepEqual(view.bills, retained, 'Preserve order, roles, dates, statuses, history and links');
   assert.equal(new Set(view.bills.map(b => b.billNo)).size, totalBills);
 }
-assert.deepEqual(l020Data.bills.filter(isEnactedBill).map(b => b.billNo).sort(), ['HB04058', 'HB08220', 'HB08476']);
-assert.equal(l020Data.bills.find(b => b.billNo === 'HB08476').authorshipType, 'Principal Authored Bills');
-assert.equal(l020Data.bills.find(b => b.billNo === 'HB06825').billStatus, 'Substituted by HB08476');
-assert.equal(l020Data.bills.find(b => b.billNo === 'HB07417').billStatus, 'Substituted by HB08413');
-assert.match(l095Data.bills.find(b => b.billNo === 'HB07917').billStatus, /^Pending/);
-assert.equal(l095Data.bills.filter(isEnactedBill).length, 0);
+assert.deepEqual(districtOneRepresentative.bills.filter(isEnactedBill).map(b => b.billNo).sort(), ['HB04058', 'HB08220', 'HB08476']);
+assert.equal(districtOneRepresentative.bills.find(b => b.billNo === 'HB08476').authorshipType, 'Principal Authored Bills');
+assert.equal(districtOneRepresentative.bills.find(b => b.billNo === 'HB06825').billStatus, 'Substituted by HB08476');
+assert.equal(districtOneRepresentative.bills.find(b => b.billNo === 'HB07417').billStatus, 'Substituted by HB08413');
+assert.match(districtTwoRepresentative.bills.find(b => b.billNo === 'HB07917').billStatus, /^Pending/);
+assert.equal(districtTwoRepresentative.bills.filter(isEnactedBill).length, 0);
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4321';
 const browser = await launchBrowser();

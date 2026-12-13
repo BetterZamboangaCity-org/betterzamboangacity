@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { l020Data, l095Data } from '../records';
+import { districtOneRepresentative, districtTwoRepresentative } from '../records';
 
 export const ScopeBreakdownGraph: React.FC = () => {
   const [activeNode, setActiveNode] = useState<string | null>(null);
 
   const stats = useMemo(() => {
-    const calcRep = (data: typeof l020Data) => {
+    const calcRep = (data: typeof districtOneRepresentative) => {
       let local = 0;
       let national = 0;
       data.bills.forEach((b) => {
@@ -34,12 +34,12 @@ export const ScopeBreakdownGraph: React.FC = () => {
       d1: {
         name: 'Rep. Katrina Reiko Chua-Tai',
         district: 'District 1 (West)',
-        ...calcRep(l020Data),
+        ...calcRep(districtOneRepresentative),
       },
       d2: {
         name: 'Rep. Jerry Evangelista Perez',
         district: 'District 2 (East)',
-        ...calcRep(l095Data),
+        ...calcRep(districtTwoRepresentative),
       },
     };
   }, []);

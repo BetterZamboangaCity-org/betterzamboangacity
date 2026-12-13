@@ -1,17 +1,17 @@
 import React, { useMemo } from 'react';
-import { l020Data, l095Data } from '../records';
+import { districtOneRepresentative, districtTwoRepresentative } from '../records';
 
 export const CommitteeFocusGraph: React.FC = () => {
   const committeeData = useMemo(() => {
     const counts1: Record<string, number> = {};
     const counts2: Record<string, number> = {};
 
-    l020Data.bills.forEach((b) => {
+    districtOneRepresentative.bills.forEach((b) => {
       const comm = (b.primaryReferral || 'UNSPECIFIED').toUpperCase().trim();
       counts1[comm] = (counts1[comm] || 0) + 1;
     });
 
-    l095Data.bills.forEach((b) => {
+    districtTwoRepresentative.bills.forEach((b) => {
       const comm = (b.primaryReferral || 'UNSPECIFIED').toUpperCase().trim();
       counts2[comm] = (counts2[comm] || 0) + 1;
     });

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { l020Data, l095Data } from '../records';
+import { districtOneRepresentative, districtTwoRepresentative } from '../records';
 
 export const AuthorshipVolumeGraph: React.FC = () => {
   const [hoveredMetric, setHoveredMetric] = useState<string | null>(null);
@@ -7,17 +7,17 @@ export const AuthorshipVolumeGraph: React.FC = () => {
   const d1 = {
     name: 'Rep. Katrina Reiko Chua-Tai',
     district: 'District 1 (West)',
-    principal: l020Data.summary.principalAuthoredCount,
-    coAuthored: l020Data.summary.coAuthoredCount,
-    total: l020Data.summary.totalBills,
+    principal: districtOneRepresentative.summary.principalAuthoredCount,
+    coAuthored: districtOneRepresentative.summary.coAuthoredCount,
+    total: districtOneRepresentative.summary.totalBills,
   };
 
   const d2 = {
     name: 'Rep. Jerry Evangelista Perez',
     district: 'District 2 (East)',
-    principal: l095Data.summary.principalAuthoredCount,
-    coAuthored: l095Data.summary.coAuthoredCount,
-    total: l095Data.summary.totalBills,
+    principal: districtTwoRepresentative.summary.principalAuthoredCount,
+    coAuthored: districtTwoRepresentative.summary.coAuthoredCount,
+    total: districtTwoRepresentative.summary.totalBills,
   };
 
   const d1LeadPct = Math.round((d1.principal / d1.total) * 100);

@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
-import { l020Data, l095Data } from '../records';
+import { districtOneRepresentative, districtTwoRepresentative } from '../records';
 
 export const AuthorshipWeightGraph: React.FC = () => {
   const data = useMemo(() => {
-    const calc = (repData: typeof l020Data, name: string, district: string) => {
+    const calc = (repData: typeof districtOneRepresentative, name: string, district: string) => {
       const total = repData.bills.length || 1;
       const principal = repData.summary.principalAuthoredCount;
       const coAuthored = repData.summary.coAuthoredCount;
@@ -23,8 +23,8 @@ export const AuthorshipWeightGraph: React.FC = () => {
     };
 
     return {
-      d1: calc(l020Data, 'Rep. Katrina Reiko Chua-Tai', 'District 1 (West)'),
-      d2: calc(l095Data, 'Rep. Jerry Evangelista Perez', 'District 2 (East)'),
+      d1: calc(districtOneRepresentative, 'Rep. Katrina Reiko Chua-Tai', 'District 1 (West)'),
+      d2: calc(districtTwoRepresentative, 'Rep. Jerry Evangelista Perez', 'District 2 (East)'),
     };
   }, []);
 

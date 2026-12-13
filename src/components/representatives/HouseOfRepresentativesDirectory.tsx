@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { l020Data, l095Data } from './records';
+import { districtOneRepresentative, districtTwoRepresentative } from './records';
 import type { Bill, RepresentativeData } from './types';
 import { RepresentativeProfileCards } from './RepresentativeProfileCards';
 import { RepresentativeHeaderBanner } from './RepresentativeHeaderBanner';
@@ -12,8 +12,8 @@ import { isEnactedBill } from './enactment';
 const recordsNotice = 'Across both districts, we excluded 17 verified duplicates listed under substitute bill numbers. Bill statuses reflect the September 2026 House records.';
 
 const repsData: Record<string, RepresentativeData> = {
-  L020: l020Data,
-  L095: l095Data,
+  L020: districtOneRepresentative,
+  L095: districtTwoRepresentative,
 };
 
 interface DirectoryProps {
