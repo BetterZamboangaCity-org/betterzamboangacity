@@ -14,10 +14,11 @@ try {
   const result = await page.evaluate(async api => {
     const metadata = await (await fetch(`${api}/api/v1/metadata.json`, { credentials: 'omit' })).json();
     const barangays = await (await fetch(`${api}${metadata.datasets.barangays.url}`, { credentials: 'omit' })).json();
-    return { version: metadata.apiVersion, rows: barangays.length };
+    const officials = await (await fetch(`${api}${metadata.datasets.officials.url}`, { credentials: 'omit' })).json();
+    return { version: metadata.apiVersion, rows: barangays.length, officials: officials.length };
   }, base.origin);
-  assert.deepEqual(result, { version: 'v1', rows: 98 });
-  console.log('PASS: another browser origin reads real v1 metadata and barangay JSON with native CORS enforcement');
+  assert.deepEqual(result, { version: 'v1', rows: 98, officials: 118 });
+  console.log('PASS: another browser origin reads real v1 metadata, barangay and officials JSON with native CORS enforcement');
 } finally {
   await browser?.close();
   await new Promise(resolve => origin.close(resolve));

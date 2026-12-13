@@ -66,7 +66,14 @@ ajv.addKeyword('components');
 // Written by hand from the documented v1 structure, never read from the schema under test.
 // Each route: a missing required field, then a wrong type.
 const counterexamples = {
-  '/api/v1/metadata.json': [(body) => delete body.datasets['minimum-wage'], (body) => { body.datasets.barangays.recordCount = '98'; }],
+  '/api/v1/metadata.json': [(body) => delete body.datasets.officials.portraits.revision, (body) => delete body.datasets['minimum-wage'], (body) => { body.datasets.barangays.recordCount = '98'; }],
+  '/api/v1/officials.json': [
+    ([row]) => delete row.photoUrl,
+    ([row]) => { row.year = '2001'; },
+    ([row]) => { row.photoUrl = '/portrait.jpg'; },
+    ([row]) => { row.photoUrl = 'http://example.org/photo.jpg'; },
+    ([row]) => { row.photoUrl = 'https:///photo.jpg'; },
+  ],
   '/api/v1/barangays.json': [([row]) => delete row.name, ([row]) => { row.district = '1'; }],
   '/api/v1/emergency-facilities.json': [([row]) => delete row.phone, ([row]) => { row.lat = '6.9'; }],
   '/api/v1/minimum-wage.json': [([row]) => delete row.currentAmount, ([row]) => { row.appliesToZamboangaCity = 'true'; }],
@@ -196,6 +203,7 @@ for (const href of [...links, ...sourceLinks]) {
   }
 }
 
+assert.ok((await page('/open-data')).includes('href="/api/v1/officials.json"'), 'Data sources links to the election results');
 for (const source of ['/open-data', '/site-map']) {
   assert.ok((await page(source)).includes(`href="${referencePath}"`), `${source} links to the reference`);
 }

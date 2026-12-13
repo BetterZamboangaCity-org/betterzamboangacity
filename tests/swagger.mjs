@@ -29,7 +29,7 @@ try {
     await summary.focus();
     await page.keyboard.press('Enter');
     const links = page.locator('li[data-route] a');
-    assert.equal(await links.count(), 10);
+    assert.equal(await links.count(), 11);
     for (const link of await links.all()) assert.ok(await link.isVisible());
     assert.ok(await page.getByRole('link', { name: 'OpenAPI 3.1 document' }).isVisible());
   };
@@ -44,7 +44,7 @@ try {
     await page.getByRole('link', { name: 'API reference' }).click();
     await page.waitForURL(`${base}/open-data/api`);
     await operations(page).first().waitFor();
-    assert.equal(await operations(page).count(), 10, `Visit ${visit}: ten routes`);
+    assert.equal(await operations(page).count(), 11, `Visit ${visit}: eleven routes`);
     assert.equal(await page.locator('#swagger-ui .swagger-ui').count(), 1, `Visit ${visit}: one explorer`);
     assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1, `Visit ${visit}: one h1`);
     assert.equal(await page.locator('main').count(), 1, `Visit ${visit}: one main element`);
@@ -53,10 +53,12 @@ try {
 
     if (shots && visit === 1) await page.screenshot({ path: `${shots}/desktop.png`, fullPage: true });
     // Keyboard only: open the route, enable it and send the request.
-    const summary = barangays(page).locator('.opblock-summary-control');
+    const path = visit === 1 ? '/api/v1/barangays.json' : '/api/v1/officials.json';
+    const operation = operations(page).filter({ has: page.locator(`[data-path="${path}"]`) });
+    const summary = operation.locator('.opblock-summary-control');
     await summary.focus();
     await page.keyboard.press('Enter');
-    const source = barangays(page).locator('.opblock-description-wrapper a').first();
+    const source = operation.locator('.opblock-description-wrapper a').first();
     await source.waitFor();
     assert.ok(await source.evaluate((link) => getComputedStyle(link).textDecorationLine.includes('underline')), 'Source links are underlined');
     await page.getByRole('button', { name: 'Try it out' }).focus();
@@ -64,18 +66,24 @@ try {
     await page.keyboard.press('Enter');
     const execute = page.getByRole('button', { name: 'Execute' });
     await execute.focus();
-    const cookies = await page.context().cookies(`${base}/api/v1/barangays.json`);
+    const cookies = await page.context().cookies(base + path);
     assert.ok(cookies.some(({ name }) => name === 'explorer_test'), 'A cookie applies to the API route');
     const [request] = await Promise.all([
-      page.waitForRequest((candidate) => candidate.url().endsWith('/api/v1/barangays.json')),
+      page.waitForRequest((candidate) => candidate.url().endsWith(path)),
       page.keyboard.press('Enter'),
     ]);
     assert.equal(request.method(), 'GET');
-    assert.equal(request.url(), `${base}/api/v1/barangays.json`, 'Try it out stays on this origin');
+    assert.equal(request.url(), base + path, 'Try it out stays on this origin');
     assert.equal((await request.allHeaders()).cookie, undefined, 'No cookie is sent');
-    await barangays(page).locator('.live-responses-table tbody .response-col_status').filter({ hasText: '200' }).waitFor();
-    const result = await barangays(page).locator('.live-responses-table .response-col_description pre').first().textContent();
-    assert.match(result, /"slug": "ayala"/);
+    await operation.locator('.live-responses-table tbody .response-col_status').filter({ hasText: '200' }).waitFor();
+    const result = await operation.locator('.live-responses-table .response-col_description pre').first().textContent();
+    if (visit === 1) assert.match(result, /"slug": "ayala"/);
+    else {
+      const records = JSON.parse(result);
+      assert.equal(records.length, 118);
+      assert.equal(records[0].photoUrl, null);
+      assert.equal(records[116].photoUrl, 'https://www.betterzamboangacity.org/images/officials/khymer-olaso.jpg');
+    }
     assert.deepEqual(JSON.parse(result), await (await request.response()).json(), 'Small responses stay complete');
 
     if (visit === 1) {
@@ -90,7 +98,7 @@ try {
   // A remote specification in the address is ignored.
   await page.goto(`${base}/open-data/api?url=https://example.com/other.json`);
   await operations(page).first().waitFor();
-  assert.equal(await operations(page).count(), 10, 'The local document stays in use');
+  assert.equal(await operations(page).count(), 11, 'The local document stays in use');
   assert.ok(!external.some((url) => url.startsWith('https://example.com')), 'No remote document is requested');
 
   // The GET and the download return the full dataset. Only the inline result is limited.

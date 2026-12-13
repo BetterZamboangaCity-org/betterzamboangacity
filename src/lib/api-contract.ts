@@ -3,7 +3,7 @@
 // loaders in civic-data.ts, never derived from the records, so tests/api-reference.mjs can check the
 // built JSON against it. A snapshot can use less than the contract allows.
 import type { ArticleSection, FinePenalty, Ordinance } from '../types/ordinance';
-import type { Barangay, EmergencyFacility, MinimumWageRate, PreviousWageOrder, WageTranche } from '../types/civic-data';
+import type { Barangay, CityOfficial, EmergencyFacility, MinimumWageRate, PreviousWageOrder, WageTranche } from '../types/civic-data';
 import {
   CURRICULAR_CLASSIFICATIONS, type BasicEducationSchool, type HigherEducationInstitution, type HigherEducationType,
   type SchoolAdditionalSource, type SchoolOffers, type SchoolRosterStatus, type SchoolSource,
@@ -277,6 +277,27 @@ const higherSchool = object<HigherEducationInstitution>('One higher education in
   additional_sources: additionalSources,
 });
 
+// The election file has no directory ID or district. The API always includes photoUrl.
+type ElectionRecord = Omit<CityOfficial, 'id' | 'district' | 'photoUrl'> & { photoUrl: string | null };
+const official = object<ElectionRecord>('One city election result.', {
+  lastName: string('Recorded family name.'),
+  firstName: string('Recorded given name or ballot alias.'),
+  middleName: string('Recorded middle name or initial. An empty string means unavailable.'),
+  middleNameSource: string('Source code for the middle name, if recorded.'),
+  title: string('Recorded title, if any.'),
+  fullName: string('Full name as listed in the election snapshot.'),
+  position: string('Elected office.', { enum: ['MAYOR', 'VICE MAYOR', 'COUNCILOR'] }),
+  party: string('Recorded party or affiliation.'),
+  year: integer('Election year.'),
+  province: string('Province label in the snapshot.'),
+  city: string('City label in the snapshot.'),
+  region: string('Region label in the snapshot.'),
+  sex: string('Source value, which may be inferred or empty.'),
+  sexSource: string('Source or inference code for sex, if recorded.'),
+  photoUrl: nullable(string('Absolute HTTPS portrait URL. null means no verified match for this election record.',
+    { ...uri, pattern: '^https://[A-Za-z0-9.-]+/' })),
+});
+
 // Metadata. Each dataset entry has its own keys, set in src/pages/api/v1/metadata.json.ts.
 
 const closed = (description: string, properties: Record<string, Schema>): Schema =>
@@ -327,6 +348,18 @@ const metadata = closed('Dataset metadata.', {
     'regulatory-ordinances': entry(namedSource),
     'revenue-ordinances': entry(citySource),
     'appropriation-ordinances': entry(citySource),
+    officials: entry({ ...repositorySource, ...citySource }, {
+      sourcePeriod: string('Elections represented in the repository snapshot.'),
+      verification,
+      portraits: closed('Portrait matches for the election records.', {
+        verifiedAt: string('Date the portrait matches were checked.', date),
+        matchedCount: integer('Number of records with a verified portrait.'),
+        revision: revision('SHA-256 digest of the raw portrait map.'),
+        mayorSource: string('City page identifying the mayor.', uri),
+        councilSource: string('City gallery for the vice mayor and councilors.', uri),
+      }),
+      redistribution: string('Reuse limits for the election data and portraits.'),
+    }),
     barangays: entry(repositorySource, {
       reconciliation: reconciliation({
         verifiedAt: string('Date the barangay corrections were checked.', date),
@@ -352,6 +385,7 @@ const metadata = closed('Dataset metadata.', {
 export const schemas = {
   RegulatoryOrdinance: ordinanceSchema('One regulatory ordinance.', regulatoryProperties),
   CityOrdinance: ordinanceSchema('One revenue or appropriation ordinance.', cityOrdinanceProperties),
+  CityOfficial: official,
   Barangay: barangay,
   EmergencyFacility: facility,
   MinimumWageRate: wage,
@@ -419,6 +453,20 @@ export const datasets = [
     ],
     verification: citySummaries,
     reuse: cityReuse,
+  },
+  {
+    id: 'officials',
+    title: 'City election results',
+    schema: 'CityOfficial',
+    routes: [{ path: '/api/v1/officials.json', operationId: 'getOfficials', description: 'City election results from 2001–2025. These records do not establish current tenure.' }],
+    note: 'Records retain snapshot order. photoUrl is an absolute HTTPS URL or null when no verified portrait matches the year, office and full name.',
+    sources: [
+      ['OpenHalalan Project by Robert R. Leung', 'https://robertrleung.github.io/OpenHalalan'],
+      ['Election snapshot', `${repository}/src/content/city-officials/zamboanga_city_officials.json`],
+      ['Portrait sources and rights', `${repository}/src/content/city-officials/portraits.md`],
+    ],
+    verification: 'The repository capture covers seven elections. Only the 2025 records have verified portraits. City-hosted images may change.',
+    reuse: 'Redistribution rights for the records and city-hosted photographs remain unconfirmed. Check the House portrait terms separately.',
   },
   {
     id: 'barangays',

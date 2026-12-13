@@ -10,6 +10,8 @@ const hash = value => createHash('sha256').update(canonical(value)).digest('hex'
 const datasets = ['ordinances', 'barangays', 'emergency-facilities', 'minimum-wage'];
 // These checks load TS/JSON readers, not Astro pages or a request server.
 const config = {
+  // This standalone Vite fixture has no Astro site configuration.
+  define: { 'import.meta.env.SITE': JSON.stringify('https://example.org') },
   server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true }, logLevel: 'error',
   plugins: [{
     name: 'raw-source-whitespace-fixture', enforce: 'pre',
@@ -62,6 +64,10 @@ try {
     assert.equal(district, source.district);
   }
   console.log('PASS: all barangay, official, emergency, police/fire records and untouched source files match the pinned repository baselines');
+  const officialsRoute = await server.ssrLoadModule('/src/pages/api/v1/officials.json.ts');
+  const officials = await (await officialsRoute.GET()).json();
+  assert.equal(officials[116].photoUrl, 'https://example.org/images/officials/khymer-olaso.jpg');
+  assert.equal(officials[117].photoUrl, 'https://zamboangacity.gov.ph/wp-content/uploads/2025/09/18-scaled.jpg');
   const route = await server.ssrLoadModule('/src/pages/api/v1/metadata.json.ts');
   const metadata = await (await route.GET()).json();
   for (const name of datasets) {

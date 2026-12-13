@@ -207,6 +207,7 @@ The public, read-only API is generated at build time. The [API reference](https:
 | `/api/v1/ordinances/regulatory.json` | All 862 normalized regulatory ordinance records from Ley de Zamboanga, as an array. |
 | `/api/v1/ordinances/revenue.json` | All 272 city revenue ordinance records with ELI5 summaries and official PDF links, as an array. |
 | `/api/v1/ordinances/appropriation.json` | All 70 city appropriation ordinance records with ELI5 summaries and official PDF links, as an array. |
+| `/api/v1/officials.json` | All 118 city election results in snapshot order, with an absolute HTTPS `photoUrl` or `null`. |
 | `/api/v1/barangays.json` | All 98 existing public barangay records, as an array. |
 | `/api/v1/emergency-facilities.json` | All 22 emergency facilities, as an array. |
 | `/api/v1/minimum-wage.json` | Region IX private-sector and domestic worker minimum wage records, as an array. |
@@ -216,6 +217,7 @@ The public, read-only API is generated at build time. The [API reference](https:
 
 ```sh
 curl http://127.0.0.1:4321/api/v1/metadata.json
+curl http://127.0.0.1:4321/api/v1/officials.json
 curl http://127.0.0.1:4321/api/v1/ordinances.json
 curl http://127.0.0.1:4321/api/v1/ordinances/regulatory.json
 curl http://127.0.0.1:4321/api/v1/ordinances/revenue.json
@@ -223,6 +225,10 @@ curl http://127.0.0.1:4321/api/v1/ordinances/appropriation.json
 ```
 
 `v1` identifies the API structure. Correcting or adding records keeps `v1`; an incompatible response structure requires a new major API version. Each dataset's `revision` is `sha256:<digest>` of the exact UTF-8 JSON response body. `sourceRevision` identifies the raw source file instead. The two digests can differ because the ordinance response retains the existing normalization and deterministic ordering. Capture dates identify the source capture, not a new agency verification.
+
+The [OpenHalalan Project by Robert R. Leung](https://robertrleung.github.io/OpenHalalan) is credited for the [election snapshot](src/content/city-officials/zamboanga_city_officials.json). It covers 2001, 2004, 2007, 2016, 2019, 2022 and 2025. These results do not establish current tenure. Under `datasets.officials`, `capturedAt` is the repository commit time for `bf9dcad35522fb1766e929407bd90ffe42abeaf9`. The upstream capture date is unknown. `sourceRevision` hashes the election file and `portraits.revision` hashes the separate [portrait map](src/content/city-officials/portraits.json).
+
+The directory and API match portraits by election year, office and full name. The API returns 18 verified URLs for 2025 and `null` for the 100 earlier records. The portal hosts the mayor’s portrait. The other 17 links point to city files that may change. Redistribution rights for the election data and city-hosted photos remain unconfirmed. Review the [portrait sources and House reuse terms](src/content/city-officials/portraits.md) before reuse.
 
 Keep canonical source filenames stable in `src/data/`. Git keeps their history; do not add dated copies or edit revision strings by hand. A reviewed data change followed by a new build/deployment generates the current revisions. These stable URLs use browser revalidation (`public, max-age=0, must-revalidate`), not long immutable caching. The responses allow public cross-origin reads without credentials. `vercel.json` applies the same headers when Vercel serves the generated static files. Verify deployed headers separately from local HTTP checks. This API has no writes, authentication, pagination or runtime database.
 

@@ -24,6 +24,7 @@ const datasets = [
   ['regulatory-ordinances', 'ordinances/regulatory', 'ordinances', 862],
   ['revenue-ordinances', 'ordinances/revenue', 'revenue-ordinances', 272],
   ['appropriation-ordinances', 'ordinances/appropriation', 'appropriation-ordinances', 70],
+  ['officials', 'officials', '../content/city-officials/zamboanga_city_officials', 118],
   ['barangays', 'barangays', 'barangays', 98],
   ['emergency-facilities', 'emergency-facilities', 'emergency-facilities', 22],
   ['minimum-wage', 'minimum-wage', 'minimum-wage', 5],
@@ -81,6 +82,29 @@ for (const [key, assetPath, sourceFile, count] of datasets) {
     assert.equal(byId['ched-immaculate-conception-archdiocesan-school'].website, null, 'Non-institution website published as unavailable');
     assert.equal(byId['ched-ferndale-college-zamboanga-peninsula'].website, 'https://ferndalecolleges.com', 'Verified CHED HEI directory website applied');
     assert.equal(byId['ched-ebenezer-bible-college-and-seminary'].website, null, 'Unreachable source website published as unavailable');
+  } else if (key === 'officials') {
+    const elections = JSON.parse(source);
+    assert.equal(canonicalHash(elections), parity.datasets['city-officials'].canonicalSha256);
+    assert.deepEqual(records.map(({ photoUrl, ...row }) => row), elections, 'Election fields and snapshot order');
+    // In election snapshot order, from the captions and aliases in portraits.md.
+    const uploads = 'https://zamboangacity.gov.ph/wp-content/uploads/2025';
+    const expected = [
+      ...Array(100).fill(null),
+      ...['09/7', '09/15-1', '09/16-1', '10/HON.-JIHAN-EL-R.-EDDING-1-1', '09/8-1', '09/4', '09/10', '09/5',
+        '09/1', '09/13-1', '09/14-1', '09/6', '09/3', '09/9', '09/2', '09/12-1'].map(file => `${uploads}/${file}-768x960.jpg`),
+      'https://www.betterzamboangacity.org/images/officials/khymer-olaso.jpg',
+      `${uploads}/09/18-scaled.jpg`,
+    ];
+    assert.deepEqual(records.map(row => row.photoUrl), expected, 'No historical matches or swapped 2025 portraits');
+    if (built) assert.deepEqual(await readFile('.vercel/output/static/images/officials/khymer-olaso.jpg'),
+      await readFile('public/images/officials/khymer-olaso.jpg'));
+    const portraits = await readFile('src/content/city-officials/portraits.json');
+    assert.equal(info.portraits.revision, `sha256:${createHash('sha256').update(portraits).digest('hex')}`);
+    assert.equal(info.portraits.matchedCount, 18);
+    assert.equal(info.capturedAt, '2026-09-20T05:08:36+08:00');
+    assert.equal(info.source.baseCommit, 'bf9dcad35522fb1766e929407bd90ffe42abeaf9');
+    assert.match(info.source.publisher, /OpenHalalan/);
+    assert.match(info.redistribution, /unconfirmed/);
   } else if (key === 'barangays') {
     const baseline = JSON.parse(await readFile('src/data/barangays.json', 'utf8'));
     assert.equal(canonicalHash(baseline), parity.datasets.barangays.canonicalSha256, 'Raw barangay capture remains unchanged');
