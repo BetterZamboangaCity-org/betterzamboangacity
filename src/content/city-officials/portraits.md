@@ -4,7 +4,7 @@ Checked on 13 December 2026 for the 2025 election records. The directory matches
 
 - **Khymer Olaso, mayor.** The City Government of Zamboanga [Mayor’s Desk](https://zamboangacity.gov.ph/mayors-desk/) identifies Khymer Adan T. Olaso. Its [portrait](https://zamboangacity.gov.ph/wp-content/uploads/2025/07/olaso-k.jpg) matches the [2023 House portrait, 19th Congress](https://commons.wikimedia.org/w/index.php?title=File:Rep._Khymer_Adan_T._Olaso_(19th_Congress).jpg&oldid=1245411207) byte for byte.
 
-The House file record credits the House of Representatives of the Philippines and marks the work as public domain in the Philippines. This volunteer directory serves the original JPEG for noncommercial civic information. See [Republic Act 8293, sections 171.11 and 176](https://lawphil.net/statutes/repacts/ra1997/ra_8293_1997.html) for use for profit. The [browser check](../../../tests/officials.mjs) verifies the local file’s SHA-256 digest.
+The House file record credits the House of Representatives of the Philippines and marks the work as public domain in the Philippines. See [Republic Act 8293, sections 171.11 and 176](https://lawphil.net/statutes/repacts/ra1997/ra_8293_1997.html) for use for profit. The original JPEG has SHA-256 digest `333dd01dc2df692c03a24ee57b2be8d7fb6d4d826e17abcdc0a205c16a7c1ce5`.
 
 ## City Council photographs
 
@@ -30,6 +30,18 @@ The City Government of Zamboanga publishes the [City Council gallery](https://za
 | Kap Fred Atilano | Frederick N. Atilano | 2 | 15-1 |
 | Rey Bayoging | Rey B. Bayoging | 2 | 16-1 |
 
-The city URLs in [portraits.json](portraits.json) use September 2025 upload paths except for Edding (October 2025). Capture dates and redistribution rights remain unconfirmed. The directory links directly to the city files and uses CSS to frame each face. It stores no copies of these 17 photographs.
+The city URLs use September 2025 upload paths except for Edding (October 2025). The upload paths do not establish when the photographer took the photos. Redistribution rights for these 17 photographs remain unconfirmed. Confirm permission to publish cropped copies before distributing them.
 
-The browser requests images as cards approach the viewport. The city host receives the visitor’s IP address and request headers. The browser omits the referring page. The city can change or remove files. A failed request shows the default icon after hydration. Offline tests use substitute images, so check live captions and framing during each refresh.
+## Local WebP candidate
+
+Each record in [portraits.json](portraits.json) pairs the city JPEG (`sourceUrl`, `sourceSha256`) with the local WebP (`photoUrl`, `sha256`). The election record receives only the local path. The original JPEGs stay outside the public directory.
+
+To reproduce the card framing, use Sharp 0.35.6. Extract a square from the original JPEG using these pixel offsets from the top left. Resize to 256 × 256 and encode as WebP with quality 84 and effort 6. The process applies no retouching.
+
+| Office | Left | Top | Side |
+| --- | ---: | ---: | ---: |
+| Mayor | 0 | 0 | 288 |
+| Vice mayor | 504 | 310 | 1552 |
+| Councilor | 128 | 36 | 512 |
+
+The [directory check](../../../tests/officials.mjs) verifies the local file digests, names, image dimensions and fallback icons. It flags requests to the city host. Check the source captions and framing again when replacing photos.

@@ -178,10 +178,6 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
     const isCurrentTerm = Number(official.year) === latestYear;
     const theme = getThemeStyle(official);
     const { photoUrl } = official;
-    // The council files include printed captions below the portraits.
-    const framing = official.position === 'VICE MAYOR'
-      ? 'w-[165%] -top-[20%]'
-      : official.position === 'COUNCILOR' ? 'w-[150%] -top-[7%]' : 'w-full top-0';
 
     return (
       <div
@@ -193,14 +189,13 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
           <div>
             {/* Top Row: Profile photo and district */}
             <div className="flex items-center justify-between gap-3 mb-4">
-              <div className={`relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center border transition-colors duration-200 shrink-0 rounded-[4px] overflow-clip ${theme.avatarBg}`}>
+              <div className={`w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center border transition-colors duration-200 shrink-0 rounded-[4px] overflow-clip ${theme.avatarBg}`}>
                 {photoUrl && !failedPhotos.has(photoUrl) ? (
                   <img
                     loading="lazy"
-                    referrerPolicy="no-referrer"
                     src={photoUrl}
                     alt={official.fullName}
-                    className={`absolute max-w-none aspect-square object-cover object-top ${framing}`}
+                    className="w-full h-full"
                     onError={() => markFailed(photoUrl)}
                     ref={image => {
                       // The server-rendered image can fail before React attaches onError.
@@ -553,7 +548,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
             Compiled and standardized via the OpenHalalan Project by Robert R. Leung.
           </p>
           <p>
-            Mayor’s portrait by the House of Representatives (2023). Vice mayor and councilor portraits load from the{' '}
+            Mayor’s portrait by the House of Representatives (2023). Vice mayor and councilor portraits from the{' '}
             <a className="underline" href="https://zamboangacity.gov.ph/city-council/" rel="noreferrer">
               City Government of Zamboanga
             </a>.

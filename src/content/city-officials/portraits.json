@@ -3,108 +3,162 @@
     "year": 2025,
     "position": "MAYOR",
     "fullName": "OLASO, KHYMER TAING",
-    "photoUrl": "/images/officials/khymer-olaso.jpg"
+    "photoUrl": "/images/officials/khymer-olaso.webp",
+    "sha256": "5a0b36da31c52ddd5354eea9843603f5f2d7d903ed8089b0f6c4cf879da24a6b",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/07/olaso-k.jpg",
+    "sourceSha256": "333dd01dc2df692c03a24ee57b2be8d7fb6d4d826e17abcdc0a205c16a7c1ce5"
   },
   {
     "year": 2025,
     "position": "VICE MAYOR",
     "fullName": "CLIMACO, BENG GARCIA",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/18-scaled.jpg"
+    "photoUrl": "/images/officials/beng-climaco.webp",
+    "sha256": "ce81af2c7ab42468b7f62e5c89088b3001b530dbbd27be9bc7a3236214380a9a",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/18-scaled.jpg",
+    "sourceSha256": "0f21e01e2926cc139b380ec2e8d4c77b2bf90197adc2909e344f8e753a697b1b"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "MACROHON, LIT-LIT ACEBUQUE",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/1-768x960.jpg"
+    "photoUrl": "/images/officials/lit-lit-macrohon.webp",
+    "sha256": "10f291a98c4d3cc39b6333a0732e2e6eaf639dcca62172b5cdf01d14d680df77",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/1-768x960.jpg",
+    "sourceSha256": "6d8eec7a5b5bf50b72cd4f4602bd24804771a2a49f94454cb8912b631b1a4e3c"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "VICENTE, DAN SAMSON",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/2-768x960.jpg"
+    "photoUrl": "/images/officials/dan-vicente.webp",
+    "sha256": "a900247f0263187479e1d9fb8120eaa99ea3a7247eecc9eec1aaa1411a8ccd11",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/2-768x960.jpg",
+    "sourceSha256": "7f8cc120961a8dbc6128ead9f2b1dc15b2dc59622b5c5bba9e588c2460616f31"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "SADAIN, MEL KIRAM",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/3-768x960.jpg"
+    "photoUrl": "/images/officials/mel-sadain.webp",
+    "sha256": "1a0b0a39b2a32be63a97978ae4932ff8458e21bfa6e6e3b0d16718ab950781f4",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/3-768x960.jpg",
+    "sourceSha256": "fce79c97bb4303c919680fd390793ca2fe9f4b1668415a29461f524e8d6e2f13"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "ESTEBAN, JOEL HAJIM",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/4-768x960.jpg"
+    "photoUrl": "/images/officials/joel-esteban.webp",
+    "sha256": "57d39db19b8a829f9334bac1f2df7ef4defca0cfc926412a935317a7097f32c1",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/4-768x960.jpg",
+    "sourceSha256": "387dcb4bd8dc5370c7202b6eb68a177c08ba47f672960226e28ecfa75e839714"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "JIMENEZ, VLADIMIR TORNANDIZO",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/5-768x960.jpg"
+    "photoUrl": "/images/officials/vladimir-jimenez.webp",
+    "sha256": "5db809e70484c8c95282777b228fc4eeaf69eb83ec287cf324c91ae4edf77234",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/5-768x960.jpg",
+    "sourceSha256": "b21e06d1553cc814120eccc6118b8ba1a8d877894e796ced266d76ced7036346"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "OMAGA, KING KASIM",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/6-768x960.jpg"
+    "photoUrl": "/images/officials/king-omaga.webp",
+    "sha256": "f7db7e0484d0751a074f3f73f211b3262643b7656911b14e78a95c807489b350",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/6-768x960.jpg",
+    "sourceSha256": "3034d67861628e9d12b513f8e2d61cf01fbf6841245fbce191be77c3618e41e5"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "ATILANO, BONG CATAMPONGAN",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/7-768x960.jpg"
+    "photoUrl": "/images/officials/bong-atilano.webp",
+    "sha256": "3394b3a4b8bb634c53289d8b7f277a6ce50dc0e9d6707b3b7128e26812b0e804",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/7-768x960.jpg",
+    "sourceSha256": "992ace6e5d9726f118ab1a2c7f9217a610045a7a85ae9618de344d7bdc032567"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "ENRIQUEZ, GIAN UCHIDA",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/8-1-768x960.jpg"
+    "photoUrl": "/images/officials/gian-enriquez.webp",
+    "sha256": "88f62275b46502aa44ccd95e0f36204ce2b486c51df9501c4a8ec400e795407e",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/8-1-768x960.jpg",
+    "sourceSha256": "11f6a3eab5f90b4aba47b47c056dd67e379bf15ce4b1097e09b8a1c645f822a1"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "SIASON, JAMES PANTALEON",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/9-768x960.jpg"
+    "photoUrl": "/images/officials/james-siason.webp",
+    "sha256": "4eb8c61001b305cb1eaba36017668378118564eeb40955f0cdc5792b193bd668",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/9-768x960.jpg",
+    "sourceSha256": "f6bde8a16bc80dcd3c7d8f323e0b3244293fb1bfceb22ac92c0e2e87c0d98084"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "GUINGONA, BG BARANDINO",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/10-768x960.jpg"
+    "photoUrl": "/images/officials/bg-guingona.webp",
+    "sha256": "67d3c3274a4a02d2a14e423a1aa8235fc99057326c05eb48d81c2108562f93d1",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/10-768x960.jpg",
+    "sourceSha256": "4b4a63451636d31ef61cb652ec6f5a28f3c6d7e1bd4657c93e4f4f6b1a13cb60"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "EDDING, JIHAN REBOLLOS",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/10/HON.-JIHAN-EL-R.-EDDING-1-1-768x960.jpg"
+    "photoUrl": "/images/officials/jihan-edding.webp",
+    "sha256": "20dfa7598b432a52c5a710176ad840deeeedad5c712d14c5d02e5dbe012811b8",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/10/HON.-JIHAN-EL-R.-EDDING-1-1-768x960.jpg",
+    "sourceSha256": "6ccf49ed572c1e2487804890478fedf140cbb11d08a4618e51cd67ef3f05219b"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "VILLAFLORES, KIM DIME",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/12-1-768x960.jpg"
+    "photoUrl": "/images/officials/kim-villaflores.webp",
+    "sha256": "bc9f436bd557affd544ed3490ad0a51505aef5d8d33c29eae7a91dd4a459cf09",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/12-1-768x960.jpg",
+    "sourceSha256": "b33a53bbdddee260cf0e05d29e44ee06f3c1810e7407ed0167e0f619db535613"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "NAVARRO, JUNNIE DE VERA",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/13-1-768x960.jpg"
+    "photoUrl": "/images/officials/junnie-navarro.webp",
+    "sha256": "7279192c6fc51e6c99f06f8c0a67d7ea2d4228ad73c1d34ba37d2f10a897695d",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/13-1-768x960.jpg",
+    "sourceSha256": "a232def983c7145b14669bde0abc84cac3fb9aeb21a89ae38a3e4668fd00df38"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "NUÑO, HANNAH MACROHON",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/14-1-768x960.jpg"
+    "photoUrl": "/images/officials/hannah-nuno.webp",
+    "sha256": "8c28a14f4afdd0f07c206502c5b2f7026d949c279dcb28e0e85757eee9892133",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/14-1-768x960.jpg",
+    "sourceSha256": "cb4ca240ee5cc10c63ca3a5fa6d32f46811c17b707ae9d976a0bf0608bb85694"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "ATILANO, KAP FRED",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/15-1-768x960.jpg"
+    "photoUrl": "/images/officials/kap-fred-atilano.webp",
+    "sha256": "5044a4d71cde939afa7a94351d83244b91f822f88dcbf59ed91ff3f9f9200fb3",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/15-1-768x960.jpg",
+    "sourceSha256": "b4e977b6f8a46eee79da0b8bf20d29e230325f4ec564d1cf1dc8d6cd42aa25c1"
   },
   {
     "year": 2025,
     "position": "COUNCILOR",
     "fullName": "BAYOGING, REY BAYONA",
-    "photoUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/16-1-768x960.jpg"
+    "photoUrl": "/images/officials/rey-bayoging.webp",
+    "sha256": "1ea827781fc93d719f30cfecdb0e78515d68f0fa9b0afc9046a98d4654999723",
+    "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2025/09/16-1-768x960.jpg",
+    "sourceSha256": "122cbfb92d72bd4b1fc8f21b016dd88675adb1f93d4269fdc1221dc35ffc71a9"
   }
 ]
