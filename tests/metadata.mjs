@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { getTransformedRoutes, mergeRoutes } from '@vercel/routing-utils';
 
 const origin = 'https://www.betterzamboangacity.org';
 const output = '.vercel/output/static';
@@ -34,6 +35,38 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     descriptions.add(description);
     routes.push(route);
   }
+  const house = '/zamboanga-city/house-of-representatives';
+  assert.ok(routes.includes(house), 'The House redirect target must have a static page');
+  // Astro emits framework routes. Vercel adds the project rules during deployment.
+  const project = JSON.parse(await readFile('vercel.json', 'utf8'));
+  const framework = JSON.parse(await readFile('.vercel/output/config.json', 'utf8'));
+  const { routes: userRoutes, error } = getTransformedRoutes(project);
+  assert.ifError(error);
+  function checkRedirect(routing) {
+    const filesystem = routing.findIndex(route => route.handle === 'filesystem');
+    assert.ok(filesystem > 0);
+    const redirects = routing.slice(0, filesystem).filter(route => route.headers?.Location);
+    assert.equal(redirects.length, 1);
+    const [redirect] = redirects;
+    assert.equal(redirect.status, 308);
+    // Exact equality excludes the www host and every preview deployment.
+    assert.deepEqual(redirect.has, [{ type: 'host', value: { eq: 'betterzamboangacity.vercel.app' } }]);
+    const pattern = new RegExp(redirect.src);
+    for (const pathname of [...routes, house + '/', '/services', '/government/barangays',
+      '/api/v1/metadata.json', '/images/ZC.svg', '/a%20b/c/', '/sitemap.xml']) {
+      assert.equal(pathname.replace(pattern, redirect.headers.Location), origin + pathname, pathname);
+    }
+  }
+  // Vercel CLI builds already include project rules. Plain Astro builds do not.
+  if (process.env.VERCEL_BUILD_OUTPUT === '1') {
+    checkRedirect(framework.routes);
+  } else {
+    checkRedirect(mergeRoutes({
+      userRoutes,
+      builds: [{ use: '@astrojs/vercel', entrypoint: 'package.json', routes: framework.routes }],
+    }));
+  }
+
   assert.ok(routes.includes('/'));
   assert.ok(!routes.includes('/services'), 'The service directory renders on request');
   const image = await readFile(path.join(output, 'images/og-image.png'));
