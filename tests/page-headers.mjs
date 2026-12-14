@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { launchBrowser } from './browser.mjs';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4321';
-const houseIntro = 'Select a District Representative below to explore their complete legislative records, principal authored bills, co-authored bills, and official bill history.';
+const houseIntro = 'Select a District Representative below to explore their September 2026 legislative records, principal authored bills, co-authored bills, and official bill history.';
 // [route, exact header description (null: none), page hides the top bar, content selector (default: first block after the header)]
 const routes = [
   ['/about', null],

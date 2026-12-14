@@ -1,6 +1,5 @@
 import React from 'react';
-import l020Data from '../../content/congressman/congresswoman_L020_bills.json';
-import l095Data from '../../content/congressman/congressman_L095_bills.json';
+import { districtOneRepresentative, districtTwoRepresentative } from './records';
 
 export interface RepresentativeCardProps {
   memberId: string;
@@ -25,7 +24,7 @@ const representatives: RepresentativeCardProps[] = [
     districtTitle: 'District 1 Representative',
     districtSubtitle: 'Zamboanga City, 1st District (West District)',
     photoUrl: '/images/representatives/L020.jpg',
-    summary: l020Data.summary,
+    summary: districtOneRepresentative.summary,
     vintaGradient: 'from-[#c084fc] via-[#38bdf8] to-[#4ade80]',
   },
   {
@@ -35,7 +34,7 @@ const representatives: RepresentativeCardProps[] = [
     districtTitle: 'District 2 Representative',
     districtSubtitle: 'Zamboanga City, 2nd District (East District)',
     photoUrl: '/images/representatives/L095.jpg',
-    summary: l095Data.summary,
+    summary: districtTwoRepresentative.summary,
     vintaGradient: 'from-[#4ade80] via-[#38bdf8] to-[#fbbf24]',
   },
 ];
