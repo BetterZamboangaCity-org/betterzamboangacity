@@ -9,16 +9,37 @@ const baseURL = process.env.BASE_URL || process.env.TEST_BASE_URL || 'http://127
 const mayorName = 'OLASO, KHYMER TAING';
 const photoPath = '/images/officials/khymer-olaso.webp';
 const viceMayorName = 'CLIMACO, BENG GARCIA';
+// Match the gallery captions. The gallery displays Sadain before Macrohon.
 const expected = [
-  ['MAYOR', mayorName, photoPath],
-  ['VICE MAYOR', viceMayorName, '/images/officials/beng-climaco.webp'],
+  ['OLASO, KHYMER TAING', 'khymer-olaso'],
+  ['CLIMACO, BENG GARCIA', 'beng-climaco'],
+  ['MACROHON, LIT-LIT ACEBUQUE', 'lit-lit-macrohon'],
+  ['VICENTE, DAN SAMSON', 'dan-vicente'],
+  ['SADAIN, MEL KIRAM', 'mel-sadain'],
+  ['ESTEBAN, JOEL HAJIM', 'joel-esteban'],
+  ['JIMENEZ, VLADIMIR TORNANDIZO', 'vladimir-jimenez'],
+  ['OMAGA, KING KASIM', 'king-omaga'],
+  ['ATILANO, BONG CATAMPONGAN', 'bong-atilano'],
+  ['ENRIQUEZ, GIAN UCHIDA', 'gian-enriquez'],
+  ['SIASON, JAMES PANTALEON', 'james-siason'],
+  ['GUINGONA, BG BARANDINO', 'bg-guingona'],
+  ['EDDING, JIHAN REBOLLOS', 'jihan-edding'],
+  ['VILLAFLORES, KIM DIME', 'kim-villaflores'],
+  ['NAVARRO, JUNNIE DE VERA', 'junnie-navarro'],
+  ['NUÑO, HANNAH MACROHON', 'hannah-nuno'],
+  ['ATILANO, KAP FRED', 'kap-fred-atilano'],
+  ['BAYOGING, REY BAYONA', 'rey-bayoging'],
 ];
-assert.deepEqual(readdirSync(new URL('../public/images/officials/', import.meta.url)).sort(), ['beng-climaco.webp', 'khymer-olaso.webp']);
-assert.equal(portraits.length, 2);
-for (const [position, name, path] of expected) {
-  const portrait = portraits.find(row => row.position === position);
-  assert.deepEqual([portrait.year, portrait.fullName, portrait.photoUrl], [2025, name, path]);
-  const file = readFileSync(new URL('../public' + path, import.meta.url));
+
+assert.deepEqual(readdirSync(new URL('../public/images/officials/', import.meta.url)).sort(),
+  expected.map(([, slug]) => slug + '.webp').sort());
+assert.equal(portraits.length, expected.length);
+for (const [name, slug] of expected) {
+  const portrait = portraits.find(row => row.fullName === name);
+  const election = elections.find(row => row.year === 2025 && row.fullName === name);
+  assert.deepEqual([portrait.year, portrait.position, portrait.photoUrl],
+    [2025, election.position, '/images/officials/' + slug + '.webp'], name);
+  const file = readFileSync(new URL('../public' + portrait.photoUrl, import.meta.url));
   assert.equal(createHash('sha256').update(file).digest('hex'), portrait.sha256);
 }
 
@@ -59,21 +80,17 @@ try {
     assert.equal(await link.getAttribute('href'), `https://zamboangacity.gov.ph/${slug}/`);
     assert.ok(await link.isVisible());
   }
-  assert.equal(await directory.locator('img').count(), 2);
+  assert.equal(await directory.locator('img').count(), expected.length);
   const mayor = directory.getByRole('img', { name: mayorName, exact: true });
-  for (const [, name, path] of expected) {
+  for (const [name, slug] of expected) {
     const image = directory.getByRole('img', { name, exact: true });
-    assert.equal(await image.getAttribute('src'), path);
+    assert.equal(await image.getAttribute('src'), '/images/officials/' + slug + '.webp');
     assert.equal(await image.getAttribute('loading'), 'lazy');
     await decodePhoto(image);
     assert.deepEqual(await image.evaluate(img => [img.naturalWidth, img.naturalHeight, getComputedStyle(img).objectFit]), [256, 256, 'cover']);
   }
 
   const iconFor = name => directory.locator('div:has(> h3)').filter({ hasText: name }).locator('svg[aria-hidden="true"]');
-  const council = elections.filter(row => row.year === 2025 && row.position === 'COUNCILOR');
-  assert.equal(council.length, 16);
-  for (const row of council) await iconFor(row.fullName).waitFor();
-
   await page.getByRole('button', { name: '2019 Election' }).press('Enter');
   await mayor.waitFor({ state: 'hidden' });
   await directory.getByRole('heading', { name: 'OLASO, KHYMER TAING' }).waitFor();
@@ -94,7 +111,7 @@ try {
   await search.fill('');
   await icon.waitFor();
   await decodePhoto(directory.getByRole('img', { name: viceMayorName }));
-  assert.equal(await directory.locator('img').count(), 1);
+  assert.equal(await directory.locator('img').count(), expected.length - 1);
 
   // Simulate a request that fails before hydration installs the error handler.
   let resume;
