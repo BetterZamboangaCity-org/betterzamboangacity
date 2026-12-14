@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
 import { fetchAppropriationOrdinances, fetchBarangays, fetchBasicEducationSchools, fetchEmergencyFacilities, fetchHigherEducationInstitutions, fetchMinimumWageRates, fetchOrdinances, fetchPublicOfficials, fetchRevenueOrdinances } from '../../../lib/civic-data';
+import { officialsReuse } from '../../../lib/api-contract';
 import { civicJsonResponse } from '../../../lib/civic-api';
 import ordinanceSource from '../../../data/ordinances.manifest.json';
 import repositorySource from '../../../data/repository.manifest.json';
@@ -68,13 +69,14 @@ export const GET: APIRoute = async () => {
         sourcePeriod: '2001, 2004, 2007, 2016, 2019, 2022 and 2025 elections',
         verification: 'capturedAt dates the repository snapshot. It does not establish the upstream capture date or current tenure.',
         portraits: {
-          verifiedAt: '2026-12-13',
+          mayorVerifiedAt: '2026-12-13',
+          councilVerifiedAt: '2026-12-14',
           matchedCount: officials.filter(record => record.photoUrl !== null).length,
           revision: `sha256:${createHash('sha256').update(portraitsRaw, 'utf8').digest('hex')}`,
           mayorSource: 'https://zamboangacity.gov.ph/mayors-desk/',
           councilSource: 'https://zamboangacity.gov.ph/city-council/',
         },
-        redistribution: 'Redistribution rights for the election data and city-hosted photos remain unconfirmed. Check the House portrait terms separately.',
+        redistribution: officialsReuse,
       },
       barangays: {
         ...metadata('barangays', barangays.data, repositorySource.capturedAt, barangayRaw),

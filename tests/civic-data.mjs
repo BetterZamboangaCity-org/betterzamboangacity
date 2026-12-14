@@ -66,10 +66,13 @@ try {
   console.log('PASS: all barangay, official, emergency, police/fire records and untouched source files match the pinned repository baselines');
   const officialsRoute = await server.ssrLoadModule('/src/pages/api/v1/officials.json.ts');
   const officials = await (await officialsRoute.GET()).json();
-  assert.equal(officials[116].photoUrl, 'https://example.org/images/officials/khymer-olaso.jpg');
-  assert.equal(officials[117].photoUrl, 'https://zamboangacity.gov.ph/wp-content/uploads/2025/09/18-scaled.jpg');
+  assert.equal(officials[116].photoUrl, 'https://example.org/images/officials/khymer-olaso.webp');
+  assert.equal(officials[117].photoUrl, 'https://example.org/images/officials/beng-climaco.webp');
+  assert.equal(officials.filter(record => record.photoUrl === null).length, 100);
   const route = await server.ssrLoadModule('/src/pages/api/v1/metadata.json.ts');
   const metadata = await (await route.GET()).json();
+  assert.equal(metadata.datasets.officials.portraits.matchedCount, 18);
+  assert.equal(metadata.datasets.officials.portraits.councilSource, 'https://zamboangacity.gov.ph/city-council/');
   for (const name of datasets) {
     const original = await readFile(`src/data/${name}.json`, 'utf8');
     const originalHash = createHash('sha256').update(original).digest('hex');

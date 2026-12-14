@@ -294,7 +294,7 @@ const official = object<ElectionRecord>('One city election result.', {
   region: string('Region label in the snapshot.'),
   sex: string('Source value, which may be inferred or empty.'),
   sexSource: string('Source or inference code for sex, if recorded.'),
-  photoUrl: nullable(string('Absolute HTTPS portrait URL. null means no verified match for this election record.',
+  photoUrl: nullable(string('Absolute HTTPS portrait URL. null means this portal provides no portrait for this election record.',
     { ...uri, pattern: '^https://[A-Za-z0-9.-]+/' })),
 });
 
@@ -352,11 +352,12 @@ const metadata = closed('Dataset metadata.', {
       sourcePeriod: string('Elections represented in the repository snapshot.'),
       verification,
       portraits: closed('Portrait matches for the election records.', {
-        verifiedAt: string('Date the portrait matches were checked.', date),
+        mayorVerifiedAt: string('Date the mayor portrait match was checked.', date),
+        councilVerifiedAt: string('Date the vice mayor and councilor portrait matches were checked.', date),
         matchedCount: integer('Number of records with a verified portrait.'),
         revision: revision('SHA-256 digest of the raw portrait map.'),
         mayorSource: string('City page identifying the mayor.', uri),
-        councilSource: string('City gallery for the vice mayor and councilors.', uri),
+        councilSource: string('City Council gallery for the vice mayor and councilors.', uri),
       }),
       redistribution: string('Reuse limits for the election data and portraits.'),
     }),
@@ -398,6 +399,7 @@ export const schemas = {
 
 const repository = 'https://github.com/BetterZamboangaCity-org/betterzamboangacity/blob/master';
 const citySummaries = 'Summaries, authors and fines were AI-generated from PDF text. The linked PDFs and city records are authoritative.';
+export const officialsReuse = 'Credit OpenHalalan by Robert R. Leung for the election records. Credit the House of Representatives of the Philippines (2023) for Khymer Olaso and the Zamboanga City Council gallery for Beng Climaco and the 16 councilors. For commercial use of the portraits, see Republic Act 8293, section 176.';
 const cityReuse = 'No reuse licence or redistribution grant is recorded for this dataset. Ask the City Government before you republish it.';
 const schoolReuse = 'The maintainer confirmed that this cleaned list and its attribution may be redistributed on the public site. No broader upstream licence is inferred.';
 const reconciliationRecord = (file: string) => `${repository}/docs/data/${file}`;
@@ -459,14 +461,14 @@ export const datasets = [
     title: 'City election results',
     schema: 'CityOfficial',
     routes: [{ path: '/api/v1/officials.json', operationId: 'getOfficials', description: 'City election results from 2001–2025. These records do not establish current tenure.' }],
-    note: 'Records retain snapshot order. photoUrl is an absolute HTTPS URL or null when no verified portrait matches the year, office and full name.',
+    note: 'Records retain snapshot order. photoUrl is an absolute HTTPS URL or null when the portal provides no portrait. Matches require the same election year, office and full name.',
     sources: [
       ['OpenHalalan Project by Robert R. Leung', 'https://robertrleung.github.io/OpenHalalan'],
       ['Election snapshot', `${repository}/src/content/city-officials/zamboanga_city_officials.json`],
       ['Portrait sources and rights', `${repository}/src/content/city-officials/portraits.md`],
     ],
-    verification: 'The repository capture covers seven elections. Only the 2025 records have verified portraits. City-hosted images may change.',
-    reuse: 'Redistribution rights for the records and city-hosted photographs remain unconfirmed. Check the House portrait terms separately.',
+    verification: 'The repository capture covers seven elections. All 18 records from 2025 have portraits. The 100 earlier records have null photoUrl values.',
+    reuse: officialsReuse,
   },
   {
     id: 'barangays',

@@ -86,25 +86,31 @@ for (const [key, assetPath, sourceFile, count] of datasets) {
     const elections = JSON.parse(source);
     assert.equal(canonicalHash(elections), parity.datasets['city-officials'].canonicalSha256);
     assert.deepEqual(records.map(({ photoUrl, ...row }) => row), elections, 'Election fields and snapshot order');
-    // In election snapshot order, from the captions and aliases in portraits.md.
-    const uploads = 'https://zamboangacity.gov.ph/wp-content/uploads/2025';
-    const expected = [
-      ...Array(100).fill(null),
-      ...['09/7', '09/15-1', '09/16-1', '10/HON.-JIHAN-EL-R.-EDDING-1-1', '09/8-1', '09/4', '09/10', '09/5',
-        '09/1', '09/13-1', '09/14-1', '09/6', '09/3', '09/9', '09/2', '09/12-1'].map(file => `${uploads}/${file}-768x960.jpg`),
-      'https://www.betterzamboangacity.org/images/officials/khymer-olaso.jpg',
-      `${uploads}/09/18-scaled.jpg`,
-    ];
-    assert.deepEqual(records.map(row => row.photoUrl), expected, 'No historical matches or swapped 2025 portraits');
-    if (built) assert.deepEqual(await readFile('.vercel/output/static/images/officials/khymer-olaso.jpg'),
-      await readFile('public/images/officials/khymer-olaso.jpg'));
+    // Election snapshot order differs from the City Council gallery order.
+    const paths = [
+      'bong-atilano', 'kap-fred-atilano', 'rey-bayoging', 'jihan-edding', 'gian-enriquez', 'joel-esteban',
+      'bg-guingona', 'vladimir-jimenez', 'lit-lit-macrohon', 'junnie-navarro', 'hannah-nuno', 'king-omaga',
+      'mel-sadain', 'james-siason', 'dan-vicente', 'kim-villaflores', 'khymer-olaso', 'beng-climaco',
+    ].map(slug => `/images/officials/${slug}.webp`);
+    const expected = [...Array(100).fill(null), ...paths.map(path => `https://www.betterzamboangacity.org${path}`)];
+    assert.deepEqual(records.map(row => row.photoUrl), expected, 'All 18 portraits match the 2025 election records');
     const portraits = await readFile('src/content/city-officials/portraits.json');
+    const hashes = new Map(JSON.parse(portraits).map(photo => [photo.photoUrl, photo.sha256]));
+    for (const path of paths) {
+      const bytes = built ? await readFile(`.vercel/output/static${path}`)
+        : Buffer.from(await (await fetch(base + path)).arrayBuffer());
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), hashes.get(path), `Portrait bytes: ${path}`);
+    }
     assert.equal(info.portraits.revision, `sha256:${createHash('sha256').update(portraits).digest('hex')}`);
     assert.equal(info.portraits.matchedCount, 18);
+    assert.equal(info.portraits.mayorVerifiedAt, '2026-12-13');
+    assert.equal(info.portraits.councilVerifiedAt, '2026-12-14');
+    assert.equal(info.portraits.councilSource, 'https://zamboangacity.gov.ph/city-council/');
     assert.equal(info.capturedAt, '2026-09-20T05:08:36+08:00');
     assert.equal(info.source.baseCommit, 'bf9dcad35522fb1766e929407bd90ffe42abeaf9');
     assert.match(info.source.publisher, /OpenHalalan/);
-    assert.match(info.redistribution, /unconfirmed/);
+    assert.match(info.redistribution, /Zamboanga City Council gallery/);
+    assert.match(info.redistribution, /House of Representatives/);
   } else if (key === 'barangays') {
     const baseline = JSON.parse(await readFile('src/data/barangays.json', 'utf8'));
     assert.equal(canonicalHash(baseline), parity.datasets.barangays.canonicalSha256, 'Raw barangay capture remains unchanged');

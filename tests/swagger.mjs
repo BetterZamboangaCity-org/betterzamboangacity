@@ -81,8 +81,10 @@ try {
     else {
       const records = JSON.parse(result);
       assert.equal(records.length, 118);
-      assert.equal(records[0].photoUrl, null);
-      assert.equal(records[116].photoUrl, 'https://www.betterzamboangacity.org/images/officials/khymer-olaso.jpg');
+      assert.equal(records.filter(row => row.photoUrl === null).length, 100);
+      assert.equal(records[100].photoUrl, 'https://www.betterzamboangacity.org/images/officials/bong-atilano.webp');
+      assert.equal(records[116].photoUrl, 'https://www.betterzamboangacity.org/images/officials/khymer-olaso.webp');
+      assert.equal(records[117].photoUrl, 'https://www.betterzamboangacity.org/images/officials/beng-climaco.webp');
     }
     assert.deepEqual(JSON.parse(result), await (await request.response()).json(), 'Small responses stay complete');
 
