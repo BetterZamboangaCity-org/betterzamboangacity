@@ -6,10 +6,12 @@ import TopBar from '../components/TopBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
+import { directoryCards, type SocialCard } from '../lib/social-cards';
+
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
+  socialCard?: SocialCard;
   canonicalURL?: string;
   noindex?: boolean;
   showTopBar?: boolean;
@@ -22,7 +24,7 @@ interface Props {
 const {
   title = 'Better Zamboanga City | Civic Transparency Portal',
   description = 'An independent, volunteer-maintained portal for civic information, public records, and local resources in Zamboanga City.',
-  image = '/images/og-image.png',
+  socialCard,
   canonicalURL = Astro.url.pathname,
   noindex = false,
   showTopBar = true,
@@ -35,7 +37,10 @@ const {
 const canonical = new URL(canonicalURL, Astro.site);
 canonical.pathname = canonical.pathname.replace(/\/+$/, '') || '/';
 canonical.hash = '';
-const socialImage = new URL(image, Astro.site).href;
+const card = socialCard ?? directoryCards[canonical.pathname];
+const imagePath = card ? '/social' + (canonical.pathname === '/' ? '/home' : canonical.pathname) + '.png' : '/images/og-image.png';
+const socialImage = new URL(imagePath, Astro.site).href;
+const imageAlt = card ? `${card.title} — ${card.detail}` : 'Better Zamboanga City, an independent civic information portal';
 ---
 
 <!DOCTYPE html>
@@ -59,13 +64,17 @@ const socialImage = new URL(image, Astro.site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content="Better Zamboanga City, an independent civic information portal" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Better Zamboanga City" />
     <meta property="og:locale" content="en_PH" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <!-- Client Router for smooth client-side page transitions -->
     <ClientRouter />

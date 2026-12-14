@@ -12,11 +12,27 @@ export function attributes(html, tag, key, value) {
     .filter((attrs) => attrs[key] === value);
 }
 
+const socialPath = route => '/social' + (route === '/' ? '/home' : route) + '.png';
+
 export function checkMetadata(html, canonical) {
   assert.deepEqual(attributes(html, 'link', 'rel', 'canonical').map((item) => item.href), [canonical]);
   assert.deepEqual(attributes(html, 'meta', 'property', 'og:url').map((item) => item.content), [canonical]);
-  assert.deepEqual(attributes(html, 'meta', 'property', 'og:image').map((item) => item.content), [`${origin}/images/og-image.png`]);
-  assert.deepEqual(attributes(html, 'meta', 'name', 'twitter:image').map((item) => item.content), [`${origin}/images/og-image.png`]);
+  const image = origin + socialPath(new URL(canonical).pathname);
+  const values = key => attributes(html, 'meta', key.startsWith('og:') ? 'property' : 'name', key).map(item => item.content);
+  assert.deepEqual(values('og:image'), [image]);
+  assert.deepEqual(values('twitter:image'), [image]);
+  assert.deepEqual(values('og:image:type'), ['image/png']);
+  assert.deepEqual(values('og:image:width'), ['1200']);
+  assert.deepEqual(values('og:image:height'), ['630']);
+  const alt = values('og:image:alt');
+  assert.equal(alt.length, 1);
+  assert.ok(alt[0].trim().length > 10);
+  assert.deepEqual(values('twitter:image:alt'), alt);
+  assert.deepEqual(values('twitter:card'), ['summary_large_image']);
+  assert.equal(values('og:title').length, 1);
+  assert.ok(values('og:title')[0].trim());
+  assert.deepEqual(values('twitter:title'), values('og:title'));
+  assert.deepEqual(values('twitter:description'), values('og:description'));
   const descriptions = attributes(html, 'meta', 'name', 'description');
   assert.equal(descriptions.length, 1);
   assert.ok(descriptions[0].content.length > 30);
@@ -69,10 +85,6 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
 
   assert.ok(routes.includes('/'));
   assert.ok(!routes.includes('/services'), 'The service directory renders on request');
-  const image = await readFile(path.join(output, 'images/og-image.png'));
-  assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-  assert.equal(image.readUInt32BE(16), 1200);
-  assert.equal(image.readUInt32BE(20), 630);
   for (const asset of ['images/ZC.svg', 'images/og-image.png']) {
     assert.ok((await stat(path.join(output, asset))).size > 0);
   }
@@ -84,6 +96,14 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const publicBarangays = JSON.parse(await readFile(path.join(output, 'api/v1/barangays.json'), 'utf8'));
   assert.equal(profileSlugs.length, 98);
   assert.deepEqual(publicBarangays.map(({ slug }) => slug).sort(), profileSlugs);
+  for (const { slug, name, district, population, populationYear } of publicBarangays) {
+    const html = await readFile(path.join(output, 'government/barangays', slug, 'index.html'), 'utf8');
+    const [alt] = attributes(html, 'meta', 'property', 'og:image:alt');
+    assert.ok(alt.content.includes(name) && alt.content.includes(`District ${district}`), slug);
+    if (population && populationYear) {
+      assert.ok(alt.content.includes(String(populationYear)) && alt.content.includes(population), slug);
+    }
+  }
   const profileRoutes = profileSlugs.map((slug) => `/government/barangays/${slug}`);
   for (const route of profileRoutes) {
     assert.equal(routes.filter((item) => item === route).length, 1, `${route} has one static page`);
@@ -91,6 +111,13 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   }
   assert.ok(locations.every((url) => !url.includes('slug=')), 'No sitemap URL uses a slug query');
   const sitemapRoutes = [...routes, '/government/barangays', '/services'];
+  for (const route of [...sitemapRoutes, '/404']) {
+    const file = route === '/404' ? '/images/og-image.png' : socialPath(route);
+    const image = await readFile(path.join(output, file));
+    assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file);
+    assert.equal(image.readUInt32BE(16), 1200, file);
+    assert.equal(image.readUInt32BE(20), 630, file);
+  }
   assert.deepEqual(locations.sort(), sitemapRoutes.map((route) => origin + route).sort());
   assert.equal(new Set(locations).size, locations.length);
   const robots = await readFile(path.join(output, 'robots.txt'), 'utf8');

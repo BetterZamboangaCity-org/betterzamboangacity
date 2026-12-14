@@ -137,6 +137,8 @@ node tests/service-coverage.mjs
 node tests/api-reference.mjs
 ```
 
+The build writes 1200 × 630 Open Graph and Twitter images to `.vercel/output/static/social/`. Add new directory pages to `src/lib/social-cards.ts`. Service and barangay pages use their public records. Check the generated PNGs after changing the logo, type or labels. The build fails if a label cannot fit.
+
 The metadata tests inspect `.vercel/output/static` and the built request handler under `.vercel/output/functions/_render.func`. Build the candidate first. For a source-only barangay routing check without a listening HTTP server:
 
 ```sh
