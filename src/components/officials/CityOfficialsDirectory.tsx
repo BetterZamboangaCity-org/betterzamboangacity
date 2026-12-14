@@ -195,7 +195,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
                     loading="lazy"
                     src={photoUrl}
                     alt={official.fullName}
-                    className="w-full h-full"
+                    className="w-full h-full object-cover"
                     onError={() => markFailed(photoUrl)}
                     ref={image => {
                       // The server-rendered image can fail before React attaches onError.
@@ -547,12 +547,8 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
           <p className="text-slate-500">
             Compiled and standardized via the OpenHalalan Project by Robert R. Leung.
           </p>
-          <p>
-            Mayor’s portrait by the House of Representatives (2023). Vice mayor and councilor portraits from the{' '}
-            <a className="underline" href="https://zamboangacity.gov.ph/city-council/" rel="noreferrer">
-              City Government of Zamboanga
-            </a>.
-          </p>
+          <p>Mayor’s portrait by the House of Representatives (2023).</p>
+          <p>Vice mayor’s photo by the City Government of Zamboanga/Beng Climaco (2019).</p>
         </div>
         <a
           href="https://robertrleung.github.io/OpenHalalan"

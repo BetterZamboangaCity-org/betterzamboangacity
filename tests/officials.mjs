@@ -1,47 +1,32 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import elections from '../src/content/city-officials/zamboanga_city_officials.json' with { type: 'json' };
 import portraits from '../src/content/city-officials/portraits.json' with { type: 'json' };
 import { launchBrowser } from './browser.mjs';
 
 const baseURL = process.env.BASE_URL || process.env.TEST_BASE_URL || 'http://127.0.0.1:4321';
-const photoRoot = '/images/officials/';
-// Match the gallery captions. The gallery displays Sadain before Macrohon.
+const mayorName = 'OLASO, KHYMER TAING';
+const photoPath = '/images/officials/khymer-olaso.webp';
+const viceMayorName = 'CLIMACO, BENG GARCIA';
 const expected = [
-  ['OLASO, KHYMER TAING', 'khymer-olaso'],
-  ['CLIMACO, BENG GARCIA', 'beng-climaco'],
-  ['MACROHON, LIT-LIT ACEBUQUE', 'lit-lit-macrohon'],
-  ['VICENTE, DAN SAMSON', 'dan-vicente'],
-  ['SADAIN, MEL KIRAM', 'mel-sadain'],
-  ['ESTEBAN, JOEL HAJIM', 'joel-esteban'],
-  ['JIMENEZ, VLADIMIR TORNANDIZO', 'vladimir-jimenez'],
-  ['OMAGA, KING KASIM', 'king-omaga'],
-  ['ATILANO, BONG CATAMPONGAN', 'bong-atilano'],
-  ['ENRIQUEZ, GIAN UCHIDA', 'gian-enriquez'],
-  ['SIASON, JAMES PANTALEON', 'james-siason'],
-  ['GUINGONA, BG BARANDINO', 'bg-guingona'],
-  ['EDDING, JIHAN REBOLLOS', 'jihan-edding'],
-  ['VILLAFLORES, KIM DIME', 'kim-villaflores'],
-  ['NAVARRO, JUNNIE DE VERA', 'junnie-navarro'],
-  ['NUÑO, HANNAH MACROHON', 'hannah-nuno'],
-  ['ATILANO, KAP FRED', 'kap-fred-atilano'],
-  ['BAYOGING, REY BAYONA', 'rey-bayoging'],
+  ['MAYOR', mayorName, photoPath],
+  ['VICE MAYOR', viceMayorName, '/images/officials/beng-climaco.webp'],
 ];
-
-assert.equal(portraits.length, expected.length);
-for (const [name, slug] of expected) {
-  const portrait = portraits.find(record => record.fullName === name);
-  assert.equal(portrait?.photoUrl, photoRoot + slug + '.webp', name);
-  const file = readFileSync(new URL('../public' + portrait.photoUrl, import.meta.url));
-  assert.equal(createHash('sha256').update(file).digest('hex'), portrait.sha256, name);
+assert.deepEqual(readdirSync(new URL('../public/images/officials/', import.meta.url)).sort(), ['beng-climaco.webp', 'khymer-olaso.webp']);
+assert.equal(portraits.length, 2);
+for (const [position, name, path] of expected) {
+  const portrait = portraits.find(row => row.position === position);
+  assert.deepEqual([portrait.year, portrait.fullName, portrait.photoUrl], [2025, name, path]);
+  const file = readFileSync(new URL('../public' + path, import.meta.url));
+  assert.equal(createHash('sha256').update(file).digest('hex'), portrait.sha256);
 }
 
 const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ baseURL });
   const cityRequests = [];
-  const viceMayor = expected[1][0];
-  let failViceMayor = false;
+  let failMayor = false;
   let releaseFailure;
   const failureReady = new Promise(resolve => { releaseFailure = resolve; });
   await page.route('**/*', async route => {
@@ -50,7 +35,7 @@ try {
       cityRequests.push(url.href);
     }
     if (url.origin !== new URL(baseURL).origin) return route.abort();
-    if (failViceMayor && url.pathname === '/images/officials/beng-climaco.webp') {
+    if (failMayor && url.pathname === photoPath) {
       await failureReady;
       return route.fulfill({ status: 404 });
     }
@@ -68,16 +53,22 @@ try {
   const hydrated = directory.locator('astro-island:not([ssr])').filter({ hasText: 'Mayor’s portrait' });
   await page.goto('/zamboanga-city/officials', { waitUntil: 'domcontentloaded' });
   await hydrated.waitFor();
-  assert.equal(await directory.getByRole('link', { name: 'City Government of Zamboanga' }).getAttribute('href'), 'https://zamboangacity.gov.ph/city-council/');
-  assert.equal(await directory.locator('img').count(), 18);
-  const mayor = directory.getByRole('img', { name: 'OLASO, KHYMER TAING' });
-  for (const [name, slug] of expected) {
-    const photo = directory.getByRole('img', { name, exact: true });
-    assert.equal(await photo.getAttribute('src'), photoRoot + slug + '.webp', name);
-    assert.equal(await photo.getAttribute('loading'), 'lazy');
-    await decodePhoto(photo);
-    assert.deepEqual(await photo.evaluate(image => [image.naturalWidth, image.naturalHeight]), [256, 256], name);
+  await directory.getByText('Mayor’s portrait by the House of Representatives (2023).', { exact: true }).waitFor();
+  await directory.getByText('Vice mayor’s photo by the City Government of Zamboanga/Beng Climaco (2019).', { exact: true }).waitFor();
+  assert.equal(await directory.locator('img').count(), 2);
+  const mayor = directory.getByRole('img', { name: mayorName, exact: true });
+  for (const [, name, path] of expected) {
+    const image = directory.getByRole('img', { name, exact: true });
+    assert.equal(await image.getAttribute('src'), path);
+    assert.equal(await image.getAttribute('loading'), 'lazy');
+    await decodePhoto(image);
+    assert.deepEqual(await image.evaluate(img => [img.naturalWidth, img.naturalHeight, getComputedStyle(img).objectFit]), [256, 256, 'cover']);
   }
+
+  const iconFor = name => directory.locator('div:has(> h3)').filter({ hasText: name }).locator('svg[aria-hidden="true"]');
+  const council = elections.filter(row => row.year === 2025 && row.position === 'COUNCILOR');
+  assert.equal(council.length, 16);
+  for (const row of council) await iconFor(row.fullName).waitFor();
 
   await page.getByRole('button', { name: '2019 Election' }).press('Enter');
   await mayor.waitFor({ state: 'hidden' });
@@ -87,18 +78,19 @@ try {
   await page.getByRole('button', { name: '2025 Election' }).press('Enter');
   await mayor.waitFor();
   // Reload to discard decoded photos. Hold the 404 until React has mounted.
-  failViceMayor = true;
+  failMayor = true;
   await page.reload({ waitUntil: 'domcontentloaded' });
   await hydrated.waitFor();
   releaseFailure();
   const search = directory.getByLabel('Search city officials');
-  await search.fill('Climaco');
-  await directory.getByRole('heading', { name: viceMayor }).waitFor();
-  const icon = directory.locator('div:has(> h3)').filter({ hasText: viceMayor }).locator('svg');
+  await search.fill('Olaso');
+  await directory.getByRole('heading', { name: mayorName }).waitFor();
+  const icon = iconFor(mayorName);
   await icon.waitFor();
   await search.fill('');
   await icon.waitFor();
-  assert.equal(await directory.locator('img').count(), 17);
+  await decodePhoto(directory.getByRole('img', { name: viceMayorName }));
+  assert.equal(await directory.locator('img').count(), 1);
 
   // Simulate a request that fails before hydration installs the error handler.
   let resume;
@@ -109,10 +101,11 @@ try {
   });
   await page.goto('/zamboanga-city/officials', { waitUntil: 'commit' });
   try {
+    await mayor.scrollIntoViewIfNeeded();
     await page.waitForFunction(name => {
       const photo = document.querySelector(`astro-island[ssr] img[alt="${name}"]`);
       return photo?.complete && !photo.naturalWidth;
-    }, viceMayor);
+    }, mayorName);
   } finally {
     resume();
   }
