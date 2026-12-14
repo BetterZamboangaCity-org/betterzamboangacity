@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import BrandStripe from './BrandStripe.astro';
+import zcEmblem from '../assets/zc-emblem.svg';
 
 interface FooterLink {
   label: string;
@@ -65,11 +67,11 @@ const focus = 'rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2
           class={`inline-flex items-center gap-3.5 ${focus}`}
           aria-label="Better Zamboanga City Home"
         >
-          <img
-            src="/images/ZC.svg"
+          <Image
+            src={zcEmblem}
             alt="Zamboanga City Emblem"
-            width="40"
-            height="44"
+            width={40}
+            height={44}
             class="h-11 w-auto shrink-0 object-contain"
           />
 
