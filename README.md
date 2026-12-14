@@ -137,6 +137,8 @@ node tests/service-coverage.mjs
 node tests/api-reference.mjs
 ```
 
+The build writes 1200 × 630 Open Graph and Twitter images to `.vercel/output/static/social/`. Standalone `.astro` pages that use `Layout` get a preview from the page title and description. The build uses the same page list as the sitemap and shortens long preview text. Use `src/lib/social-cards.ts` for optional custom labels. Service and barangay pages use their public records. New dynamic route families need their own record list for the sitemap and previews. Check the generated PNGs after changing the logo, type or labels. The build fails if a label cannot fit.
+
 The metadata tests inspect `.vercel/output/static` and the built request handler under `.vercel/output/functions/_render.func`. Build the candidate first. For a source-only barangay routing check without a listening HTTP server:
 
 ```sh

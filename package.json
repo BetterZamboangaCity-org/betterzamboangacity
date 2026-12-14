@@ -38,6 +38,8 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
+    "@fontsource/inter": "5.3.2",
+    "@napi-rs/canvas": "1.2.1",
     "@seriousme/openapi-schema-validator": "2.12.0",
     "@vercel/routing-utils": "6.6.1",
     "ajv": "8.20.0",

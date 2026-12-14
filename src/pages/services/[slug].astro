@@ -1,4 +1,5 @@
 ---
+import { serviceCard } from '../../lib/social-cards';
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { charter, services, officeContactFor } from '../../lib/services';
@@ -22,7 +23,7 @@ for (const page of service.sourcePages) {
 }
 ---
 
-<Layout title={`${service.title} | Better Zamboanga City`} description={`${service.title}: ${service.summary} Read the 2026 charter requirements, fees, steps and source notes.`} mainClass="grow bg-slate-50 pb-16" showTopBar={false}>
+<Layout socialCard={serviceCard(service)} title={`${service.title} | Better Zamboanga City`} description={`${service.title}: ${service.summary} Read the 2026 charter requirements, fees, steps and source notes.`} mainClass="grow bg-slate-50 pb-16" showTopBar={false}>
   <PageHeader title={service.title} description={service.summary} width="max-w-5xl">
     <div class="space-y-2">
       {isEmergencyHotline && <p class="border-l-4 border-red-600 bg-red-50 p-4 font-bold text-slate-900">For an emergency, <a href="tel:911" class="text-red-700 underline">call 911</a>. The charter’s processing times below are not a waiting period before calling.</p>}
