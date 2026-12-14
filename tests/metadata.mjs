@@ -36,13 +36,27 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   }
   const house = '/zamboanga-city/house-of-representatives';
   assert.ok(routes.includes(house), 'The House redirect target must have a static page');
-  const { redirects = [] } = JSON.parse(await readFile('vercel.json', 'utf8'));
-  assert.deepEqual(redirects.filter(({ source }) => source === house), [{
-    source: house,
-    has: [{ type: 'host', value: { eq: 'betterzamboangacity.vercel.app' } }],
-    destination: origin + house,
-    permanent: true,
-  }], 'Only the duplicate Vercel host should redirect the House page to its canonical URL');
+  const config = JSON.parse(await readFile('.vercel/output/config.json', 'utf8'));
+  assert.equal(config.version, 3);
+  const filesystem = config.routes.findIndex((route) => route.handle === 'filesystem');
+  assert.ok(filesystem >= 0);
+  const redirects = config.routes.slice(0, filesystem).filter((route) => route.headers?.Location);
+  const duplicate = 'betterzamboangacity.vercel.app';
+  const matches = (host, pathname) => redirects.filter(({ src, has }) =>
+    new RegExp(src).test(pathname) && (!has || has.every((condition) =>
+      condition.type === 'host' && condition.value.eq === host)));
+  for (const pathname of [house, house + '/']) {
+    const hits = matches(duplicate, pathname);
+    assert.equal(hits.length, 1, pathname);
+    assert.equal(hits[0].status, 308);
+    assert.equal(hits[0].headers.Location, origin + house);
+    for (const host of [new URL(origin).host, 'betterzamboangacity.org', 'preview.vercel.app', duplicate + '.example']) {
+      assert.equal(matches(host, pathname).length, 0, host);
+    }
+  }
+  for (const pathname of ['/', '/services', '/zamboanga-city/flood-control', house + '/child', house + '-old']) {
+    assert.equal(matches(duplicate, pathname).length, 0, pathname);
+  }
 
   assert.ok(routes.includes('/'));
   assert.ok(!routes.includes('/services'), 'The service directory renders on request');
