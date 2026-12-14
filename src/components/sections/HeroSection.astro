@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import ServiceSearch from '../ServiceSearch';
 import BrandStripe from '../BrandStripe.astro';
+import heroBackground from '../../assets/homepage.png';
 
 const civicShortcuts = [
   { label: 'Barangay Directory', href: '/government/barangays' },
@@ -11,11 +13,17 @@ const civicShortcuts = [
 ---
 
 <section class="relative overflow-hidden border-b border-sky-100 bg-sky-50 py-5 font-sans text-slate-900 sm:py-9">
-  <img
-    src="/images/homepage.png"
+  <Image
+    src={heroBackground}
     alt=""
     aria-hidden="true"
     class="absolute inset-0 h-full w-full object-cover"
+    widths={[640, 1024, 1920]}
+    sizes="100vw"
+    format="webp"
+    quality={70}
+    loading="eager"
+    fetchpriority="high"
   />
   <div class="absolute inset-0 bg-paper-tint/25 sm:bg-gradient-to-r sm:from-paper-tint/45 sm:via-paper-tint/20 sm:to-paper-tint/10"></div>
   <BrandStripe class="absolute inset-x-0 bottom-0 h-2 sm:h-3" />
