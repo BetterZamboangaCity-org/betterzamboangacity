@@ -54,7 +54,7 @@ try {
   await page.goto('/zamboanga-city/officials', { waitUntil: 'domcontentloaded' });
   await hydrated.waitFor();
   await directory.getByText('Mayor’s portrait by the House of Representatives (2023).', { exact: true }).waitFor();
-  await directory.getByText('Vice mayor’s photo by the City Government of Zamboanga/Beng Climaco (2019).', { exact: true }).waitFor();
+  await directory.getByText('Vice mayor’s portrait from the Zamboanga City Council gallery.', { exact: true }).waitFor();
   assert.equal(await directory.locator('img').count(), 2);
   const mayor = directory.getByRole('img', { name: mayorName, exact: true });
   for (const [, name, path] of expected) {

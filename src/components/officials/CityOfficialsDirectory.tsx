@@ -548,7 +548,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
             Compiled and standardized via the OpenHalalan Project by Robert R. Leung.
           </p>
           <p>Mayor’s portrait by the House of Representatives (2023).</p>
-          <p>Vice mayor’s photo by the City Government of Zamboanga/Beng Climaco (2019).</p>
+          <p>Vice mayor’s portrait from the Zamboanga City Council gallery.</p>
         </div>
         <a
           href="https://robertrleung.github.io/OpenHalalan"
