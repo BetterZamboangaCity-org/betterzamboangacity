@@ -7,6 +7,8 @@ const expected = {
   'Brand blue': '#0032A0', 'Brand blue dark': '#00266F', 'Brand red': '#B32435',
   'Ink': '#0F172A', 'Paper': '#FFFFFF', 'Paper tint': '#F0F9FF', 'Vinta lavender': '#C084FC', 'Vinta sky': '#38BDF8', 'Vinta mint': '#4ADE80',
   'Vinta slate': '#475569', 'Vinta coral': '#FCA5A5', 'Vinta gold': '#FDE047',
+  'Wordmark blue': '#2563EB', 'Wordmark blue (dark ground)': '#3B82F6',
+  'Wordmark amber': '#B45309', 'Wordmark amber (dark ground)': '#FBBF24',
 };
 const rgb = hex => `rgb(${[1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
 const browser = await launchBrowser();
