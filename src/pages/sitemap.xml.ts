@@ -1,15 +1,10 @@
 import type { APIRoute } from 'astro';
 import { fetchBarangays } from '../lib/civic-data';
 import { services } from '../lib/services';
-
-const pages = import.meta.glob('./**/*.astro');
+import { standalonePages } from '../lib/standalone-pages';
 
 export const GET: APIRoute = async ({ site }) => {
-  const staticPaths = Object.keys(pages)
-    .filter((file) => !file.includes('[') && !/\/(404|500)\.astro$/.test(file))
-    // /ordinances redirects to its regulatory category.
-    .filter((file) => file !== './ordinances/index.astro')
-    .map((file) => file.replace(/^\.\//, '/').replace(/(?:\/index)?\.astro$/, '').replace(/^\/index$/, '/') || '/');
+  const staticPaths = standalonePages.map(page => page.path);
   const { data: barangays } = await fetchBarangays();
   const barangayPaths = barangays.map(({ slug }) => `/government/barangays/${slug}`);
   const servicePaths = services.map((service) => `/services/${service.id}`);

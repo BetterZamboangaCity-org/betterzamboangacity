@@ -6,7 +6,7 @@ export type SocialCard = {
   detail: string;
 };
 
-export const directoryCards: Record<string, SocialCard> = {
+export const directoryCards: Partial<Record<string, SocialCard>> = {
   '/': { title: 'City services and public records', detail: 'An independent guide for Zamboanga City residents, maintained by volunteers' },
   '/about': { title: 'About the portal', detail: 'The volunteers behind Better Zamboanga City' },
   '/branding': { title: 'Brand guidelines', detail: 'Logo, colors and typography' },
@@ -18,7 +18,6 @@ export const directoryCards: Record<string, SocialCard> = {
   '/ordinances/regulatory-ordinances': { title: 'Regulatory ordinances', detail: 'Local rules and regulations' },
   '/ordinances/revenue-ordinances': { title: 'Revenue ordinances', detail: 'Local taxes, fees and charges' },
   '/services': { title: 'City services', detail: 'Find requirements, fees and application steps' },
-  '/site-map': { title: 'Site map', detail: 'Browse the civic information portal' },
   '/zamboanga-city/flood-control': { title: 'Flood control projects', detail: 'Project locations and public spending' },
   '/zamboanga-city/history': { title: 'History of Zamboanga City', detail: 'Explore the city’s past' },
   '/zamboanga-city/house-of-representatives': { title: 'House of Representatives', detail: 'Zamboanga City districts and legislative records' },
@@ -35,4 +34,25 @@ export function barangayCard(place: Barangay): SocialCard {
   const population = place.population && place.populationYear
     ? ` · ${place.populationYear} population: ${place.population}` : '';
   return { title: `Barangay ${place.name}`, detail: `District ${place.district}${population}` };
+}
+
+export function defaultCard(title: string, description: string): SocialCard {
+  // Keep the full metadata on the page. Shorten only the generated preview copy.
+  function excerpt(text: string, limit: number) {
+    const words = text.trim().split(/\s+/);
+    const result = [];
+    let length = 0;
+    for (const word of words) {
+      if (length + word.length > limit || word.length > 28) {
+        return (result.join(' ') || Array.from(word).slice(0, 24).join('')) + '…';
+      }
+      result.push(word);
+      length += word.length + 1;
+    }
+    return result.join(' ');
+  }
+  return {
+    title: excerpt(title.replace(/\s*\| Better Zamboanga City$/, ''), 64),
+    detail: excerpt(description, 100),
+  };
 }

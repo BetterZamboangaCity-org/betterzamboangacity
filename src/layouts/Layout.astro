@@ -6,7 +6,7 @@ import TopBar from '../components/TopBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-import { directoryCards, type SocialCard } from '../lib/social-cards';
+import { defaultCard, directoryCards, type SocialCard } from '../lib/social-cards';
 
 interface Props {
   title?: string;
@@ -37,7 +37,12 @@ const {
 const canonical = new URL(canonicalURL, Astro.site);
 canonical.pathname = canonical.pathname.replace(/\/+$/, '') || '/';
 canonical.hash = '';
-const card = socialCard ?? directoryCards[canonical.pathname];
+const card = socialCard ?? directoryCards[canonical.pathname] ?? (noindex ? undefined : defaultCard(title, description));
+// The build asks for the same metadata without rendering the page body or its live feeds.
+if (Astro.locals.captureSocialCard) {
+  Astro.locals.captureSocialCard(card);
+  return;
+}
 const imagePath = card ? '/social' + (canonical.pathname === '/' ? '/home' : canonical.pathname) + '.png' : '/images/og-image.png';
 const socialImage = new URL(imagePath, Astro.site).href;
 const imageAlt = card ? `${card.title} — ${card.detail}` : 'Better Zamboanga City, an independent civic information portal';

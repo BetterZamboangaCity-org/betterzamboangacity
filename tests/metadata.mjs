@@ -28,6 +28,11 @@ export function checkMetadata(html, canonical) {
   assert.equal(alt.length, 1);
   assert.ok(alt[0].trim().length > 10);
   assert.deepEqual(values('twitter:image:alt'), alt);
+  // The site map deliberately has no custom card. Its preview follows the page metadata.
+  if (canonical === origin + '/site-map') {
+    const title = values('og:title')[0].replace(/\s*\| Better Zamboanga City$/, '');
+    assert.equal(alt[0], `${title} — ${values('og:description')[0]}`);
+  }
   assert.deepEqual(values('twitter:card'), ['summary_large_image']);
   assert.equal(values('og:title').length, 1);
   assert.ok(values('og:title')[0].trim());
