@@ -170,6 +170,19 @@ assert.ok(logged.length && logged.flat().every((value) => value !== undefined), 
 // Internal links, anchors and repository links resolve.
 const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
 const links = [...main.matchAll(/<a\b[^>]*>/g)].map(([tag]) => attribute(tag, 'href'));
+const noticesPath = '/open-data/swagger-ui-notices.txt';
+assert.ok(links.includes(noticesPath), 'The API reference links to the Swagger UI software notices');
+const notices = await readFile(output + noticesPath);
+for (const file of ['LICENSE', 'NOTICE', 'swagger-ui-es-bundle.js.LICENSE.txt']) {
+  const original = await readFile(`node_modules/swagger-ui-dist/${file}`);
+  assert.ok(original.length && notices.includes(original), `Swagger UI preserves every byte of ${file}`);
+}
+const css = await readFile('node_modules/swagger-ui-dist/swagger-ui.css', 'utf8');
+for (const name of ['normalize.css', 'tailwindcss']) {
+  const banner = css.split('/*! ').find((part) => part.startsWith(name + ' '))?.split('*/')[0];
+  assert.ok(banner && notices.includes(`/*! ${banner}*/`), `Swagger UI preserves the ${name} banner`);
+}
+
 assert.ok(sourceLinks.size);
 for (const href of [...links, ...sourceLinks]) {
   if (href.startsWith('#')) assert.ok(html.includes(` id="${href.slice(1)}"`), `Anchor resolves: ${href}`);

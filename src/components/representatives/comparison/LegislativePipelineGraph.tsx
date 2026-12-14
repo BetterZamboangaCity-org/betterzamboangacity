@@ -1,11 +1,10 @@
 import React, { useMemo } from 'react';
-import l020Data from '../../../content/congressman/congresswoman_L020_bills.json';
-import l095Data from '../../../content/congressman/congressman_L095_bills.json';
+import { districtOneRepresentative, districtTwoRepresentative } from '../records';
 import { isEnactedBill } from '../enactment';
 
 export const LegislativePipelineGraph: React.FC = () => {
   const pipeline = useMemo(() => {
-    const calcRepPipeline = (data: typeof l020Data, name: string, district: string) => {
+    const calcRepPipeline = (data: typeof districtOneRepresentative, name: string, district: string) => {
       const principalBills = data.bills.filter((b) =>
         (b.authorshipType || '').toLowerCase().includes('principal')
       );
@@ -57,8 +56,8 @@ export const LegislativePipelineGraph: React.FC = () => {
     };
 
     return {
-      d1: calcRepPipeline(l020Data, 'Rep. Katrina Reiko Chua-Tai', 'District 1 (West)'),
-      d2: calcRepPipeline(l095Data as any, 'Rep. Jerry Evangelista Perez', 'District 2 (East)'),
+      d1: calcRepPipeline(districtOneRepresentative, 'Rep. Katrina Reiko Chua-Tai', 'District 1 (West)'),
+      d2: calcRepPipeline(districtTwoRepresentative, 'Rep. Jerry Evangelista Perez', 'District 2 (East)'),
     };
   }, []);
 
