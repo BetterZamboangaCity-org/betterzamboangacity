@@ -3,6 +3,7 @@ import revenueOrdinanceSnapshot from '../data/revenue-ordinances.json';
 import appropriationOrdinanceSnapshot from '../data/appropriation-ordinances.json';
 import barangaySnapshot from '../data/barangays.json';
 import barangayReconciliation from '../data/barangay-reconciliation.json';
+import portraits from '../content/city-officials/portraits.json';
 import cityOfficials from '../content/city-officials/zamboanga_city_officials.json';
 import emergencySnapshot from '../data/emergency-facilities.json';
 import minimumWageSnapshot from '../data/minimum-wage.json';
@@ -45,6 +46,25 @@ export async function fetchCityOfficials(filters?: { year?: number; position?: s
     data = data.filter(official => official.position.toUpperCase().includes(position));
   }
   return { data };
+}
+
+// Keep portrait credits separate from the retained election snapshot.
+export async function fetchOfficialsWithPortraits() {
+  const { data } = await fetchCityOfficials();
+  return data.map(record => {
+    const portrait = portraits.find(photo =>
+      photo.year === record.year && photo.position === record.position && photo.fullName === record.fullName
+    );
+    return portrait ? { ...record, photoUrl: portrait.photoUrl } : record;
+  });
+}
+
+export async function fetchPublicOfficials() {
+  const records = await fetchOfficialsWithPortraits();
+  return records.map(record => ({
+    ...record,
+    photoUrl: record.photoUrl ? new URL(record.photoUrl, import.meta.env.SITE).href : null,
+  }));
 }
 
 // Build and server readers use repository data without an HTTP request.

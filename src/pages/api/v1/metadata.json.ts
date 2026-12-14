@@ -1,10 +1,13 @@
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
-import { fetchAppropriationOrdinances, fetchBarangays, fetchBasicEducationSchools, fetchEmergencyFacilities, fetchHigherEducationInstitutions, fetchMinimumWageRates, fetchOrdinances, fetchRevenueOrdinances } from '../../../lib/civic-data';
+import { fetchAppropriationOrdinances, fetchBarangays, fetchBasicEducationSchools, fetchEmergencyFacilities, fetchHigherEducationInstitutions, fetchMinimumWageRates, fetchOrdinances, fetchPublicOfficials, fetchRevenueOrdinances } from '../../../lib/civic-data';
+import { officialsReuse } from '../../../lib/api-contract';
 import { civicJsonResponse } from '../../../lib/civic-api';
 import ordinanceSource from '../../../data/ordinances.manifest.json';
 import repositorySource from '../../../data/repository.manifest.json';
 import schoolSource from '../../../data/schools.manifest.json';
+import officialsRaw from '../../../content/city-officials/zamboanga_city_officials.json?raw';
+import portraitsRaw from '../../../content/city-officials/portraits.json?raw';
 import ordinanceRaw from '../../../data/ordinances.json?raw';
 import revenueOrdinanceRaw from '../../../data/revenue-ordinances.json?raw';
 import appropriationOrdinanceRaw from '../../../data/appropriation-ordinances.json?raw';
@@ -32,9 +35,9 @@ function metadata(name: string, data: unknown[], capturedAt: string, rawSource: 
 }
 
 export const GET: APIRoute = async () => {
-  const [ordinances, revenueOrdinances, appropriationOrdinances, barangays, facilities, minimumWageRates, basicEducation, higherEducation] = await Promise.all([
+  const [ordinances, revenueOrdinances, appropriationOrdinances, barangays, facilities, minimumWageRates, basicEducation, higherEducation, officials] = await Promise.all([
     fetchOrdinances(), fetchRevenueOrdinances(), fetchAppropriationOrdinances(), fetchBarangays(), fetchEmergencyFacilities(), fetchMinimumWageRates(),
-    fetchBasicEducationSchools(), fetchHigherEducationInstitutions(),
+    fetchBasicEducationSchools(), fetchHigherEducationInstitutions(), fetchPublicOfficials(),
   ]);
   return civicJsonResponse({
     apiVersion: 'v1',
@@ -54,6 +57,26 @@ export const GET: APIRoute = async () => {
       'appropriation-ordinances': {
         ...metadata('ordinances/appropriation', appropriationOrdinances.data, '2026-12-05', appropriationOrdinanceRaw),
         source: { publisher: 'Zamboanga City Government', url: 'https://zamboangacity.gov.ph/appropriation/' },
+      },
+      officials: {
+        ...metadata('officials', officials, '2026-09-20T05:08:36+08:00', officialsRaw),
+        source: {
+          kind: 'repository',
+          baseCommit: 'bf9dcad35522fb1766e929407bd90ffe42abeaf9',
+          publisher: 'OpenHalalan Project by Robert R. Leung',
+          url: 'https://robertrleung.github.io/OpenHalalan',
+        },
+        sourcePeriod: '2001, 2004, 2007, 2016, 2019, 2022 and 2025 elections',
+        verification: 'capturedAt dates the repository snapshot. It does not establish the upstream capture date or current tenure.',
+        portraits: {
+          mayorVerifiedAt: '2026-12-13',
+          councilVerifiedAt: '2026-12-14',
+          matchedCount: officials.filter(record => record.photoUrl !== null).length,
+          revision: `sha256:${createHash('sha256').update(portraitsRaw, 'utf8').digest('hex')}`,
+          mayorSource: 'https://zamboangacity.gov.ph/mayors-desk/',
+          councilSource: 'https://zamboangacity.gov.ph/city-council/',
+        },
+        redistribution: officialsReuse,
       },
       barangays: {
         ...metadata('barangays', barangays.data, repositorySource.capturedAt, barangayRaw),

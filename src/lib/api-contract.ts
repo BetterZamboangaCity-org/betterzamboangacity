@@ -3,7 +3,7 @@
 // loaders in civic-data.ts, never derived from the records, so tests/api-reference.mjs can check the
 // built JSON against it. A snapshot can use less than the contract allows.
 import type { ArticleSection, FinePenalty, Ordinance } from '../types/ordinance';
-import type { Barangay, EmergencyFacility, MinimumWageRate, PreviousWageOrder, WageTranche } from '../types/civic-data';
+import type { Barangay, CityOfficial, EmergencyFacility, MinimumWageRate, PreviousWageOrder, WageTranche } from '../types/civic-data';
 import {
   CURRICULAR_CLASSIFICATIONS, type BasicEducationSchool, type HigherEducationInstitution, type HigherEducationType,
   type SchoolAdditionalSource, type SchoolOffers, type SchoolRosterStatus, type SchoolSource,
@@ -277,6 +277,27 @@ const higherSchool = object<HigherEducationInstitution>('One higher education in
   additional_sources: additionalSources,
 });
 
+// The election file has no directory ID or district. The API always includes photoUrl.
+type ElectionRecord = Omit<CityOfficial, 'id' | 'district' | 'photoUrl'> & { photoUrl: string | null };
+const official = object<ElectionRecord>('One city election result.', {
+  lastName: string('Recorded family name.'),
+  firstName: string('Recorded given name or ballot alias.'),
+  middleName: string('Recorded middle name or initial. An empty string means unavailable.'),
+  middleNameSource: string('Source code for the middle name, if recorded.'),
+  title: string('Recorded title, if any.'),
+  fullName: string('Full name as listed in the election snapshot.'),
+  position: string('Elected office.', { enum: ['MAYOR', 'VICE MAYOR', 'COUNCILOR'] }),
+  party: string('Recorded party or affiliation.'),
+  year: integer('Election year.'),
+  province: string('Province label in the snapshot.'),
+  city: string('City label in the snapshot.'),
+  region: string('Region label in the snapshot.'),
+  sex: string('Source value, which may be inferred or empty.'),
+  sexSource: string('Source or inference code for sex, if recorded.'),
+  photoUrl: nullable(string('Absolute HTTPS portrait URL. null means this portal provides no portrait for this election record.',
+    { ...uri, pattern: '^https://[A-Za-z0-9.-]+/' })),
+});
+
 // Metadata. Each dataset entry has its own keys, set in src/pages/api/v1/metadata.json.ts.
 
 const closed = (description: string, properties: Record<string, Schema>): Schema =>
@@ -327,6 +348,19 @@ const metadata = closed('Dataset metadata.', {
     'regulatory-ordinances': entry(namedSource),
     'revenue-ordinances': entry(citySource),
     'appropriation-ordinances': entry(citySource),
+    officials: entry({ ...repositorySource, ...citySource }, {
+      sourcePeriod: string('Elections represented in the repository snapshot.'),
+      verification,
+      portraits: closed('Portrait matches for the election records.', {
+        mayorVerifiedAt: string('Date the mayor portrait match was checked.', date),
+        councilVerifiedAt: string('Date the vice mayor and councilor portrait matches were checked.', date),
+        matchedCount: integer('Number of records with a verified portrait.'),
+        revision: revision('SHA-256 digest of the raw portrait map.'),
+        mayorSource: string('City page identifying the mayor.', uri),
+        councilSource: string('City Council gallery for the vice mayor and councilors.', uri),
+      }),
+      redistribution: string('Reuse limits for the election data and portraits.'),
+    }),
     barangays: entry(repositorySource, {
       reconciliation: reconciliation({
         verifiedAt: string('Date the barangay corrections were checked.', date),
@@ -352,6 +386,7 @@ const metadata = closed('Dataset metadata.', {
 export const schemas = {
   RegulatoryOrdinance: ordinanceSchema('One regulatory ordinance.', regulatoryProperties),
   CityOrdinance: ordinanceSchema('One revenue or appropriation ordinance.', cityOrdinanceProperties),
+  CityOfficial: official,
   Barangay: barangay,
   EmergencyFacility: facility,
   MinimumWageRate: wage,
@@ -364,6 +399,7 @@ export const schemas = {
 
 const repository = 'https://github.com/BetterZamboangaCity-org/betterzamboangacity/blob/master';
 const citySummaries = 'Summaries, authors and fines were AI-generated from PDF text. The linked PDFs and city records are authoritative.';
+export const officialsReuse = 'Credit OpenHalalan by Robert R. Leung for the election records. Credit the House of Representatives of the Philippines (2023) for Khymer Olaso and the Zamboanga City Council gallery for Beng Climaco and the 16 councilors. For commercial use of the portraits, see Republic Act 8293, section 176.';
 const cityReuse = 'No reuse licence or redistribution grant is recorded for this dataset. Ask the City Government before you republish it.';
 const schoolReuse = 'The maintainer confirmed that this cleaned list and its attribution may be redistributed on the public site. No broader upstream licence is inferred.';
 const reconciliationRecord = (file: string) => `${repository}/docs/data/${file}`;
@@ -419,6 +455,20 @@ export const datasets = [
     ],
     verification: citySummaries,
     reuse: cityReuse,
+  },
+  {
+    id: 'officials',
+    title: 'City election results',
+    schema: 'CityOfficial',
+    routes: [{ path: '/api/v1/officials.json', operationId: 'getOfficials', description: 'City election results from 2001–2025. These records do not establish current tenure.' }],
+    note: 'Records retain snapshot order. photoUrl is an absolute HTTPS URL or null when the portal provides no portrait. Matches require the same election year, office and full name.',
+    sources: [
+      ['OpenHalalan Project by Robert R. Leung', 'https://robertrleung.github.io/OpenHalalan'],
+      ['Election snapshot', `${repository}/src/content/city-officials/zamboanga_city_officials.json`],
+      ['Portrait sources and rights', `${repository}/src/content/city-officials/portraits.md`],
+    ],
+    verification: 'The repository capture covers seven elections. All 18 records from 2025 have portraits. The 100 earlier records have null photoUrl values.',
+    reuse: officialsReuse,
   },
   {
     id: 'barangays',
