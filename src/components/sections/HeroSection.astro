@@ -10,7 +10,14 @@ const civicShortcuts = [
 ];
 ---
 
-<section class="relative border-b border-sky-100 bg-sky-50 py-5 font-sans text-slate-900 sm:py-9">
+<section class="relative overflow-hidden border-b border-sky-100 bg-sky-50 py-5 font-sans text-slate-900 sm:py-9">
+  <img
+    src="/images/homepage.png"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-paper-tint/25 sm:bg-gradient-to-r sm:from-paper-tint/45 sm:via-paper-tint/20 sm:to-paper-tint/10"></div>
   <BrandStripe class="absolute inset-x-0 bottom-0 h-2 sm:h-3" />
 
   <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -27,14 +34,14 @@ const civicShortcuts = [
       <path d="M54 2h3v62h-3zM10 60h92v3H10z" class="fill-slate-600" />
       <path d="M4 66h104l-12 10H16z" class="fill-slate-600" />
     </svg>
-    <h1 class="w-fit text-2xl font-black tracking-tight sm:text-4xl lg:text-5xl">
-      Better <span class="text-blue-800">Zamboanga</span> City
+    <h1 class="w-fit text-2xl font-black tracking-tight [text-shadow:0_1px_10px_rgb(255_255_255_/_90%)] sm:text-4xl lg:text-5xl">
+      Better <span class="text-blue-600">Zamboanga</span> <span class="font-extrabold text-amber-700">City</span>
     </h1>
-    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
+    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700 [text-shadow:0_1px_8px_rgb(255_255_255_/_90%)] sm:text-base">
       An independent civic information portal maintained by volunteers.
     </p>
 
-    <div class="mt-4 grid items-start gap-3 sm:mt-5 sm:gap-4 lg:grid-cols-2 lg:gap-8">
+    <div class="mt-4 grid items-start gap-3 sm:mt-5 sm:gap-4 lg:grid-cols-2 lg:gap-16">
       <div class="relative z-10 min-w-0">
         <ServiceSearch client:load />
       </div>
@@ -51,7 +58,7 @@ const civicShortcuts = [
             <li>
               <a
                 href={href}
-                class="inline-flex min-h-11 items-center px-1 text-sm font-semibold text-blue-800 underline underline-offset-4 hover:text-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                class="inline-flex min-h-11 items-center px-1 text-sm font-semibold text-blue-800 underline underline-offset-4 [text-shadow:0_1px_8px_rgb(255_255_255_/_90%)] hover:text-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
               >
                 {label}
               </a>
@@ -60,7 +67,7 @@ const civicShortcuts = [
         </ul>
         <a
           href="/about"
-          class="mt-1 inline-flex min-h-11 items-center rounded-[2px] px-1 text-sm font-semibold text-blue-800 underline underline-offset-4 hover:text-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          class="mt-1 inline-flex min-h-11 items-center rounded-[2px] px-1 text-sm font-semibold text-blue-800 underline underline-offset-4 [text-shadow:0_1px_8px_rgb(255_255_255_/_90%)] hover:text-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
         >
           About this portal
         </a>
