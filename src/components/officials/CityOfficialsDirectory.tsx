@@ -23,6 +23,11 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
 
+  const [failedPhotos, setFailedPhotos] = useState<Set<string>>(() => new Set());
+  const markFailed = (url: string) => {
+    setFailedPhotos(previous => previous.has(url) ? previous : new Set(previous).add(url));
+  };
+
   const filteredOfficials = useMemo(() => {
     return initialOfficials.filter((official) => {
       // Year filter
@@ -172,6 +177,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
     // Only current/latest term records display pictures & district metadata
     const isCurrentTerm = Number(official.year) === latestYear;
     const theme = getThemeStyle(official);
+    const { photoUrl } = official;
 
     return (
       <div
@@ -183,15 +189,21 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
           <div>
             {/* Top Row: Profile photo and district */}
             <div className="flex items-center justify-between gap-3 mb-4">
-              <div className={`w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center border transition-colors duration-200 shrink-0 rounded-[4px] overflow-hidden ${theme.avatarBg}`}>
-                {official.photoUrl ? (
+              <div className={`w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center border transition-colors duration-200 shrink-0 rounded-[4px] overflow-clip ${theme.avatarBg}`}>
+                {photoUrl && !failedPhotos.has(photoUrl) ? (
                   <img
-                    src={official.photoUrl}
+                    loading="lazy"
+                    src={photoUrl}
                     alt={official.fullName}
                     className="w-full h-full object-cover"
+                    onError={() => markFailed(photoUrl)}
+                    ref={image => {
+                      // The server-rendered image can fail before React attaches onError.
+                      if (image?.complete && !image.naturalWidth) markFailed(photoUrl);
+                    }}
                   />
                 ) : (
-                  <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                  <svg aria-hidden="true" className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zM12 14c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                   </svg>
                 )}
@@ -534,6 +546,12 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
           </p>
           <p className="text-slate-500">
             Compiled and standardized via the OpenHalalan Project by Robert R. Leung.
+          </p>
+          <p>
+            Photos courtesy of the City Government of Zamboanga.{' '}
+            <a className="underline underline-offset-2 hover:text-blue-700" href="https://zamboangacity.gov.ph/mayors-desk/">Mayor’s Desk</a>
+            {' · '}
+            <a className="underline underline-offset-2 hover:text-blue-700" href="https://zamboangacity.gov.ph/city-council/">City Council</a>
           </p>
         </div>
         <a
