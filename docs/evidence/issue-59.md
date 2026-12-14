@@ -36,4 +36,12 @@ Chrome showed the House directory on both hosts. The sitemap built from master `
 
 In the candidate build both referring pages link to the slashless House path. The sitemap contains its clean www URL. The built barangay handler still redirects valid legacy `?slug=` links to profile paths with 301. These checks cannot establish why Google chose the Vercel host.
 
-The build adds one [Vercel Build Output v3 route](https://vercel.com/docs/build-output-api/configuration#routes) before static files. Only the duplicate host and the two House paths receive a 308 to the declared URL. Keep the mismatch open. After deployment, check both forms with query parameters, the Location header, and the final www response. After recrawl, compare the Google-selected canonical with the declared URL again.
+## Domain redirect verification
+
+The [project redirect](../../vercel.json) matches only `betterzamboangacity.vercel.app`. It redirects every path to the same path on `https://www.betterzamboangacity.org` with HTTP 308. This includes API and asset requests. Preview hosts and the www host do not match.
+
+On 14 December 2026, Vercel CLI 69.1.0 ran `vercel build --prod` locally with Astro 7.4.13, Node 22, locally supplied project settings and dependencies installed by `npm ci`. The build used `npm run build`. It did not use the team's dashboard settings or deploy anything. The CLI merged the host condition, 308 and captured path into `.vercel/output/config.json` before the filesystem handler. The API headers and Astro service and barangay routes remained present.
+
+Run `node tests/metadata.mjs` after a plain Astro build to check the project and framework routes with Vercel's routing utilities. After a Vercel CLI build, run `VERCEL_BUILD_OUTPUT=1 node tests/metadata.mjs` to check the final routes directly. The named regex capture includes the empty root path and trailing slashes. The compiler's `/:path*` pattern missed both in local testing.
+
+Keep #59 open. After production deployment, check the Location header and query forwarding for both House paths with `?rep=L020`, the homepage, a service search, and an API URL. Check the final www response and a preview host for unwanted redirects. After recrawl, compare Google's selected canonical with the declared URL again.
