@@ -50,11 +50,15 @@ try {
   }
 
   const directory = page.locator('main');
-  const hydrated = directory.locator('astro-island:not([ssr])').filter({ hasText: 'Mayor’s portrait' });
+  const hydrated = directory.locator('astro-island:not([ssr])').filter({ hasText: 'Photos courtesy of the City Government of Zamboanga.' });
   await page.goto('/zamboanga-city/officials', { waitUntil: 'domcontentloaded' });
   await hydrated.waitFor();
-  await directory.getByText('Mayor’s portrait by the House of Representatives (2023).', { exact: true }).waitFor();
-  await directory.getByText('Vice mayor’s portrait from the Zamboanga City Council gallery.', { exact: true }).waitFor();
+  const credit = hydrated.locator('p').filter({ hasText: 'Photos courtesy of the City Government of Zamboanga.' });
+  for (const [label, slug] of [['Mayor’s Desk', 'mayors-desk'], ['City Council', 'city-council']]) {
+    const link = credit.getByRole('link', { name: label, exact: true });
+    assert.equal(await link.getAttribute('href'), `https://zamboangacity.gov.ph/${slug}/`);
+    assert.ok(await link.isVisible());
+  }
   assert.equal(await directory.locator('img').count(), 2);
   const mayor = directory.getByRole('img', { name: mayorName, exact: true });
   for (const [, name, path] of expected) {
