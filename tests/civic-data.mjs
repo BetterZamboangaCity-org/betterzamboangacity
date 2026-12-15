@@ -40,7 +40,12 @@ try {
   console.log('PASS: all 862 ordinance records match the pre-migration legacy oracle, with deterministic ordering');
   assert.equal(hash(JSON.parse(await readFile('src/data/barangays.json', 'utf8'))), expected.datasets.barangays.canonicalSha256, 'Raw barangay capture stays unchanged; reconciled public fields have separate source checks');
   assert.equal(hash((await data.fetchCityOfficials()).data), expected.datasets['city-officials'].canonicalSha256, 'All city-official values and source order');
-  assert.equal(hash((await data.fetchEmergencyFacilities()).data), expected.datasets['emergency-facilities'].canonicalSha256, 'All emergency-facility values and source order');
+  const captured = JSON.parse(await readFile('src/data/emergency-facilities.json', 'utf8'));
+  assert.equal(hash(captured), expected.datasets['emergency-facilities'].canonicalSha256, 'Original facility snapshot stays intact');
+  const facilities = (await data.fetchEmergencyFacilities()).data;
+  assert.deepEqual(facilities.filter(row => !row.phone).map(row => row.id), ['h7', 'h11'], 'Only disputed hospital contacts are withheld');
+  assert.deepEqual(facilities, captured.map(row => ['h7', 'h11'].includes(row.id) ? { ...row, phone: '' } : row),
+    'All other fields, contacts and ordering stay intact');
   const directories = await server.ssrLoadModule('/src/data/disaster-data.ts');
   assert.equal(hash(directories.policeStations), expected.datasets['police-stations'].canonicalSha256);
   assert.equal(hash(directories.fireStations), expected.datasets['fire-stations'].canonicalSha256);
@@ -63,7 +68,7 @@ try {
     assert.equal(implementingOffice, source.implementingOffice);
     assert.equal(district, source.district);
   }
-  console.log('PASS: all barangay, official, emergency, police/fire records and untouched source files match the pinned repository baselines');
+  console.log('PASS: civic source baselines and public emergency contact exceptions checked');
   const officialsRoute = await server.ssrLoadModule('/src/pages/api/v1/officials.json.ts');
   const officials = await (await officialsRoute.GET()).json();
   assert.equal(officials[116].photoUrl, 'https://example.org/images/officials/khymer-olaso.webp');

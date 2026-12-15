@@ -211,7 +211,7 @@ The public, read-only API is generated at build time. The [API reference](https:
 | `/api/v1/ordinances/appropriation.json` | All 70 city appropriation ordinance records with ELI5 summaries and official PDF links, as an array. |
 | `/api/v1/officials.json` | All 118 city election results in snapshot order, with an absolute HTTPS `photoUrl` or `null`. |
 | `/api/v1/barangays.json` | All 98 existing public barangay records, as an array. |
-| `/api/v1/emergency-facilities.json` | All 22 emergency facilities, as an array. |
+| `/api/v1/emergency-facilities.json` | All 22 emergency facilities, as an array. An empty `phone` string means unavailable. Omit call and copy actions for that record. |
 | `/api/v1/minimum-wage.json` | Region IX private-sector and domestic worker minimum wage records, as an array. |
 | `/api/v1/schools/basic-education.json` | DepEd-listed basic education school records, as an array. |
 | `/api/v1/schools/higher-education.json` | CHED-listed higher education institution records, as an array. |

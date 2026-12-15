@@ -154,6 +154,8 @@ const barangay = object<Barangay>('One barangay.', {
   populationYear: integer('Census year of the population figure.'),
 }, ['zipCode', 'population', 'barangayCaptain', 'hallAddress', 'phone', 'psgcUrl', 'sourceName']);
 
+export const facilityVerification = 'The Labuan and Quiniput hospital phone numbers are withheld because they match fire substation contacts. Remaining numbers and coordinates have not been independently verified.';
+
 const facility = object<EmergencyFacility>('One emergency facility.', {
   id: string('Identifier in this dataset.'),
   name: string('Facility name.'),
@@ -161,7 +163,7 @@ const facility = object<EmergencyFacility>('One emergency facility.', {
   catLabel: string('Facility type label for display.'),
   lat: number('Latitude in decimal degrees. Not re-verified.'),
   lng: number('Longitude in decimal degrees. Not re-verified.'),
-  phone: string('Phone number as display text. Not re-verified.'),
+  phone: string('Phone number as display text. An empty string means unavailable. Do not create call or copy actions for an empty value.'),
   address: string('Short address as captured. Not re-verified.'),
 });
 
@@ -492,10 +494,11 @@ export const datasets = [
     note: 'This list is not complete emergency coverage. In an emergency, use the current channels on the emergency contacts page.',
     sources: [
       ['Emergency contacts page', '/contact/disaster'],
+      ['Hospital contact review', reconciliationRecord('emergency-contacts-2026-12-15.md')],
       ['Repository capture manifest', `${repository}/src/data/repository.manifest.json`],
       ['Reconciliation record', reconciliationRecord('reconciliation-2026-11-30.md')],
     ],
-    verification: 'Retained repository capture. Contacts and coordinates have not been re-verified against current primary sources.',
+    verification: facilityVerification,
     reuse: 'No reuse licence is recorded for this dataset.',
   },
   {
