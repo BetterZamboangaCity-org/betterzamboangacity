@@ -6,6 +6,8 @@ const houseIntro = 'Select a District Representative below to explore their Sept
 // [route, exact header description (null: none), page hides the top bar, content selector (default: first block after the header)]
 const routes = [
   ['/about', null],
+  ['/privacy', null],
+  ['/terms', null],
   ['/contact/disaster', 'Emergency hotlines, interactive facilities map, and step-by-step guidance for Zamboangueños.'],
   ['/government/barangays', 'Explore 98 barangay profiles. Population and urban/rural category follow PSA 2024 records. District membership follows the city directory. These fields were checked on 30 November 2026. Other details come from retained captures and have not been re-verified.'],
   ['/government/barangays/ayala', 'Zamboanga City · District 1 · Captured coast: West Coast · ZIP 7000', false, 'main > div > div'],
