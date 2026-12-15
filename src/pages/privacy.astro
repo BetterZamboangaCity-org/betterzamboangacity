@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<Layout title="Privacy notice | Better Zamboanga City" description="How the portal handles searches, location, analytics and private correction requests.">
+  <PageHeader title="Privacy notice" width="max-w-3xl" />
+  <article class="container mx-auto max-w-3xl space-y-5 px-4 py-12 leading-relaxed text-slate-700 sm:px-6 lg:px-8 [&_a]:text-blue-700 [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-slate-900">
+    <p>The BetterZamboangaCity.org Team runs this independent civic information portal. You can browse public records without an account. The portal does not accept applications for city services.</p>
+
+    <h2>Ask about your information</h2>
+    <p>Email <a class="break-words" href="mailto:betterzamboangacity@gmail.com">betterzamboangacity@gmail.com</a> to ask what information we hold about you, request a correction or removal, or object to a use of your information. Include the page address and a short explanation. Leave out ID numbers, medical records and other sensitive details.</p>
+    <p>Your email includes your address and message. We use them to review and answer your request. GitHub issues are public. Use email for personal matters. You can also contact the <a href="https://privacy.gov.ph/">National Privacy Commission</a>.</p>
+
+    <h2>Searches and the wage calculator</h2>
+    <p>Search for a service by name. Your search and filters can appear in the page address, browser history, shared links and server logs. Avoid entering personal details. The wage calculator compares pay and hours in your browser.</p>
+
+    <h2>Location and directions</h2>
+    <p>The emergency directory asks your browser for location access when you choose “Find Nearest Facility”. If you allow access, the page uses your coordinates to sort facilities by distance and center the map. You can decline and search manually, or revoke access in your browser settings.</p>
+    <p><strong>Opening directions can share your precise location with Google Maps.</strong> The link includes the destination and, if available, your coordinates as the starting point. Avoid sharing that link if you want to keep your location private.</p>
+
+    <h2>Hosting and visitor statistics</h2>
+    <p>Vercel hosts the portal. Requests can include your IP address, requested URL and browser information. We use Vercel Web Analytics to understand which pages people visit. It can receive the page URL, referring site, approximate region, device and browser type.</p>
+    <p><a href="https://vercel.com/docs/analytics/privacy-policy">Vercel’s analytics documentation</a> describes a visitor identifier that expires after 24 hours. That period applies to the identifier only. We have not confirmed how long hosting logs, analytics reports or email correspondence are kept.</p>
+
+    <h2>Other services your browser contacts</h2>
+    <p>These providers can receive your IP address and details of the requested resource when a page loads.</p>
+    <ul class="list-disc space-y-2 pl-5">
+      <li>Google Fonts supplies typefaces.</li>
+      <li>Open-Meteo supplies weather for fixed Zamboanga City coordinates. ExchangeRate-API supplies rates for the Philippine peso. Neither request needs your device location.</li>
+      <li>Map pages load Leaflet from UNPKG. OpenStreetMap supplies map tiles. The tiles requested can reveal the area you are viewing.</li>
+    </ul>
+    <p>External sites handle your visits under their own policies. See our <a href="/terms">terms and reuse guidance</a> for information about the public records we display.</p>
+  </article>
+</Layout>

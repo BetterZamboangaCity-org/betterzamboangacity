@@ -56,6 +56,21 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     descriptions.add(description);
     routes.push(route);
   }
+  // Visitors can reach both notices from any shared footer and from the site map.
+  const home = await readFile(path.join(output, 'index.html'), 'utf8');
+  const siteMap = await readFile(path.join(output, 'site-map/index.html'), 'utf8');
+  for (const route of ['/privacy', '/terms']) {
+    assert.ok(routes.includes(route), route);
+    assert.equal(attributes(home.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)[0], 'a', 'href', route).length, 1, route);
+    assert.equal(attributes(siteMap.match(/<main\b[^>]*>[\s\S]*?<\/main>/)[0], 'a', 'href', route).length, 1, route);
+  }
+  for (const page of ['privacy', 'terms', 'about']) {
+    const html = await readFile(path.join(output, page, 'index.html'), 'utf8');
+    assert.ok(html.includes('BetterZamboangaCity.org Team'), page + ' identifies the portal operator');
+  }
+  const privacy = await readFile(path.join(output, 'privacy/index.html'), 'utf8');
+  assert.ok(attributes(privacy, 'a', 'href', 'mailto:betterzamboangacity@gmail.com').length, 'Private contact for personal requests');
+
   const house = '/zamboanga-city/house-of-representatives';
   assert.ok(routes.includes(house), 'The House redirect target must have a static page');
   // Astro emits framework routes. Vercel adds the project rules during deployment.
