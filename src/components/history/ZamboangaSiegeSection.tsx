@@ -87,7 +87,7 @@ export default function ZamboangaSiegeSection() {
             <span className="text-xs sm:text-sm font-semibold text-slate-600 uppercase tracking-wide mt-1 block">
               Coastal Barangays Affected
             </span>
-            <span className="text-[11px] text-slate-500 block mt-0.5">Rio Hondo, Mariki, Sta. Barbara, Sta. Catalina, Mampang</span>
+            <span className="text-[11px] text-slate-600 block mt-0.5">Rio Hondo, Mariki, Sta. Barbara, Sta. Catalina, Mampang</span>
           </div>
         </div>
 
@@ -190,7 +190,7 @@ export default function ZamboangaSiegeSection() {
                 rel="noopener noreferrer"
                 className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 hover:shadow-xs transition-all flex items-start gap-2 group text-xs"
               >
-                <span className="font-bold text-slate-400 group-hover:text-[#0032A0] shrink-0">[{index + 1}]</span>
+                <span className="font-bold text-slate-500 group-hover:text-[#0032A0] shrink-0">[{index + 1}]</span>
                 <div className="min-w-0">
                   <span className="font-semibold text-slate-800 group-hover:text-[#0032A0] block truncate">
                     {src.title}

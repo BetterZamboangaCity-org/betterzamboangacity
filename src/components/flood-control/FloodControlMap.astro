@@ -190,7 +190,7 @@ import { floodControlProjects } from '../../data/flood-control-data';
           }));
         });
 
-        const marker = L.marker([proj.lat, proj.lng], { icon })
+        const marker = L.marker([proj.lat, proj.lng], { icon, title: proj.description })
           .addTo(map)
           .bindPopup(popup);
 

@@ -18,8 +18,8 @@ function installMap() {
     },
     tileLayer() { return { addTo() {} }; }, divIcon(value) { return value; },
     featureGroup: function () { return { getBounds() { return { pad() { return this; } }; } }; },
-    marker() {
-      const icon = document.createElement('button'); icon.className = 'leaflet-marker-icon';
+    marker(_, options) {
+      const icon = document.createElement('button'); icon.className = 'leaflet-marker-icon'; icon.title = options?.title || '';
       return { icon, addTo(map) { map.addLayer(this); return this; }, bindPopup() { return this; } };
     },
   };
@@ -48,6 +48,7 @@ try {
   const documentIdentity = await page.evaluate(() => window.__floodDocument);
   for (let visit = 0; visit < 3; visit++) {
     await page.waitForFunction(() => window.__floodMaps.length > 0);
+    assert.equal(await page.locator('.leaflet-marker-icon:not([title]), .leaflet-marker-icon[title=""]').count(), 0, 'Every map marker has a name');
     assert.equal(await page.evaluate(() => window.__floodMaps.filter(map => !map.removed).length), 1, 'Exactly one current map');
     await activate(page.getByRole('link', { name: 'Better Zamboanga City Homepage', exact: true }));
     await page.getByRole('link', { name: /Browse Services/ }).first().waitFor();

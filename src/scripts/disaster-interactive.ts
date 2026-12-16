@@ -192,7 +192,7 @@ function createDirectory(root: HTMLElement): () => void {
         html: `<div style="background:${color};width:26px;height:26px;border-radius:50%;border:2px solid white;box-shadow:0 2px 6px #0004;display:flex;align-items:center;justify-content:center">${getCategoryPinSvg(f.category)}</div>`,
         iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -13],
       });
-      markers.set(String(f.id), library.marker([f.lat, f.lng], { icon }).addTo(map).bindPopup(facilityContent(f, true)));
+      markers.set(String(f.id), library.marker([f.lat, f.lng], { icon, title: f.name }).addTo(map).bindPopup(facilityContent(f, true)));
     }
     showUserLocation();
     render();

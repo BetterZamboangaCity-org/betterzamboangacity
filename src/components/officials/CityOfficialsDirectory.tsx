@@ -247,7 +247,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
           <span>
             {isCurrentTerm ? 'Term' : 'Term Year'}: <strong className="text-slate-900 font-bold">{isCurrentTerm ? `${official.year}–${official.year + 3}` : official.year}</strong>
           </span>
-          <span className="text-[11px] text-slate-400 font-mono">Zamboanga City</span>
+          <span className="text-[11px] text-slate-500 font-mono">Zamboanga City</span>
         </div>
       </div>
     );
@@ -544,7 +544,7 @@ export const CityOfficialsDirectory: React.FC<Props> = ({ initialOfficials }) =>
           <p className="font-semibold text-slate-800">
             Data Source & Attribution: Commission on Elections (COMELEC) Winners Registry
           </p>
-          <p className="text-slate-500">
+          <p className="text-slate-600">
             Compiled and standardized via the OpenHalalan Project by Robert R. Leung.
           </p>
           <p>

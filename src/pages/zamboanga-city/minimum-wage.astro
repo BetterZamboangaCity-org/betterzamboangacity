@@ -575,8 +575,8 @@ const sectionNav = [
                 <h3 class="text-lg font-black text-slate-900">{agency.name}</h3>
               </div>
 
-              <dl class="space-y-3 text-sm">
-                <div>
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="sm:col-span-2">
                   <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Address</dt>
                   <dd class="text-slate-900 font-medium mt-0.5">
                     {agency.address}
@@ -588,7 +588,7 @@ const sectionNav = [
                   </dd>
                 </div>
 
-                <div>
+                <div class="sm:col-span-2">
                   <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Phone</dt>
                   <dd class="mt-1 flex flex-wrap gap-2">
                     {agency.phones.map((phone) => (
@@ -619,32 +619,30 @@ const sectionNav = [
                   </dd>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Email</dt>
-                    <dd class="mt-0.5 break-all">
-                      <a
-                        href={`mailto:${agency.email}`}
-                        class="text-blue-700 underline font-medium hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
-                      >
-                        {agency.email}
-                      </a>
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Office Hours</dt>
-                    <dd class="mt-0.5 text-slate-800">
-                      {agency.officeHours ? (
-                        <span>{agency.officeHours}</span>
-                      ) : (
-                        <span class="font-medium text-amber-950">{agency.missingHoursText}</span>
-                      )}
-                    </dd>
-                  </div>
+                <div>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Email</dt>
+                  <dd class="mt-0.5 break-all">
+                    <a
+                      href={`mailto:${agency.email}`}
+                      class="text-blue-700 underline font-medium hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[2px]"
+                    >
+                      {agency.email}
+                    </a>
+                  </dd>
                 </div>
 
                 <div>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Office Hours</dt>
+                  <dd class="mt-0.5 text-slate-800">
+                    {agency.officeHours ? (
+                      <span>{agency.officeHours}</span>
+                    ) : (
+                      <span class="font-medium text-amber-950">{agency.missingHoursText}</span>
+                    )}
+                  </dd>
+                </div>
+
+                <div class="sm:col-span-2">
                   <dt class="text-xs font-bold uppercase tracking-wider text-slate-700">Official Page</dt>
                   <dd class="mt-0.5">
                     <a

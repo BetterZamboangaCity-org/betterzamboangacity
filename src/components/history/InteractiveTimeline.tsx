@@ -57,7 +57,7 @@ export default function InteractiveTimeline() {
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
   const vintaColors = ['bg-[#0032A0]', 'bg-[#1A9714]', 'bg-[#F6CD18]', 'bg-[#B32435]', 'bg-[#0032A0]', 'bg-[#1A9714]', 'bg-[#B32435]'];
-  const textColors = ['text-[#0032A0]', 'text-[#1A9714]', 'text-amber-600', 'text-[#B32435]', 'text-[#0032A0]', 'text-[#1A9714]', 'text-[#B32435]'];
+  const textColors = ['text-[#0032A0]', 'text-green-800', 'text-amber-700', 'text-[#B32435]', 'text-[#0032A0]', 'text-green-800', 'text-[#B32435]'];
 
   return (
     <div className="w-full max-w-6xl mx-auto py-12 px-4 sm:px-6">
@@ -87,7 +87,7 @@ export default function InteractiveTimeline() {
                   activeIndex === index ? `${vintaColors[index]} border-white` : 'bg-slate-200 border-white'
                 }`}
               />
-              <span className="block text-xs uppercase tracking-wider mb-1 opacity-80">{event.year}</span>
+              <span className="block text-xs uppercase tracking-wider mb-1">{event.year}</span>
               <span className="block">{event.title}</span>
             </button>
           ))}
