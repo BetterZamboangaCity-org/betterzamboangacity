@@ -111,6 +111,16 @@ for (const [key, assetPath, sourceFile, count] of datasets) {
     assert.match(info.source.publisher, /OpenHalalan/);
     assert.match(info.redistribution, /Zamboanga City Council gallery/);
     assert.match(info.redistribution, /House of Representatives/);
+  } else if (key === 'emergency-facilities') {
+    const captured = JSON.parse(source);
+    assert.equal(canonicalHash(captured), parity.datasets[key].canonicalSha256);
+    const withheld = captured.filter(row => ['h7', 'h11'].includes(row.id));
+    assert.equal(withheld.length, 2);
+    for (const row of withheld) {
+      assert.ok(!text.includes(row.phone), row.id + ' disputed number absent from public data');
+      row.phone = '';
+    }
+    assert.deepEqual(records, captured, 'Only the two disputed numbers may change');
   } else if (key === 'barangays') {
     const baseline = JSON.parse(await readFile('src/data/barangays.json', 'utf8'));
     assert.equal(canonicalHash(baseline), parity.datasets.barangays.canonicalSha256, 'Raw barangay capture remains unchanged');

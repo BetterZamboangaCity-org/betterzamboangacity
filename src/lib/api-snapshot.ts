@@ -26,7 +26,7 @@ export async function loadSnapshot() {
     appropriation: smallest(appropriation.data.filter((record) => filled(record, 'authors', 'articles_and_sections'))),
     officials: trim(officials.find(record => record.photoUrl) ?? officials[0]),
     barangays: trim(barangays.data[0]),
-    'emergency-facilities': trim(facilities.data[0]),
+    'emergency-facilities': trim(facilities.data.find(record => !record.phone) ?? facilities.data[0]),
     'minimum-wage': trim(wages.data[0]),
     'schools-basic-education': trim(basic.data.find((school) => school.website && school.deped_school_id) ?? basic.data[0]),
     'schools-higher-education': trim(higher.data[0]),

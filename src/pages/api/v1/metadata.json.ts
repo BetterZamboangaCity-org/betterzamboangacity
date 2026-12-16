@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
 import { fetchAppropriationOrdinances, fetchBarangays, fetchBasicEducationSchools, fetchEmergencyFacilities, fetchHigherEducationInstitutions, fetchMinimumWageRates, fetchOrdinances, fetchPublicOfficials, fetchRevenueOrdinances } from '../../../lib/civic-data';
-import { officialsReuse } from '../../../lib/api-contract';
+import { facilityVerification, officialsReuse } from '../../../lib/api-contract';
 import { civicJsonResponse } from '../../../lib/civic-api';
 import ordinanceSource from '../../../data/ordinances.manifest.json';
 import repositorySource from '../../../data/repository.manifest.json';
@@ -92,7 +92,7 @@ export const GET: APIRoute = async () => {
       'emergency-facilities': {
         ...metadata('emergency-facilities', facilities.data, repositorySource.capturedAt, facilitiesRaw),
         source: { kind: 'repository', baseCommit: repositorySource.baseCommit },
-        verification: 'Retained repository capture. Facility contacts and coordinates have not been re-verified against current primary sources.',
+        verification: facilityVerification,
       },
       'minimum-wage': {
         ...metadata('minimum-wage', minimumWageRates.data, '2026-12-07', minimumWageRaw),

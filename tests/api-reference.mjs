@@ -114,6 +114,9 @@ for (const route of routes) {
 
   check(body, 'built response matches its schema');
   check(media.example, 'example matches its schema');
+  if (route === '/api/v1/emergency-facilities.json') {
+    assert.equal(media.example[0].phone, '', 'Show how v1 represents an unavailable contact');
+  }
   if (Array.isArray(body)) {
     assert.ok(media.example.length, `${route}: example shows a record`);
     for (const record of media.example) assert.ok(body.some((actual) => matches(record, actual)), `${route}: OpenAPI example is a published record`);

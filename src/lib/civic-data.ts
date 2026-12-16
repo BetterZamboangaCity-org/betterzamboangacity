@@ -14,7 +14,11 @@ import type { Barangay, CityOfficial, EmergencyFacility, MinimumWageRate } from 
 import type { BasicEducationSchool, HigherEducationInstitution } from '../types/school';
 
 export async function fetchEmergencyFacilities(): Promise<{ data: EmergencyFacility[] }> {
-  return { data: emergencySnapshot };
+  // These hospital contacts also appear under fire substations. Preserve the capture
+  // and v1 string type until the hospitals confirm their own lines (issue #72).
+  const data = emergencySnapshot.map(row =>
+    row.id === 'h7' || row.id === 'h11' ? { ...row, phone: '' } : row);
+  return { data };
 }
 
 export async function fetchMinimumWageRates(): Promise<{ data: MinimumWageRate[] }> {

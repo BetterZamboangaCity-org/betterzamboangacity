@@ -1,4 +1,4 @@
-// Start Astro normally. Replace only the same-origin repository JSON read.
+// The disputed contact check reads the public API. Other cases use fixture data.
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
@@ -126,6 +126,30 @@ async function check(name, callback) {
 }
 
 try {
+  await check('disputed hospital contacts stay out of the directory and map', async () => {
+    const { context, page, errors } = await fresh();
+    await page.unroute('**/api/v1/emergency-facilities.json');
+    await page.goto(base + '/contact/disaster');
+    for (const [id, station] of [['h7', 'Labuan'], ['h11', 'Quiniput']]) {
+      const card = page.locator('.facility-card[data-fac-id="' + id + '"]');
+      await card.locator('button').press('Enter');
+      const popup = page.locator('.leaflet-popup [data-fac-id="' + id + '"]');
+      await popup.waitFor();
+      for (const view of [card, popup]) {
+        assert.match(await view.innerText(), /Phone unavailable/);
+        assert.equal(await view.locator('a[href^="tel:"], [data-copy-phone]').count(), 0);
+        assert.equal(await view.getByRole('link', { name: 'Directions' }).count(), 1);
+      }
+      const fire = page.locator('#fire-list .fire-card').filter({ hasText: station + ' Substation' });
+      const copy = fire.locator('[data-copy-phone]');
+      const number = await copy.getAttribute('data-copy-phone');
+      await copy.click();
+      assert.equal(await page.evaluate(() => window.__clipboard.at(-1)), number);
+      assert.equal(await fire.locator('a[href^="tel:"]').getAttribute('href'), 'tel:' + number.replace(/\D/g, ''));
+    }
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
   await check('direct load, safe list and popup, coordinate and URL constraints', async () => {
     const { context, page, errors } = await fresh();
     await page.goto(`${base}/contact/disaster`); await ready(page);
