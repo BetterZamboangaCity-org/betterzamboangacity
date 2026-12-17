@@ -47,7 +47,7 @@ Revert the bad change with `git revert <merge-sha>` on a branch, open a pull req
 
 - [ ] Add a second person to Vercel and a backup for DNS and the privacy mailbox.
 - [ ] Set up a free external uptime monitor that alerts Messenger or email. Record the service name here, then trigger a test alert and note that it arrived.
-- [ ] Confirm Vercel Web Analytics shows page views since launch (Chex).
+- [x] Vercel Web Analytics is receiving data: the maintainer's dashboard screenshot of 17 December 2026 shows 276 visitors and 562 page views over the last 7 days, filtered to Production.
 - [ ] Check Vercel log retention on Hobby and whether the first-hour logs of 15 December 2026 (12:00–13:00 PHT) are still available. If not, record that gap.
 - [ ] No rollback drill for now (decision of 17 December 2026). Revisit if the hosting plan changes.
 
