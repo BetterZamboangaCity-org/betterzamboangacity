@@ -15,7 +15,7 @@ try {
   await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
   for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/services', '/services/command-center-emergency-911', '/ordinances/regulatory-ordinances', '/contact/disaster', '/branding', '/ordinances/revenue-ordinances', '/zamboanga-city/flood-control']) {
+    for (const path of ['/', '/services', '/services/command-center-emergency-911', '/ordinances/regulatory-ordinances', '/contact/disaster', '/branding', '/ordinances/revenue-ordinances', '/zamboanga-city/flood-control', '/government/barangays', '/government/barangays/ayala', '/zamboanga-city/history', '/zamboanga-city/minimum-wage', '/zamboanga-city/officials']) {
       await page.goto(base + path, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
       if (path === '/services') await page.locator('main a[href^="/services/"]').first().waitFor();
@@ -45,7 +45,7 @@ try {
         await page.evaluate(() => document.fonts.ready);
         await page.waitForFunction(() => !document.getAnimations().some(animation =>
           animation.playState === 'running' && animation.effect.getComputedTiming().endTime !== Infinity));
-        const result = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+        const result = await new AxeBuilder({ page }).withRules(['color-contrast', 'definition-list', 'dlitem']).analyze();
         const name = `${width}-${path.replaceAll('/', '_') || 'home'}-${state}`;
         results.push({ name, violations: result.violations, incomplete: result.incomplete });
         await page.screenshot({ path: `${evidence}/${name}.png`, fullPage: true });
@@ -56,7 +56,7 @@ try {
   await writeFile(`${evidence}/results.json`, JSON.stringify(results, null, 2));
   const failures = results.flatMap(result => result.violations.map(violation => ({ state: result.name, nodes: violation.nodes.map(node => ({ target: node.target, summary: node.failureSummary })) })));
   console.log(JSON.stringify({ checkedStates: results.length, violations: failures, incomplete: results.reduce((sum, result) => sum + result.incomplete.length, 0) }, null, 2));
-  assert.deepEqual(failures, [], 'Rendered text must meet axe color-contrast checks in the selected states');
+  assert.deepEqual(failures, [], 'Selected states must meet the axe contrast and list-structure checks');
 } finally {
   await browser.close();
 }

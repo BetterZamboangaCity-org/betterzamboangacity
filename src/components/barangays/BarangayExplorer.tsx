@@ -180,7 +180,7 @@ export const BarangayExplorer: React.FC<Props> = ({ initialBarangays = [] }) => 
                       <h3 className="text-lg font-black text-slate-900 group-hover:text-[#0032A0] transition-colors leading-tight">
                         Barangay {b.name}
                       </h3>
-                      <span className="text-[11px] font-mono text-slate-400 font-medium">ZIP Code {b.zipCode}</span>
+                      <span className="text-[11px] font-mono text-slate-500 font-medium">ZIP Code {b.zipCode}</span>
                     </div>
 
                     {/* Info Metadata */}

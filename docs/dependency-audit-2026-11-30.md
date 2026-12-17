@@ -59,3 +59,14 @@ The six entries remain unresolved. The patched major versions fall outside the c
 ### Verification
 
 `npm ci`, `npm run check`, `npm run build`, `data-assets.mjs --built`, `metadata.mjs`, `barangay-metadata.mjs` and `service-coverage.mjs` passed locally. The build output has the same hash-normalized file list as a build of the baseline. The traced server `node_modules` and `.vercel/output/config.json` are identical. Vercel build and production reachability remain unverified.
+
+## Update for 16 December 2026
+
+Node 22.23.4, npm 10.9.9, baseline `7655cb0`.
+
+| Package | Change | Effect |
+| --- | --- | --- |
+| semver under `@babel/core` and `@babel/helper-compilation-targets` | 6.3.1 to 6.3.2, within the declared range | Clears [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6), new since 12 December. |
+| css-what under `svgo` and `css-select` | 7.0.0 to 8.1.0 through an override, a major version above both declared ranges | Clears the three `css-what` advisories and the `css-select`, `svgo`, `astro` and `@astrojs/vercel` entries that came from them. `svgo` selector handling passed through both `require` and `import`. Remove the override when `svgo` declares `css-what` 8. |
+
+One high entry remains: `tar` 7.5.24 under `@mapbox/node-pre-gyp` 2.0.3, which declares `^7.4.0`. The advisories cover releases up to 8.0.1. A `tar` 8 override was tried and rejected: every tar 8 release tested returns a promise from a streaming `extract`, and `node-pre-gyp install` pipes into that call. Our build does not run that command, as described under 12 December. `node-pre-gyp` has [merged tar 8 support](https://github.com/mapbox/node-pre-gyp/pull/1032) but has not published it to npm. The decision is to wait for that release; [issue #77](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/77) tracks the upgrade.
