@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
 import { checkMetadata } from './metadata.mjs';
+import { loadBuiltWorker } from './fixtures/built-worker.mjs';
 
-const output = '.vercel/output/static';
+const output = 'dist/client';
 const inventory = JSON.parse(await readFile('docs/data/service-charter-inventory-2026.json', 'utf8'));
 const included = new Set(inventory.ledger.filter(row => row.disposition === 'included' || row.disposition === 'grouped').flatMap(row => row.serviceIds));
 assert.equal(included.size, inventory.publicServiceCount);
@@ -14,9 +14,7 @@ for (let page = 27; page <= 761; page++) assert.ok(covered.has(page), `Source pa
 const built = new Set((await readdir(`${output}/services`, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name));
 assert.deepEqual([...built].sort(), [...included].sort(), 'Every included transaction has exactly one built page; excluded routes are absent');
 
-const functionOutput = '.vercel/output/functions/_render.func';
-const config = JSON.parse(await readFile(`${functionOutput}/.vc-config.json`, 'utf8'));
-const { default: handler } = await import(pathToFileURL(`${process.cwd()}/${functionOutput}/${config.handler}`));
+const render = await loadBuiltWorker();
 const originalFetch = globalThis.fetch;
 const serverFetches = [];
 let directory;
@@ -25,7 +23,7 @@ try {
     serverFetches.push(String(input));
     throw new Error('The service directory can render without external feeds');
   };
-  const response = await handler.fetch(new Request('https://preview.example/services'));
+  const response = await render(new Request('https://preview.example/services'));
   assert.equal(response.status, 200);
   directory = await response.text();
 } finally {

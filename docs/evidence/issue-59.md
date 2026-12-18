@@ -38,6 +38,8 @@ In the candidate build both referring pages link to the slashless House path. Th
 
 ## Domain redirect verification
 
+> **Superseded:** hosting moved from Vercel to Cloudflare Workers, so `vercel.json` no longer exists and the commands below no longer apply. The duplicate-host question is tracked in the README Deployment section.
+
 The [project redirect](../../vercel.json) matches only `betterzamboangacity.vercel.app`. It redirects every path to the same path on `https://www.betterzamboangacity.org` with HTTP 308. This includes API and asset requests. Preview hosts and the www host do not match.
 
 On 14 December 2026, Vercel CLI 69.1.0 ran `vercel build --prod` locally with Astro 7.4.13, Node 22, locally supplied project settings and dependencies installed by `npm ci`. The build used `npm run build`. It did not use the team's dashboard settings or deploy anything. The CLI merged the host condition, 308 and captured path into `.vercel/output/config.json` before the filesystem handler. The API headers and Astro service and barangay routes remained present.

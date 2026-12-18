@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
 import { attributes, checkMetadata } from './metadata.mjs';
+import { loadBuiltWorker } from './fixtures/built-worker.mjs';
 
 const canonical = 'https://www.betterzamboangacity.org/government/barangays';
 const liveFeedOrigins = ['https://api.open-meteo.com', 'https://open.er-api.com'];
@@ -26,10 +26,7 @@ try {
     container.addClientRenderer({ name: '@astrojs/react', entrypoint: '@astrojs/react/client.js' });
     render = (request) => container.renderToResponse(page, { request, partial: false });
   } else {
-    const directory = '.vercel/output/functions/_render.func';
-    const config = JSON.parse(await readFile(`${directory}/.vc-config.json`, 'utf8'));
-    const { default: handler } = await import(pathToFileURL(`${process.cwd()}/${directory}/${config.handler}`));
-    render = (request) => handler.fetch(request);
+    render = await loadBuiltWorker();
   }
   globalThis.fetch = async (input, init) => {
     const url = input instanceof Request ? input.url : String(input);
@@ -57,7 +54,7 @@ try {
   for (const { slug } of profiles) {
     await redirects(`?slug=${slug}`, slug);
     if (source) continue;
-    const html = await readFile(`.vercel/output/static/government/barangays/${slug}/index.html`, 'utf8');
+    const html = await readFile(`dist/client/government/barangays/${slug}/index.html`, 'utf8');
     checkMetadata(html, `${canonical}/${slug}`);
     assert.match(html, /<h1[^>]*>\s*Barangay /);
     assert.equal(attributes(html, 'meta', 'name', 'robots').length, 0);
