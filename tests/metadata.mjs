@@ -49,6 +49,8 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const descriptions = new Set();
   for (const file of await readdir(output, { recursive: true })) {
     if (!file.endsWith('.html') || file === 'ordinances/index.html' || /^(404|500)\.html$/.test(file)) continue;
+    // The unknown-slug page is a noindex copy of the directory metadata. tests/barangay-metadata.mjs checks it.
+    if (file === 'government/barangay-not-found/index.html') continue;
     const route = `/${file.replace(/(?:^|\/)index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '')}`;
     const description = checkMetadata(await readFile(path.join(output, file), 'utf8'), origin + route);
     assert.ok(!descriptions.has(description), `Repeated description on ${route}`);
@@ -77,8 +79,13 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   assert.match(headers, /^\/api\/v1\/\*\n(?: {2}[^\n]+\n)*? {2}Access-Control-Allow-Origin: \*$/m, 'API responses allow public cross-origin reads');
   assert.match(headers, /^\/api\/v1\/\*\n(?: {2}[^\n]+\n)*? {2}Cache-Control: public, max-age=0, must-revalidate$/m, 'API responses revalidate');
 
+  // Unknown paths get the site's 404 page with a 404 status (not an empty response).
+  const wrangler = await readFile('wrangler.jsonc', 'utf8');
+  assert.match(wrangler, /"not_found_handling":\s*"404-page"/, 'Unknown paths serve 404.html');
+  assert.match(await readFile(path.join(output, '404.html'), 'utf8'), /Page not found/i, '404.html is the not-found page');
+
   assert.ok(routes.includes('/'));
-  assert.ok(!routes.includes('/services'), 'The service directory renders on request');
+  assert.ok(routes.includes('/services') && routes.includes('/government/barangays'), 'Both directories are prerendered static pages');
   for (const asset of ['images/ZC.svg', 'images/og-image.png']) {
     assert.ok((await stat(path.join(output, asset))).size > 0);
   }
@@ -104,15 +111,14 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     assert.equal(locations.filter((url) => url === origin + route).length, 1, `${route} has one sitemap entry`);
   }
   assert.ok(locations.every((url) => !url.includes('slug=')), 'No sitemap URL uses a slug query');
-  const sitemapRoutes = [...routes, '/government/barangays', '/services'];
-  for (const route of [...sitemapRoutes, '/404']) {
+  for (const route of [...routes, '/404']) {
     const file = route === '/404' ? '/images/og-image.png' : socialPath(route);
     const image = await readFile(path.join(output, file));
     assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file);
     assert.equal(image.readUInt32BE(16), 1200, file);
     assert.equal(image.readUInt32BE(20), 630, file);
   }
-  assert.deepEqual(locations.sort(), sitemapRoutes.map((route) => origin + route).sort());
+  assert.deepEqual(locations.sort(), routes.map((route) => origin + route).sort());
   assert.equal(new Set(locations).size, locations.length);
   const robots = await readFile(path.join(output, 'robots.txt'), 'utf8');
   assert.match(robots, /^User-agent: \*/m);

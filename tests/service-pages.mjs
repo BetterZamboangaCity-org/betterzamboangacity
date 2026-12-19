@@ -4,38 +4,50 @@ import { launchBrowser } from './browser.mjs';
 import { attributes, checkMetadata } from './metadata.mjs';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4321';
-async function getDirectory(query) {
+// The directory is prerendered, so the server sends the same unfiltered HTML for every query. The filters apply in the browser.
+const unfilteredDirectory = (await (await fetch(`${base}/services`)).text()).replaceAll('<!-- -->', '');
+for (const query of ['search=birth+certificate', 'q=health+certificate&category=Health+%26+Wellness', 'search=unlisted-service&q=birth']) {
   const response = await fetch(`${base}/services?${query}`);
   assert.equal(response.status, 200, query);
   const html = await response.text();
   checkMetadata(html, 'https://www.betterzamboangacity.org/services');
-  return html.replaceAll('<!-- -->', '');
+  assert.deepEqual(attributes(html.replaceAll('<!-- -->', ''), 'input', 'id', 'service-search').map(input => input.value), [''], `${query}: server HTML has no filter, so it cannot mismatch hydration`);
 }
-
-const initialDirectory = await getDirectory('search=birth+certificate');
-assert.deepEqual(attributes(initialDirectory, 'input', 'id', 'service-search').map(input => input.value), ['birth certificate']);
-assert.match(initialDirectory, /href="\/services\/civil-registrar-birth-registration\?search=birth\+certificate"/);
-assert.doesNotMatch(initialDirectory, /href="\/services\/building-permit(?:[?"])/);
-assert.match(initialDirectory, /role="status"[^>]*>5 services<\/p>/);
-
-const legacyDirectory = await getDirectory('q=health+certificate&category=Health+%26+Wellness');
-assert.deepEqual(attributes(legacyDirectory, 'input', 'id', 'service-search').map(input => input.value), ['health certificate']);
-assert.deepEqual(attributes(legacyDirectory, 'option', 'selected', '').map(option => option.value), ['health-wellness']);
-assert.match(legacyDirectory, /role="status"[^>]*>2 services · Category: <strong>Health &amp; Wellness<\/strong>/);
-assert.match(legacyDirectory, /href="\/services\/food-worker-health-certificate\?/);
-assert.doesNotMatch(legacyDirectory, /href="\/services\/veterinary-health-certificate(?:[?"])/);
-
-const emptyDirectory = await getDirectory('search=unlisted-service&q=birth');
-assert.deepEqual(attributes(emptyDirectory, 'input', 'id', 'service-search').map(input => input.value), ['unlisted-service']);
-assert.match(emptyDirectory, /role="status"[^>]*>0 services<\/p>/);
-assert.match(emptyDirectory, />No indexed services found<\/h2>/);
-assert.doesNotMatch(emptyDirectory, /href="\/services\/civil-registrar-birth-registration(?:[?"])/);
-console.log('PASS: initial filtered directory HTML, legacy search and category title, no matches, and canonical metadata');
+assert.match(unfilteredDirectory, /role="status"[^>]*>\d+ services<\/p>/);
 
 const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
+  const hydrationErrors = [];
+  page.on('console', message => { if (/hydration|hydrating|server rendered/i.test(message.text())) hydrationErrors.push(message.text()); });
+  page.on('pageerror', error => hydrationErrors.push(error.message));
+  const filtered = async (query, search) => {
+    await page.goto(`${base}/services?${query}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+    await page.waitForFunction(value => document.querySelector('#service-search')?.value === value, search);
+    return {
+      input: await page.locator('#service-search').inputValue(),
+      selected: await page.locator('#service-category').inputValue(),
+      status: await page.getByRole('status').innerText(),
+      hrefs: await page.locator('main a[href^="/services/"]').evaluateAll(links => links.map(link => link.getAttribute('href'))),
+    };
+  };
+  const birth = await filtered('search=birth+certificate', 'birth certificate');
+  assert.ok(birth.hrefs.includes('/services/civil-registrar-birth-registration?search=birth+certificate'));
+  assert.ok(!birth.hrefs.some(href => /^\/services\/building-permit(?:[?]|$)/.test(href)));
+  assert.match(birth.status, /^5 services$/);
+  const legacy = await filtered('q=health+certificate&category=Health+%26+Wellness', 'health certificate');
+  assert.equal(legacy.selected, 'health-wellness');
+  assert.match(legacy.status, /^2 services · Category: Health & Wellness$/);
+  assert.ok(legacy.hrefs.some(href => href.startsWith('/services/food-worker-health-certificate?')));
+  assert.ok(!legacy.hrefs.some(href => /^\/services\/veterinary-health-certificate(?:[?]|$)/.test(href)));
+  const empty = await filtered('search=unlisted-service&q=birth', 'unlisted-service');
+  assert.match(empty.status, /^0 services$/);
+  await page.getByRole('heading', { name: 'No indexed services found', exact: true }).waitFor();
+  assert.ok(!empty.hrefs.some(href => /^\/services\/civil-registrar-birth-registration(?:[?]|$)/.test(href)));
+  assert.deepEqual(hydrationErrors, [], 'Applying URL filters after hydration reports no mismatch');
+  console.log('PASS: prerendered directory, filters from the URL after hydration, legacy search and category title, no matches, and canonical metadata');
   await page.goto(base + '/services?search=birth', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
   await page.waitForFunction(() => document.querySelector('#service-search')?.value === 'birth');
@@ -53,6 +65,7 @@ try {
   await rate.filter({ hasText: '1 USD = ₱ 50.00' }).waitFor({ state: 'visible' });
   await page.unroute(weatherURL);
   await page.unroute(ratesURL);
+  await page.waitForFunction(() => document.querySelector('#service-search')?.value === 'birth');
   const service = page.locator('main a[href^="/services/civil-registrar-birth-registration"]').first();
   await service.waitFor({ timeout: 5000 });
   const href = await service.getAttribute('href');

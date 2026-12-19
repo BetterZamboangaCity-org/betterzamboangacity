@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { checkMetadata } from './metadata.mjs';
-import { loadBuiltWorker } from './fixtures/built-worker.mjs';
 
 const output = 'dist/client';
 const inventory = JSON.parse(await readFile('docs/data/service-charter-inventory-2026.json', 'utf8'));
@@ -14,26 +13,13 @@ for (let page = 27; page <= 761; page++) assert.ok(covered.has(page), `Source pa
 const built = new Set((await readdir(`${output}/services`, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name));
 assert.deepEqual([...built].sort(), [...included].sort(), 'Every included transaction has exactly one built page; excluded routes are absent');
 
-const render = await loadBuiltWorker();
-const originalFetch = globalThis.fetch;
-const serverFetches = [];
-let directory;
-try {
-  globalThis.fetch = async (input) => {
-    serverFetches.push(String(input));
-    throw new Error('The service directory can render without external feeds');
-  };
-  const response = await render(new Request('https://preview.example/services'));
-  assert.equal(response.status, 200);
-  directory = await response.text();
-} finally {
-  globalThis.fetch = originalFetch;
-}
-assert.deepEqual(serverFetches, [], 'The service directory makes no server fetches');
+// The directory is a prerendered file: build-time rendering has no per-request filters or server feeds.
+const directory = await readFile(`${output}/services/index.html`, 'utf8');
 assert.match(directory, /id="topbar-clock"/, 'The live information strip stays visible');
+assert.match(directory, /id="topbar-weather-container"[^>]*\shidden/, 'No build-time weather is baked into the directory');
 checkMetadata(directory, 'https://www.betterzamboangacity.org/services');
 const targets = [...directory.matchAll(/href="\/services\/([a-z0-9-]+)(?:\?[^\"]*)?"/g)].map(([, id]) => id);
-assert.deepEqual([...new Set(targets)].sort(), [...included].sort(), 'Every source record is discoverable through real server-rendered links');
+assert.deepEqual([...new Set(targets)].sort(), [...included].sort(), 'Every source record is discoverable through real prerendered links');
 assert.doesNotMatch(directory, /&quot;requirements&quot;|&quot;agencyAction&quot;/, 'Full details are not serialized into directory hydration');
 
 const sitemap = await readFile(`${output}/sitemap.xml`, 'utf8');

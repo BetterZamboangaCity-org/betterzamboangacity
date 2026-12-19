@@ -35,12 +35,10 @@ try {
       assert.ok(text.includes('SK Chairperson Roster Pending'));
     }
   }
-  await page.goto(`${base}/government/barangays?slug=ayala&utm_source=test`);
-  assert.equal(new URL(page.url()).pathname + new URL(page.url()).search, '/government/barangays/ayala', 'Old profile address lands on the new one');
+  // The old `?slug=` addresses are handled by the Worker, not the dev server. tests/barangay-metadata.mjs covers them against the built Worker.
   const unknownPath = await page.goto(`${base}/government/barangays/nope`, { waitUntil: 'domcontentloaded' });
   assert.equal(unknownPath.status(), 404);
-  const missing = await page.goto(`${base}/government/barangays?slug=unknown-migration-record`, { waitUntil: 'domcontentloaded' });
-  assert.equal(missing.status(), 404);
+  await page.goto(`${base}/government/barangay-not-found`, { waitUntil: 'domcontentloaded' });
   assert.ok((await page.locator('main').innerText()).includes('Barangay not found'));
   assert.deepEqual(databaseRequests, []);
   console.log('PASS: all 98 public profiles preserve identity and match reconciled API fields; retained roster/missing states and unknown identity 404');
