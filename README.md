@@ -29,7 +29,31 @@ The project is built on **Astro** for structured content delivery and React for 
 * **Framework:** [Astro](https://astro.build/) (Static Site Generation / Islands Architecture)
 * **Content:** Repository JSON/CSV files; see [project context](CONTEXT.md).
 * **Styling:** Tailwind CSS
-* **Deployment:** Vercel
+* **Deployment:** [Cloudflare Workers](#deployment) (prerendered static assets plus a small Worker for legacy barangay `?slug=` addresses)
+
+## Deployment
+
+The site runs as one Cloudflare Worker named `betterzamboangacity`. [wrangler.jsonc](wrangler.jsonc) sets the name, the `ASSETS` binding for `dist/client`, and `keep_vars` so a deploy keeps variables set in the dashboard. Every page, including `/services` and `/government/barangays`, is prerendered, and `/api/v1/*` files are static assets. [src/worker.ts](src/worker.ts) is the only Worker code. `assets.run_worker_first` runs it first for `/government/barangays` alone. It answers an old `?slug=<slug>` address with a 301 to `/government/barangays/<slug>`, or a 404 with `noindex` (the prerendered `/government/barangay-not-found` page) for an unknown slug. Every other request, including that path without `slug`, goes straight to the asset. `not_found_handling: "404-page"` serves `404.html` for missing paths without a Worker run. The `/services` URL filters (`search`, `q`, `category`) apply in the browser after the island hydrates. `public/_headers` adds the API's CORS and revalidation headers. The adapter appends immutable caching for `/_astro/*`. `html_handling: drop-trailing-slash` serves `/privacy` directly, which matches the canonical URLs.
+
+**Free plan.** Static asset requests use no Worker CPU and are free and unlimited. Only `/government/barangays` invokes the Worker (it reads the query string and forwards the request, which takes negligible CPU), so only those requests count against the 100,000 Worker requests per day and the 10 ms CPU limit. Prerendered HTML is served with `Cache-Control: public, max-age=0, must-revalidate` and an `ETag`, so browsers revalidate and a new deployment shows at once (unchanged files return 304). `src/pages/worker-build-anchor.ts` is an unreachable on-demand route. The adapter builds `src/worker.ts` and writes the deploy configuration only when one exists; a fully static build emits an assets-only configuration without a Worker. Remove the route together with the Worker if legacy slugs stop mattering.
+
+Connect the repository in the Cloudflare dashboard (Workers & Pages → Workers Builds). Use `master` as the production branch, `npm run build` as the build command and `npx wrangler deploy` as the deploy command. Set the `NODE_VERSION` build variable to `22.23.4` to match `engines`. Non-production branches use `npx wrangler versions upload --preview-alias "$WORKERS_CI_BRANCH"`. Workers Builds only exposes `WORKERS_CI_BRANCH`. This site has no preview-specific behavior.
+
+`PUBLIC_CARTO_API_KEY` is optional and nothing reads it today. If a feature starts using it, it is inlined into the browser bundle at build time, so add it as a Workers Builds **build variable** (a Worker runtime variable does not reach the build). Never commit it.
+
+**Before cutover, decide the duplicate hosts.** Issue #59 recorded Google picking a duplicate host as canonical. This Worker is also served on `betterzamboangacity.<account>.workers.dev` unless `workers_dev` is set to `false` in `wrangler.jsonc` (this also disables the `*.workers.dev` preview URLs), and the old `betterzamboangacity.vercel.app` host stops redirecting once its Vercel project is gone. Attach `www.betterzamboangacity.org` as a Workers custom domain only when the DNS move is authorized. `/privacy/` redirects (307) to `/privacy`; canonical URLs have no trailing slash.
+
+Local checks of the built Worker:
+
+```sh
+npm run build
+npx wrangler deploy --dry-run
+npx wrangler dev   # serves the build at http://localhost:8787
+```
+
+With `wrangler dev`, `/government/barangays?slug=ayala` returns 301, `?slug=nope` returns 404 with `x-robots-tag: noindex, follow`, and `/services` returns the static HTML with the revalidation headers above. `astro dev` has no Worker, so it does not handle `?slug=`.
+
+Cloudflare Web Analytics replaces Vercel Analytics. Enable it for the site in the dashboard (no code or script tag). Local Worker state and `.dev.vars*` files are Git-ignored.
 
 ## Development and verification
 
@@ -137,9 +161,9 @@ node tests/service-coverage.mjs
 node tests/api-reference.mjs
 ```
 
-The build writes 1200 × 630 Open Graph and Twitter images to `.vercel/output/static/social/`. Standalone `.astro` pages that use `Layout` get a preview from the page title and description. The build uses the same page list as the sitemap and shortens long preview text. Use `src/lib/social-cards.ts` for optional custom labels. Service and barangay pages use their public records. New dynamic route families need their own record list for the sitemap and previews. Check the generated PNGs after changing the logo, type or labels. The build fails if a label cannot fit.
+The build writes 1200 × 630 Open Graph and Twitter images to `dist/client/social/`. Standalone `.astro` pages that use `Layout` get a preview from the page title and description. The build uses the same page list as the sitemap and shortens long preview text. Use `src/lib/social-cards.ts` for optional custom labels. Service and barangay pages use their public records. New dynamic route families need their own record list for the sitemap and previews. Check the generated PNGs after changing the logo, type or labels. The build fails if a label cannot fit.
 
-The metadata tests inspect `.vercel/output/static` and the built request handler under `.vercel/output/functions/_render.func`. Build the candidate first. For a source-only barangay routing check without a listening HTTP server:
+The metadata tests inspect `dist/client` and call the built Worker (`dist/server/entry.mjs`) in Node through `tests/fixtures/built-worker.mjs`, which stands in for the workerd-only `cloudflare:workers` module and serves `dist/client` as the `ASSETS` binding. Build the candidate first. For a source-only barangay routing check without a listening HTTP server:
 
 ```sh
 node tests/barangay-metadata.mjs --source
@@ -232,7 +256,7 @@ The [OpenHalalan Project by Robert R. Leung](https://robertrleung.github.io/Open
 
 The directory and API match portraits by election year, office and full name. All 18 records from 2025 have portraits. The 100 earlier records have a `null` `photoUrl`. The [portrait sources and reuse terms](src/content/city-officials/portraits.md) credit the House of Representatives of the Philippines (2023) for Olaso and the Zamboanga City Council gallery for Climaco and the 16 councilors.
 
-Keep canonical source filenames stable in `src/data/`. Git keeps their history; do not add dated copies or edit revision strings by hand. A reviewed data change followed by a new build/deployment generates the current revisions. These stable URLs use browser revalidation (`public, max-age=0, must-revalidate`), not long immutable caching. The responses allow public cross-origin reads without credentials. `vercel.json` applies the same headers when Vercel serves the generated static files. Verify deployed headers separately from local HTTP checks. This API has no writes, authentication, pagination or runtime database.
+Keep canonical source filenames stable in `src/data/`. Git keeps their history; do not add dated copies or edit revision strings by hand. A reviewed data change followed by a new build/deployment generates the current revisions. These stable URLs use browser revalidation (`public, max-age=0, must-revalidate`), not long immutable caching. The responses allow public cross-origin reads without credentials. `public/_headers` applies the same headers when Workers static assets serve the generated files. Verify deployed headers separately from local HTTP checks. This API has no writes, authentication, pagination or runtime database.
 
 For a deliberate data update:
 

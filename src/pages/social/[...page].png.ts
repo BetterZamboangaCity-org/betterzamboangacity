@@ -23,7 +23,8 @@ export const getStaticPaths = (async () => {
             captured = true;
             card = value;
           },
-        },
+          // The container has no Worker request context.
+        } as App.Locals,
       });
       if (!captured) throw new Error('Expected shared layout metadata for ' + path);
     }

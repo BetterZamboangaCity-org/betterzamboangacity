@@ -6,7 +6,7 @@ import { Validator } from '@seriousme/openapi-schema-validator';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 
-const output = '.vercel/output/static';
+const output = 'dist/client';
 const origin = 'https://www.betterzamboangacity.org';
 const referencePath = '/open-data/api';
 

@@ -8,7 +8,7 @@ const parity = JSON.parse(await readFile('tests/fixtures/data-parity.json', 'utf
 const canonicalHash = value => createHash('sha256').update(JSON.stringify(value, (_, item) => item && typeof item === 'object' && !Array.isArray(item)
   ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item)).digest('hex');
 async function asset(name) {
-  if (built) return readFile(`.vercel/output/static/api/v1/${name}.json`, 'utf8');
+  if (built) return readFile(`dist/client/api/v1/${name}.json`, 'utf8');
   const response = await fetch(`${base}/api/v1/${name}.json`);
   assert.equal(response.status, 200, `Public v1 ${name} asset exists`);
   assert.match(response.headers.get('content-type'), /application\/json/);
@@ -97,7 +97,7 @@ for (const [key, assetPath, sourceFile, count] of datasets) {
     const portraits = await readFile('src/content/city-officials/portraits.json');
     const hashes = new Map(JSON.parse(portraits).map(photo => [photo.photoUrl, photo.sha256]));
     for (const path of paths) {
-      const bytes = built ? await readFile(`.vercel/output/static${path}`)
+      const bytes = built ? await readFile(`dist/client${path}`)
         : Buffer.from(await (await fetch(base + path)).arrayBuffer());
       assert.equal(createHash('sha256').update(bytes).digest('hex'), hashes.get(path), `Portrait bytes: ${path}`);
     }
@@ -192,7 +192,7 @@ if (!built) {
 if (process.argv.includes('--built')) {
   const ids = Object.keys(parity.ordinances.normalizedById);
   const markers = [ids[0], ids[Math.floor(ids.length / 2)], ids.at(-1)];
-  const root = '.vercel/output/static';
+  const root = 'dist/client';
   for (const file of await readdir(root, { recursive: true })) {
     if (!file.endsWith('.js')) continue;
     const text = await readFile(`${root}/${file}`, 'utf8');
