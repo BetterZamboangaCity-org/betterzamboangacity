@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import BrandStripe from './BrandStripe.astro';
 import zcEmblem from '../assets/zc-emblem.svg';
 
@@ -69,8 +68,10 @@ const focus = 'rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2
           class={`inline-flex items-center gap-3.5 ${focus}`}
           aria-label="Better Zamboanga City Home"
         >
-          <Image
-            src={zcEmblem}
+          <!-- A plain <img>: the emblem is an SVG, so there is nothing to optimise, and the dev server's /_image
+               route 404s under the Cloudflare adapter (the alt text then rendered 187px wide at 375px). -->
+          <img
+            src={zcEmblem.src}
             alt="Zamboanga City Emblem"
             width={40}
             height={44}
