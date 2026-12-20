@@ -23,12 +23,14 @@ export const ServicesDirectory: React.FC<Props> = ({ services }) => {
   // The page is prerendered, so the first render is unfiltered. The effect applies the URL filters after mount.
   const [search, setSearch] = useState('');
   const [categoryQuery, setCategoryQuery] = useState('');
+  const [filtersRead, setFiltersRead] = useState(false);
   const searchInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const readLocation = () => {
       const params = new URLSearchParams(window.location.search);
       setSearch(params.get('search') ?? params.get('q') ?? '');
       setCategoryQuery(params.get('category') ?? '');
+      setFiltersRead(true);
     };
     readLocation();
     window.addEventListener('popstate', readLocation);
@@ -38,6 +40,11 @@ export const ServicesDirectory: React.FC<Props> = ({ services }) => {
       document.removeEventListener('astro:page-load', readLocation);
     };
   }, []);
+
+  // The page script hides the results while it expects URL filters. Show them once the filtered render has committed.
+  useEffect(() => {
+    if (filtersRead) document.documentElement.removeAttribute('data-filtering');
+  }, [filtersRead]);
 
   const updateFilters = (nextSearch: string, nextCategory = categoryQuery) => {
     setSearch(nextSearch);
@@ -95,6 +102,7 @@ export const ServicesDirectory: React.FC<Props> = ({ services }) => {
       </div>
     </div>
 
+    <div className="services-results space-y-8">
     {!search.trim() && !categoryQuery && <section aria-labelledby="service-life-events" className="bg-white border border-slate-200 rounded-[4px] p-5 sm:p-6 space-y-4">
       <h2 id="service-life-events" className="text-xl font-black">Browse by Life Event</h2>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{lifeEvents.map((event) => <a key={event.title} href={`/services?${event.search ? `search=${encodeURIComponent(event.search)}` : `category=${event.category}`}`} className="border border-slate-200 rounded-[4px] p-3 font-bold text-sm text-slate-700 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-600">{event.title}</a>)}</div>
@@ -118,8 +126,7 @@ export const ServicesDirectory: React.FC<Props> = ({ services }) => {
       <p className="text-slate-600">Try a different service name or clear the filters to browse the directory.</p>
       <button type="button" onClick={() => clearFilters()} className="text-blue-700 underline font-bold">Browse all services</button>
     </div>}
-
-
+    </div>
   </div>;
 };
 

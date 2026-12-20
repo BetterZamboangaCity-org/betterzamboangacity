@@ -13,6 +13,27 @@ import { serviceIndex } from '../../lib/services';
 >
   <PageHeader title="Municipal Services Directory" description="Open a service to read its requirements, steps, fees and source notes from the 2026 Citizen’s Charter." width="max-w-[1600px]" />
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen max-w-[1600px] w-full space-y-10">
+    <!-- Only script sets the flag, so visitors without JavaScript keep the full list. It reruns after every ClientRouter swap. -->
+    <script is:inline data-astro-rerun>
+      (() => {
+        const params = new URLSearchParams(location.search);
+        if (params.has('search') || params.has('q') || params.has('category')) document.documentElement.setAttribute('data-filtering', '');
+      })();
+    </script>
     <ServicesDirectory services={serviceIndex} client:load />
   </div>
 </Layout>
+
+<style is:global>
+  /* Hide the prerendered unfiltered list until the island applies the URL filters. visibility keeps it out of the accessibility tree.
+     The animation shows it after 3s even if hydration fails. */
+  html[data-filtering] .services-results {
+    visibility: hidden;
+    max-height: 100vh;
+    overflow: hidden;
+    animation: services-results-failsafe 1ms 3s forwards;
+  }
+  @keyframes services-results-failsafe {
+    to { visibility: visible; max-height: none; overflow: visible; }
+  }
+</style>
