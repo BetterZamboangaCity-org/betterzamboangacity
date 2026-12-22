@@ -11,5 +11,9 @@
     "run_worker_first": ["/government/barangays"]
   },
   "observability": { "enabled": true },
-  "keep_vars": true
+  "keep_vars": true,
+  // No *.workers.dev copy of the production site: Google already picked a duplicate host (issue #59).
+  "workers_dev": false,
+  // Required by Workers Builds (`wrangler preview`) for branch builds, which replace *.workers.dev version URLs.
+  "previews": {}
 }
