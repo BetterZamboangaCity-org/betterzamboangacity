@@ -4,38 +4,147 @@ import { launchBrowser } from './browser.mjs';
 import { attributes, checkMetadata } from './metadata.mjs';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4321';
-async function getDirectory(query) {
+// The directory is prerendered, so the server sends the same unfiltered HTML for every query. The filters apply in the browser.
+const unfilteredDirectory = (await (await fetch(`${base}/services`)).text()).replaceAll('<!-- -->', '');
+for (const query of ['search=birth+certificate', 'q=health+certificate&category=Health+%26+Wellness', 'search=unlisted-service&q=birth']) {
   const response = await fetch(`${base}/services?${query}`);
   assert.equal(response.status, 200, query);
   const html = await response.text();
   checkMetadata(html, 'https://www.betterzamboangacity.org/services');
-  return html.replaceAll('<!-- -->', '');
+  assert.deepEqual(attributes(html.replaceAll('<!-- -->', ''), 'input', 'id', 'service-search').map(input => input.value), [''], `${query}: server HTML has no filter, so it cannot mismatch hydration`);
 }
-
-const initialDirectory = await getDirectory('search=birth+certificate');
-assert.deepEqual(attributes(initialDirectory, 'input', 'id', 'service-search').map(input => input.value), ['birth certificate']);
-assert.match(initialDirectory, /href="\/services\/civil-registrar-birth-registration\?search=birth\+certificate"/);
-assert.doesNotMatch(initialDirectory, /href="\/services\/building-permit(?:[?"])/);
-assert.match(initialDirectory, /role="status"[^>]*>5 services<\/p>/);
-
-const legacyDirectory = await getDirectory('q=health+certificate&category=Health+%26+Wellness');
-assert.deepEqual(attributes(legacyDirectory, 'input', 'id', 'service-search').map(input => input.value), ['health certificate']);
-assert.deepEqual(attributes(legacyDirectory, 'option', 'selected', '').map(option => option.value), ['health-wellness']);
-assert.match(legacyDirectory, /role="status"[^>]*>2 services · Category: <strong>Health &amp; Wellness<\/strong>/);
-assert.match(legacyDirectory, /href="\/services\/food-worker-health-certificate\?/);
-assert.doesNotMatch(legacyDirectory, /href="\/services\/veterinary-health-certificate(?:[?"])/);
-
-const emptyDirectory = await getDirectory('search=unlisted-service&q=birth');
-assert.deepEqual(attributes(emptyDirectory, 'input', 'id', 'service-search').map(input => input.value), ['unlisted-service']);
-assert.match(emptyDirectory, /role="status"[^>]*>0 services<\/p>/);
-assert.match(emptyDirectory, />No indexed services found<\/h2>/);
-assert.doesNotMatch(emptyDirectory, /href="\/services\/civil-registrar-birth-registration(?:[?"])/);
-console.log('PASS: initial filtered directory HTML, legacy search and category title, no matches, and canonical metadata');
+assert.match(unfilteredDirectory, /role="status"[^>]*>\d+ services<\/p>/);
 
 const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
+  const hydrationErrors = [];
+  page.on('console', message => { if (/hydration|hydrating|server rendered/i.test(message.text())) hydrationErrors.push(message.text()); });
+  page.on('pageerror', error => hydrationErrors.push(error.message));
+  const filtered = async (query, search) => {
+    await page.goto(`${base}/services?${query}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+    await page.waitForFunction(value => document.querySelector('#service-search')?.value === value, search);
+    return {
+      input: await page.locator('#service-search').inputValue(),
+      selected: await page.locator('#service-category').inputValue(),
+      status: await page.getByRole('status').innerText(),
+      hrefs: await page.locator('main a[href^="/services/"]').evaluateAll(links => links.map(link => link.getAttribute('href'))),
+    };
+  };
+  const birth = await filtered('search=birth+certificate', 'birth certificate');
+  assert.ok(birth.hrefs.includes('/services/civil-registrar-birth-registration?search=birth+certificate'));
+  assert.ok(!birth.hrefs.some(href => /^\/services\/building-permit(?:[?]|$)/.test(href)));
+  assert.match(birth.status, /^5 services$/);
+  const legacy = await filtered('q=health+certificate&category=Health+%26+Wellness', 'health certificate');
+  assert.equal(legacy.selected, 'health-wellness');
+  assert.match(legacy.status, /^2 services · Category: Health & Wellness$/);
+  assert.ok(legacy.hrefs.some(href => href.startsWith('/services/food-worker-health-certificate?')));
+  assert.ok(!legacy.hrefs.some(href => /^\/services\/veterinary-health-certificate(?:[?]|$)/.test(href)));
+  const empty = await filtered('search=unlisted-service&q=birth', 'unlisted-service');
+  assert.match(empty.status, /^0 services$/);
+  await page.getByRole('heading', { name: 'No indexed services found', exact: true }).waitFor();
+  assert.ok(!empty.hrefs.some(href => /^\/services\/civil-registrar-birth-registration(?:[?]|$)/.test(href)));
+  assert.deepEqual(hydrationErrors, [], 'Applying URL filters after hydration reports no mismatch');
+  console.log('PASS: prerendered directory, filters from the URL after hydration, legacy search and category title, no matches, and canonical metadata');
+
+  // Filtered URLs must never show the prerendered unfiltered list once the page paints. A page script hides the results until the island applies the filters.
+  const probe = () => {
+    window.__unfilteredFrames = 0;
+    window.__flagSeen = false;
+    new MutationObserver(() => { if (document.documentElement.hasAttribute('data-filtering')) window.__flagSeen = true; }).observe(document, { attributes: true, subtree: true, attributeFilter: ['data-filtering'] });
+    const tick = () => {
+      if (/[?&](search|q|category)=/.test(location.search)) {
+        const region = document.querySelector('.services-results');
+        if (region && getComputedStyle(region).visibility !== 'hidden' && document.querySelectorAll('main a[href^="/services/"]').length > 50) window.__unfilteredFrames++;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const newProbedPage = async (options = {}) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options });
+    const probed = await context.newPage();
+    probed.on('pageerror', error => hydrationErrors.push(error.message));
+    probed.on('console', message => { if (/hydration|hydrating|server rendered/i.test(message.text())) hydrationErrors.push(message.text()); });
+    await probed.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
+    await probed.addInitScript(probe);
+    return probed;
+  };
+  const expectFiltered = async (probed, label, status) => {
+    await probed.waitForFunction(() => !document.querySelector('astro-island[ssr]') && !document.documentElement.hasAttribute('data-filtering'));
+    await probed.getByRole('status').filter({ hasText: status }).waitFor();
+    await probed.waitForTimeout(300);
+    assert.equal(await probed.evaluate(() => window.__unfilteredFrames), 0, `${label}: the unfiltered list never paints`);
+    assert.equal(await probed.evaluate(() => window.__flagSeen), true, `${label}: the page script hid the results while the island loaded`);
+    assert.equal(await probed.evaluate(() => getComputedStyle(document.querySelector('.services-results')).visibility), 'visible', `${label}: filtered results are shown`);
+  };
+  const filterCases = [['search=birth+certificate', /^5 services$/], ['q=health+certificate&category=Health+%26+Wellness', /^2 services · Category: Health & Wellness$/], ['search=unlisted-service', /^0 services$/], ['category=public-safety', /^\d+ services · Category: Public Safety/]];
+  const probed = await newProbedPage();
+  for (const [query, status] of filterCases) {
+    await probed.goto(`${base}/services?${query}`, { waitUntil: 'domcontentloaded' });
+    await expectFiltered(probed, query, status);
+  }
+  // ClientRouter entry: header search, back/forward, then a link to the unfiltered directory.
+  await probed.goto(base + '/', { waitUntil: 'domcontentloaded' });
+  await probed.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+  await probed.evaluate(() => { window.__flagSeen = false; });
+  const headerSearch = probed.locator('form[action="/services"] input[name="search"]').first();
+  await headerSearch.fill('birth certificate');
+  await headerSearch.evaluate(input => input.form.requestSubmit());
+  await probed.waitForURL('**/services?search=birth+certificate', { waitUntil: 'commit' });
+  await expectFiltered(probed, 'header search', /^5 services$/);
+  await probed.evaluate(() => { window.__flagSeen = false; });
+  await probed.locator('main a[href^="/services/civil-registrar-birth-registration"]').first().click();
+  await probed.waitForURL('**/services/civil-registrar-birth-registration**', { waitUntil: 'commit' });
+  await probed.getByRole('heading', { name: 'Requirements', exact: true }).waitFor();
+  await probed.evaluate(() => { window.__flagSeen = false; });
+  await probed.goBack({ waitUntil: 'commit' });
+  await probed.waitForURL('**/services?search=birth+certificate', { waitUntil: 'commit' });
+  await expectFiltered(probed, 'back', /^5 services$/);
+  await probed.goForward({ waitUntil: 'commit' });
+  await probed.waitForURL('**/services/civil-registrar-birth-registration**', { waitUntil: 'commit' });
+  await probed.getByRole('heading', { name: 'Requirements', exact: true }).waitFor();
+  await probed.evaluate(() => { window.__flagSeen = false; });
+  await probed.goBack({ waitUntil: 'commit' });
+  await expectFiltered(probed, 'back again', /^5 services$/);
+  await probed.locator('header a[href="/services"]').first().click();
+  await probed.waitForFunction(() => location.pathname === '/services' && !location.search && document.querySelectorAll('main a[href^="/services/"]').length > 200);
+  assert.equal(await probed.evaluate(() => document.documentElement.hasAttribute('data-filtering')), false, 'Navigating to /services without filters clears the flag');
+  assert.equal(await probed.evaluate(() => getComputedStyle(document.querySelector('.services-results')).visibility), 'visible');
+  await probed.context().close();
+
+  // The unfiltered page never sets the flag or hides anything.
+  const unfiltered = await newProbedPage();
+  await unfiltered.goto(base + '/services', { waitUntil: 'domcontentloaded' });
+  await unfiltered.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+  await unfiltered.getByRole('heading', { name: 'Browse by Life Event', exact: true }).waitFor();
+  assert.equal(await unfiltered.evaluate(() => window.__flagSeen), false, 'No flag without filters');
+  assert.equal(await unfiltered.evaluate(() => getComputedStyle(document.querySelector('.services-results')).visibility), 'visible');
+  assert.ok(await unfiltered.locator('main a[href^="/services/"]').count() > 200);
+  await unfiltered.context().close();
+
+  // Without JavaScript nothing sets the flag, so crawlers and no-JS visitors keep the full list.
+  const noScript = await newProbedPage({ javaScriptEnabled: false });
+  await noScript.goto(base + '/services?search=birth', { waitUntil: 'domcontentloaded' });
+  assert.equal(await noScript.evaluate(() => document.documentElement.hasAttribute('data-filtering')), false);
+  assert.equal(await noScript.evaluate(() => getComputedStyle(document.querySelector('.services-results')).visibility), 'visible');
+  assert.ok(await noScript.locator('main a[href^="/services/"]').count() > 200);
+  await noScript.context().close();
+
+  assert.deepEqual(hydrationErrors, [], 'The flag causes no hydration mismatch or page error');
+  // If the island never loads, the failsafe shows the full list after a short delay instead of hiding it for good.
+  const stalled = await newProbedPage();
+  await stalled.route('**/*', route => route.request().resourceType() === 'script' ? route.abort() : route.fallback());
+  await stalled.goto(base + '/services?search=birth', { waitUntil: 'domcontentloaded' });
+  assert.equal(await stalled.evaluate(() => document.documentElement.hasAttribute('data-filtering')), true);
+  assert.equal(await stalled.evaluate(() => getComputedStyle(document.querySelector('.services-results')).visibility), 'hidden', 'Results are hidden while the island loads');
+  assert.equal(await stalled.getByRole('status').count(), 0, 'Hidden results are not exposed to assistive technology');
+  await stalled.waitForFunction(() => getComputedStyle(document.querySelector('.services-results')).visibility === 'visible', undefined, { timeout: 10000 });
+  assert.ok(await stalled.locator('main a[href^="/services/"]').count() > 200, 'The failsafe shows the full list');
+  await stalled.context().close();
+  console.log('PASS: filtered /services never paints the unfiltered list on load, header search, back/forward; no flag without filters or JavaScript; failsafe reveals results');
   await page.goto(base + '/services?search=birth', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
   await page.waitForFunction(() => document.querySelector('#service-search')?.value === 'birth');
@@ -53,6 +162,7 @@ try {
   await rate.filter({ hasText: '1 USD = ₱ 50.00' }).waitFor({ state: 'visible' });
   await page.unroute(weatherURL);
   await page.unroute(ratesURL);
+  await page.waitForFunction(() => document.querySelector('#service-search')?.value === 'birth');
   const service = page.locator('main a[href^="/services/civil-registrar-birth-registration"]').first();
   await service.waitFor({ timeout: 5000 });
   const href = await service.getAttribute('href');

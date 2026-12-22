@@ -1,6 +1,4 @@
 ---
-export const prerender = false;
-
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import BarangayHeader from '../../components/barangays/BarangayHeader.astro';
@@ -12,77 +10,53 @@ const districtIndex = [1, 2].map((district) => ({
   district,
   barangays: allBarangays.filter((b) => b.district === district).sort((a, b) => a.name.localeCompare(b.name)),
 }));
-
-// Profiles live at /government/barangays/<slug>; redirect old ?slug= addresses.
-const slug = Astro.url.searchParams.get('slug');
-const barangay = slug ? (allBarangays.find((b) => b.slug === slug) || null) : null;
-if (barangay) return Astro.redirect(`/government/barangays/${barangay.slug}`, 301);
-const missingBarangay = slug !== null;
-if (missingBarangay) Astro.response.status = 404;
-
-const title = missingBarangay ? 'Barangay not found | Better Zamboanga City' : 'Barangay Directory | Better Zamboanga City';
-const description = missingBarangay
-  ? 'The requested barangay record is unavailable. Browse the Zamboanga City barangay directory to find a listed record.'
-  : 'Browse the Zamboanga City barangay directory by name and district, with links to barangay profiles and listed officials.';
 ---
 
-<Layout title={title} description={description} noindex={missingBarangay} mainClass="grow bg-slate-50 font-sans pb-16">
-  {missingBarangay ? (
-    <PageHeader title="Barangay not found" description="The requested barangay record is unavailable." width="max-w-[1600px]" />
-  ) : (
-    <PageHeader title="98 Barangays of Zamboanga City" description="Explore 98 barangay profiles. Population and urban/rural category follow PSA 2024 records. District membership follows the city directory. These fields were checked on 30 November 2026. Other details come from retained captures and have not been re-verified." width="max-w-[1600px]" />
-  )}
+<Layout title="Barangay Directory | Better Zamboanga City" description="Browse the Zamboanga City barangay directory by name and district, with links to barangay profiles and listed officials." fetchTopBarDataOnServer={false} mainClass="grow bg-slate-50 font-sans pb-16">
+  <PageHeader title="98 Barangays of Zamboanga City" description="Explore 98 barangay profiles. Population and urban/rural category follow PSA 2024 records. District membership follows the city directory. These fields were checked on 30 November 2026. Other details come from retained captures and have not been re-verified." width="max-w-[1600px]" />
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen max-w-[1600px] w-full space-y-10">
-    {missingBarangay ? (
-      <section class="max-w-2xl space-y-4 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-        <a class="inline-block text-blue-700 underline focus:outline-none focus:ring-2 focus:ring-blue-600" href="/government/barangays">Browse the barangay directory</a>
-      </section>
-    ) : (
-      <Fragment>
-        <BarangayHeader />
-        <BarangayExplorer initialBarangays={allBarangays} client:load />
+    <BarangayHeader />
+    <BarangayExplorer initialBarangays={allBarangays} client:load />
 
-        <!-- Server-rendered so every profile has a link without JavaScript. The explorer above only renders one page of cards. -->
-        <section aria-labelledby="barangay-index" class="rounded-2xl border border-slate-200 bg-paper p-5 sm:p-6">
-          <h2 id="barangay-index" class="text-xl font-black tracking-tight text-ink sm:text-2xl">All barangays A–Z</h2>
-          {districtIndex.map(({ district, barangays }) => (
-            <Fragment>
-              <h3 class="mt-5 font-bold text-ink">District {district}</h3>
-              <ul class="mt-2 columns-2 gap-x-4 text-sm sm:columns-3 lg:columns-4 xl:columns-6">
-                {barangays.map(({ slug, name }) => (
-                  <li class="break-inside-avoid">
-                    <a href={`/government/barangays/${slug}`} class="block scroll-mt-24 py-1.5 text-brand-blue underline underline-offset-4 hover:text-brand-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">{name}</a>
-                  </li>
-                ))}
-              </ul>
-            </Fragment>
-          ))}
-        </section>
-        
-        <!-- Data Sources Credits -->
-        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-medium text-slate-500 bg-white/50 p-6 border border-slate-200 shadow-xs">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2 text-slate-700">
-              <svg class="w-4 h-4 text-blue-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span><strong>District membership:</strong> <a href="https://zamboangacity.gov.ph/by-district/" target="_blank" rel="noopener noreferrer" class="underline">City district directory</a>, checked 30 November 2026.</span>
-            </div>
-            <div class="flex items-center gap-2 text-slate-700">
-              <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span><strong>Population and category:</strong> Philippine Statistics Authority (PSA) 2024 POPCEN. Rosters and other details are retained captures; current officeholders and contacts are not verified.</span>
-            </div>
-          </div>
-          <div class="shrink-0 text-slate-600 font-bold bg-slate-100 px-4 py-2 border border-slate-200 flex items-center gap-2">
-            <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-            </svg>
-            Civic Open Data
-          </div>
+    <!-- Server-rendered so every profile has a link without JavaScript. The explorer above only renders one page of cards. -->
+    <section aria-labelledby="barangay-index" class="rounded-2xl border border-slate-200 bg-paper p-5 sm:p-6">
+      <h2 id="barangay-index" class="text-xl font-black tracking-tight text-ink sm:text-2xl">All barangays A–Z</h2>
+      {districtIndex.map(({ district, barangays }) => (
+        <Fragment>
+          <h3 class="mt-5 font-bold text-ink">District {district}</h3>
+          <ul class="mt-2 columns-2 gap-x-4 text-sm sm:columns-3 lg:columns-4 xl:columns-6">
+            {barangays.map(({ slug, name }) => (
+              <li class="break-inside-avoid">
+                <a href={`/government/barangays/${slug}`} class="block scroll-mt-24 py-1.5 text-brand-blue underline underline-offset-4 hover:text-brand-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">{name}</a>
+              </li>
+            ))}
+          </ul>
+        </Fragment>
+      ))}
+    </section>
+    
+    <!-- Data Sources Credits -->
+    <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-medium text-slate-500 bg-white/50 p-6 border border-slate-200 shadow-xs">
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 text-slate-700">
+          <svg class="w-4 h-4 text-blue-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span><strong>District membership:</strong> <a href="https://zamboangacity.gov.ph/by-district/" target="_blank" rel="noopener noreferrer" class="underline">City district directory</a>, checked 30 November 2026.</span>
         </div>
-      </Fragment>
-    )}
+        <div class="flex items-center gap-2 text-slate-700">
+          <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span><strong>Population and category:</strong> Philippine Statistics Authority (PSA) 2024 POPCEN. Rosters and other details are retained captures; current officeholders and contacts are not verified.</span>
+        </div>
+      </div>
+      <div class="shrink-0 text-slate-600 font-bold bg-slate-100 px-4 py-2 border border-slate-200 flex items-center gap-2">
+        <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+        Civic Open Data
+      </div>
+    </div>
   </div>
 </Layout>

@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { getTransformedRoutes, mergeRoutes } from '@vercel/routing-utils';
 
 const origin = 'https://www.betterzamboangacity.org';
-const output = '.vercel/output/static';
+const output = 'dist/client';
 const decode = (value) => value.replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
 export function attributes(html, tag, key, value) {
   return [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>`, 'g'))]
@@ -50,6 +49,8 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const descriptions = new Set();
   for (const file of await readdir(output, { recursive: true })) {
     if (!file.endsWith('.html') || file === 'ordinances/index.html' || /^(404|500)\.html$/.test(file)) continue;
+    // The unknown-slug page is a noindex copy of the directory metadata. tests/barangay-metadata.mjs checks it.
+    if (file === 'government/barangay-not-found/index.html') continue;
     const route = `/${file.replace(/(?:^|\/)index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '')}`;
     const description = checkMetadata(await readFile(path.join(output, file), 'utf8'), origin + route);
     assert.ok(!descriptions.has(description), `Repeated description on ${route}`);
@@ -73,38 +74,18 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
 
   const house = '/zamboanga-city/house-of-representatives';
   assert.ok(routes.includes(house), 'The House redirect target must have a static page');
-  // Astro emits framework routes. Vercel adds the project rules during deployment.
-  const project = JSON.parse(await readFile('vercel.json', 'utf8'));
-  const framework = JSON.parse(await readFile('.vercel/output/config.json', 'utf8'));
-  const { routes: userRoutes, error } = getTransformedRoutes(project);
-  assert.ifError(error);
-  function checkRedirect(routing) {
-    const filesystem = routing.findIndex(route => route.handle === 'filesystem');
-    assert.ok(filesystem > 0);
-    const redirects = routing.slice(0, filesystem).filter(route => route.headers?.Location);
-    assert.equal(redirects.length, 1);
-    const [redirect] = redirects;
-    assert.equal(redirect.status, 308);
-    // Exact equality excludes the www host and every preview deployment.
-    assert.deepEqual(redirect.has, [{ type: 'host', value: { eq: 'betterzamboangacity.vercel.app' } }]);
-    const pattern = new RegExp(redirect.src);
-    for (const pathname of [...routes, house + '/', '/services', '/government/barangays',
-      '/api/v1/metadata.json', '/images/ZC.svg', '/a%20b/c/', '/sitemap.xml']) {
-      assert.equal(pathname.replace(pattern, redirect.headers.Location), origin + pathname, pathname);
-    }
-  }
-  // Vercel CLI builds already include project rules. Plain Astro builds do not.
-  if (process.env.VERCEL_BUILD_OUTPUT === '1') {
-    checkRedirect(framework.routes);
-  } else {
-    checkRedirect(mergeRoutes({
-      userRoutes,
-      builds: [{ use: '@astrojs/vercel', entrypoint: 'package.json', routes: framework.routes }],
-    }));
-  }
+  // Workers static assets apply `_headers` to prerendered files; the Worker never sees them.
+  const headers = await readFile(path.join(output, '_headers'), 'utf8');
+  assert.match(headers, /^\/api\/v1\/\*\n(?: {2}[^\n]+\n)*? {2}Access-Control-Allow-Origin: \*$/m, 'API responses allow public cross-origin reads');
+  assert.match(headers, /^\/api\/v1\/\*\n(?: {2}[^\n]+\n)*? {2}Cache-Control: public, max-age=0, must-revalidate$/m, 'API responses revalidate');
+
+  // Unknown paths get the site's 404 page with a 404 status (not an empty response).
+  const wrangler = await readFile('wrangler.jsonc', 'utf8');
+  assert.match(wrangler, /"not_found_handling":\s*"404-page"/, 'Unknown paths serve 404.html');
+  assert.match(await readFile(path.join(output, '404.html'), 'utf8'), /Page not found/i, '404.html is the not-found page');
 
   assert.ok(routes.includes('/'));
-  assert.ok(!routes.includes('/services'), 'The service directory renders on request');
+  assert.ok(routes.includes('/services') && routes.includes('/government/barangays'), 'Both directories are prerendered static pages');
   for (const asset of ['images/ZC.svg', 'images/og-image.png']) {
     assert.ok((await stat(path.join(output, asset))).size > 0);
   }
@@ -130,15 +111,14 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     assert.equal(locations.filter((url) => url === origin + route).length, 1, `${route} has one sitemap entry`);
   }
   assert.ok(locations.every((url) => !url.includes('slug=')), 'No sitemap URL uses a slug query');
-  const sitemapRoutes = [...routes, '/government/barangays', '/services'];
-  for (const route of [...sitemapRoutes, '/404']) {
+  for (const route of [...routes, '/404']) {
     const file = route === '/404' ? '/images/og-image.png' : socialPath(route);
     const image = await readFile(path.join(output, file));
     assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file);
     assert.equal(image.readUInt32BE(16), 1200, file);
     assert.equal(image.readUInt32BE(20), 630, file);
   }
-  assert.deepEqual(locations.sort(), sitemapRoutes.map((route) => origin + route).sort());
+  assert.deepEqual(locations.sort(), routes.map((route) => origin + route).sort());
   assert.equal(new Set(locations).size, locations.length);
   const robots = await readFile(path.join(output, 'robots.txt'), 'utf8');
   assert.match(robots, /^User-agent: \*/m);

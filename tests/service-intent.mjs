@@ -142,9 +142,11 @@ try {
     assert.equal(await queryInput().inputValue(), search);
     assert.ok((await resultCategories()).includes(expected), `Search has results in ${expected}`);
   };
-  const cdnResponse = await fetch(baseURL + '/services?search=birth%20certificate');
-  assert.equal(cdnResponse.status, 200);
-  assert.equal(cdnResponse.headers.get('vercel-cdn-cache-control'), 'max-age=31536000', '/services is cached by the CDN');
+  const cacheResponse = await fetch(baseURL + '/services?search=birth%20certificate');
+  assert.equal(cacheResponse.status, 200);
+  // The page is a static asset. Cloudflare serves it with `public, max-age=0, must-revalidate` and an ETag, so each deployment
+  // shows at once (see README Deployment). Here the app must not set a longer lifetime.
+  assert.doesNotMatch(cacheResponse.headers.get('cache-control') ?? '', /max-age=[1-9]|immutable/, '/services is not cached past a deployment');
   await checkSearch('/services?search=birth%20certificate', 'birth certificate', 'Certificates & Vital Records');
   await checkSearch('/services?q=business%20permit', 'business permit', 'Business, Trade & Investment');
   await page.mouse.move(0, 0);
