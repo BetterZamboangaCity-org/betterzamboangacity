@@ -53,7 +53,7 @@ npx wrangler dev   # serves the build at http://localhost:8787
 
 With `wrangler dev`, `/government/barangays?slug=ayala` returns 301, `?slug=nope` returns 404 with `x-robots-tag: noindex, follow`, and `/services` returns the static HTML with the revalidation headers above. `astro dev` has no Worker, so it does not handle `?slug=`.
 
-Cloudflare Web Analytics replaces Vercel Analytics. Enable it for the site in the dashboard (no code or script tag). Local Worker state and `.dev.vars*` files are Git-ignored.
+Cloudflare Web Analytics replaces Vercel Analytics. It is enabled with automatic setup on the `betterzamboangacity.org` zone, so Cloudflare injects the beacon into HTML responses for `www` (no code or script tag). View it under Analytics & Logs > Web Analytics. Local Worker state and `.dev.vars*` files are Git-ignored.
 
 ## Development and verification
 
