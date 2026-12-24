@@ -49,7 +49,7 @@ Revert the bad change with `git revert <merge-sha>` on a branch, open a pull req
 
 ## Monitoring, logs and analytics
 
-- UptimeRobot checks `www.betterzamboangacity.org` over HTTP(S). [Public status page](https://stats.uptimerobot.com/2DNuFxF2n2). Its data starts 17 December 2026.
+- UptimeRobot checks `www.betterzamboangacity.org` over HTTP(S). [Public status page](https://stats.uptimerobot.com/2DNuFxF2n2). Alerts go to Discord. Its data starts 17 December 2026.
 
 - Worker logs are enabled and kept for at most [7 days](https://developers.cloudflare.com/workers/observability/logs/workers-logs/). Static pages do not run the Worker, so only `/government/barangays` requests are expected there.
 - Cloudflare Web Analytics is receiving data (checked 23 December 2026: page views recorded for `www` on 22 and 23 December).
@@ -57,7 +57,7 @@ Revert the bad change with `git revert <merge-sha>` on a branch, open a pull req
 ## Open items
 
 - [ ] Give a second person Cloudflare access, and add a backup for the registrar and the privacy mailbox.
-- [ ] Test the uptime alert: trigger one and record that it arrived, and who received it.
+- [x] Uptime alert delivery: a real DOWN alert (HTTP 404) arrived in Discord on 23 December 2026 at 00:57 PHT (22 December 16:57 UTC), minutes after #81 was merged.
 - [ ] The first-hour logs of 15 December 2026 were on Vercel and have not been reviewed. Record that gap, or review them if Vercel still has them.
 - [ ] No rollback drill for now (decision of 17 December 2026). The host has changed since, so consider one.
 
@@ -66,6 +66,6 @@ Revert the bad change with `git revert <merge-sha>` on a branch, open a pull req
 Jhoenil runs these every quarter. Record the date and result in an issue.
 
 - Every owner above still has access.
-- The uptime alert reaches the channel.
+- The uptime alert still reaches Discord.
 - Domain registration and HTTPS certificate expiry.
 - Rollback steps and log retention still match this page.
