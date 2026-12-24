@@ -47,7 +47,9 @@ Record the time, the versions rolled back from and to, and the reason in an issu
 
 Revert the bad change with `git revert <merge-sha>` on a branch, open a pull request, wait for CI and merge. Check that the Workers Builds deployment succeeds and repeat the checks above. The ruleset blocks force-pushes.
 
-## Logs and analytics
+## Monitoring, logs and analytics
+
+- UptimeRobot checks `www.betterzamboangacity.org` over HTTP(S). [Public status page](https://stats.uptimerobot.com/2DNuFxF2n2). Its data starts 17 December 2026.
 
 - Worker logs are enabled and kept for at most [7 days](https://developers.cloudflare.com/workers/observability/logs/workers-logs/). Static pages do not run the Worker, so only `/government/barangays` requests are expected there.
 - Cloudflare Web Analytics is receiving data (checked 23 December 2026: page views recorded for `www` on 22 and 23 December).
@@ -55,7 +57,7 @@ Revert the bad change with `git revert <merge-sha>` on a branch, open a pull req
 ## Open items
 
 - [ ] Give a second person Cloudflare access, and add a backup for the registrar and the privacy mailbox.
-- [ ] Set up a free external uptime monitor that alerts Messenger or email. Record the service name here, then trigger a test alert and note that it arrived.
+- [ ] Test the uptime alert: trigger one and record that it arrived, and who received it.
 - [ ] The first-hour logs of 15 December 2026 were on Vercel and have not been reviewed. Record that gap, or review them if Vercel still has them.
 - [ ] No rollback drill for now (decision of 17 December 2026). The host has changed since, so consider one.
 
