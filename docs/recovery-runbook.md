@@ -12,7 +12,7 @@ Written for [issue #74](https://github.com/BetterZamboangaCity-org/betterzamboan
 | Domain registrar (renewal, nameservers) | Jhoenil | **Gap:** one person. |
 | Privacy mailbox | Chex | One person. |
 
-- **Incident channel:** Messenger.
+- **Incident channel:** Discord, where the uptime alerts arrive.
 - **If neither owner replies:** another repository admin with Cloudflare access acts. Nobody else has that access yet, so this is also a gap.
 - **Changes to `master`:** the repository ruleset requires a pull request, one approval, resolved review threads, an up-to-date branch and the `Chromium` check. Nobody can bypass it.
 
