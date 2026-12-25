@@ -35,36 +35,41 @@ const stripeColours = ['rgb(192, 132, 252)', 'rgb(56, 189, 248)', 'rgb(74, 222, 
 
 const browser = await launchBrowser();
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   const errors = [];
-  page.on('pageerror', error => errors.push(error.message));
-  await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
-  for (const [route, description, noTopBar, content = 'main > [data-page-header] ~ :is(div, section, article)'] of routes) {
-    for (const width of [1280, 375]) {
-      await page.setViewportSize({ width, height: 720 });
-      await page.goto(base + route, { waitUntil: 'networkidle' });
-      const label = `${route} at ${width}px`;
-      assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1, `${label} has one h1`);
-      const header = page.locator('main [data-page-header]');
-      assert.equal(await header.count(), 1, `${label} has one page header`);
-      assert.equal(await header.locator('h1').count(), 1, `${label} h1 is inside the page header`);
-      const stripes = await page.locator('[data-brand-stripe]').evaluateAll(stripes => stripes.map(stripe => ({
-        place: stripe.closest('#site-header') ? 'nav' : stripe.closest('main') ? 'header' : stripe.closest('footer') ? 'footer' : 'top',
-        colours: [...stripe.children].map(span => getComputedStyle(span).backgroundColor),
-      })));
-      assert.deepEqual(stripes.map(stripe => stripe.place), [...noTopBar ? [] : ['top'], 'nav', 'header', 'footer'], `${label} has the stripe in the top bar, site header nav, page header and footer`);
-      for (const stripe of stripes) assert.deepEqual(stripe.colours, stripeColours, `${label} ${stripe.place} stripe uses the Vinta colours`);
-      if (width === 375) { assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label} has no horizontal overflow`); continue; }
-      const text = await header.locator('h1 + p').allTextContents();
-      assert.deepEqual(text, description ? [description] : [], `${label} header description`);
-      // Text left edge of the header and of the content (the container, or the card the container deliberately holds).
-      const edge = await page.locator(content).first().evaluate(element => element.getBoundingClientRect().left + parseFloat(getComputedStyle(element).paddingLeft));
-      assert.ok(Math.abs(await header.locator('h1').evaluate(h1 => h1.getBoundingClientRect().left) - edge) <= 2, `${label} header text lines up with the content`);
-      if (route.startsWith('/zamboanga-city/house-of-representatives')) {
-        assert.equal(await page.getByText(houseIntro).count(), route.includes('?') ? 0 : 1, `${label} list intro shows only in the list view`);
+  const queue = [...routes];
+  // Most of each check is waiting for the network to go idle, so four tabs share the routes.
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
+    while (queue.length) {
+      const [route, description, noTopBar, content = 'main > [data-page-header] ~ :is(div, section, article)'] = queue.shift();
+      for (const width of [1280, 375]) {
+        await page.setViewportSize({ width, height: 720 });
+        await page.goto(base + route, { waitUntil: 'networkidle' });
+        const label = `${route} at ${width}px`;
+        assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1, `${label} has one h1`);
+        const header = page.locator('main [data-page-header]');
+        assert.equal(await header.count(), 1, `${label} has one page header`);
+        assert.equal(await header.locator('h1').count(), 1, `${label} h1 is inside the page header`);
+        const stripes = await page.locator('[data-brand-stripe]').evaluateAll(stripes => stripes.map(stripe => ({
+          place: stripe.closest('#site-header') ? 'nav' : stripe.closest('main') ? 'header' : stripe.closest('footer') ? 'footer' : 'top',
+          colours: [...stripe.children].map(span => getComputedStyle(span).backgroundColor),
+        })));
+        assert.deepEqual(stripes.map(stripe => stripe.place), [...noTopBar ? [] : ['top'], 'nav', 'header', 'footer'], `${label} has the stripe in the top bar, site header nav, page header and footer`);
+        for (const stripe of stripes) assert.deepEqual(stripe.colours, stripeColours, `${label} ${stripe.place} stripe uses the Vinta colours`);
+        if (width === 375) { assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label} has no horizontal overflow`); continue; }
+        const text = await header.locator('h1 + p').allTextContents();
+        assert.deepEqual(text, description ? [description] : [], `${label} header description`);
+        // Text left edge of the header and of the content (the container, or the card the container deliberately holds).
+        const edge = await page.locator(content).first().evaluate(element => element.getBoundingClientRect().left + parseFloat(getComputedStyle(element).paddingLeft));
+        assert.ok(Math.abs(await header.locator('h1').evaluate(h1 => h1.getBoundingClientRect().left) - edge) <= 2, `${label} header text lines up with the content`);
+        if (route.startsWith('/zamboanga-city/house-of-representatives')) {
+          assert.equal(await page.getByText(houseIntro).count(), route.includes('?') ? 0 : 1, `${label} list intro shows only in the list view`);
+        }
       }
     }
-  }
+  }));
   assert.deepEqual(errors, [], 'No page errors');
   console.log(`PASS: ${routes.length} routes share one page header; descriptions, 1280px alignment and Vinta stripes (top bar, header, footer) hold; no overflow at 375px`);
 } finally {
