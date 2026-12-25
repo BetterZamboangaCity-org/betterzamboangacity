@@ -7,3 +7,5 @@ globalThis.fetch = async (input, options) => {
   if (feedOrigins.has(url.origin)) return new Response(null, { status: 503 });
   return networkFetch(input, options);
 };
+// astro.config.mjs drops the dev toolbar: it imports modules on every page load, and WebKit reports the ones a later navigation cancels.
+process.env.TEST_SERVER = '1';
