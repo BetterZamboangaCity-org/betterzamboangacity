@@ -1,11 +1,16 @@
-// Runs suites side by side, each in its own process with its own browser: node tests/run.mjs navigation swagger
-// Suites share only the read-only app server. TEST_JOBS=1 runs them one at a time.
+// Runs suites side by side against one server, each in its own process with its own browser.
+// node tests/run.mjs                      every suite in test:e2e (test:browsers for Firefox and WebKit)
+// node tests/run.mjs navigation swagger   only these
+// TEST_JOBS sets how many run at once.
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 
-const queue = process.argv.slice(2);
-if (!queue.length) throw new Error('Name at least one suite, for example: node tests/run.mjs navigation');
-const jobs = Number(process.env.TEST_JOBS) || Math.min(4, availableParallelism());
+const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'));
+const script = scripts[['firefox', 'webkit'].includes(process.env.BROWSER_ENGINE) ? 'test:browsers' : 'test:e2e'];
+const queue = process.argv.length > 2 ? process.argv.slice(2) : [...script.matchAll(/tests\/([\w-]+)\.mjs/g)].map(match => match[1]);
+if (!queue.length) throw new Error('No suites found in package.json');
+const jobs = Number(process.env.TEST_JOBS) || Math.max(1, Math.min(4, Math.floor(availableParallelism() / 2)));
 const seconds = start => `${((Date.now() - start) / 1000).toFixed(1)}s`;
 const start = Date.now();
 const total = queue.length;
