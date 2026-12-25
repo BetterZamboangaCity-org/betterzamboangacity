@@ -13,8 +13,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  chromium:
-    name: Chromium
+  suites:
+    name: Suites (${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [build, chromium, firefox, webkit, contrast]
     runs-on: ubuntu-24.04
     container:
       # Keep the image version aligned with Playwright in package-lock.json.
@@ -35,8 +39,10 @@ jobs:
       - name: Clean install
         run: npm ci
       - name: Type and source-data checks
+        if: matrix.part == 'build'
         run: npm run check
       - name: Build and inspect output
+        if: matrix.part == 'build'
         run: |
           npm run build
           node tests/data-assets.mjs --built
@@ -46,10 +52,12 @@ jobs:
           node tests/api-reference.mjs
       - name: Start test server
         id: server
+        if: matrix.part != 'build'
         run: |
           mkdir -p test-results
           NODE_OPTIONS=--import=./tests/fixtures/unavailable-info-feeds.mjs npm run astro -- dev --background --host 127.0.0.1 --port 4321
       - name: E2E journeys
+        if: matrix.part == 'chromium'
         env:
           BROWSER_CHANNEL: chromium
           PLAYWRIGHT_CHANNEL: chromium
@@ -62,16 +70,18 @@ jobs:
           EMERGENCY_TEST_SKIP_CDN: '1'
         run: npm run test:e2e 2>&1 | tee test-results/e2e.log
       - name: Firefox and WebKit journeys
+        if: matrix.part == 'firefox' || matrix.part == 'webkit'
         env:
+          BROWSER_ENGINE: ${{ matrix.part }}
+          SCREENSHOT_DIR: test-results/${{ matrix.part }}/navigation-services
+          TEST_EVIDENCE_DIR: test-results/${{ matrix.part }}/dialogs
           # Firefox requires a home directory owned by the container user.
           HOME: /root
           BASE_URL: http://127.0.0.1:4321
           TEST_BASE_URL: http://127.0.0.1:4321
-        run: |
-          for engine in firefox webkit; do
-            BROWSER_ENGINE="$engine" SCREENSHOT_DIR="test-results/$engine/navigation-services" TEST_EVIDENCE_DIR="test-results/$engine/dialogs" npm run test:browsers 2>&1 | tee "test-results/$engine.log"
-          done
+        run: npm run test:browsers 2>&1 | tee "test-results/$BROWSER_ENGINE.log"
       - name: Rendered text contrast
+        if: matrix.part == 'contrast'
         env:
           BASE_URL: http://127.0.0.1:4321
           BROWSER_CHANNEL: chromium
@@ -86,7 +96,16 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: browser-evidence
+          name: browser-evidence-${{ matrix.part }}
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  # The master ruleset requires a check named "Chromium". It passes only when every part passed.
+  chromium:
+    name: Chromium
+    needs: suites
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.suites.result }}" = success
