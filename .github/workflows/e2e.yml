@@ -13,8 +13,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Prose that no build step or test reads. README.md and docs/data/*.json are test inputs, so they still run everything.
+  changes:
+    name: Changed files
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: read
+    outputs:
+      docs_only: ${{ steps.files.outputs.docs_only }}
+    steps:
+      - id: files
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILES: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files
+        shell: bash
+        run: |
+          gh api --paginate "$FILES" --jq '.[] | .filename, (.previous_filename // empty)' > files.txt
+          cat files.txt
+          if [ -s files.txt ] && ! grep -qvE '^(docs/.+\.md|(AGENTS|CLAUDE|CODE_OF_CONDUCT|CONTEXT|CONTRIBUTING)\.md|\.github/pull_request_template\.md)$' files.txt; then
+            echo docs_only=true >> "$GITHUB_OUTPUT"
+          fi
+
   checks:
     name: Checks and contrast
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-24.04
     container:
       # Keep the image version aligned with Playwright in package-lock.json.
@@ -71,6 +95,8 @@ jobs:
 
   journeys:
     name: ${{ matrix.engine }} journeys ${{ matrix.shard }}
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -140,12 +166,13 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # The branch ruleset requires a check named "Chromium". It passes only when every job above passed.
+  # The branch ruleset requires a check named "Chromium". It passes only when every job above passed,
+  # or when the pull request changes documentation alone.
   chromium:
     name: Chromium
-    needs: [checks, journeys]
+    needs: [changes, checks, journeys]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     steps:
       - name: Require every job to pass
-        run: test "${{ needs.checks.result }} ${{ needs.journeys.result }}" = "success success"
+        run: test "${{ needs.checks.result }} ${{ needs.journeys.result }}" = "success success" || test "${{ needs.changes.outputs.docs_only }}" = true
