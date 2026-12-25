@@ -12,7 +12,7 @@
 - Use short active sentences and the domain terms in CONTEXT.md.
 - Use the brand tokens and components documented at `/branding` (`src/pages/branding.astro`) for new UI.
 - For civic records, follow the provenance and missing-data rules in CONTEXT.md. Keep source data, fallback data, and test fixtures distinct.
-- Coordinate file ownership and shared test ports before concurrent work. Run fixture suites one at a time.
+- Coordinate file ownership and shared test ports before concurrent work. Run several suites with `node tests/run.mjs <suite> <suite>`, not a shell loop.
 - Follow the user's scope for delegation and Git actions. Commit and push only when the user explicitly asks. Treat PR publication, merge, deployment, and production writes as separate actions that need authorization.
 
 ## Verify and hand off
