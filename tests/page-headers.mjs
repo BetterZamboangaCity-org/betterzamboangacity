@@ -43,6 +43,8 @@ try {
     for (const width of [1280, 375]) {
       await page.setViewportSize({ width, height: 720 });
       await page.goto(base + route, { waitUntil: 'networkidle' });
+      // A slow server can leave a quiet gap between module requests. The next goto would cancel the rest, which WebKit reports as page errors.
+      await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
       const label = `${route} at ${width}px`;
       assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1, `${label} has one h1`);
       const header = page.locator('main [data-page-header]');
