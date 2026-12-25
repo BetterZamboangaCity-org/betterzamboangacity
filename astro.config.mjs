@@ -13,6 +13,7 @@ export default defineConfig({
   // No page uses sessions, so skip the adapter's default KV binding.
   session: false,
   integrations: [react()],
+  devToolbar: { enabled: !process.env.TEST_SERVER },
 
   vite: {
     plugins: [tailwindcss()],
