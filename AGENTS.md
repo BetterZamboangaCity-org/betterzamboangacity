@@ -17,6 +17,7 @@
 
 ## Verify and hand off
 
+- Locally, run the suites your change affects, one heavy command (build, `check` or browser suite) at a time. The pull request runs every suite in every engine, so do not repeat the full matrix on your machine. Before you start a server, check `astro dev status`. Stop yours when you finish.
 - Select checks from the development guide for the changed behavior. Record actual results and unavailable checks. Use desktop/mobile and keyboard evidence for UI changes.
 - Review the complete candidate against **Standards** (repository guidance and existing patterns) and **Spec** (issue acceptance criteria). Record the base/head SHA, or HEAD plus the changed-file list for local work.
 - Distinguish self-review, independent review, formal GitHub approval, and production acceptance. Keep temporary task restrictions and PR status in the task record.
