@@ -1,5 +1,6 @@
 ---
 import BrandStripe from './BrandStripe.astro';
+import { fetchFeed } from '../lib/live-feed';
 interface Props {
   className?: string;
   fetchLiveInfoOnServer?: boolean;
@@ -32,21 +33,18 @@ let initialLastUpdated = "Daily Feed Active";
 
 if (fetchLiveInfoOnServer) {
   try {
-    const weatherRes = await fetch('https://api.open-meteo.com/v1/forecast?latitude=6.9214&longitude=122.0790&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');
-    if (weatherRes.ok) {
-      const data = await weatherRes.json();
-      if (data && data.current) {
-        initialTemp = `${Math.round(data.current.temperature_2m)}°C`;
-        const code = data.current.weather_code ?? 0;
-        if (code === 0 || code === 1) initialDesc = 'Clear';
-        else if (code === 2 || code === 3) initialDesc = 'Partly Cloudy';
-        else if (code === 45 || code === 48) initialDesc = 'Foggy';
-        else if (code >= 51 && code <= 82) initialDesc = 'Rain Showers';
-        else if (code >= 95) initialDesc = 'Thunderstorm';
-        else initialDesc = 'Fair';
+    const data = await fetchFeed('https://api.open-meteo.com/v1/forecast?latitude=6.9214&longitude=122.0790&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');
+    if (data && data.current) {
+      initialTemp = `${Math.round(data.current.temperature_2m)}°C`;
+      const code = data.current.weather_code ?? 0;
+      if (code === 0 || code === 1) initialDesc = 'Clear';
+      else if (code === 2 || code === 3) initialDesc = 'Partly Cloudy';
+      else if (code === 45 || code === 48) initialDesc = 'Foggy';
+      else if (code >= 51 && code <= 82) initialDesc = 'Rain Showers';
+      else if (code >= 95) initialDesc = 'Thunderstorm';
+      else initialDesc = 'Fair';
 
-        initialDetails = `${data.current.relative_humidity_2m}% Hum • ${Math.round(data.current.wind_speed_10m)} km/h`;
-      }
+      initialDetails = `${data.current.relative_humidity_2m}% Hum • ${Math.round(data.current.wind_speed_10m)} km/h`;
     }
   } catch (err) {
     initialTemp = "28°C";
@@ -56,19 +54,16 @@ if (fetchLiveInfoOnServer) {
 
   // 3. Live Forex PHP Base Rates Fetch on Server (https://open.er-api.com/v6/latest/PHP)
   try {
-    const forexRes = await fetch('https://open.er-api.com/v6/latest/PHP', { cache: 'no-store' });
-    if (forexRes.ok) {
-      const data = await forexRes.json();
-      if (data && data.rates) {
-        Object.keys(data.rates).forEach(k => {
-          if (data.rates[k] && data.rates[k] > 0) {
-            const phpVal = 1 / data.rates[k];
-            initialRates[k] = phpVal < 0.1 ? phpVal.toFixed(4) : phpVal.toFixed(2);
-          }
-        });
-        if (data.time_last_update_utc) {
-          initialLastUpdated = `Updated: ${data.time_last_update_utc.slice(0, 16)}`;
+    const data = await fetchFeed('https://open.er-api.com/v6/latest/PHP', { cache: 'no-store' });
+    if (data && data.rates) {
+      Object.keys(data.rates).forEach(k => {
+        if (data.rates[k] && data.rates[k] > 0) {
+          const phpVal = 1 / data.rates[k];
+          initialRates[k] = phpVal < 0.1 ? phpVal.toFixed(4) : phpVal.toFixed(2);
         }
+      });
+      if (data.time_last_update_utc) {
+        initialLastUpdated = `Updated: ${data.time_last_update_utc.slice(0, 16)}`;
       }
     }
   } catch (err) {}
