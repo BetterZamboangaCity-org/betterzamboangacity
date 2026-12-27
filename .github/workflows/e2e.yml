@@ -18,9 +18,12 @@ jobs:
     name: Changed files
     runs-on: ubuntu-24.04
     permissions:
+      checks: read
+      contents: read
       pull-requests: read
     outputs:
       docs_only: ${{ steps.files.outputs.docs_only }}
+      tested: ${{ steps.tree.outputs.tested }}
     steps:
       - id: files
         if: github.event_name == 'pull_request'
@@ -33,6 +36,25 @@ jobs:
           cat files.txt
           if [ -s files.txt ] && ! grep -qvE '^(docs/.+\.md|(AGENTS|CLAUDE|CODE_OF_CONDUCT|CONTEXT|CONTRIBUTING)\.md|\.github/pull_request_template\.md)$' files.txt; then
             echo docs_only=true >> "$GITHUB_OUTPUT"
+          fi
+      # Pull requests are squash-merged from an up-to-date branch, so `master` normally gets the exact files
+      # that its pull request already tested. Any doubt or API failure leaves `tested` unset and runs everything.
+      - id: tree
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: repos/${{ github.repository }}
+        shell: bash
+        run: |
+          tree() { gh api "$REPO/git/commits/$1" --jq .tree.sha; }
+          head=$(gh api "$REPO/commits/$GITHUB_SHA/pulls" --jq '.[0].head.sha // empty') || exit 0
+          test -n "$head" || exit 0
+          merged=$(tree "$GITHUB_SHA") && candidate=$(tree "$head") || exit 0
+          # A documentation-only pull request has no "chromium journeys" result, so its merge still runs everything.
+          passed=$(gh api --paginate "$REPO/commits/$head/check-runs?per_page=100" --jq '.check_runs[] | select(.app.slug == "github-actions" and .conclusion == "success") | .name') || exit 0
+          echo "master $merged, pull request $candidate"
+          if [ "$merged" = "$candidate" ] && grep -qx 'Chromium' <<< "$passed" && grep -qx 'chromium journeys' <<< "$passed"; then
+            echo tested=true >> "$GITHUB_OUTPUT"
           fi
 
   checks:
@@ -95,7 +117,7 @@ jobs:
   journeys:
     name: ${{ matrix.engine }} journeys
     needs: changes
-    if: needs.changes.outputs.docs_only != 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.tested != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -158,7 +180,7 @@ jobs:
           retention-days: 7
 
   # The branch ruleset requires a check named "Chromium". It passes only when every job above passed,
-  # or when the pull request changes documentation alone.
+  # when the pull request changes documentation alone, or when `master` already passed the journeys as a pull request.
   chromium:
     name: Chromium
     needs: [changes, checks, journeys]
@@ -166,4 +188,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Require every job to pass
-        run: test "${{ needs.checks.result }} ${{ needs.journeys.result }}" = "success success" || test "${{ needs.changes.outputs.docs_only }}" = true
+        env:
+          RESULTS: ${{ needs.checks.result }} ${{ needs.journeys.result }}
+        run: |
+          test "$RESULTS" = "success success" ||
+            test "$RESULTS ${{ needs.changes.outputs.tested }}" = "success skipped true" ||
+            test "${{ needs.changes.outputs.docs_only }}" = true
