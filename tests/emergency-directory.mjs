@@ -53,7 +53,7 @@ window.L = {
     }
   }; }
 };`;
-const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chromium-headless-shell', headless: true });
 const log = [];
 async function fresh({ leaflet = 'stub' } = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });

@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 const base = process.env.BASE_URL || 'http://127.0.0.1:4321';
 const evidence = process.env.TEST_EVIDENCE_DIR || 'test-results/contrast';
 await mkdir(evidence, { recursive: true });
-const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chrome' });
+const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chromium-headless-shell' });
 const context = await browser.newContext();
 const page = await context.newPage();
 const results = [];

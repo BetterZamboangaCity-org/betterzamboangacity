@@ -7,7 +7,7 @@ import { launchBrowser } from './browser.mjs';
 const baseURL = process.env.TEST_BASE_URL || 'http://localhost:4321';
 const evidence = resolve(process.env.TEST_EVIDENCE_DIR || '.agents/handoffs/launch-2026-11-13/accessibility');
 await mkdir(evidence, { recursive: true });
-const browser = await launchBrowser(process.env.PLAYWRIGHT_CHANNEL || 'chrome');
+const browser = await launchBrowser(process.env.PLAYWRIGHT_CHANNEL || 'chromium-headless-shell');
 const page = await browser.newPage();
 page.setDefaultTimeout(8000);
 page.setDefaultNavigationTimeout(30000);

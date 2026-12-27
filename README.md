@@ -113,11 +113,11 @@ The command covers navigation, service search, ordinance filters and states, all
 
 Set test URLs only for the test command. Leave `BASE_URL` unset when building or starting Astro; Astro also uses that name for its asset base.
 
-The default browser is installed Google Chrome. For the same Playwright-managed Chromium and controlled network cases used in CI:
+The default browser is Playwright's headless Chromium shell, as in CI. It uses less CPU and memory than full Chrome. For the controlled network cases used in CI:
 
 ```sh
-npx playwright install --no-shell chromium
-BROWSER_CHANNEL=chromium PLAYWRIGHT_CHANNEL=chromium TEST_BASE_URL=http://127.0.0.1:4321 EMERGENCY_TEST_SKIP_CDN=1 npm run test:e2e
+npx playwright install --only-shell chromium
+TEST_BASE_URL=http://127.0.0.1:4321 EMERGENCY_TEST_SKIP_CDN=1 npm run test:e2e
 ```
 
 [Checks and E2E](.github/workflows/e2e.yml) runs for pull requests and `master` pushes. A pull request that changes only Markdown that no test reads (`docs/`, `AGENTS.md`, `CONTEXT.md` and similar, not this file) skips the jobs below; `master` pushes always run them. One job runs the pinned checker tools, build/output checks and contrast. Nine more split the `test:e2e` (Chromium) and `test:browsers` (Firefox, WebKit) suites into three shards per engine. Every job uses Node 22.23.4, a clean lockfile install and its own local server, and runs its suites one at a time. New suites in those npm scripts join a shard automatically. The required `Chromium` check passes only when every job passes. CI retains logs/screenshots under `test-results/`, and stops each server after test failure or success. The pinned Playwright container includes the browser engines and system packages.
@@ -130,7 +130,7 @@ The full 21-suite Chromium command also checks official portraits, the shared pa
 npx playwright install --no-shell firefox webkit
 BROWSER_ENGINE=firefox BASE_URL=http://127.0.0.1:4321 TEST_BASE_URL=http://127.0.0.1:4321 SCREENSHOT_DIR=.agents/handoffs/local-check/firefox/navigation TEST_EVIDENCE_DIR=.agents/handoffs/local-check/firefox/dialogs npm run test:browsers
 BROWSER_ENGINE=webkit BASE_URL=http://127.0.0.1:4321 TEST_BASE_URL=http://127.0.0.1:4321 SCREENSHOT_DIR=.agents/handoffs/local-check/webkit/navigation TEST_EVIDENCE_DIR=.agents/handoffs/local-check/webkit/dialogs npm run test:browsers
-BROWSER_CHANNEL=chromium npm run test:contrast
+npm run test:contrast
 ```
 
 `BROWSER_ENGINE` selects an actual engine; browser channel variables apply only to Chromium. Evidence directories must differ between engines. CI runs the engines in separate jobs. The contrast command uses axe's `color-contrast` rule on home, service, ordinance, emergency and brand-guideline pages at 375/1280 pixels, including individual service pages and ordinance dialogs and a selected revenue subject with its inactive Overall count. Flood pages and inspection dialogs are also checked at both widths, for 22 states, including the emergency911 service page. It saves JSON, screenshots and incomplete cases under `test-results/contrast`. External browser media are blocked for these deterministic checks. They do not verify external map/provider integration or full WCAG conformance.
@@ -173,7 +173,7 @@ node tests/barangay-metadata.mjs --source
 
 #### Navigation and service intent
 
-These suites need a running app. They default to installed Google Chrome. `BROWSER_CHANNEL` selects another installed Playwright channel. Set `BASE_URL` to the actual server URL if it differs from the default.
+These suites need a running app. They default to Playwright's headless Chromium shell. `BROWSER_CHANNEL` selects another installed channel, such as `chrome`. Set `BASE_URL` to the actual server URL if it differs from the default.
 
 ```sh
 BASE_URL=http://127.0.0.1:4321 SCREENSHOT_DIR=.agents/handoffs/local-check/ui node tests/navigation.mjs
@@ -197,7 +197,7 @@ node tests/data-migration.mjs
 node tests/barangay-data.mjs
 ```
 
-These use `BASE_URL` when the local server URL differs from `http://127.0.0.1:4321`. Browser checks use installed Google Chrome; `BROWSER_CHANNEL` can select another installed channel. The CORS test serves a small consumer page on a temporary local port and closes it after checking the real API. Astro blocks cross-site subresources during development; this test uses the same hostname with a different port to test cross-origin reads without disabling that protection. `TEST_EVIDENCE_DIR` controls the migration suite's screenshots. Record parity preserves known source conflicts and pending states; source reconciliation stays in #16.
+These use `BASE_URL` when the local server URL differs from `http://127.0.0.1:4321`. Browser checks use Playwright's headless Chromium shell; `BROWSER_CHANNEL` can select another installed channel. The CORS test serves a small consumer page on a temporary local port and closes it after checking the real API. Astro blocks cross-site subresources during development; this test uses the same hostname with a different port to test cross-origin reads without disabling that protection. `TEST_EVIDENCE_DIR` controls the migration suite's screenshots. Record parity preserves known source conflicts and pending states; source reconciliation stays in #16.
 
 ### Accessibility fixtures
 
@@ -207,7 +207,7 @@ Run against the same background server. The suite replaces only `/api/v1/ordinan
 TEST_BASE_URL=http://127.0.0.1:4321 TEST_EVIDENCE_DIR=.agents/handoffs/local-check/accessibility node tests/accessibility.mjs
 ```
 
-The test defaults to installed Google Chrome; `PLAYWRIGHT_CHANNEL` selects another installed channel. No fixture API, database variables or additional port is required.
+The test defaults to Playwright's headless Chromium shell; `PLAYWRIGHT_CHANNEL` selects another installed channel. No fixture API, database variables or additional port is required.
 
 ### Emergency directory fixtures
 
@@ -217,7 +217,7 @@ The suite replaces only `/api/v1/emergency-facilities.json` in its browser. It r
 EMERGENCY_TEST_URL=http://127.0.0.1:4321 EMERGENCY_TEST_OUTPUT=.agents/handoffs/local-check/emergency node tests/emergency-directory.mjs
 ```
 
-It uses installed Google Chrome by default; `BROWSER_CHANNEL=chromium` selects the Playwright-managed browser. The real-library case needs the Leaflet CDN; other cases use a controlled map stub. `EMERGENCY_TEST_SKIP_CDN=1` explicitly logs a skip for only the live CDN case. CI uses that mode and still runs the controlled map, hostile-input, cleanup and failure cases. Unset the flag for the online integration check. Inspect output images and report actual network coverage. Fixture results establish interaction behavior only.
+It uses Playwright's headless Chromium shell by default; `BROWSER_CHANNEL=chrome` selects installed Google Chrome. The real-library case needs the Leaflet CDN; other cases use a controlled map stub. `EMERGENCY_TEST_SKIP_CDN=1` explicitly logs a skip for only the live CDN case. CI uses that mode and still runs the controlled map, hostile-input, cleanup and failure cases. Unset the flag for the online integration check. Inspect output images and report actual network coverage. Fixture results establish interaction behavior only.
 
 ### Data provenance and versions
 

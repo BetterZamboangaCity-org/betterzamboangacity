@@ -76,7 +76,6 @@ jobs:
       - name: Rendered text contrast
         env:
           BASE_URL: http://127.0.0.1:4321
-          BROWSER_CHANNEL: chromium
           TEST_EVIDENCE_DIR: test-results/contrast
         run: npm run test:contrast 2>&1 | tee test-results/contrast.log
       - name: Collect server logs and stop
@@ -133,8 +132,6 @@ jobs:
           HOME: /root
           BROWSER_ENGINE: ${{ matrix.engine }}
           SHARD: ${{ matrix.shard }}
-          BROWSER_CHANNEL: chromium
-          PLAYWRIGHT_CHANNEL: chromium
           BASE_URL: http://127.0.0.1:4321
           TEST_BASE_URL: http://127.0.0.1:4321
           EMERGENCY_TEST_URL: http://127.0.0.1:4321

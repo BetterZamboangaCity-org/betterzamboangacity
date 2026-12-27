@@ -8,7 +8,7 @@ const origin = createServer((_, response) => response.end('<!doctype html><title
 await new Promise(resolve => origin.listen(0, '127.0.0.1', resolve));
 let browser;
 try {
-  browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chrome' });
+  browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chromium-headless-shell' });
   const page = await browser.newPage();
   await page.goto(`http://${base.hostname}:${origin.address().port}`);
   const result = await page.evaluate(async api => {
