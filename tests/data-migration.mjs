@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 const base = process.env.BASE_URL || 'http://127.0.0.1:4321';
 const evidence = process.env.TEST_EVIDENCE_DIR || '.agents/handoffs/issue-15/data-ui';
 await mkdir(evidence, { recursive: true });
-const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chrome' });
+const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chromium-headless-shell' });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.setDefaultTimeout(15000);

@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 
 const expected = JSON.parse(await readFile('tests/fixtures/barangay-profiles.json', 'utf8'));
 const base = process.env.BASE_URL || 'http://127.0.0.1:4321';
-const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chrome' });
+const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || 'chromium-headless-shell' });
 try {
   const page = await browser.newPage({ viewport: expected.viewport });
   const publicRecords = await (await page.request.get(`${base}/api/v1/barangays.json`)).json();
