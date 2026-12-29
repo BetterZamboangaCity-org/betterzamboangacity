@@ -103,13 +103,16 @@ Run type diagnostics and the fixed source-data parity checks with:
 npm run check
 ```
 
-With the background server running at `http://127.0.0.1:4321`, run the existing browser and API suites in sequence:
+Run the existing browser and API suites in sequence against the built site. Stop any dev server on the same port first, and rebuild after each source change:
 
 ```sh
+npm run build
+npm run astro -- preview --background --host 127.0.0.1
 TEST_BASE_URL=http://127.0.0.1:4321 npm run test:e2e
+npm run astro -- preview stop
 ```
 
-The command covers navigation, service search, ordinance filters and states, all barangay profiles, dialogs, emergency behavior, JSON assets and native CORS. `swagger.mjs` covers the API explorer. It stops at the first failure. It does not start or stop the app; use the background server commands above. Most scripts use `BASE_URL`; the accessibility and emergency suites retain their documented per-suite URL overrides below.
+The suites also run against the dev server while you edit. The command covers navigation, service search, ordinance filters and states, all barangay profiles, dialogs, emergency behavior, JSON assets and native CORS. `swagger.mjs` covers the API explorer. It stops at the first failure. It does not start or stop the app; use the background server commands above. Most scripts use `BASE_URL`; the accessibility and emergency suites retain their documented per-suite URL overrides below.
 
 Set test URLs only for the test command. Leave `BASE_URL` unset when building or starting Astro; Astro also uses that name for its asset base.
 
@@ -120,9 +123,9 @@ npx playwright install --only-shell chromium
 TEST_BASE_URL=http://127.0.0.1:4321 EMERGENCY_TEST_SKIP_CDN=1 npm run test:e2e
 ```
 
-[Checks and E2E](.github/workflows/e2e.yml) runs for pull requests and `master` pushes. A pull request that changes only Markdown that no test reads (`docs/`, `AGENTS.md`, `CONTEXT.md` and similar, not this file) skips the jobs below; `master` pushes always run them. One job runs the pinned checker tools, build/output checks and contrast. Nine more split the `test:e2e` (Chromium) and `test:browsers` (Firefox, WebKit) suites into three shards per engine. Every job uses Node 22.23.4, a clean lockfile install and its own local server, and runs its suites one at a time. New suites in those npm scripts join a shard automatically. The required `Chromium` check passes only when every job passes. CI retains logs/screenshots under `test-results/`, and stops each server after test failure or success. The pinned Playwright container includes the browser engines and system packages.
+[Checks and E2E](.github/workflows/e2e.yml) runs for pull requests and `master` pushes. A pull request that changes only Markdown that no test reads (`docs/`, `AGENTS.md`, `CONTEXT.md` and similar, not this file) skips the jobs below; `master` pushes always run them. One job runs the pinned checker tools, build/output checks and contrast. Three more run `test:e2e` (Chromium) and `test:browsers` (Firefox, WebKit), one job per engine. Every job uses Node 22.23.4, a clean lockfile install, its own build and its own local server, and runs its suites one at a time. The required `Chromium` check passes only when every job passes. CI retains logs/screenshots under `test-results/`, and stops each server after test failure or success. The pinned Playwright container includes the browser engines and system packages.
 
-Browser suites use Astro dev rendering; separate tests inspect the built static assets and request handler. Production acceptance remains [#18](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/18). See the [dependency audit](docs/dependency-audit-2026-11-30.md) and [civic-data reconciliation](docs/data/reconciliation-2026-11-30.md) for source boundaries and remaining gaps.
+CI runs the browser suites against the built site with `astro preview`. The dev server compiles modules on request and sends each page unbundled, which costs more CPU in both the server and the browser. Separate tests inspect the built static assets and request handler. Production acceptance remains [#18](https://github.com/BetterZamboangaCity-org/betterzamboangacity/issues/18). See the [dependency audit](docs/dependency-audit-2026-11-30.md) and [civic-data reconciliation](docs/data/reconciliation-2026-11-30.md) for source boundaries and remaining gaps.
 
 The full 21-suite Chromium command also checks official portraits, the shared page header on every route, House enactment, reconciled barangay fields, all 34 exported flood offices/districts, service source contacts and ordinance coverage. Run navigation, service and keyboard/dialog journeys in the other browser engines. The 11-suite command below also checks official portraits, flood inspection and counts, mobile/desktop revenue filters and paging, hotline copying after repeated Astro client navigation, and flood map disposal, bounded library failure and keyboard sorting:
 
