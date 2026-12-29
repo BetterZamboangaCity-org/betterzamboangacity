@@ -93,7 +93,7 @@ npm run astro -- dev stop
 npm run astro -- dev status
 ```
 
-Run browser suites sequentially against the server you own. Their JSON fixtures run in the browser; they need no database or extra fixture server. Keep the Astro server lock and coordinate shared ports.
+Run browser suites against the server you own. Their JSON fixtures run in the browser; they need no database or extra fixture server, so suites can share one server at the same time. Keep the Astro server lock and coordinate shared ports.
 
 ### Automated checks and E2E
 
@@ -109,7 +109,7 @@ With the background server running at `http://127.0.0.1:4321`, run the existing 
 TEST_BASE_URL=http://127.0.0.1:4321 npm run test:e2e
 ```
 
-The command covers navigation, service search, ordinance filters and states, all barangay profiles, dialogs, emergency behavior, JSON assets and native CORS. `swagger.mjs` covers the API explorer. It stops at the first failure. It does not start or stop the app; use the background server commands above. Most scripts use `BASE_URL`; the accessibility and emergency suites retain their documented per-suite URL overrides below.
+The command covers navigation, service search, ordinance filters and states, all barangay profiles, dialogs, emergency behavior, JSON assets and native CORS. `swagger.mjs` covers the API explorer. It stops at the first failure. For a faster local run, `node tests/run.mjs` runs the same suites up to four at a time and lists every failure; name suites to run a subset, such as `node tests/run.mjs navigation swagger`. Lower `TEST_JOBS` on a busy machine. It does not start or stop the app; use the background server commands above. Most scripts use `BASE_URL`; the accessibility and emergency suites retain their documented per-suite URL overrides below.
 
 Set test URLs only for the test command. Leave `BASE_URL` unset when building or starting Astro; Astro also uses that name for its asset base.
 
