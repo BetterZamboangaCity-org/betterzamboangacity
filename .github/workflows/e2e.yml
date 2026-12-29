@@ -13,14 +13,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  chromium:
-    name: Chromium
+  checks:
+    name: Checks and contrast
     runs-on: ubuntu-24.04
     container:
       # Keep the image version aligned with Playwright in package-lock.json.
       image: mcr.microsoft.com/playwright:v1.64.1-noble@sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f
       options: --ipc=host
-    timeout-minutes: 30
+    timeout-minutes: 15
     defaults:
       run:
         shell: bash
@@ -49,28 +49,6 @@ jobs:
         run: |
           mkdir -p test-results
           NODE_OPTIONS=--import=./tests/fixtures/unavailable-info-feeds.mjs npm run astro -- dev --background --host 127.0.0.1 --port 4321
-      - name: E2E journeys
-        env:
-          BROWSER_CHANNEL: chromium
-          PLAYWRIGHT_CHANNEL: chromium
-          BASE_URL: http://127.0.0.1:4321
-          TEST_BASE_URL: http://127.0.0.1:4321
-          EMERGENCY_TEST_URL: http://127.0.0.1:4321
-          SCREENSHOT_DIR: test-results/navigation-services
-          TEST_EVIDENCE_DIR: test-results/directory-dialogs
-          EMERGENCY_TEST_OUTPUT: test-results/emergency
-          EMERGENCY_TEST_SKIP_CDN: '1'
-        run: npm run test:e2e 2>&1 | tee test-results/e2e.log
-      - name: Firefox and WebKit journeys
-        env:
-          # Firefox requires a home directory owned by the container user.
-          HOME: /root
-          BASE_URL: http://127.0.0.1:4321
-          TEST_BASE_URL: http://127.0.0.1:4321
-        run: |
-          for engine in firefox webkit; do
-            BROWSER_ENGINE="$engine" SCREENSHOT_DIR="test-results/$engine/navigation-services" TEST_EVIDENCE_DIR="test-results/$engine/dialogs" npm run test:browsers 2>&1 | tee "test-results/$engine.log"
-          done
       - name: Rendered text contrast
         env:
           BASE_URL: http://127.0.0.1:4321
@@ -86,7 +64,88 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: browser-evidence
+          name: browser-evidence-contrast
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  journeys:
+    name: ${{ matrix.engine }} journeys ${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        # Each shard owns a server and runs every third suite, one at a time. Keep the divisor below in step.
+        shard: [0, 1, 2]
+    runs-on: ubuntu-24.04
+    container:
+      # Keep the image version aligned with Playwright in package-lock.json.
+      image: mcr.microsoft.com/playwright:v1.64.1-noble@sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f
+      options: --ipc=host
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.23.4
+          cache: npm
+      - name: Clean install
+        run: npm ci
+      - name: Start test server
+        id: server
+        run: |
+          mkdir -p test-results
+          NODE_OPTIONS=--import=./tests/fixtures/unavailable-info-feeds.mjs npm run astro -- dev --background --host 127.0.0.1 --port 4321
+      - name: Browser journeys
+        env:
+          # Firefox requires a home directory owned by the container user.
+          HOME: /root
+          BROWSER_ENGINE: ${{ matrix.engine }}
+          SHARD: ${{ matrix.shard }}
+          BROWSER_CHANNEL: chromium
+          PLAYWRIGHT_CHANNEL: chromium
+          BASE_URL: http://127.0.0.1:4321
+          TEST_BASE_URL: http://127.0.0.1:4321
+          EMERGENCY_TEST_URL: http://127.0.0.1:4321
+          SCREENSHOT_DIR: test-results/${{ matrix.engine }}/navigation-services
+          TEST_EVIDENCE_DIR: test-results/${{ matrix.engine }}/dialogs
+          EMERGENCY_TEST_OUTPUT: test-results/emergency
+          EMERGENCY_TEST_SKIP_CDN: '1'
+        run: |
+          # package.json stays the only list of suites, so a new suite joins a shard without a change here.
+          script=test:browsers
+          if [ "$BROWSER_ENGINE" = chromium ]; then script=test:e2e; fi
+          suites=$(node -p "require('./package.json').scripts['$script']" | grep -oE 'tests/[a-z0-9-]+\.mjs' | awk -v shard="$SHARD" 'NR % 3 == shard')
+          test -n "$suites"
+          for suite in $suites; do
+            echo "== $suite"
+            node "$suite"
+          done 2>&1 | tee "test-results/$BROWSER_ENGINE.log"
+      - name: Collect server logs and stop
+        if: ${{ always() && steps.server.outcome == 'success' }}
+        run: |
+          trap 'npm run astro -- dev stop' EXIT
+          npm run astro -- dev logs > test-results/astro.log
+      - name: Upload browser evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-evidence-${{ matrix.engine }}-${{ matrix.shard }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # The branch ruleset requires a check named "Chromium". It passes only when every job above passed.
+  chromium:
+    name: Chromium
+    needs: [checks, journeys]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require every job to pass
+        run: test "${{ needs.checks.result }} ${{ needs.journeys.result }}" = "success success"
